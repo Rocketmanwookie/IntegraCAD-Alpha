@@ -46,7 +46,7 @@
         "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/cpu-1214c/general-specifications-and-features?contentId=QQwhCsPNNHLgFJGmgvYSiA",
         "checked_date": "2026-11-06",
         "revision": "Siemens S7-1200 G2 manual collection V20, publication 12/2024",
-        "locator": "CPU 1214C: General table and CPU features table"
+        "locator": "CPU 1214C: General table (1600mA expansion current at 5V DC) and CPU features table"
       },
       "capacities": {
         "DI:PNP": 14,
@@ -64,7 +64,11 @@
         "unit": "mA"
       },
       "capacity_note": "Single PNP application profile; all fourteen digital inputs and ten sourcing outputs are physical channels, not duplicated across alternative input modes.",
-      "expansion_note": "The manufacturer specifies ten combined SM+CM slots. This catalog contains only the four explicitly listed local SM types and no CM or SB devices, so the ten-slot bound applies only to this SM-only search. Expansion bus current is 5V DC; it is not a complete 24V field-load or power-supply budget."
+      "expansion_note": "The manufacturer specifies ten combined SM+CM slots. This catalog contains only the four explicitly listed local SM types and no CM or SB devices, so the ten-slot bound applies only to this SM-only search. Expansion bus current is 5V DC; it is not a complete 24V field-load or power-supply budget.",
+      "expansion_power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      }
     },
     {
       "manufacturer": "Siemens",

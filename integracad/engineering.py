@@ -72,7 +72,9 @@ def configure_hardware(records: Iterable[Record], catalog, spare: float=.2) -> d
     """Select only explicitly sourced CPU/module combinations.
 
     Each product has id/kind/source/capacities. Expansion requires CPU
-    supported_modules/max_modules/expansion_power_ma plus module power_ma.
+    supported_modules/max_modules/expansion_power_ma/expansion_power_rail_v
+    plus module power_ma/power_rail_v. Current budgets are compared only on
+    explicitly matching voltage rails; missing rail evidence blocks expansion.
     Interface keys match exactly; family names never establish compatibility.
     """
     demand = signal_requirements(records, spare)
@@ -99,10 +101,19 @@ def configure_hardware(records: Iterable[Record], catalog, spare: float=.2) -> d
             if not limit.is_integer() or limit > 32:
                 raise ValueError('max_modules must be a whole number <=32')
             budget = _number(cpu.get('expansion_power_ma'), unit='mA')
+            bus_voltage = _number(cpu.get('expansion_power_rail_v'), .000001, 'V')
             compatible = []
             for mid in cpu['supported_modules']:
                 mod = modules.get(str(mid))
                 if not mod or not _source(mod.get('source')):
+                    continue
+                try:
+                    module_voltage = _number(mod.get('power_rail_v'), .000001, 'V')
+                except (ValueError, TypeError):
+                    issues.append(f'{cid}/{mid}: missing or invalid module power_rail_v')
+                    continue
+                if module_voltage != bus_voltage:
+                    issues.append(f'{cid}/{mid}: module current is on {module_voltage:g}V, CPU budget on {bus_voltage:g}V')
                     continue
                 caps = _capacities(mod)
                 if any(caps.get(k,0) and remaining[k] for k in remaining):
@@ -138,7 +149,7 @@ def configure_hardware(records: Iterable[Record], catalog, spare: float=.2) -> d
                 for mid in chosen:
                     for k,n in _capacities(modules[mid]).items():
                         capacity[k] = capacity.get(k,0)+n
-                candidates.append({'cpu':cid,'modules':chosen,'capacity':capacity,'power_ma':power,'sources':[cpu['source']]+sources,'status':PROPOSED})
+                candidates.append({'cpu':cid,'modules':chosen,'capacity':capacity,'power_ma':power,'power_rail_v':bus_voltage,'sources':[cpu['source']]+sources,'status':PROPOSED})
             else:
                 issues.append(f'{cid}: no compatible combination meets channel, slot and power limits')
         except (ValueError,TypeError) as exc:
@@ -394,6 +405,10 @@ def branch_proposals(records: Iterable[Record], catalog, rules) -> dict[str,Any]
     minimum_protection_a, standard_ratings_a, rating_policy ('at_least' or
     'not_exceed'), required_roles and approved_catalog_sets [{role:product_id}].
     Products: id,source,supported_load_types,voltages_v,rated_current_a.
+    Protection defaults to fixed rating and must equal the proposed rating.
+    Adjustable protection requires protection_type='adjustable', trip_source
+    and either exact trip_settings_a or trip_range_a={min,max,continuous:True}.
+    Frame current alone never establishes a protective trip setting.
     The supplied rule establishes factor semantics and approved combinations;
     this module never substitutes historical code multipliers or vendor pairs.
     """
@@ -444,15 +459,39 @@ def branch_proposals(records: Iterable[Record], catalog, rules) -> dict[str,Any]
                     if voltage not in [_number(v,.000001,'V') for v in product.get('voltages_v',[])]:
                         accepted=False
                         break
-                    needed=selected_rating if role=='protection' else current
-                    if _number(product.get('rated_current_a'),unit='A')<needed:
+                    rated_current=_number(product.get('rated_current_a'),unit='A')
+                    if role=='protection':
+                        mode=product.get('protection_type','fixed')
+                        if mode=='fixed':
+                            if rated_current != selected_rating:
+                                accepted=False
+                                break
+                        elif mode=='adjustable':
+                            if rated_current < selected_rating or not _source(product.get('trip_source')):
+                                accepted=False
+                                break
+                            if 'trip_settings_a' in product:
+                                settings=[_number(n,.000001,'A') for n in product['trip_settings_a']]
+                                supported=selected_rating in settings
+                            else:
+                                span=product.get('trip_range_a',{})
+                                supported=(span.get('continuous') is True
+                                    and _number(span.get('min'),.000001,'A') <= selected_rating
+                                    <= _number(span.get('max'),.000001,'A'))
+                            if not supported:
+                                accepted=False
+                                break
+                        else:
+                            accepted=False
+                            break
+                    elif rated_current<current:
                         accepted=False
                         break
                 if accepted:
                     candidates.append({role:combination[role] for role in required})
             if not candidates:
                 raise ValueError('no fully sourced approved catalog set satisfies voltage/current/role requirements')
-            rows.append({'id':identity,'status':PROPOSED,'load_kind':load_kind,'instances':load['quantity'],'per_instance_current_a':current,'protection_target_a':target,'protection_rating_a':selected_rating,'conductor_required_a':current*conductor_factor,'rating_policy':policy,'catalog_sets':candidates,'selected':candidates[0],'source':rule['source'],'profile':rule['profile'],'required_consultations':['motor_sizing_sme','circuit_protection_sme'] if load_kind in {'motor','servo'} else ['circuit_protection_sme'],'review_status':p.get('review_status','unreviewed')})
+            rows.append({'id':identity,'status':PROPOSED,'load_kind':load_kind,'instances':load['quantity'],'per_instance_current_a':current,'protection_target_a':target,'protection_rating_a':selected_rating,'protection_setting_basis':'exact fixed rating or explicitly sourced adjustable setting; frame current is not trip current','conductor_required_a':current*conductor_factor,'rating_policy':policy,'catalog_sets':candidates,'selected':candidates[0],'source':rule['source'],'profile':rule['profile'],'required_consultations':['motor_sizing_sme','circuit_protection_sme'] if load_kind in {'motor','servo'} else ['circuit_protection_sme'],'review_status':p.get('review_status','unreviewed')})
         except (ValueError,TypeError,KeyError) as exc:
             rows.append({'id':identity,'status':BLOCKED,'issues':[str(exc)]})
             issues.append(f'{identity}: {exc}')
@@ -589,6 +628,8 @@ def thermal_budget(records: Iterable[Record], rules) -> dict[str,Any]:
         cooling=_number(rules.get('cooling_capacity_w'),unit='W')
         conductance=_number(rules.get('enclosure_conductance_w_per_k'),unit='W/K')
         derating=_number(rules.get('capacity_derating'),.000001)
+        if derating>1:
+            raise ValueError('capacity_derating must be a fraction >0 and <=1; enhancement needs a separate sourced model')
         loss=0.
         for record in records:
             p=_props(record)

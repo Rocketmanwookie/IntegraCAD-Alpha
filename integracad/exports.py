@@ -273,6 +273,14 @@ def export_svg(records: Iterable[Record], path, drawing='panel', title='IntegraC
     wires=wire_schedule(records,rules)
     y=_table(parts,y+25,'Bill of materials — instances',bom,['id','label','quantity','part_number'])
     y=_table(parts,y,'Wire schedule — full values in companion CSV',wires['rows'],['label','from_id','to_id','color','size','size_unit','status'])
+    forms=schedule_rows(records,'forms')
+    if forms:
+        y=_table(parts,y,'Form review traceability',forms,['request_id','workflow_status','source_reviewer','local_reviewer','record_id'])
+        parts.append(_label(55,y,'Form content review is not engineering/safety approval; reviewer names are attribution only.',10))
+        y+=30
+        for form in forms:
+            if form.get('live_record_state') in ('changed_since_acceptance','removed_or_undone'):
+                issues.append(str(form['id'])+': '+form['live_record_state']+'; consult the form review and project audit')
     all_issues=issues+wires['issues']
     if all_issues:
         y=_table(parts,y,'Unresolved drawing inputs',[{'issue':x} for x in all_issues],['issue'])
@@ -295,7 +303,7 @@ def export_package(records: Iterable[Record], directory, rules=None) -> dict[str
         paths.append(export_csv(records,directory/(kind+'.csv'),kind,rules))
     for drawing in ('panel','ladder','single_line','safety'):
         paths.append(export_svg(records,directory/(drawing+'.svg'),drawing,rules=rules))
-    report={'record_count':len(records),'record_ids':[r['id'] for r in records],'wire_review':wire_schedule(records,rules),'load_review':load_totals(records),'safety_review':safety_summary(records),'layout_review':layout_fit(records),'basis':'Snapshot of project records; unresolved fields require engineering review'}
+    report={'record_count':len(records),'record_ids':[r['id'] for r in records],'wire_review':wire_schedule(records,rules),'load_review':load_totals(records),'safety_review':safety_summary(records),'layout_review':layout_fit(records),'form_traceability':{'rows':schedule_rows(records,'forms'),'authenticated_reviewers':False,'approval_scope':'Form content review only; not engineering or safety verification'},'basis':'Snapshot of project records; unresolved fields require engineering review'}
     review_path=directory/'engineering_review.json'
     review_path.write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')
     paths.append(review_path)

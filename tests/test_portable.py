@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 from integracad.project import ProjectStore
-from integracad.portable import project_id, export_request, import_request, review_request, export_response, inspect_response, accept_response, list_requests, initialize_blank_project, save_draft, list_drafts, delete_draft
+from integracad.portable import project_id, export_request, import_request, review_request, export_response, inspect_response, accept_response, list_requests, initialize_blank_project, save_draft, list_drafts, delete_draft, form_records
 
 class PortableTests(unittest.TestCase):
     def setUp(self):
@@ -161,6 +161,71 @@ class PortableTests(unittest.TestCase):
         invalid=copy.deepcopy(self.payload);invalid['approved']=True
         with self.assertRaises(ValueError):save_draft(self.sales,invalid,'sales')
         self.assertEqual(list_drafts(self.sales),[])
+
+    def test_form_projection_traces_immutable_request_amendment_and_local_acceptance(self):
+        amended=copy.deepcopy(self.payload);amended['label']='Reviewed sensor'
+        packet=self.exchange(amended=amended)
+        target=accept_response(self.sales,self.response,'local designer',confirm=True)
+        before=self.sales.snapshot();audit=self.sales.revisions()
+        records=form_records(self.sales)
+        self.assertEqual(len(records),1)
+        form=records[0];props=form['properties']
+        self.assertEqual(form['kind'],'CI_FormSubmission')
+        self.assertEqual(props['request_id'],packet['request_id'])
+        self.assertEqual(props['request_digest'],packet['digest'])
+        self.assertEqual(props['original_payload']['label'],'Sensor')
+        self.assertEqual(props['reviewed_payload']['label'],'Reviewed sensor')
+        self.assertEqual(props['source_reviewer'],'designer')
+        self.assertEqual(props['local_reviewer'],'local designer')
+        self.assertEqual(props['record_id'],target['id'])
+        self.assertEqual(props['workflow_status'],'accepted')
+        self.assertTrue(props['response_digest']);self.assertTrue(props['accepted_at'])
+        self.assertIn('not engineering',props['approval_scope'])
+        self.assertFalse(props['reviewer_authenticated'])
+        self.assertTrue(props['audit_events'])
+        self.assertEqual(form_records(self.sales),records)
+        self.assertEqual(self.sales.snapshot(),before);self.assertEqual(self.sales.revisions(),audit)
+
+    def test_form_projection_keeps_pending_reviewed_and_rejected_states_distinct(self):
+        packet=export_request(self.sales,self.payload,'sales',self.request)
+        self.assertEqual(form_records(self.sales)[0]['properties']['workflow_status'],'submitted')
+        import_request(self.designer,self.request)
+        review_request(self.designer,packet['request_id'],'designer','rejected',note='Wrong device')
+        self.assertEqual(form_records(self.designer)[0]['properties']['workflow_status'],'reviewed_rejected')
+        export_response(self.designer,packet['request_id'],self.response)
+        accept_response(self.sales,self.response,'local designer',confirm=True)
+        props=form_records(self.sales)[0]['properties']
+        self.assertEqual(props['workflow_status'],'rejected')
+        self.assertIsNone(props['record_id'])
+        self.assertEqual(self.sales.list(),[])
+
+    def test_form_projection_reports_post_acceptance_edits_and_removed_records(self):
+        self.exchange();target=accept_response(self.sales,self.response,'local designer',confirm=True)
+        self.sales.update(target['id'],{'signal_type':'DO'})
+        self.assertEqual(form_records(self.sales)[0]['properties']['live_record_state'],'changed_since_acceptance')
+        self.sales.delete(target['id'])
+        props=form_records(self.sales)[0]['properties']
+        self.assertEqual(props['workflow_status'],'accepted_record_removed_or_undone')
+        self.assertEqual(props['live_record_state'],'removed_or_undone')
+
+    def test_form_projection_legacy_receipt_uses_recorded_attribution_without_inventing_dates(self):
+        self.exchange();accept_response(self.sales,self.response,'local designer',confirm=True)
+        ledger=self.sales.get_exchange('portable_exchange_v1')
+        for receipt in ledger['accepted'].values():
+            receipt.pop('response_packet',None);receipt.pop('accepted_at',None)
+        self.sales.set_exchange('portable_exchange_v1',ledger)
+        props=form_records(self.sales)[0]['properties']
+        self.assertEqual(props['source_reviewer'],'designer')
+        self.assertEqual(props['accepted_at'],'')
+        self.assertEqual(props['source_reviewed_at'],'')
+
+    def test_form_projection_includes_local_nonportable_submissions(self):
+        submission=self.sales.submit(self.payload,'local sales')
+        props=form_records(self.sales)[0]['properties']
+        self.assertEqual(props['submission_id'],submission['id'])
+        self.assertEqual(props['submission_ids'],[submission['id']])
+        self.assertEqual(props['workflow_status'],'submitted')
+        self.assertEqual(props['transport'],'local')
 
     @staticmethod
     def digest(packet):

@@ -12,7 +12,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
-from uuid import UUID, uuid4
+from uuid import UUID, uuid4, uuid5, NAMESPACE_URL
 
 MAX_BYTES = 1024 * 1024
 _KEY = 'portable_exchange_v1'
@@ -346,5 +346,106 @@ def accept_response(store,path,reviewer,confirm=False):
         else:
             record=None
             receipt={'digest':packet['digest'],'status':'rejected','request_id':request_id,'local_submission_id':local['id'],'reviewer':reviewer}
+        receipt.update(response_packet=json.loads(_canonical(packet)),accepted_at=datetime.now(timezone.utc).isoformat())
         ledger['accepted'][request_id]=receipt;store.set_exchange(_KEY,ledger)
     return record if record else dict(receipt)
+
+
+_APPROVAL_SCOPE = ('Form content review only; not engineering or safety verification. '
+                   'Reviewer names are attribution, not authenticated identities.')
+
+
+def form_records(store):
+    """Read-only, deterministic form/audit projection for project deliverables.
+
+    The submission table and immutable exchange journal remain authoritative.
+    These records are report views, not new CAD objects or new approvals. Each
+    portable request appears once, retaining original and amended payloads plus
+    links to local submission revisions and any explicitly accepted target.
+    Local nonportable submissions are also included. No timestamps or reviewer
+    authentication are inferred when historical receipts lack that information.
+    """
+    with store.transaction():
+        ledger=store.get_exchange(_KEY)
+        if ledger is None:
+            ledger=store.get_metadata(_KEY,{'requests':{},'responses':{},'accepted':{}})
+        submissions={item['id']:item for item in store.submissions()}
+        revisions=store.revisions()
+        live={record['id']:record for record in store.list()}
+        namespace=store.get_metadata('project_uuid','')
+        result=[];represented=set()
+        for request_id,entry in sorted(ledger.get('requests',{}).items()):
+            packet=entry['packet'];receipt=ledger.get('accepted',{}).get(request_id)
+            response=(receipt or {}).get('response_packet') or ledger.get('responses',{}).get(request_id)
+            ids={entry['submission_id']}
+            if entry.get('review_submission_id'):ids.add(entry['review_submission_id'])
+            if receipt and receipt.get('local_submission_id'):ids.add(receipt['local_submission_id'])
+            represented.update(ids)
+            original=submissions.get(entry['submission_id'],{})
+            reviewed=submissions.get((receipt or {}).get('local_submission_id') or entry.get('review_submission_id') or entry['submission_id'],{})
+            # Legacy accepted responses recorded source attribution and payload
+            # in a local review note but did not retain the response timestamp.
+            note={}
+            try:
+                candidate=json.loads(reviewed.get('note',''))
+                if isinstance(candidate,dict) and candidate.get('portable_request')==request_id:note=candidate
+            except (ValueError,TypeError):pass
+            reviewed_payload=(response or {}).get('payload') or note.get('reviewed_payload') or reviewed.get('payload') or packet['payload']
+            target_id=(receipt or {}).get('record_id');target=live.get(target_id)
+            if receipt:
+                workflow='accepted' if receipt['status']=='approved' else 'rejected'
+                if target_id and target is None:workflow='accepted_record_removed_or_undone'
+            elif response:workflow='reviewed_'+response['decision']
+            else:workflow=reviewed.get('status','submitted')
+            live_state='not_applied';extra=[]
+            if target_id and target is None:live_state='removed_or_undone'
+            elif target is not None:
+                expected=reviewed_payload
+                matches=(target['kind']==expected.get('kind') and target['label']==expected.get('label')
+                         and target.get('parent_id')==expected.get('parent_id')
+                         and all(key in target['properties'] and target['properties'][key]==value
+                                 for key,value in expected.get('properties',{}).items()))
+                live_state='matches_reviewed_fields' if matches else 'changed_since_acceptance'
+                extra=sorted(set(target['properties'])-set(expected.get('properties',{})))
+            props={
+                'project_id':packet.get('project_id',namespace),'request_id':request_id,
+                'submission_id':entry['submission_id'],'submission_ids':sorted(ids),
+                'transport':'portable_file','direction':entry.get('direction',''),
+                'submitted_by':packet.get('submitter',original.get('submitter','')),
+                'submitted_at':packet.get('created_at',original.get('created_at','')),
+                'request_digest':packet.get('digest',''),'original_payload':packet['payload'],
+                'reviewed_payload':reviewed_payload,
+                'source_reviewer':(response or {}).get('reviewer',note.get('source_reviewer','')),
+                'source_reviewed_at':(response or {}).get('created_at',''),
+                'response_digest':(response or {}).get('digest',(receipt or {}).get('digest',note.get('response_digest',''))),
+                'local_reviewer':(receipt or {}).get('reviewer',''),
+                'local_reviewed_at':reviewed.get('reviewed_at','') or '',
+                'accepted_at':(receipt or {}).get('accepted_at',''),
+                'workflow_status':workflow,'review_status':workflow,
+                'note':(response or {}).get('note',note.get('note',reviewed.get('note',''))),
+                'record_id':target_id,'target_record_present':target is not None,
+                'live_record_state':live_state,'unreviewed_additional_fields':extra,
+                'reviewer_authenticated':False,'approval_scope':_APPROVAL_SCOPE,
+                'source':{'document':'Project submission and portable exchange journal','locator':'request '+request_id},
+                'audit_events':[event for event in revisions if event.get('object_id') in ids or (target_id and event.get('object_id')==target_id)],
+            }
+            result.append({'id':str(uuid5(NAMESPACE_URL,'urn:integracad:form-request:'+request_id)),
+                           'kind':'CI_FormSubmission','label':reviewed_payload.get('label',packet['payload'].get('label','Form request')),
+                           'parent_id':None,'properties':props})
+        for identity,submission in sorted(submissions.items()):
+            if identity in represented:continue
+            payload=submission['payload']
+            props={'project_id':namespace,'request_id':'','submission_id':identity,'submission_ids':[identity],
+                   'transport':'local','direction':'local','submitted_by':submission['submitter'],
+                   'submitted_at':submission['created_at'],'original_payload':payload,'reviewed_payload':payload,
+                   'source_reviewer':'','local_reviewer':submission.get('reviewer') or '',
+                   'local_reviewed_at':submission.get('reviewed_at') or '',
+                   'workflow_status':submission['status'],'review_status':submission['status'],
+                   'note':submission.get('note',''),'record_id':None,'target_record_present':False,
+                   'live_record_state':'not_applied','reviewer_authenticated':False,'approval_scope':_APPROVAL_SCOPE,
+                   'source':{'document':'Project submission journal','locator':'submission '+identity},
+                   'audit_events':[event for event in revisions if event.get('object_id')==identity]}
+            result.append({'id':str(uuid5(NAMESPACE_URL,'urn:integracad:local-form:'+identity)),
+                           'kind':'CI_FormSubmission','label':payload.get('label','Local form submission'),
+                           'parent_id':None,'properties':props})
+        return json.loads(_canonical(sorted(result,key=lambda record:record['id'])))
