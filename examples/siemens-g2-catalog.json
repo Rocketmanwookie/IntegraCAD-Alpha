@@ -1,0 +1,14 @@
+{
+  "description": "Verified CPU identity with a limited onboard capacity seed. Expansion selection requires additional verified module, compatibility and power data. CAD geometry and terminal metadata not included.",
+  "products": [
+    {
+      "id": "6ES7214-1AH50-0XB0",
+      "kind": "cpu",
+      "manufacturer": "Siemens",
+      "generation": "S7-1200 G2",
+      "source": {"url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/cpu-1214c/general-specifications-and-features?contentId=QQwhCsPNNHLgFJGmgvYSiA", "checked_date": "2026-11-06"},
+      "capacities": {"DI:PNP": 14, "DI:NPN": 0, "DO:PNP": 10},
+      "capacity_note": "Single PNP input configuration seed; must not add capacities for alternative input interfaces as separate physical channels. Verify project interface and terminal mapping before use."
+    }
+  ]
+}
