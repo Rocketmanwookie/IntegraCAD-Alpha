@@ -1,14 +1,170 @@
 {
-  "description": "Verified CPU identity with a limited onboard capacity seed. Expansion selection requires additional verified module, compatibility and power data. CAD geometry and terminal metadata not included.",
+  "description": "Sourced, limited Siemens S7-1200 G2 CPU1214C plus four local signal-module types. This is a channel/slot/5V expansion-current candidate catalog requiring engineering review, not a complete panel or commissioning configuration.",
+  "scope": {
+    "family": "S7-1200 G2",
+    "local_signal_modules_only": true,
+    "included_interface_profile": [
+      "DI:PNP",
+      "DO:PNP",
+      "AI:4-20mA",
+      "AO:0-10V"
+    ],
+    "not_included": [
+      "classic S7-1200 mixing",
+      "communication modules and boards",
+      "remote I/O stations",
+      "HMIs and thin clients",
+      "external power supplies and field-current budgets",
+      "safety-rated controller selections",
+      "motor and protection devices",
+      "terminal coordinates",
+      "manufacturer CAD assets"
+    ],
+    "review_required": [
+      "electrical interfaces and terminal mapping",
+      "24V supply and field load currents",
+      "per-common and per-device current limits",
+      "firmware/topology compatibility",
+      "mounting clearances and ambient derating",
+      "actual electro-enhanced CAD retrieval"
+    ]
+  },
   "products": [
     {
-      "id": "6ES7214-1AH50-0XB0",
-      "kind": "cpu",
       "manufacturer": "Siemens",
       "generation": "S7-1200 G2",
-      "source": {"url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/cpu-1214c/general-specifications-and-features?contentId=QQwhCsPNNHLgFJGmgvYSiA", "checked_date": "2026-11-06"},
-      "capacities": {"DI:PNP": 14, "DI:NPN": 0, "DO:PNP": 10},
-      "capacity_note": "Single PNP input configuration seed; must not add capacities for alternative input interfaces as separate physical channels. Verify project interface and terminal mapping before use."
+      "height": 125,
+      "depth": 100,
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "mounting": "DIN",
+      "review_status": "needs_review",
+      "id": "6ES7214-1AH50-0XB0",
+      "kind": "cpu",
+      "label": "CPU 1214C DC/DC/DC",
+      "width": 80,
+      "source": {
+        "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/cpu-1214c/general-specifications-and-features?contentId=QQwhCsPNNHLgFJGmgvYSiA",
+        "checked_date": "2026-11-06",
+        "revision": "Siemens S7-1200 G2 manual collection V20, publication 12/2024",
+        "locator": "CPU 1214C: General table and CPU features table"
+      },
+      "capacities": {
+        "DI:PNP": 14,
+        "DO:PNP": 10
+      },
+      "supported_modules": [
+        "6ES7221-1BH50-0XB0",
+        "6ES7222-5BH50-0XB0",
+        "6ES7231-4HF50-0XB0",
+        "6ES7232-4HF50-0XB0"
+      ],
+      "max_modules": 10,
+      "expansion_power_ma": {
+        "value": 1600,
+        "unit": "mA"
+      },
+      "capacity_note": "Single PNP application profile; all fourteen digital inputs and ten sourcing outputs are physical channels, not duplicated across alternative input modes.",
+      "expansion_note": "The manufacturer specifies ten combined SM+CM slots. This catalog contains only the four explicitly listed local SM types and no CM or SB devices, so the ten-slot bound applies only to this SM-only search. Expansion bus current is 5V DC; it is not a complete 24V field-load or power-supply budget."
+    },
+    {
+      "manufacturer": "Siemens",
+      "generation": "S7-1200 G2",
+      "height": 125,
+      "depth": 100,
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "mounting": "DIN",
+      "review_status": "needs_review",
+      "id": "6ES7221-1BH50-0XB0",
+      "kind": "module",
+      "label": "SM 1221 DI 16x24VDC",
+      "width": 30,
+      "capacities": {
+        "DI:PNP": 16
+      },
+      "power_ma": 90,
+      "power_rail_v": 5,
+      "source": {
+        "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/digital-signal-modules-sms/sm-1221-di-16x24vdc",
+        "checked_date": "2026-11-06",
+        "revision": "Siemens S7-1200 G2 manual collection V20, publication 12/2024",
+        "locator": "General specifications table: article, dimensions and 5V bus current; I/O characteristics table: physical channel count and electrical mode"
+      },
+      "capacity_note": "All sixteen inputs allocated to the selected PNP field-device interface; alternative sink/source applications are not additional channels."
+    },
+    {
+      "manufacturer": "Siemens",
+      "generation": "S7-1200 G2",
+      "height": 125,
+      "depth": 100,
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "mounting": "DIN",
+      "review_status": "needs_review",
+      "id": "6ES7222-5BH50-0XB0",
+      "kind": "module",
+      "label": "SM 1222 DQ 16x24VDC",
+      "width": 30,
+      "capacities": {
+        "DO:PNP": 16
+      },
+      "power_ma": 120,
+      "power_rail_v": 5,
+      "source": {
+        "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/digital-signal-modules-sms/sm-1222-dq-16x24vdc?contentId=JcSgyuD91RrJN9I0nldarQ",
+        "checked_date": "2026-11-06",
+        "revision": "Siemens S7-1200 G2 manual collection V20, publication 12/2024",
+        "locator": "General specifications table: article, dimensions and 5V bus current; I/O characteristics table: physical channel count and electrical mode"
+      },
+      "capacity_note": "Sixteen sourcing MOSFET outputs; field load current, common-group limits, protection and switching requirements need project review."
+    },
+    {
+      "manufacturer": "Siemens",
+      "generation": "S7-1200 G2",
+      "height": 125,
+      "depth": 100,
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "mounting": "DIN",
+      "review_status": "needs_review",
+      "id": "6ES7231-4HF50-0XB0",
+      "kind": "module",
+      "label": "SM 1231 AI 8x14bit",
+      "width": 30,
+      "capacities": {
+        "AI:4-20mA": 8
+      },
+      "power_ma": 75,
+      "power_rail_v": 5,
+      "source": {
+        "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/analog-signal-modules-sms/sm-1231-ai-8x14bit?contentId=RlGjMZEieiCdBMWq14_n3A",
+        "checked_date": "2026-11-06",
+        "revision": "Siemens S7-1200 G2 manual collection V20, publication 12/2024",
+        "locator": "General specifications table: article, dimensions and 5V bus current; I/O characteristics table: physical channel count and electrical mode"
+      },
+      "capacity_note": "All eight analog inputs allocated to 4-20mA mode; mode is selected in groups of two. Alternative voltage/current ranges do not create more channels."
+    },
+    {
+      "manufacturer": "Siemens",
+      "generation": "S7-1200 G2",
+      "height": 125,
+      "depth": 100,
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "mounting": "DIN",
+      "review_status": "needs_review",
+      "id": "6ES7232-4HF50-0XB0",
+      "kind": "module",
+      "label": "SM 1232 AQ 8x14bit",
+      "width": 30,
+      "capacities": {
+        "AO:0-10V": 8
+      },
+      "power_ma": 90,
+      "power_rail_v": 5,
+      "source": {
+        "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/analog-signal-modules-sms/sm-1232-aq-8x14bit?contentId=5a5CZK~JtHH5r0twv7MfHQ",
+        "checked_date": "2026-11-06",
+        "revision": "Siemens S7-1200 G2 manual collection V20, publication 12/2024",
+        "locator": "General specifications table: article, dimensions and 5V bus current; I/O characteristics table: physical channel count and electrical mode"
+      },
+      "capacity_note": "All eight analog outputs allocated to a 0-10V application within the specified +/-10V output range. Load impedance, scaling and project configuration require review; current-output modes are not additional channels."
     }
   ]
 }

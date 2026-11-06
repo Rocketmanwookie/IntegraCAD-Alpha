@@ -1,66 +1,61 @@
 # Project status
 
-Snapshot: initial authorized implementation session, 2026-11-06. This status is not a release assertion and must be updated from actual evidence.
+Current QA snapshot: 2026-11-06, checkpoint `18e6ff6` plus ongoing working-tree changes. **Development and full-scope acceptance remain in progress.** This is not a production-ready or complete-release assertion.
 
-## Confirmed and completed planning
+## Confirmed scope
 
-- User approved the complete roadmap and authorized implementation.
-- New workspace exists; private GitHub target is Rocketmanwookie/IntegraCAD-Alpha.
-- MIT license explicitly selected; existing checkout remains untouched.
-- Full specification, ten-task implementation plan, 42-row acceptance matrix and 27-role delegation roster recorded.
-- Reference intake baseline reviewed: 25 PDFs plus Siemens builder ZIP. Historical/mislabeled/proprietary sources are distinguished; applicability is not presumed current.
-- Primary installed FreeCAD runtime is 1.1.4 AppImage.
-- Shared package/API ownership agreed between coordinator and builders.
+- Full original IntegraCAD Alpha brief remains required; no skeleton/deferred-feature substitution.
+- Local workspace and private GitHub target: `/home/egrantjr/Documents/IntegraCAD Alpha`, `Rocketmanwookie/IntegraCAD-Alpha`.
+- MIT project license selected; original checkout remains separate and untouched.
+- Portable email/file request-response exchange with local reviewer attribution supersedes the earlier hosted/authenticated internet requirement. Optional service code remains secondary; no live hosting/public deployment is required or claimed.
+- Electro-enhanced terminal metadata where available; manual mapping otherwise. No arbitrary unlabeled-CAD recognition requirement.
+- DIN-mounted devices are daughters of their particular rail; IDs and electrical connections must survive moves/remount/undo/reopen.
+- Printable ladder/I/O documentation, framed native geometry and schedules/BOM embedded in drawings.
+- NFPA79:2024 baseline and optional UL508A edition3/revision2025-06-26 identified from primary metadata sources. Actual profile applicability/rule tables/manufacturer combinations still require project-specific review. IEC naming is a separate convention.
 
-## Superseding decisions — 2026-11-06
+## Verified implementation evidence
 
-- Hosted internet authentication is no longer required. The user accepted portable email/file review. Required work is request/response export/import, recorded local reviewer attribution, edit/approve/reject, stale/replay validation and controlled project application.
-- Optional server code is secondary. No hosting account, cloud deployment or public exposure is required or claimed. No deployment templates were written during the interrupted deployment task.
-- NFPA 79:2024 is the coordinator-verified baseline and UL 508A optional (edition 3, revision 2025-06-26). Rule applicability remains a project input. Primary metadata links are in the product specification.
+- Independent software suite: **112 tests passed in 4.538 seconds**, treating ResourceWarning as error.
+- Actual native GUI/global-library report: 22 true checks and 14 Qt forms, including fixture STEP/FCStd import, terminal mapping, independent library instances, managed assets, rail placement and database-only reconstruction.
+- Actual lifecycle report: 19 true checks covering CAD/database move, undo/redo, two documents, rollback, deletion and reopening.
+- Actual Cables WireFlex, Fasteners and native BillOfMaterials integration reports exist, including route/terminal edits, undo/reopen and portable bundle relocation.
+- Shared physical-BOM classification and portable stale/replay fixes have regressions and independent verification.
+- Native TechDraw front/side/top projection, reference dimensions and embedded schedules were rendered and independently visually inspected on **synthetic test shapes**. No manufacturer-accurate model claim is made from this fixture.
+- Portable draft/save/edit/export, local review/amendment, explicit response acceptance, EML drafts without sending and project-bundle exchange are present. Optional service has 17 real-SQLite security/workflow tests; that is not public deployment evidence.
 
-## Implementation at this snapshot
+See [current independent QA and copied evidence](evidence/2026-11-06-native-global-portable-qa.md). Earlier [package QA](evidence/2026-11-06-final-package-qa.md) and [initial review](INDEPENDENT_REVIEW_2026-11-06.md) are historical snapshots; their fixed-path findings are superseded by the current report.
 
-Workbench adapter files and command registration have been created by the coordinator. Domain/engineering/service builders are working on their assigned surfaces. The provisional JSON editor is an initial integration aid, not completion of guided dropdown forms. Initial terminal-metadata validation and rail-mount contracts exist; actual asset integration and full GUI behavior still require evidence.
+## Remaining delivery gates
 
-The documentation author has not independently run the domain/service suite or the full FreeCAD workflow. No requirement is marked verified merely because its source file exists. Check coordinator evidence and test results for later progress.
+- Verify actual downloaded electro-enhanced Siemens CAD/export metadata; current import evidence uses synthetic fixtures and explicit sidecar/manual mapping.
+- Complete and verify current hardware/accessory catalogs and required selection behavior beyond the bounded CPU1214C plus four local SM example. The current example records channel/slot/5V bus constraints and explicit exclusions; it is not a complete panel/power/network/HMI catalog. Do not present a small seed as a complete Siemens/panel catalog.
+- Supply/review applicable electrical rule data and actual machine inputs, not merely standard edition labels. Keep unavailable ratings and unsupported combinations explicit.
+- Exercise all original load/safety/networked-I/O/HMI/accessory and drawing/report cases; record user safety review and controls/QA dispositions.
+- Reconcile actual machine fabrication dimensions, drawing revisions/overflow, schedules and BOM across every required output.
+- Refresh final packaging after source changes, commit/review the delivery, verify installation/manual walkthrough and state tested runtime/add-on versions. Older FreeCAD compatibility remains unverified.
 
-## Builder evidence received
+## Recovery and history
 
-Backend builder reports the persistent ProjectStore contract and eight backend tests implemented, with 16 tests passing in the then-current aggregate suite. This is a builder report, not an independent rerun by the documentation author or proof of the full acceptance matrix. The backend confirms cascading delete, directed trace including the start, reparent returning the updated record, and attributed local submission review. Local approval does not automatically create project entities and does not supply hosted authentication.
+The initial scope/reference review covered 25 supplied PDFs plus one Siemens builder ZIP. Historical, mislabeled and restricted material was distinguished from current authority. The full specification, implementation plan and 42-row matrix retain all requested features.
 
-## Outstanding delivery gates
-
-- Complete all required domain, CAD/UI, service, integration and drawing behavior.
-- Exercise all acceptance rows, including actual Cables/Fasteners/BOM handoffs and complete guided forms.
-- Verify current Siemens constraints and accessible electro-enhanced model data.
-- Apply and review project-specific engineering rules; record user safety review.
-- Demonstrate GUI move/remount/delete/undo/reopen and full documentation reconciliation.
-- Finish independent QA, FreeCAD and controls reviews.
-- Complete and verify portable email/file exchange between separate clients. Hosted deployment was explicitly removed as a requirement.
-- Record adopted standards editions, source applicability and actual runtime compatibility evidence.
-
-## Decision log
-
-| Decision | Basis |
-|---|---|
-| Complete feature scope, no skeleton-only milestone | Explicit user clarification |
-| Portable email/file review with local attribution | Latest user clarification supersedes prior hosted internet requirement |
-| Electro metadata import, otherwise manual terminal mapping | Explicit user clarification |
-| DIN-compatible mounted devices are daughters of their specific rail | Explicit user clarification |
-| Printable ladder and I/O documents, no TIA import requirement | Explicit user clarification |
-| Python domain/local SQLite plus portable exchange; authenticated service optional | Updated software architecture |
-| Any optional future public service needs HTTPS/provisioning | Operational condition only; not a required cloud deployment |
-| Temporary CI_* kinds migrate to IA_* at final integration | Coordinator integration decision; migration must be tested |
-
-## Independent review update
-
-The documentation/PM agent independently ran the then-current full Python suite: **40 tests passed in 2.932 seconds**. A separate temporary-database reproduction found normal GUI/service record-schema mismatches that those tests do not exercise, including signals, panel layout, infeed and connection export. Actual FreeCAD acceptance is being run by the coordinator. See [the independent review](INDEPENDENT_REVIEW_2026-11-06.md) for prioritized defects and remaining full-scope implementation. The review disposition is changes required; complete-product acceptance is not established.
+A full-disk event briefly truncated the optional-service CLI; it was restored, the disk recovered, and source integrity/tests were checked afterward. No zero-byte files remained at that check. Later writes use staging/replace where practical. Failed automatic approval review during an earlier deployment attempt wrote no deployment templates; hosted deployment was subsequently removed by the user.
 
 
-## Web Interface / QA evidence update — 2026-11-06
+## Latest integrated checkpoint — 2026-11-06
 
-The Web Interface agent independently ran the then-current full Python suite: **74 tests passed in 4.130 seconds**. That run emitted SQLite ResourceWarnings in its backup helper/test; both were corrected to close connections explicitly. The optional service suite contains 17 tests for draft/edit/resubmit, designer review, version conflicts, organization/private-draft boundaries, audit transitions, independent account/address throttles, trusted proxy handling and consistent backups. The browser form has type-specific signal, motor/circuit and safety fields with text DOM rendering for request data. Browser interaction has not been exercised because no browser was connected.
+134 automated tests pass with ResourceWarning treated as an error. Native FreeCAD
+1.1.4 evidence includes Preferences category/save/load and wire profile applied
+to database, schedules and drawings; 24 distinct command icons rendered through
+Qt at 16/24/32/48px; project/library/import/placement/undo/reopen and actual
+Cables/Fasteners/BOM handoffs. Original SVG artwork follows the owner's native
+FreeCAD toolbar reference. See ICON_DESIGN.md and QUICK_START.md.
 
-A full-disk event briefly truncated the service CLI during a write; it was restored from staged content after space recovery. Subsequent file writes use write/fsync/replace. No source integrity or acceptance claim is based solely on the earlier passing run. Fresh checks follow restoration.
+Panel/system accessory selection now supports 21 roles from supplied sourced
+requirements/catalogs, with explicit unresolved facts rather than invented
+products. The shipped current Siemens catalog contains one G2 CPU and four SM
+types. It is not a complete manufacturer accessory inventory.
 
-This does not mark the product complete, close portable exchange acceptance or supersede unresolved independent-review findings. Coordinator FreeCAD/TechDraw evidence and later builder results are recorded separately.
+This remains a development checkpoint, not full original-scope release acceptance.
+A real electro-enhanced Siemens export, its original terminal metadata encoding,
+reviewed project rule data and full real-machine/safety acceptance are still open.
+Native CAD tests use synthetic fixtures, not verified manufacturer models.

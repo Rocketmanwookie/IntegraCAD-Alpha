@@ -56,3 +56,15 @@ class WorkflowPipelineTests(unittest.TestCase):
                 records=snapshot_records(project)
                 self.assertEqual(records[-1]['properties']['from_id'],a['id'])
                 self.assertEqual(records[-1]['properties']['to_id'],b['id'])
+
+class LibraryMatchTests(unittest.TestCase):
+    def test_exact_manufacturer_prevents_wrong_geometry_for_same_article(self):
+        from freecad.IntegraCADAlpha.commands import _library_match
+        records=[{'id':'a','kind':'CI_LibraryPart','properties':{'article_number':'123','manufacturer':'Vendor A'}},{'id':'b','kind':'CI_LibraryPart','properties':{'article_number':'123','manufacturer':'Vendor B'}}]
+        self.assertEqual(_library_match(records,'123','Vendor B')['id'],'b')
+        self.assertIsNone(_library_match(records,'123','Vendor C'))
+        self.assertIsNone(_library_match(records,'123'))
+    def test_siemens_ag_label_is_same_known_manufacturer(self):
+        from freecad.IntegraCADAlpha.commands import _library_match
+        records=[{'id':'s','kind':'CI_LibraryPart','properties':{'article_number':'6ES7-TEST','manufacturer':'Siemens AG'}}]
+        self.assertEqual(_library_match(records,'6ES7-TEST','SIEMENS')['id'],'s')

@@ -19,7 +19,7 @@ STEPS = [
  ('Panel','Control Panel Layout','panel'),
  ('Documents','Documentation & Export','documents')]
 WORKFLOW = ['IA_' + row[0] for row in STEPS]
-SUPPORT = ['IA_Open','IA_Manager','IA_Forms','IA_Library','IA_Trace','IA_Remount','IA_TerminalMetadata','IA_Fasteners','IA_BOM','IA_Preferences','IA_Ladder','IA_Edit','IA_Calculations']
+SUPPORT = ['IA_Open','IA_Manager','IA_Forms','IA_Library','IA_Trace','IA_Remount','IA_TerminalMetadata','IA_Fasteners','IA_BOM','IA_Preferences','IA_Ladder','IA_Edit','IA_Calculations','IA_GlobalLibrary']
 
 
 def qt():
@@ -143,8 +143,10 @@ def create_record(kind, label, defaults, parent_kinds=None, parent=None):
     if data.get('electrical_type') == 'DC': data['phases']=None
     if kind == 'CI_Panel':
         data['width'],data['height']=data['width_mm'],data['height_mm']
+    if 'width' in data:
+        data['layout_plane']='XZ'
     if 'width' in data and kind not in ('CI_Panel','CI_Backplate'):
-        data['layout']={'x':data['position'][0],'y':data['position'][1], 'width':data['width'],'height':data['height'],'clearance':0}
+        data['layout']={'x':data['position'][0],'y':data['position'][2], 'width':data['width'],'height':data['height'],'clearance':0}
     with transaction(document(),'Create '+label) as project_store:
         record = project_store.create(kind, label, data, parent['id'] if parent else None)
         bind(document(), record)
@@ -163,6 +165,11 @@ def project():
         amps=None, grounding=None, delta_wye=None, distance_m=None, conduit=None,
         electrical_profile='US NFPA79 / UL508A', naming_profile='IEC',
         standards_editions={'NFPA79':'2024','UL508A':None}, ul508a_enabled=False, spare_fraction=0.2, engineering_review='pending')
+    pref=App.ParamGet('User parameter:BaseApp/Preferences/Mod/IntegraCADAlpha')
+    defaults['spare_fraction']=pref.GetFloat('Spare',.2)
+    defaults['ul508a_enabled']=pref.GetBool('UL508AEnabled',False)
+    defaults['standards_editions']={'NFPA79':pref.GetString('NFPA79Edition','2024'),'UL508A':pref.GetString('UL508AEdition','3 (revision 2025-06-26)') if defaults['ul508a_enabled'] else None}
+    defaults['naming_profile']=pref.GetString('NamingProfile','IEC')
     data=edit_json('Project and infeed',defaults)
     if data is None:return
     doc=App.newDocument('IntegraCADAlpha')
@@ -188,7 +195,8 @@ def open_project():
             ready=[r for r in pending if not r.get('parent_id') or all(x['id']!=r['parent_id'] for x in pending)]
             if not ready:raise ValueError('Project contains a cyclic hierarchy')
             for record in ready:
-                bind(doc,record)
+                container=bind(doc,record)
+                if record['properties'].get('asset_path'):_restore_asset_geometry(doc,store(),record,container)
                 pending.remove(record)
 
 def import_cad():
@@ -277,6 +285,17 @@ def wiring():
         wire=create_wire(project_store,source['id'],target['id'],props)
         bind(document(),wire)
 
+def _library_match(records,article_number,manufacturer=''):
+    """Require one unambiguous article/vendor match before borrowing geometry."""
+    def vendor(value):
+        key=''.join(c for c in str(value).casefold() if c.isalnum())
+        return 'siemens' if key in ('siemens','siemensag') else key
+    matches=[r for r in records if r['kind']=='CI_LibraryPart' and r['properties'].get('article_number')==article_number]
+    if manufacturer:
+        matches=[r for r in matches if vendor(r['properties'].get('manufacturer',''))==vendor(manufacturer)]
+    return matches[0] if len(matches)==1 else None
+
+
 def hardware():
     import FreeCAD as App
     from integracad.engineering import configure_hardware
@@ -301,7 +320,7 @@ def hardware():
     products=catalog.get('products',[]) if isinstance(catalog,dict) else catalog
     by_id={str(p.get('id',p.get('article_number',''))):p for p in products}
     articles=[selected['cpu']]+selected['modules']
-    library={r['properties'].get('article_number'):r for r in store().list('CI_LibraryPart')}
+    library=store().list('CI_LibraryPart')
     station_id=None
     with transaction(document(),'Place hardware proposal') as project_store:
         for index,article in enumerate(articles):
@@ -309,7 +328,7 @@ def hardware():
             kind='CI_SiemensS71200' if index==0 else 'CI_Device'
             props=dict(product,mounting='DIN',article_number=article,source=product['source'],review_status='needs_review',station_id=station_id,device_role='cpu' if index==0 else 'signal_module',selection_basis=result['selection_basis'])
             label=product.get('label',article)
-            asset=library.get(article)
+            asset=_library_match(library,article,product.get('manufacturer',''))
             if asset:
                 props.update(asset['properties'])
                 props.update(mounting='DIN',article_number=article,library_part_id=asset['id'],review_status='needs_review',station_id=station_id)
@@ -357,8 +376,15 @@ def documents():
     W,_=qt()
     directory=W.QFileDialog.getExistingDirectory(None,'Drawing package output')
     if directory:
+        from .preferences import selected_wire_rules,populate_wire_profile
+        from .lifecycle import transaction
+        from .objects import bind
+        rules=selected_wire_rules(store())
+        if rules is not None:
+            with transaction(document(),'Populate selected wire profile') as project_store:
+                for record in populate_wire_profile(project_store,rules):bind(document(),record)
         records=snapshot_records(store())
-        result=export_package(records,directory)
+        result=export_package(records,directory,rules=rules)
         from .drawings import create_drawings
         result['native_drawings']=create_drawings(document(),records,directory)
         show_result('Export results',result)
@@ -420,30 +446,91 @@ def library():
     if not part:return
     data=dict(part['properties'])
     data['library_part_id']=part['id']
-    placement=edit_json('Place '+part['label'],dict(label=part['label']+' instance',mounting='DIN',position=[0,0,0]))
+    placement=edit_json('Place '+part['label'],dict(label=part['label']+' instance',mounting=data.get('library_mounting','DIN'),position=[0,0,0]))
     if placement is None:return
     label=placement.pop('label')
     data.update(placement)
-    parent=choose_record('Mounting rail',['CI_DINRail']) if data.get('mounting')=='DIN' else None
-    if data.get('mounting')=='DIN' and not parent:return
+    parent=choose_record('Mounting owner',['CI_DINRail'] if data.get('mounting')=='DIN' else ['CI_Panel','CI_Backplate'])
+    if not parent:return
     _place_asset(label,data,'CI_Device',parent)
 
-def _place_asset(label,data,kind,parent=None):
+def global_library():
+    """Publish or retrieve managed geometry/terminals without sharing live IDs."""
+    import FreeCAD as App
+    from integracad.library import publish_part,list_parts,import_part
+    from .objects import bind
+    from .lifecycle import transaction
+    W,_=qt()
+    prefs=App.ParamGet('User parameter:BaseApp/Preferences/Mod/IntegraCADAlpha')
+    directory=W.QFileDialog.getExistingDirectory(None,'Shared parts library',prefs.GetString('GlobalLibraryPath',''))
+    if not directory:return
+    prefs.SetString('GlobalLibraryPath',directory)
+    action,ok=W.QInputDialog.getItem(None,'Shared parts library','Action',['Publish project part','Import shared part'],0,False)
+    if not ok:return
+    if action=='Publish project part':
+        part=choose_record('Part to publish',['CI_LibraryPart'])
+        if part:
+            shared=publish_part(store(),part['id'],directory)
+            show_result('Part published',{'label':shared['label'],'shared_id':shared['id'],'library':directory})
+        return
+    parts=list_parts(directory)
+    if not parts:raise ValueError('The shared library contains no parts')
+    labels=[p['label']+' ['+p['id'][:8]+']' for p in parts]
+    selected,ok=W.QInputDialog.getItem(None,'Shared part','Part',labels,0,False)
+    if not ok:return
+    source=parts[labels.index(selected)]
+    with transaction(document(),'Import shared library part') as project_store:
+        record=import_part(project_store,directory,source['id'])
+        container=bind(document(),record)
+        if not any(getattr(obj,'IntegraAsset','') for obj in container.Group):
+            _restore_asset_geometry(document(),project_store,record,container)
+        for terminal in project_store.list('CI_Terminal'):
+            if terminal['parent_id']==record['id']:bind(document(),terminal)
+    show_result('Shared part imported',{'label':record['label'],'project_id':record['id'],'next':'Place this prototype through Parts library'})
+
+
+def _import_asset_objects(doc,asset):
+    """Import geometry while keeping source FCStd identities outside host ownership."""
     import Import
+    before={o.Name for o in doc.Objects}
+    if asset.suffix.lower()=='.fcstd':doc.mergeProject(str(asset))
+    else:Import.insert(str(asset),doc.Name)
+    imported=[o for o in doc.Objects if o.Name not in before]
+    for obj in list(imported):
+        if obj.Name.startswith('IntegraCADProjectState') and hasattr(obj,'DatabasePath') and hasattr(obj,'Snapshot'):
+            doc.removeObject(obj.Name);imported.remove(obj);continue
+        for prop in ('IntegraID','IntegraKind','IntegraProperties'):
+            if prop in obj.PropertiesList:obj.removeProperty(prop)
+    return [obj for obj in imported if not any(parent in imported for parent in obj.InList)]
+
+
+def _restore_asset_geometry(doc,project_store,record,container):
+    """Restore one managed asset into its existing stable native identity."""
+    relative=project_store.relative_asset(record['properties']['asset_path'])
+    asset=project_store.path.parent/relative
+    if not asset.is_file():raise ValueError('Managed library asset missing: '+str(asset))
+    # bind may have created a clearly labeled envelope; actual imported geometry
+    # replaces it rather than leaving duplicate physical geometry in the part.
+    for child in list(container.Group):
+        if type(getattr(child,'Proxy',None)).__name__=='EnvelopeProxy':doc.removeObject(child.Name)
+    roots=_import_asset_objects(doc,asset)
+    if not roots:raise ValueError('Managed CAD asset contains no importable objects')
+    for obj in roots:
+        container.addObject(obj)
+        if 'IntegraAsset' not in obj.PropertiesList:obj.addProperty('App::PropertyString','IntegraAsset','IntegraCAD')
+        obj.IntegraAsset=relative
+    return container
+
+
+def _place_asset(label,data,kind,parent=None):
+    data=dict(data,layout_plane='XZ')
     from .objects import bind
     from .lifecycle import transaction
     doc=document()
-    asset=Path(store().path).parent/data['asset_path']
-    if not asset.is_file():raise ValueError('Library asset missing: '+str(asset))
     with transaction(doc,'Place library geometry') as project_store:
-        before={o.Name for o in doc.Objects}
-        if asset.suffix.lower()=='.fcstd':doc.mergeProject(str(asset))
-        else:Import.insert(str(asset),doc.Name)
-        imported=[o for o in doc.Objects if o.Name not in before]
         record=project_store.create(kind,label,data,parent['id'] if parent else None)
         container=bind(doc,record)
-        for obj in imported:
-            if not any(p in imported for p in obj.InList):container.addObject(obj)
+        _restore_asset_geometry(doc,project_store,record,container)
         if data.get('library_part_id'):
             templates=[r for r in project_store.list('CI_Terminal') if r.get('parent_id')==data['library_part_id']]
             for terminal in templates:
@@ -472,7 +559,7 @@ def calculations():
     from integracad import engineering as E
     from .contract import snapshot_records
     W,_=qt()
-    action,ok=W.QInputDialog.getItem(None,'Engineering calculations','Calculation',['Load totals','Operating cases','Branch selection','Conductor sizing','SCCR evidence','Thermal budget','Safety summary','Panel fit'],0,False)
+    action,ok=W.QInputDialog.getItem(None,'Engineering calculations','Calculation',['Load totals','Operating cases','Branch selection','Conductor sizing','SCCR evidence','Thermal budget','Safety summary','Panel fit','Panel system suggestions'],0,False)
     if not ok:return
     records=snapshot_records(store())
     if action=='Load totals':result=E.load_totals(records)
@@ -482,12 +569,76 @@ def calculations():
         path,_=W.QFileDialog.getOpenFileName(None,'Source-backed rule / calculation JSON','','JSON (*.json)')
         if not path:return
         config=json.loads(Path(path).read_text())
+        if action=='Panel system suggestions':return panel_system_suggestions(records,config)
         if action=='Operating cases':result=E.operating_cases(records,config.get('cases',[]))
         elif action=='Branch selection':result=E.branch_proposals(records,config.get('catalog',{}),config.get('rules',{}))
         elif action=='Conductor sizing':result=E.conductor_sizing(records,config)
         elif action=='SCCR evidence':result=E.sccr_report(records,config)
         else:result=E.thermal_budget(records,config)
     show_result(str(action),result)
+
+
+def panel_system_suggestions(records,config):
+    """Explain catalog-constrained proposals and optionally place one chosen item.
+
+    The JSON input is {catalog: {products: [...]}, requirements: {items: [...]}}.
+    Every product and requirement carries its source. Property constraints and
+    candidate compatibility are evaluated by the pure panel configurator.
+    No vendor product, mounting method, or geometry is supplied by this dialog.
+    """
+    from integracad.panel_configurator import recommend_system
+    from .objects import bind
+    from .lifecycle import transaction
+    W,_=qt()
+    result=recommend_system(records,config.get('catalog',{}),config.get('requirements',{}))
+    show_result('Panel system suggestions',result)
+    choices=[]
+    for proposal in result.get('proposals',[]):
+        for candidate in proposal.get('candidates',[]):choices.append((proposal,candidate))
+    if not choices:return
+    action,ok=W.QInputDialog.getItem(None,'Panel system suggestions','Next action',['Keep suggestions only','Place a sourced candidate'],0,False)
+    if not ok or action!='Place a sourced candidate':return
+    labels=[str(index+1)+'. '+str(proposal['role'])+' — '+str(candidate['article_number'])+' (quantity '+str(proposal['quantity'])+')' for index,(proposal,candidate) in enumerate(choices)]
+    selected,ok=W.QInputDialog.getItem(None,'Panel candidate','Candidate',labels,0,False)
+    if not ok:return
+    proposal,candidate=choices[labels.index(selected)]
+    if not candidate.get('source'):raise ValueError('The selected candidate lacks a technical source')
+    data=edit_json('Place sourced '+str(proposal['role']),dict(label=str(candidate['article_number']),mounting=candidate.get('mounting') or '',quantity=int(proposal['quantity']),position=[0,0,0]))
+    if data is None:return
+    if data['mounting'] not in ('DIN','Backplate','Door'):raise ValueError('Choose a mounting method supported by the actual part')
+    if candidate.get('mounting') in ('DIN','Backplate','Door') and data['mounting']!=candidate['mounting']:
+        raise ValueError('Selected candidate is catalogued for '+candidate['mounting']+' mounting; provide a sourced adapter for a different mounting method')
+    quantity=data['quantity']
+    if isinstance(quantity,bool) or not isinstance(quantity,int) or quantity<=0:raise ValueError('Placement quantity must be a positive whole number')
+    kinds={'enclosure':'CI_Panel','backplate':'CI_Backplate','din_rail':'CI_DINRail','wire_duct':'CI_WireDuct','terminal_strip':'CI_TerminalStrip','cpu':'CI_SiemensS71200'}
+    kind=kinds.get(proposal['role'],'CI_Device')
+    if kind=='CI_Panel':parent=None
+    else:
+        allowed=['CI_DINRail'] if data['mounting']=='DIN' else ['CI_Panel'] if kind=='CI_Backplate' else ['CI_Backplate','CI_Panel']
+        parent=choose_record('Mount selected candidate',allowed)
+        if not parent:return
+    asset=_library_match(store().list('CI_LibraryPart'),candidate['article_number'],candidate.get('manufacturer',''))
+    created=[]
+    with transaction(document(),'Place sourced panel candidate') as project_store:
+        for index in range(quantity):
+            properties=dict(candidate.get('properties',{}))
+            if asset:properties.update(asset['properties'])
+            properties.update(layout_plane='XZ',article_number=candidate['article_number'],manufacturer=candidate.get('manufacturer',''),source=candidate['source'],
+                panel_role=proposal['role'],requirement_id=proposal.get('requirement_id',proposal['role']),device_role=proposal['role'],mounting=data['mounting'],quantity=1,
+                position=list(data['position']),review_status='needs_review',recommended_quantity=proposal['quantity'],
+                requirements_source=proposal.get('requirements_source',proposal.get('source')),proposal_constraints=proposal.get('constraints',{}))
+            label=data['label']+(' '+str(index+1) if quantity>1 else '')
+            if asset:
+                properties['library_part_id']=asset['id']
+                record=_place_asset(label,properties,kind,parent)
+            else:
+                # A missing vendor model stays a geometry-free identity-bearing
+                # record. Physical dimensions remain catalog metadata only.
+                for name in ('width','height','depth'):properties.pop(name,None)
+                record=project_store.create(kind,label,properties,parent['id'] if parent else None)
+                bind(document(),record)
+            created.append(record['id'])
+    show_result('Placed panel candidates',{'created_ids':created,'role':proposal['role'],'review_status':'needs_review','geometry':'Exact matching library models where available; missing models remain geometry-free','unresolved':result.get('unresolved',[])})
 
 
 def ladder():
@@ -528,15 +679,19 @@ def trace():
 
 
 def preferences():
-    W, _ = qt()
-    import FreeCAD as App
-    prefs = App.ParamGet('User parameter:BaseApp/Preferences/Mod/IntegraCADAlpha')
-    data = edit_json('IntegraCAD preferences',dict(spare_fraction=prefs.GetFloat('Spare',0.2),electrical_profile='US NFPA79 / UL508A',naming_profile='IEC',nfpa79_edition='2024',ul508a_enabled=prefs.GetBool('UL508AEnabled',False),ul508a_edition='3 (revision 2025-06-26)'))
-    if data:
-        prefs.SetFloat('Spare',float(data['spare_fraction']))
-        prefs.SetBool('UL508AEnabled',data['ul508a_enabled'])
-        prefs.SetString('NFPA79Edition',data['nfpa79_edition'])
-        prefs.SetString('UL508AEdition',data['ul508a_edition'])
+    from .preferences import PreferencesPage
+    W,_=qt()
+    page=PreferencesPage()
+    dialog=W.QDialog();dialog.setWindowTitle('IntegraCAD Alpha preferences')
+    layout=W.QVBoxLayout(dialog);layout.addWidget(page.form)
+    buttons=W.QDialogButtonBox(W.QDialogButtonBox.Ok|W.QDialogButtonBox.Cancel)
+    def save():
+        try:page.saveSettings()
+        except Exception as exc:
+            W.QMessageBox.warning(dialog,'Invalid preferences',str(exc));return
+        dialog.accept()
+    buttons.accepted.connect(save);buttons.rejected.connect(dialog.reject);layout.addWidget(buttons)
+    dialog.exec_()
 
 
 def fasteners():
@@ -562,12 +717,19 @@ def activate_addon(fragment):
     Gui.activateWorkbench(matches[0])
 
 class Command:
-    def __init__(self,label,function):
-        self.label,self.function = label,function
+    def __init__(self,label,function,identifier=''):
+        self.label,self.function,self.identifier = label,function,identifier
     def GetResources(self):
-        return dict(Pixmap=str(Path(__file__).parent/'resources/icons/integracad.svg'),MenuText=self.label,ToolTip=self.label)
+        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library'}
+        name=special.get(self.identifier,self.identifier.removeprefix('IA_').lower())
+        icon=Path(__file__).parent/'resources/icons'/(name+'.svg')
+        if not icon.is_file():icon=Path(__file__).parent/'resources/icons/integracad.svg'
+        return dict(Pixmap=str(icon),MenuText=self.label,ToolTip=self.label)
     def IsActive(self):
-        return True
+        if self.identifier in ('IA_Project','IA_Open','IA_Preferences'):return True
+        import FreeCAD as App
+        doc=App.ActiveDocument
+        return doc is not None and doc.getObject('IntegraCADProjectState') is not None
     def Activated(self):
         try:
             self.function()
@@ -579,7 +741,7 @@ class Command:
 def register():
     import FreeCADGui as Gui
     for name,label,handler in STEPS:
-        Gui.addCommand('IA_'+name,Command(label,globals()[handler]))
-    handlers = [('Open','Open project',open_project),('Manager','Signal / I/O Manager',manager),('Forms','Forms and approvals',forms),('Library','Parts library',library),('Trace','Trace connections',trace),('Remount','Remount on DIN rail',remount),('TerminalMetadata','Import electrical terminal metadata',terminal_metadata),('Fasteners','Mounting hardware',fasteners),('BOM','Bill of materials',bom),('Preferences','Preferences',preferences),('Ladder','Author printable ladder',ladder),('Edit','Edit object',edit_record),('Calculations','Engineering calculations',calculations)]
+        Gui.addCommand('IA_'+name,Command(label,globals()[handler],'IA_'+name))
+    handlers = [('Open','Open project',open_project),('Manager','Signal / I/O Manager',manager),('Forms','Forms and approvals',forms),('Library','Parts library',library),('Trace','Trace connections',trace),('Remount','Remount on DIN rail',remount),('TerminalMetadata','Import electrical terminal metadata',terminal_metadata),('Fasteners','Mounting hardware',fasteners),('BOM','Bill of materials',bom),('Preferences','Preferences',preferences),('Ladder','Author printable ladder',ladder),('Edit','Edit object',edit_record),('Calculations','Engineering calculations',calculations),('GlobalLibrary','Shared parts library',global_library)]
     for name,label,handler in handlers:
-        Gui.addCommand('IA_'+name,Command(label,handler))
+        Gui.addCommand('IA_'+name,Command(label,handler,'IA_'+name))

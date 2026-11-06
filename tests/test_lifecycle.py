@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 from integracad.project import ProjectStore
-from freecad.IntegraCADAlpha.lifecycle import _cad_snapshot
+from freecad.IntegraCADAlpha.lifecycle import _cad_snapshot, equivalent_snapshots
 from freecad.IntegraCADAlpha.objects import validate_record_geometry
 
 class LifecycleTests(unittest.TestCase):
@@ -42,3 +42,29 @@ class LifecycleTests(unittest.TestCase):
     def test_geometry_contract_accepts_terminal_and_positive_envelope(self):
         validate_record_geometry({'position':[1,2,3],'rotation':[0,0,0,1]})
         validate_record_geometry({'width':3,'height':4,'depth':5})
+
+    def test_native_route_geometry_updates_wire_and_edge_without_identity_changes(self):
+        a=self.store.create('CI_Terminal','A',{});b=self.store.create('CI_Terminal','B',{})
+        wire=self.store.create('CI_Wire','W1',{'cables_object':'Route','length_m':99})
+        edge=self.store.connect(a['id'],b['id'],{'wire_id':wire['id'],'length_m':99})
+        points=[SimpleNamespace(x=0,y=0,z=0),SimpleNamespace(x=300,y=400,z=0)]
+        class Placement:
+            def multVec(self,p):return SimpleNamespace(x=p.x+10,y=p.y+20,z=p.z+30)
+        route=SimpleNamespace(Points=points,getGlobalPlacement=lambda:Placement())
+        doc=SimpleNamespace(Objects=[self.cad(wire)],getObject=lambda name:route if name=='Route' else None)
+        snapshot=_cad_snapshot(doc,self.store)
+        routed=next(r for r in snapshot['objects'] if r['id']==wire['id'])
+        self.assertEqual(routed['properties']['route_points_mm'],[[10.,20.,30.],[310.,420.,30.]])
+        self.assertAlmostEqual(routed['properties']['length_m'],0.5)
+        self.assertEqual(snapshot['connections'][0]['id'],edge['id'])
+        self.assertAlmostEqual(snapshot['connections'][0]['properties']['length_m'],0.5)
+
+    def test_snapshot_equivalence_ignores_order_but_rejects_content_changes(self):
+        import copy
+        a=self.store.create('CI_Device','A',{});b=self.store.create('CI_Device','B',{})
+        self.store.connect(a['id'],b['id'],{})
+        baseline=self.store.snapshot();reordered=copy.deepcopy(baseline)
+        reordered['objects'].reverse();reordered['connections'].reverse()
+        self.assertTrue(equivalent_snapshots(baseline,reordered))
+        reordered['objects'][0]['label']='Changed'
+        self.assertFalse(equivalent_snapshots(baseline,reordered))

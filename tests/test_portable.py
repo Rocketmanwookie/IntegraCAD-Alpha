@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 from integracad.project import ProjectStore
-from integracad.portable import project_id, export_request, import_request, review_request, export_response, inspect_response, accept_response
+from integracad.portable import project_id, export_request, import_request, review_request, export_response, inspect_response, accept_response, list_requests, initialize_blank_project, save_draft, list_drafts, delete_draft
 
 class PortableTests(unittest.TestCase):
     def setUp(self):
@@ -108,6 +108,59 @@ class PortableTests(unittest.TestCase):
         self.assertEqual(receipt['record_id'],applied['id'])
         self.assertEqual(self.sales.list(),[])
         self.assertEqual(inspect_response(self.sales,self.response)['request_id'],packet['request_id'])
+
+    def test_withdrawn_source_request_cannot_accept_delayed_approval(self):
+        packet=self.exchange()
+        self.sales.reject(packet['request_id'],'local designer','Withdrawn before approval arrived')
+        with self.assertRaises(ValueError):accept_response(self.sales,self.response,'local designer',confirm=True)
+        self.assertEqual(self.sales.list(),[])
+
+    def test_applied_response_resolves_original_local_submission(self):
+        packet=self.exchange()
+        accept_response(self.sales,self.response,'local designer',confirm=True)
+        self.assertEqual(self.sales.submission(packet['request_id'])['status'],'approved')
+        self.assertEqual(list_requests(self.sales)[0]['request_id'],packet['request_id'])
+        self.assertTrue(list_requests(self.sales)[0]['applied'])
+        self.assertEqual(list_requests(self.designer)[0]['status'],'approved')
+
+    def test_locally_reviewed_request_can_apply_with_explicit_local_confirmation(self):
+        packet=export_request(self.sales,self.payload,'sales',self.request)
+        review_request(self.sales,packet['request_id'],'designer','approved')
+        export_response(self.sales,packet['request_id'],self.response)
+        record=accept_response(self.sales,self.response,'local designer',confirm=True)
+        self.assertEqual(record['label'],'Sensor')
+
+    def test_project_bootstrap_is_explicit_and_empty_only(self):
+        blank=ProjectStore(self.base/'blank.sqlite')
+        try:
+            with self.assertRaises(ValueError):initialize_blank_project(blank,project_id(self.sales))
+            initialize_blank_project(blank,project_id(self.sales),confirm=True)
+            self.assertEqual(project_id(blank),project_id(self.sales))
+            blank.create('CI_Device','Existing',{})
+            with self.assertRaises(ValueError):initialize_blank_project(blank,project_id(self.designer),confirm=True)
+        finally:blank.close()
+
+    def test_saved_draft_reopens_edits_and_does_not_authorize_or_create_records(self):
+        draft=save_draft(self.sales,self.payload,'sales')
+        self.assertEqual(self.sales.list(),[]);self.assertEqual(self.sales.submissions(),[])
+        other=ProjectStore(self.sales.path)
+        try:
+            self.assertEqual(list_drafts(other)[0]['id'],draft['id'])
+            amended=copy.deepcopy(self.payload);amended['label']='Edited draft'
+            edited=save_draft(other,amended,'sales',draft_id=draft['id'])
+            self.assertEqual(edited['id'],draft['id'])
+            self.assertEqual(list_drafts(self.sales)[0]['payload']['label'],'Edited draft')
+            self.assertEqual(self.sales.list(),[])
+            self.assertTrue(delete_draft(other,draft['id']))
+            self.assertFalse(delete_draft(other,draft['id']))
+            self.assertEqual(list_drafts(self.sales),[])
+        finally:other.close()
+
+    def test_unknown_draft_update_and_self_authorization_fields_rejected(self):
+        with self.assertRaises(ValueError):save_draft(self.sales,self.payload,'sales',draft_id='unknown')
+        invalid=copy.deepcopy(self.payload);invalid['approved']=True
+        with self.assertRaises(ValueError):save_draft(self.sales,invalid,'sales')
+        self.assertEqual(list_drafts(self.sales),[])
 
     @staticmethod
     def digest(packet):

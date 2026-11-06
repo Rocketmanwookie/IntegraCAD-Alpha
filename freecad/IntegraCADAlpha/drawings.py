@@ -36,7 +36,48 @@ def _schedule_symbols(doc,page,records,page_number):
             yield chunk
 
 
-def create_drawings(doc,records,directory,title='Control panel'):
+def _prototype_geometry(obj):
+    """Library masters are storage, not placed panel components."""
+    pending=list(obj.InList)
+    seen=set()
+    while pending:
+        parent=pending.pop()
+        if parent.Name in seen:continue
+        seen.add(parent.Name)
+        if getattr(parent,'IntegraKind','')=='CI_LibraryPart':return True
+        pending.extend(parent.InList)
+    return False
+
+
+def _add_dimensions(doc,page):
+    """Native editable reference dimensions on the longest axis-aligned edges."""
+    for view in list(page.Views):
+        if view.TypeId!='TechDraw::DrawViewPart':continue
+        edges=view.getVisibleEdges()
+        for axis,kind,offset in [('X','DistanceX',(0,-70)),('Y','DistanceY',(50,0))]:
+            candidates=[]
+            for index,edge in enumerate(edges):
+                b=edge.BoundBox
+                along=getattr(b,axis+'Length')
+                across=b.YLength if axis=='X' else b.XLength
+                if along>1e-6 and across<1e-6:
+                    candidates.append((along,index))
+            if not candidates:continue
+            _,index=max(candidates)
+            dim=doc.addObject('TechDraw::DrawViewDimension','IA_ReferenceDimension')
+            page.addView(dim)
+            dim.Type=kind
+            dim.MeasureType='Projected'
+            dim.References2D=[(view,'Edge'+str(index))]
+            span_x=max(e.BoundBox.XMax for e in edges)-min(e.BoundBox.XMin for e in edges)
+            span_y=max(e.BoundBox.YMax for e in edges)-min(e.BoundBox.YMin for e in edges)
+            dim.X=0 if axis=='X' else span_x/2+8
+            dim.Y=-span_y/2-8 if axis=='X' else 0
+            dim.Label=view.Label+' reference '+axis
+    doc.recompute()
+
+
+def create_drawings(doc,records,directory,title='Control panel',include_enclosure=False):
     import FreeCAD as App
     import TechDraw
     import TechDrawGui
@@ -50,9 +91,13 @@ def create_drawings(doc,records,directory,title='Control panel'):
     shapes=[o for o in doc.Objects if o.isDerivedFrom('Part::Feature')
             and not o.Shape.isNull()
             and math.isfinite(o.Shape.BoundBox.DiagonalLength)
-            and 0 < o.Shape.BoundBox.DiagonalLength < 1e7]
+            and 0 < o.Shape.BoundBox.DiagonalLength < 1e7
+            and not _prototype_geometry(o)
+            and (include_enclosure or not any(getattr(p,'IntegraKind','') in ('CI_Panel','IA_Panel') for p in o.InList))]
     if not shapes:
         raise ValueError('No actual CAD geometry to project. Import or create the panel components first.')
+    # Default general-arrangement sheets omit enclosure solids so internal
+    # devices are visible. Callers can request enclosure views separately.
     box=shapes[0].Shape.BoundBox
     # Native view bounding uses global placements internally; scale conservatively
     # from source global envelopes to fit all three drawing frames.
@@ -100,6 +145,11 @@ def create_drawings(doc,records,directory,title='Control panel'):
                 break
         if any(len(v.getVisibleEdges()) == 0 for v in page.Views if v.TypeId == "TechDraw::DrawViewPart"):
             raise RuntimeError("TechDraw projection produced no edges; drawing was not exported")
+        _add_dimensions(doc,page)
+        for _ in range(30):
+            Gui.updateGui()
+            QtCore.QCoreApplication.processEvents()
+            time.sleep(0.03)
         svg=out/f'panel-{i:03d}.svg';pdf=out/f'panel-{i:03d}.pdf'
         TechDrawGui.exportPageAsSvg(page,str(svg))
         TechDrawGui.exportPageAsPdf(page,str(pdf))
