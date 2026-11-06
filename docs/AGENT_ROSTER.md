@@ -45,3 +45,12 @@ At most four agents run concurrently: Tony CAD plus three specialists. Assignmen
 - Preserve the older checkout with its uncommitted work. Only verified reusable components may be copied into Alpha with provenance.
 - Hosted service availability, dependency integration and manual FreeCAD acceptance are demonstrated separately from pure-Python tests.
 - Completion requires all original feature families, not only the conveyor baseline or working toolbar.
+
+## Owner-requested extension — Digital Design
+
+The owner added **Digital Design** during implementation. This is an additional
+role beyond the inherited 27-role roster. It owns original toolbar/preference SVG
+artwork, current FreeCAD aesthetic matching, 24px-primary multi-size review and
+asset provenance. GUI Expert owns bindings; QA owns native/resource verification.
+Persistent definition: [Digital Design role](agents/digital_design/ROLE.md).
+Delivered design and mapping: [Icon design](ICON_DESIGN.md).

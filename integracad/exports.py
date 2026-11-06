@@ -12,6 +12,7 @@ import textwrap
 from pathlib import Path
 from typing import Any, Iterable
 from .engineering import wire_schedule, safety_summary, load_totals, layout_fit
+from .parts import bom_candidates
 
 Record = dict[str, Any]
 
@@ -35,11 +36,8 @@ def schedule_rows(records: Iterable[Record], kind='signals', rules=None) -> list
         return load_totals(records)['rows']
     if kind == 'bom':
         rows = []
-        excluded = {'project','signal','io','wire','connection','form_submission','ladder','circuit','safety_circuit','infeed','CI_Project','CI_Signal'}
-        for r in records:
+        for r in bom_candidates(records):
             p = _p(r)
-            if r.get('kind') in excluded or p.get('include_in_bom') is False:
-                continue
             rows.append({'id':r['id'],'label':r.get('label',''),'kind':r.get('kind',''),'quantity':p.get('quantity',1),'manufacturer':p.get('manufacturer',''),'part_number':p.get('part_number',p.get('article_number','')),'source':p.get('source',''),'review_status':p.get('review_status','unreviewed'),'parent_id':r.get('parent_id','')})
         return rows
     aliases = {

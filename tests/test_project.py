@@ -143,4 +143,20 @@ class ProjectTests(unittest.TestCase):
         for path in (outside,link,directory_link/'motor.step'):
             with self.assertRaises(ValueError):self.store.import_asset(path)
 
+    def test_online_backup_preserves_objects_history_reviews_and_exchange_journal(self):
+        record=self.store.create('CI_Device','PLC',{})
+        sub=self.store.submit({'kind':'CI_Device'},'sales');self.store.approve(sub['id'],'designer')
+        self.store.set_exchange('receipt',{'packet':'accepted'})
+        target=Path(self.tmp.name)/'backup.sqlite'
+        self.store.backup(target)
+        with ProjectStore(target) as restored:
+            self.assertEqual(restored.get(record['id']),record)
+            self.assertEqual(restored.revisions(),self.store.revisions())
+            self.assertEqual(restored.submission(sub['id'])['status'],'approved')
+            self.assertEqual(restored.get_exchange('receipt'),{'packet':'accepted'})
+        with self.assertRaises(ValueError):self.store.backup(target)
+        with self.assertRaises(ValueError):self.store.backup(self.path)
+        with self.store.transaction():
+            with self.assertRaises(ValueError):self.store.backup(Path(self.tmp.name)/'unsafe.sqlite')
+
 if __name__ == '__main__': unittest.main()

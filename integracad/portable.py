@@ -146,12 +146,75 @@ def project_id(store):
 
 
 def _require_project(store,packet):
-    if project_id(store)!=packet['project_id']:
+    if store.get_metadata('project_uuid')!=packet['project_id']:
         raise ValueError('Packet belongs to another project; use the matching project database copy')
 
 
 def _ledger(store):
-    return store.get_metadata(_KEY,{'requests':{},'responses':{},'accepted':{}})
+    current=store.get_exchange(_KEY)
+    if current is None:
+        current=store.get_metadata(_KEY,{'requests':{},'responses':{},'accepted':{}})
+        store.set_exchange(_KEY,current)
+    return current
+
+
+def save_draft(store,payload,submitter,draft_id=None):
+    """Save editable local intake; drafts never grant approval or create parts."""
+    _payload(payload);_text(submitter,'submitter')
+    with store.transaction():
+        ledger=_ledger(store);drafts=ledger.setdefault('drafts',{})
+        if draft_id is not None and draft_id not in drafts:
+            raise ValueError('Unknown saved draft ID')
+        identifier=draft_id or str(uuid4())
+        draft={'id':identifier,'payload':json.loads(_canonical(payload)),
+               'submitter':submitter,'updated_at':datetime.now(timezone.utc).isoformat()}
+        if len(_canonical(draft))>MAX_BYTES:raise ValueError('Draft exceeds 1 MiB')
+        drafts[identifier]=draft;store.set_exchange(_KEY,ledger)
+    return json.loads(_canonical(draft))
+
+
+def list_drafts(store):
+    """Return copies of saved, unsubmitted forms."""
+    return json.loads(_canonical(list(_ledger(store).get('drafts',{}).values())))
+
+
+def delete_draft(store,id):
+    """Delete a local draft; return false if it was already deleted."""
+    with store.transaction():
+        ledger=_ledger(store);drafts=ledger.setdefault('drafts',{})
+        if id not in drafts:return False
+        del drafts[id];store.set_exchange(_KEY,ledger)
+    return True
+
+
+def list_requests(store):
+    """Public review queue; returns copied values, never journal internals."""
+    ledger=_ledger(store);result=[]
+    for request_id,entry in ledger['requests'].items():
+        submission=store.submission(entry.get('review_submission_id',entry['submission_id']))
+        response=ledger['responses'].get(request_id)
+        receipt=ledger['accepted'].get(request_id)
+        result.append({'request_id':request_id,'payload':response['payload'] if response else entry['packet']['payload'],
+            'submitter':entry['packet']['submitter'],'status':receipt['status'] if receipt else submission['status'],
+            'direction':entry['direction'],'response_recorded':response is not None,
+            'applied':receipt is not None,'reviewer':response['reviewer'] if response else submission.get('reviewer')})
+    return json.loads(_canonical(result))
+
+
+def initialize_blank_project(store,shared_project_id,confirm=False):
+    """Explicitly join a shared UUID only before creating records or requests.
+
+    Share this identity through the team's trusted channel or use a project DB
+    copy. This does not establish a person's identity or authenticate a packet.
+    """
+    if confirm is not True:raise ValueError('Explicit project-identity confirmation required')
+    _uuid(shared_project_id,'shared_project_id')
+    with store.transaction():
+        ledger=_ledger(store)
+        if store.list() or store.connections() or store.submissions() or any(ledger.values()):
+            raise ValueError('Only a blank project can adopt a shared project identity')
+        store.set_metadata('project_uuid',shared_project_id)
+    return shared_project_id
 
 
 def _new(packet_type,project,request):
@@ -169,7 +232,7 @@ def export_request(store,payload,submitter,path):
         packet['digest']=_digest(packet)
         ledger=_ledger(store)
         ledger['requests'][packet['request_id']]={'packet':packet,'submission_id':submission['id'],'direction':'outgoing'}
-        store.set_metadata(_KEY,ledger)
+        store.set_exchange(_KEY,ledger)
         _write(path,packet)
     return packet
 
@@ -184,7 +247,7 @@ def import_request(store,path):
             return dict(store.submission(existing['submission_id']),request_id=packet['request_id'])
         submission=store.submit(packet['payload'],packet['submitter'])
         ledger['requests'][packet['request_id']]={'packet':packet,'submission_id':submission['id'],'direction':'incoming'}
-        store.set_metadata(_KEY,ledger)
+        store.set_exchange(_KEY,ledger)
     return dict(submission,request_id=packet['request_id'])
 
 
@@ -218,7 +281,7 @@ def review_request(store,request_id,reviewer,decision,amended_payload=None,note=
         packet=dict(_new('response',entry['packet']['project_id'],request_id),
             request_digest=entry['packet']['digest'],reviewer=reviewer,decision=decision,note=note,payload=payload)
         packet['digest']=_digest(packet);_validate(packet,'response')
-        ledger['responses'][request_id]=packet;store.set_metadata(_KEY,ledger)
+        ledger['responses'][request_id]=packet;store.set_exchange(_KEY,ledger)
     return packet
 
 
@@ -253,13 +316,27 @@ def accept_response(store,path,reviewer,confirm=False):
         accepted=ledger['accepted'].get(request_id)
         if accepted:
             if accepted['digest']!=packet['digest']:raise ValueError('A different response for this request was already accepted')
-            return store.get(accepted['record_id']) if accepted.get('record_id') else dict(accepted)
+            if accepted.get('record_id'):
+                try:return store.get(accepted['record_id'])
+                except KeyError:
+                    return dict(accepted,status='previously_applied_but_removed_or_undone',request_id=request_id)
+            return dict(accepted)
+        entry=ledger['requests'][request_id]
+        original=store.submission(entry.get('review_submission_id',entry['submission_id']))
+        local_response=ledger['responses'].get(request_id)
+        locally_reviewed=(local_response is not None and local_response['digest']==packet['digest']
+                          and original['status']==packet['decision'])
+        if original['status']!='submitted' and not locally_reviewed:
+            raise ValueError('Original request was withdrawn, superseded or already reviewed locally')
         note=json.dumps({'portable_request':request_id,'source_reviewer':packet['reviewer'],
                          'response_digest':packet['digest'],'reviewed_payload':packet['payload'],'note':packet['note']},allow_nan=False)
-        original=ledger['requests'][request_id]['submission_id']
-        # Receive review as a separate local review record to retain both the
-        # original request and locally accepted amended content transparently.
-        local=store.submit(packet['payload'],'portable response '+packet['reviewer'])
+        if original['payload']==packet['payload']:
+            local=original
+        else:
+            local=store.submit(packet['payload'],'portable response '+packet['reviewer'])
+            if original['status']=='submitted':
+                store.reject(original['id'],reviewer,'Superseded by locally reviewed response '+local['id'])
+            entry['review_submission_id']=local['id']
         method=store.approve if packet['decision']=='approved' else store.reject
         method(local['id'],reviewer,note)
         if packet['decision']=='approved':
@@ -269,5 +346,5 @@ def accept_response(store,path,reviewer,confirm=False):
         else:
             record=None
             receipt={'digest':packet['digest'],'status':'rejected','request_id':request_id,'local_submission_id':local['id'],'reviewer':reviewer}
-        ledger['accepted'][request_id]=receipt;store.set_metadata(_KEY,ledger)
+        ledger['accepted'][request_id]=receipt;store.set_exchange(_KEY,ledger)
     return record if record else dict(receipt)

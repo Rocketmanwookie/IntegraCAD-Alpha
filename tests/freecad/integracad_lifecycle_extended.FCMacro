@@ -1,0 +1,81 @@
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+import sys,json,traceback,tempfile
+from pathlib import Path
+sys.path.insert(0,str(ROOT))
+import freecad
+freecad.__path__.append(str(ROOT/'freecad'))
+import FreeCAD as App, FreeCADGui as Gui
+result={}
+try:
+ from integracad.project import ProjectStore
+ from freecad.IntegraCADAlpha.objects import bind,find_object
+ from freecad.IntegraCADAlpha.lifecycle import attach,transaction,store_for,synchronize
+ temp=Path(tempfile.mkdtemp(prefix='integracad-test-'))
+ doc=App.newDocument('Lifecycle')
+ db=ProjectStore(temp/'project.sqlite')
+ attach(doc,db)
+ with transaction(doc,'Build panel'):
+  p=db.create('CI_Panel','Panel',{'width':800,'height':1200,'depth':300})
+  r=db.create('CI_DINRail','Rail',{'width':500,'height':35,'depth':7.5,'position':[20,30,0]},p['id'])
+  d=db.create('CI_Device','PLC',{'mounting':'DIN','width':100,'height':100,'depth':75,'position':[10,0,0]},r['id'])
+  for item in (p,r,d):bind(doc,item)
+  signal=db.create('CI_Signal','Unbound signal',{'signal_type':'DI'})
+  db.connect(signal['id'],d['id'],{})
+ obj=find_object(doc,d['id']); rail=find_object(doc,r['id'])
+ with transaction(doc,'Move rail'):
+  db.update(r['id'],{'position':[120,30,0]})
+  bind(doc,db.get(r['id']))
+ result['moved']=abs(obj.getGlobalPlacement().Base.x-130)<1e-6
+ doc.undo()
+ result['undo_db']=db.get(r['id'])['properties']['position']==[20,30,0]
+ result['undo_cad']=abs(obj.getGlobalPlacement().Base.x-30)<1e-6
+ doc.redo()
+ result['redo_db']=db.get(r['id'])['properties']['position']==[120,30,0]
+ other=App.newDocument('OtherProject')
+ db2=ProjectStore(temp/'other.sqlite');attach(other,db2)
+ result['two_documents']=store_for(doc).path!=store_for(other).path
+ App.setActiveDocument(doc.Name)
+ doc.openTransaction('Native rail movement')
+ rail.Placement.Base.x=150
+ doc.commitTransaction()
+ result['native_move_db']=db.get(r['id'])['properties']['position'][0]==150
+ doc.undo()
+ result['native_undo_db']=db.get(r['id'])['properties']['position'][0]==120
+ result['native_undo_cad']=abs(rail.Placement.Base.x-120)<1e-6
+ result['unbound_survives_native_edits']=db.get(signal['id'])['label']=='Unbound signal' and len(db.connections())==1
+ before_names={o.Name for o in doc.Objects}
+ before_snapshot=db.snapshot()
+ try:
+  with transaction(doc,'Abort malformed envelope'):
+   bad=db.create('CI_Device','Invalid',{'width':-1,'height':30,'depth':40})
+   bind(doc,bad)
+ except ValueError:pass
+ result['rollback_db']=db.snapshot()==before_snapshot
+ result['rollback_cad']={o.Name for o in doc.Objects}==before_names
+ try:
+  bind(other,db2.create('CI_Device','Foreign',{}),obj=rail)
+  result['cross_document_rejected']=False
+ except ValueError:result['cross_document_rejected']=True
+ doc.openTransaction('Native rail deletion')
+ doc.removeObject(rail.Name)
+ doc.commitTransaction()
+ result['delete_descendants_cad']=find_object(doc,d['id']) is None
+ result['delete_descendants_db']=all(x['id'] not in {r['id'],d['id']} for x in db.list())
+ result['delete_keeps_domain_signal']=db.get(signal['id'])['label']=='Unbound signal'
+ result['delete_removes_links']=len(db.connections())==0
+ doc.undo()
+ result['delete_undo_db']=db.get(d['id'])['parent_id']==r['id'] and len(db.connections())==1
+ result['delete_undo_cad']=find_object(doc,d['id']) is not None
+ rail=find_object(doc,r['id'])
+ doc.recompute()
+ doc.saveAs(str(temp/'project.FCStd'))
+ App.closeDocument(doc.Name)
+ doc=App.openDocument(str(temp/'project.FCStd'))
+ result['reopen_database']=store_for(doc).get(d['id'])['parent_id']==r['id']
+ App.closeDocument(doc.Name);App.closeDocument(other.Name)
+ result['ok']=all(result.values())
+except Exception:result['error']=traceback.format_exc()
+Path('/tmp/integracad_lifecycle_extended.json').write_text(json.dumps(result,indent=2))
+from PySide import QtCore
+QtCore.QTimer.singleShot(100,Gui.getMainWindow().close)

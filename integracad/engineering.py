@@ -256,11 +256,31 @@ def safety_summary(records: Iterable[Record]) -> dict[str,Any]:
         rows.append({'id':r['id'],'label':r.get('label',''),'function':p.get('function',''),'safe_state':p.get('safe_state',''),'reset_behavior':p.get('reset_behavior',''),'reviewer':p.get('reviewer',''),'review_status':p.get('review_status','unreviewed'),'required_performance':p.get('required_performance',''),'source':p.get('source',''),'status':BLOCKED if missing else PROPOSED,'missing':missing})
     return {'status':BLOCKED if any(r['missing'] for r in rows) else PROPOSED if rows else 'not_applicable','rows':rows,'certified':False,'basis':'requirements documentation; performance and validation require project review'}
 
+def _require_axis_aligned_layout(properties):
+    """Reject rotations that this translation-only bounds model cannot resolve.
+
+    Native CAD may rotate geometry freely, but a stored width/height rectangle
+    is not its projected extent after rotation. Identity quaternions of either
+    sign are equivalent; malformed or nonunit quaternions are invalid inputs.
+    """
+    if 'rotation' not in properties:return
+    rotation=properties['rotation']
+    if (not isinstance(rotation,(list,tuple)) or len(rotation)!=4 or
+            any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in rotation)):
+        raise ValueError('Invalid finite rotation quaternion for layout bounds')
+    if not math.isclose(sum(v*v for v in rotation),1.,rel_tol=1e-9,abs_tol=1e-9):
+        raise ValueError('Invalid unit rotation quaternion for layout bounds')
+    if any(not math.isclose(v,0.,abs_tol=1e-10) for v in rotation[:3]) or not math.isclose(abs(rotation[3]),1.,abs_tol=1e-10):
+        raise ValueError('Rotated geometry requires actual projected bounds; translation-only layout is unresolved')
+
+
 def layout_fit(records: Iterable[Record], panel_size=None) -> dict[str,Any]:
     """2D mm bounds/clearances; device overlaps allowed with rail, not duct.
 
     Panel width_mm/height_mm; component properties.layout={x,y,width,height,
-    clearance}. This check does not establish thermal/electrical suitability.
+    clearance}. Nonidentity child/ancestor rotations require actual projected
+    bounds and remain unresolved here; panel global orientation does not alter
+    local fit. This check does not establish thermal/electrical suitability.
     """
     records = list(records)
     panels = [r for r in records if r.get('kind') in {'panel','CI_Panel'}]
@@ -282,7 +302,10 @@ def layout_fit(records: Iterable[Record], panel_size=None) -> dict[str,Any]:
         if layout is None:
             continue
         try:
-            x,y = (_number(layout.get(k),unit='mm') for k in ('x','y'))
+            _require_axis_aligned_layout(_props(r))
+            x,y = (_number(layout.get(k),minimum=-math.inf,unit='mm') for k in ('x','y'))
+            plane = _props(r).get('layout_plane','XY')
+            if plane not in ('XY','XZ'):raise ValueError('Unsupported layout plane')
             ancestor = r.get('parent_id')
             visited = {r['id']}
             while ancestor:
@@ -293,12 +316,13 @@ def layout_fit(records: Iterable[Record], panel_size=None) -> dict[str,Any]:
                 if parent.get('kind') in {'panel','CI_Panel'}:
                     break
                 pp = _props(parent)
+                _require_axis_aligned_layout(pp)
                 if 'layout' in pp:
-                    x += _number(pp['layout'].get('x'),unit='mm')
-                    y += _number(pp['layout'].get('y'),unit='mm')
+                    x += _number(pp['layout'].get('x'),minimum=-math.inf,unit='mm')
+                    y += _number(pp['layout'].get('y'),minimum=-math.inf,unit='mm')
                 elif 'position' in pp:
-                    x += _number(pp['position'][0],unit='mm')
-                    y += _number(pp['position'][1],unit='mm')
+                    x += _number(pp['position'][0],minimum=-math.inf,unit='mm')
+                    y += _number(pp['position'][2 if plane=='XZ' else 1],minimum=-math.inf,unit='mm')
                 ancestor = parent.get('parent_id')
             w,h = (_number(layout.get(k),.000001,'mm') for k in ('width','height'))
             c = _number(layout.get('clearance',0),unit='mm')

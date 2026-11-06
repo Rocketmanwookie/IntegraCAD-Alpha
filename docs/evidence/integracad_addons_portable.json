@@ -1,0 +1,57 @@
+{
+  "cables": {
+    "object": "Wire",
+    "proxy": "WireFlex",
+    "points": 3,
+    "length_m": 0.18,
+    "shape_edges": 2
+  },
+  "native_route_points_sync": true,
+  "native_route_edge_sync": true,
+  "native_route_stable_identity": true,
+  "native_route_undo_db": true,
+  "native_route_redo_db": true,
+  "native_route_placement_sync": true,
+  "mapped_terminal_refresh_start": true,
+  "mapped_terminal_preserve_interior": true,
+  "mapped_terminal_undo_route": true,
+  "mapped_terminal_redo_route": true,
+  "fasteners": {
+    "object": "IntegraCADFastener",
+    "proxy": "FSScrewObject",
+    "volume": 282.9514303273754,
+    "identity": "fb1a34f6-88b0-45b4-9b44-9a90ba42d98f",
+    "parent": "18eeb1ec-8bff-41d4-913e-917cff369347"
+  },
+  "bom": {
+    "object": "BoM",
+    "label": "IntegraCAD Bill of Materials",
+    "columns": [
+      "'Number",
+      "'Qty",
+      "'Label",
+      "'Description",
+      "'Parent",
+      "'Remarks",
+      "'ArticleNumber",
+      "'Manufacturer",
+      "'IntegraIdentity"
+    ],
+    "row2": [
+      "'1",
+      "'1",
+      "'Panel",
+      "",
+      "'AddonAcceptance",
+      "",
+      "",
+      "",
+      "'18eeb1ec-8bff-41d4-913e-917cff369347"
+    ]
+  },
+  "saved": "/tmp/integracad-addons-9j12j7di/addon-acceptance.FCStd",
+  "native_route_reopen": true,
+  "native_route_reopen_edge_identity": true,
+  "bundle_actual_cad_reopens": true,
+  "bundle_actual_route_preserved": true
+}

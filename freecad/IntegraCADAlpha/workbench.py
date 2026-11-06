@@ -10,6 +10,8 @@ class IntegraCADWorkbench(Gui.Workbench):
     def Initialize(self):
         from .commands import register, WORKFLOW, SUPPORT
         register()
+        from .preferences import register_preferences
+        register_preferences()
         self.appendToolbar('IntegraCAD Workflow', WORKFLOW)
         self.appendMenu('IntegraCAD Alpha', WORKFLOW + ['Separator'] + SUPPORT)
         self.appendToolbar('IntegraCAD Designer', SUPPORT)

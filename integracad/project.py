@@ -43,6 +43,7 @@ class ProjectStore:
         self._depth = 0
         self._db.executescript('''
         CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS portable_exchange (key TEXT PRIMARY KEY, value TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS objects (
             id TEXT PRIMARY KEY, kind TEXT NOT NULL, label TEXT NOT NULL,
             properties TEXT NOT NULL,
@@ -69,6 +70,34 @@ class ProjectStore:
             raise ValueError(f'Unsupported project schema version: {version}')
         if version is None:
             self.set_metadata('schema_version', 1)
+
+    def backup(self, path: str | Path) -> Path:
+        """Consistent online SQLite copy, including audit and exchange journal.
+
+        Refuses an existing destination and active caller transaction. The
+        database API captures committed pages consistently even with other
+        readers/writers; raw copying of a live SQLite file is not equivalent.
+        """
+        if self._depth:
+            raise ValueError('Finish the project transaction before backing up')
+        target=Path(path).absolute()
+        if target.resolve()==self.path or target.exists() or target.is_symlink():
+            raise ValueError('Backup destination must be a new file')
+        target.parent.mkdir(parents=True,exist_ok=True)
+        temporary=None
+        try:
+            with tempfile.NamedTemporaryFile(dir=target.parent,prefix='.project-backup-',delete=False) as stream:
+                temporary=Path(stream.name)
+            connection=sqlite3.connect(str(temporary))
+            try:self._db.backup(connection)
+            finally:connection.close()
+            os.chmod(temporary,0o600)
+            with temporary.open('rb') as stream:os.fsync(stream.fileno())
+            try:os.link(temporary,target)
+            except FileExistsError as exc:raise ValueError('Backup destination already exists') from exc
+            return target
+        finally:
+            if temporary is not None:temporary.unlink(missing_ok=True)
 
     def close(self) -> None:
         self._db.close()
@@ -222,6 +251,16 @@ class ProjectStore:
         row = self._db.execute('SELECT value FROM metadata WHERE key=?', (key,)).fetchone()
         return json.loads(row['value']) if row else default
 
+    def get_exchange(self, key: str, default: Any = None) -> Any:
+        """Read exchange history, which is intentionally outside CAD snapshots."""
+        row=self._db.execute('SELECT value FROM portable_exchange WHERE key=?',(key,)).fetchone()
+        return json.loads(row['value']) if row else default
+
+    def set_exchange(self, key: str, value: Any) -> None:
+        """Write exchange history within the caller's current transaction."""
+        self._db.execute('INSERT INTO portable_exchange VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value',
+                         (key,_json(value)))
+
     def revisions(self) -> list[Record]:
         return [dict(row, data=json.loads(row['data'])) for row in
                 self._db.execute('SELECT * FROM revisions ORDER BY revision').fetchall()]
@@ -240,7 +279,7 @@ class ProjectStore:
         with self.transaction():
             metadata = {row['key']: json.loads(row['value']) for row in
                         self._db.execute('SELECT key,value FROM metadata ORDER BY key')}
-            return {'objects': self.list(), 'connections': self.connections(),
+            return {'objects': sorted(self.list(),key=lambda r:r['id']), 'connections': sorted(self.connections(),key=lambda r:r['id']),
                     'metadata': metadata}
 
     def replace_snapshot(self, snapshot: Record) -> None:
@@ -351,7 +390,13 @@ class ProjectStore:
                         actual.update(block)
                 if actual.hexdigest() == checksum:
                     return existing.relative_to(self.path.parent).as_posix()
-            name = re.sub(r'[^A-Za-z0-9._-]','_',source.name)[:120] or 'asset'
+            # Repeated project/library transfers must not grow hash prefixes
+            # until truncation removes the CAD extension.
+            base = re.sub(r'^(?:[0-9a-f]{64}_)+', '', source.name)
+            base = re.sub(r'[^A-Za-z0-9._-]', '_', base) or 'asset'
+            suffix = Path(base).suffix[:16]
+            stem = Path(base).stem[:max(1,120-len(suffix))] or 'asset'
+            name = stem + suffix
             destination = assets/(checksum+'_'+name)
             if destination.exists() or destination.is_symlink():
                 raise ValueError('Asset filename already exists with different content')

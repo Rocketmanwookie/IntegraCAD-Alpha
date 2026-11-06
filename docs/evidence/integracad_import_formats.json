@@ -1,0 +1,15 @@
+{
+  ".step": {
+    "objects": 1,
+    "volume": 6000.0
+  },
+  ".iges": {
+    "objects": 0,
+    "volume": 0
+  },
+  ".FCStd": {
+    "objects": 1,
+    "volume": 6000.0
+  },
+  "ok": false
+}

@@ -43,9 +43,7 @@ def route_length_mm(points):
     return sum(math.sqrt(sum((b-a)**2 for a,b in zip(p,q))) for p,q in zip(points,points[1:]))
 
 
-def bom_candidates(records):
-    physical={'CI_Panel','CI_Backplate','CI_DINRail','CI_WireDuct','CI_TerminalStrip','CI_Device','CI_SiemensS71200','CI_Fastener','CI_SafetyDevice','CI_Wire','CI_Cable','device','panel','rail','din_rail','terminal_strip','hardware','cpu','module','wire','cable'}
-    return [r for r in records if r['kind'] in physical and r['properties'].get('include_in_bom') is not False]
+from integracad.parts import bom_candidates
 
 
 def route_wire(doc,project,wire_id,waypoints=None):
@@ -100,8 +98,9 @@ def create_fastener(doc,project,parent_id,standard='ISO4762',diameter='M4',lengt
                 raise ValueError('Unsupported length for this fastener: '+str(length))
             obj.Length=str(length)
         if hasattr(module,'FSViewProviderTree'):module.FSViewProviderTree(obj.ViewObject)
-        label=standard+' '+diameter+'x'+str(length)
-        properties=dict(standard=standard,diameter=diameter,length_mm=float(length),article_number=label,source='Fasteners Workbench '+standard,position=position or [0,0,0],mounting='Backplate',include_in_bom=True)
+        label=standard+' '+diameter+('x'+str(length) if hasattr(obj,'Length') else '')
+        properties=dict(standard=standard,diameter=diameter,article_number=label,source='Fasteners Workbench '+standard,position=position or [0,0,0],mounting='Backplate',include_in_bom=True)
+        if hasattr(obj,'Length'):properties['length_mm']=float(length)
         record=project.create('CI_Fastener',label,properties,parent_id)
         bind(doc,record,obj)
         doc.recompute()
@@ -144,3 +143,33 @@ def create_bom(doc,project):
         sheet.Label='IntegraCAD Bill of Materials'
         doc.recompute()
     return sheet
+
+
+def refresh_route_endpoints(doc,project):
+    """Keep routed endpoints on their mapped terminals after device/rail moves.
+
+    The lifecycle observer calls this under its reentrancy guard for mapped
+    object Placement changes. Interior Cables waypoints remain editable.
+    Returns updated wire IDs; no route is created or silently repaired here.
+    """
+    from .objects import find_object,bind
+    changed=[]
+    for record in project.list():
+        props=record['properties']
+        if record['kind'] not in ('CI_Wire','CI_Cable') or not props.get('cables_object'):continue
+        route=doc.getObject(props['cables_object'])
+        if route is None or not hasattr(route,'Points') or len(route.Points)<2:continue
+        a,b=(find_object(doc,props.get(key)) for key in ('from_id','to_id'))
+        if a is None or b is None:continue
+        placement=route.getGlobalPlacement()
+        points=[placement.multVec(point) for point in route.Points]
+        start,end=a.getGlobalPlacement().Base,b.getGlobalPlacement().Base
+        if (points[0]-start).Length<1e-7 and (points[-1]-end).Length<1e-7:continue
+        points[0],points[-1]=start,end
+        route.Points=[placement.inverse().multVec(point) for point in points]
+        values=[[p.x,p.y,p.z] for p in points]
+        updated=project.update(record['id'],dict(route_points_mm=values,length_m=route_length_mm(values)/1000))
+        bind(doc,updated)
+        changed.append(record['id'])
+    if changed:doc.recompute()
+    return changed

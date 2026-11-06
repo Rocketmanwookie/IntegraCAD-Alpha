@@ -1,0 +1,21 @@
+{
+  "project_linked": true,
+  "manual_terminal_local": true,
+  "step_managed_asset": true,
+  "duplicate_metadata_rejected": true,
+  "instance_terminal_daughters": true,
+  "instance_independent_geometry": true,
+  "instance_terminal_world": true,
+  "wire_graph": true,
+  "hardware_rail_daughter": true,
+  "hardware_library_geometry": true,
+  "fcstd_import": true,
+  "reopen_same_database": true,
+  "database_only_rebuild_geometry": true,
+  "database_only_preserves_ids": true,
+  "database_only_terminal_count": true,
+  "database_only_terminal_world": true,
+  "real_native_forms": 10,
+  "ok": true,
+  "output": "/tmp/integracad-gui-xyu8i_m1"
+}

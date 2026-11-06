@@ -1,0 +1,12 @@
+{
+  "version": [
+    "1",
+    "1",
+    "4"
+  ],
+  "commands_registered": true,
+  "din_parent": true,
+  "rail_moves_daughter": true,
+  "saved_parent": true,
+  "ok": true
+}
