@@ -57,7 +57,16 @@ def create_wire(project, source_id, target_id, properties):
 
 def snapshot_records(project):
     """Canonical object/edge view for all reports, keeping physical wires once."""
+    from integracad.portable import form_records
     records=project.list()
+    forms=form_records(project)
+    by_id={record['id']:record for record in records}
+    for form in forms:
+        target=by_id.get(form['properties'].get('record_id'))
+        if target is not None:
+            target['properties'].setdefault('form_submission_ids',[]).append(form['id'])
+            target['properties'].setdefault('form_request_ids',[]).append(form['properties']['request_id'])
+    records.extend(forms)
     known={r['id'] for r in records}
     for edge in project.connections():
         p=dict(edge['properties'])

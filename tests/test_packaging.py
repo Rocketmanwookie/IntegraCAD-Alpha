@@ -1,0 +1,48 @@
+"""Source archives must never label uncommitted bytes with a committed SHA."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+SCRIPT=Path(__file__).resolve().parents[1]/'scripts/package_workbench.py'
+
+class SourcePackageTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.base=Path(self.temp.name)
+        self.repo=self.base/'repo';self.repo.mkdir()
+        self.run_git('init','-q')
+        for name in ['InitGui.py','package.xml','LICENSE','freecad/IntegraCADAlpha/init_gui.py','integracad/project.py']:
+            path=self.repo/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('committed source\n')
+        script=self.repo/'scripts/package_workbench.py';script.parent.mkdir();shutil.copy2(SCRIPT,script)
+        self.run_git('add','.')
+        self.run_git('-c','user.name=Package Test','-c','user.email=package-test@example.invalid','commit','-qm','Fixture')
+        self.archive=self.base/'workbench.zip'
+    def tearDown(self):self.temp.cleanup()
+    def run_git(self,*args):
+        return subprocess.check_output(['git','-C',str(self.repo),*args],text=True)
+    def package(self):
+        return subprocess.run([sys.executable,str(self.repo/'scripts/package_workbench.py'),str(self.archive)],capture_output=True,text=True)
+    def test_clean_archive_matches_its_recorded_commit(self):
+        result=self.package();self.assertEqual(result.returncode,0,result.stderr)
+        with ZipFile(self.archive) as archive:
+            info=json.loads(archive.read('IntegraCADAlpha/BUILD_INFO.json'))
+            self.assertEqual(info['commit'],self.run_git('rev-parse','HEAD').strip())
+            self.assertEqual(archive.read('IntegraCADAlpha/integracad/project.py'),b'committed source\n')
+    def test_modified_or_staged_source_refuses_misleading_archive(self):
+        path=self.repo/'integracad/project.py';path.write_text('uncommitted changes\n')
+        for staged in [False,True]:
+            if staged:self.run_git('add','integracad/project.py')
+            result=self.package()
+            self.assertNotEqual(result.returncode,0,'Uncommitted bytes were mislabeled with HEAD')
+            self.assertFalse(self.archive.exists())
+    def test_untracked_source_cannot_be_silently_omitted(self):
+        (self.repo/'integracad/new_feature.py').write_text('required new module\n')
+        result=self.package()
+        self.assertNotEqual(result.returncode,0,'Untracked source silently disappeared from delivery')
+        self.assertFalse(self.archive.exists())
+
+if __name__=='__main__':unittest.main()

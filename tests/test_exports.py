@@ -103,3 +103,48 @@ class DrawingIntegrityTests(unittest.TestCase):
             ET.parse(p)
             self.assertIn('Safety connection graph',p.read_text())
             self.assertIn('Safety requirements',p.read_text())
+
+
+class FormTraceExportTests(unittest.TestCase):
+    def test_approved_forms_and_target_backlinks_reach_csv_review_and_drawing_tables(self):
+        from integracad.project import ProjectStore
+        from integracad.portable import export_request,review_request,export_response,accept_response
+        from freecad.IntegraCADAlpha.contract import snapshot_records
+        from freecad.IntegraCADAlpha.drawings import _schedule_symbols
+        with tempfile.TemporaryDirectory() as directory:
+            base=Path(directory)
+            with ProjectStore(base/'project.sqlite') as store:
+                packet=export_request(store,{'kind':'CI_Signal','label':'Approved sensor','properties':{'signal_type':'DI'}},'sales',base/'request.json')
+                review_request(store,packet['request_id'],'designer','approved')
+                export_response(store,packet['request_id'],base/'response.json')
+                target=accept_response(store,base/'response.json','local reviewer',confirm=True)
+                records=snapshot_records(store)
+                forms=[r for r in records if r['kind']=='CI_FormSubmission']
+                self.assertEqual(len(forms),1)
+                live=next(r for r in records if r['id']==target['id'])
+                self.assertEqual(live['properties']['form_submission_ids'],[forms[0]['id']])
+                self.assertNotIn('form_submission_ids',store.get(target['id'])['properties'])
+                export_package(records,base/'out')
+                with (base/'out/forms.csv').open(newline='') as stream:row=next(csv.DictReader(stream))
+                self.assertEqual(row['request_id'],packet['request_id'])
+                self.assertEqual(row['record_id'],target['id'])
+                report=json.loads((base/'out/engineering_review.json').read_text())
+                self.assertEqual(report['form_traceability']['rows'][0]['record_id'],target['id'])
+                self.assertFalse(report['form_traceability']['authenticated_reviewers'])
+                self.assertIn(packet['request_id'],''.join(line for chunk in _schedule_symbols(None,None,records,0) for line in chunk))
+                self.assertIn('Form review traceability',(base/'out/panel.svg').read_text())
+
+
+class NativeFormWrappingTests(unittest.TestCase):
+    def test_native_form_scope_wraps_at_words_and_keeps_uuids_whole(self):
+        from freecad.IntegraCADAlpha.drawings import _schedule_symbols
+        request='c658d03b-d497-41ab-8cc9-75e62c17b421'
+        target='e0fcfe6c-a4ec-4ca9-900f-4d7f36e75c5b'
+        record=rec('form','CI_FormSubmission',request_id=request,workflow_status='accepted',
+                   source_reviewer='Designer fixture',local_reviewer='Local reviewer fixture',record_id=target,
+                   approval_scope='Form content review only; not engineering or safety verification. Reviewer names are attribution, not authenticated identities.')
+        record['label']='Reviewed sensor'
+        lines=[line for chunk in _schedule_symbols(None,None,[record],0) for line in chunk]
+        self.assertTrue(any('authenticated' in line for line in lines))
+        self.assertTrue(any(request in line for line in lines))
+        self.assertTrue(any(target in line for line in lines))

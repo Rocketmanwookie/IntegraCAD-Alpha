@@ -19,7 +19,7 @@ class EngineeringTests(unittest.TestCase):
             signal_requirements([],float('nan'))
 
     def catalog(self):
-        return [dict(id='cpu',kind='cpu',source='Vendor manual revision A, page 2',capacities={'DI':2},supported_modules=['small','large','forbidden'],max_modules=2,expansion_power_ma=100),dict(id='small',kind='module',source='manual page 3',capacities={'DI':4},power_ma=20),dict(id='large',kind='module',source='manual page 4',capacities={'DI':8},power_ma=80)]
+        return [dict(id='cpu',kind='cpu',source='Vendor manual revision A, page 2',capacities={'DI':2},supported_modules=['small','large','forbidden'],max_modules=2,expansion_power_ma=100,expansion_power_rail_v=5),dict(id='small',kind='module',source='manual page 3',capacities={'DI':4},power_ma=20,power_rail_v=5),dict(id='large',kind='module',source='manual page 4',capacities={'DI':8},power_ma=80,power_rail_v=5)]
 
     def test_configuration_enforces_channel_slot_power_limits(self):
         signals=[record('s','signal',signal_class='DI',quantity=8)]
@@ -211,3 +211,54 @@ class GovernedCalculationTests(unittest.TestCase):
         self.assertTrue(thermal_budget([device],rules)['within_supplied_budget'])
         del device['properties']['heat_source']
         self.assertEqual(thermal_budget([device],rules)['status'],'blocked_missing_input')
+
+class ControlsIntegrityRegressionTests(unittest.TestCase):
+    def branch(self,protection):
+        motor=record('m','motor',electrical_type='AC',phases=3,voltage_v=480,current_a=10,power_factor=.8,source='fixture nameplate')
+        rule={'profile':'fixture reviewed method','source':'fixture method section 2','protection_factor':2.5,'conductor_factor':1.25,'minimum_protection_a':10,'standard_ratings_a':[25],'rating_policy':'not_exceed','required_roles':['protection'],'approved_catalog_sets':[{'protection':'q'}]}
+        product={'id':'q','source':'fixture catalog','supported_load_types':['motor'],'voltages_v':[480],**protection}
+        return branch_proposals([motor],[product],{'motor':rule})
+
+    def test_oversized_fixed_protection_cannot_impersonate_required_rating(self):
+        self.assertEqual(self.branch({'rated_current_a':100})['status'],'blocked_missing_input')
+        result=self.branch({'rated_current_a':25})
+        self.assertEqual(result['rows'][0]['protection_rating_a'],25)
+
+    def test_adjustable_frame_needs_sourced_permitted_trip_setting(self):
+        product={'rated_current_a':100,'protection_type':'adjustable','trip_settings_a':[20,25,30],'trip_source':'fixture manufacturer trip settings table'}
+        self.assertEqual(self.branch(product)['status'],'needs_engineering_decision')
+        product['trip_settings_a']=[20,30]
+        self.assertEqual(self.branch(product)['status'],'blocked_missing_input')
+        product['trip_settings_a']=[25]
+        del product['trip_source']
+        self.assertEqual(self.branch(product)['status'],'blocked_missing_input')
+
+    def test_adjustable_range_requires_continuous_adjustment_evidence(self):
+        product={'rated_current_a':100,'protection_type':'adjustable','trip_range_a':{'min':10,'max':30,'continuous':True},'trip_source':'fixture continuous adjustment specification'}
+        self.assertEqual(self.branch(product)['status'],'needs_engineering_decision')
+        del product['trip_range_a']['continuous']
+        self.assertEqual(self.branch(product)['status'],'blocked_missing_input')
+
+    def test_thermal_fraction_cannot_multiply_capacity_above_model(self):
+        rules={'profile':'fixture model','source':'fixture heat transfer method','ambient_c':30,'max_internal_c':40,'cooling_capacity_w':100,'enclosure_conductance_w_per_k':10,'capacity_derating':2}
+        device=record('d','device',heat_loss_w=150,heat_source='fixture loss curve',thermal_duty_factor=1)
+        self.assertEqual(thermal_budget([device],rules)['status'],'blocked_missing_input')
+        rules['capacity_derating']=1
+        self.assertEqual(thermal_budget([device],rules)['allowable_heat_w'],200)
+        rules['capacity_derating']=0
+        self.assertEqual(thermal_budget([device],rules)['status'],'blocked_missing_input')
+
+    def test_plc_currents_require_voltage_matched_explicit_bus_evidence(self):
+        signals=[record('s','signal',signal_class='DI',quantity=3)]
+        cpu={'id':'c','kind':'cpu','source':'fixture5V bus','capacities':{},'supported_modules':['m'],'max_modules':1,'expansion_power_ma':100,'expansion_power_rail_v':5}
+        module={'id':'m','kind':'module','source':'fixture24V current','capacities':{'DI':8},'power_ma':90,'power_rail_v':24}
+        self.assertIsNone(configure_hardware(signals,[cpu,module])['selected'])
+        module['power_rail_v']=5
+        result=configure_hardware(signals,[cpu,module])
+        self.assertEqual(result['selected']['power_rail_v'],5)
+        self.assertEqual(result['selected']['power_ma'],90)
+        del module['power_rail_v']
+        self.assertIsNone(configure_hardware(signals,[cpu,module])['selected'])
+        module['power_rail_v']=5
+        del cpu['expansion_power_rail_v']
+        self.assertIsNone(configure_hardware(signals,[cpu,module])['selected'])

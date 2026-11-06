@@ -18,6 +18,9 @@ class SiemensCatalogTests(unittest.TestCase):
         by_id={p['id']:p for p in self.catalog['products']};cpu=by_id[selected['cpu']]
         self.assertLessEqual(len(selected['modules']),cpu['max_modules'])
         self.assertLessEqual(selected['power_ma'],cpu['expansion_power_ma']['value'])
+        self.assertEqual(selected['power_rail_v'],5)
+        self.assertEqual(cpu['expansion_power_rail_v'],{'value':5,'unit':'V'})
+        self.assertTrue(all(by_id[mid]['power_rail_v']==selected['power_rail_v'] for mid in selected['modules']))
         for key,required in result['required'].items():self.assertGreaterEqual(selected['capacity'].get(key,0),required)
         self.assertEqual(set(selected['modules']),set(cpu['supported_modules']))
         self.assertTrue(all(source['url'].startswith('https://docs.tia.siemens.cloud/') for source in selected['sources']))
