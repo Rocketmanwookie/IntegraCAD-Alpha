@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "integracad-alpha"
+version = "0.1.0"
+description = "Traceable controls engineering domain and FreeCAD workbench"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[tool.setuptools.packages.find]
+include = ["integracad*", "freecad.IntegraCADAlpha*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"freecad.IntegraCADAlpha" = ["resources/icons/*.svg"]
+
+"integracad_server" = ["index.html"]

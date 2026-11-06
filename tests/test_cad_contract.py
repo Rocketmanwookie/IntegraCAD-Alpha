@@ -1,0 +1,58 @@
+import unittest
+from freecad.IntegraCADAlpha.contract import terminal_records, validate_mount
+
+class CADContractTests(unittest.TestCase):
+    def test_terminal_metadata_keeps_pin_and_coordinates(self):
+        result = terminal_records({'terminals':[{'pin':'X1:1','position':[1,2,3],'direction':[0,0,1]}]})
+        self.assertEqual(result[0]['pin'], 'X1:1')
+        self.assertEqual(result[0]['position'], [1.,2.,3.])
+    def test_rejects_unknown_coordinate_units(self):
+        with self.assertRaises(ValueError):
+            terminal_records({'units':'inch','terminals':[{'pin':'1','position':[1,2,3]}]})
+    def test_din_mount_requires_rail(self):
+        with self.assertRaises(ValueError): validate_mount('DIN','CI_Panel')
+        validate_mount('DIN','CI_DINRail')
+    def test_rejects_duplicate_and_nonfinite_terminals(self):
+        for terms in [[{'pin':'1','position':[1,2,3]}]*2,[{'pin':'1','position':[float('nan'),0,0]}]]:
+            with self.assertRaises(ValueError): terminal_records({'terminals':terms})
+
+class WorkflowPipelineTests(unittest.TestCase):
+    def test_wire_creation_reaches_schedule_once_and_graph(self):
+        import tempfile
+        from pathlib import Path
+        from integracad.project import ProjectStore
+        from integracad.engineering import wire_schedule
+        from freecad.IntegraCADAlpha.contract import create_wire, snapshot_records
+        with tempfile.TemporaryDirectory() as directory:
+            with ProjectStore(Path(directory)/'p.sqlite') as project:
+                a=project.create('CI_Terminal','X1:1',{})
+                b=project.create('CI_Terminal','X2:1',{})
+                wire=create_wire(project,a['id'],b['id'],{'label':'W1','connection_type':'power','wire_rule':{'profile':'US project','source':'reviewed project rule','size':18,'size_unit':'AWG','color':'blue'}})
+                records=snapshot_records(project)
+                report=wire_schedule(records)
+                self.assertEqual(len(report['rows']),1)
+                self.assertEqual(report['rows'][0]['id'],wire['id'])
+                self.assertEqual(len([r for r in records if r['properties'].get('from_id')==a['id']]),1)
+                self.assertEqual({r['id'] for r in project.trace(a['id'])},{a['id'],b['id']})
+    def test_form_defaults_are_canonical(self):
+        from freecad.IntegraCADAlpha.contract import form_defaults
+        from integracad.engineering import signal_requirements,layout_fit,safety_summary
+        signal={'id':'s','kind':'CI_Signal','properties':form_defaults('CI_Signal')}
+        self.assertEqual(signal_requirements([signal])['required'],{'DI:PNP':2})
+        panel={'id':'p','kind':'CI_Panel','label':'Panel','properties':form_defaults('CI_Panel')}
+        self.assertEqual(layout_fit([panel])['panel_size'],[800.,1200.])
+        safety=form_defaults('CI_SafetyCircuit')
+        safety.update(function='stop motion',safe_state='de-energized',reset_behavior='manual reset',reviewer='designer',source='source document')
+        self.assertEqual(safety_summary([{'id':'safety','kind':'CI_SafetyCircuit','properties':safety}])['rows'][0]['missing'],[])
+    def test_snapshot_normalizes_legacy_graph_without_double_edges(self):
+        import tempfile
+        from pathlib import Path
+        from integracad.project import ProjectStore
+        from freecad.IntegraCADAlpha.contract import snapshot_records
+        with tempfile.TemporaryDirectory() as directory:
+            with ProjectStore(Path(directory)/'p.sqlite') as project:
+                a=project.create('CI_Terminal','a',{});b=project.create('CI_Terminal','b',{})
+                edge=project.connect(a['id'],b['id'],{'connection_type':'power'})
+                records=snapshot_records(project)
+                self.assertEqual(records[-1]['properties']['from_id'],a['id'])
+                self.assertEqual(records[-1]['properties']['to_id'],b['id'])

@@ -1,0 +1,8 @@
+{
+  "units": "mm",
+  "source": "Illustrative format only; replace with verified model data",
+  "terminals": [
+    {"pin": "X1:1", "position": [0, 0, 0], "direction": [0, 0, 1]},
+    {"pin": "X1:2", "position": [5, 0, 0], "direction": [0, 0, 1]}
+  ]
+}
