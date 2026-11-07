@@ -3,7 +3,7 @@
 Generated **2026-11-07** from the Alpha project roster and the latest collaboration reports.
 
 - **28 standing roles** are listed from the Alpha roster, including the owner-added Digital Design role.
-- **9 runtime instances** distinguish actual collaboration threads from standing roles.
+- **16 runtime instances** distinguish actual collaboration threads from standing roles.
 - The latest user workflow sequence is included in the JSON and below.
 
 Files:
@@ -15,3 +15,5 @@ Files:
 - `REMAINING_ITEMS.md` — human-readable project work list.
 
 This copy is committed with the IntegraCAD Alpha project. The legacy ControlForgeCAD checkout remains separate.
+
+The guided native Signal/I/O intake and 20% allowance per compatible type are ongoing. Consultations describe requirements and constraints; they do not establish completed implementation, verification or engineering approval.

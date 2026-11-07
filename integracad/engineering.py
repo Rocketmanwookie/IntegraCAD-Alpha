@@ -35,14 +35,37 @@ def _source(value):
     return isinstance(value, dict) and bool(value.get('document') or value.get('url') or value.get('title')) and bool(value.get('locator') or value.get('revision') or value.get('checked_date'))
 
 def signal_requirements(records: Iterable[Record], spare: float=.2) -> dict[str, Any]:
-    """Ceiling of spare per DI/DO/AI/AO/FDI/FDO and optional interface class."""
-    fraction = _number(spare)
+    """Count only explicit physical channels, with spare per compatible type.
+
+    Guided intake records keep network items and remote stations separate from
+    local PLC channels. Legacy flat signal records remain supported.
+    """
+    requested_fraction = _number(spare)
+    fraction = max(requested_fraction, .2)  # User-required minimum per compatible I/O type.
     counts = defaultdict(int)
+    remote_counts = defaultdict(int)
+    network_requirements = []
     issues = []
     for r in records:
         if r.get('kind') not in {'signal', 'io', 'CI_Signal'}:
             continue
         p = _props(r)
+        intake = p.get('intake')
+        if intake is not None:
+            from integracad.intake import validate_intake
+            report = validate_intake(intake)
+            issues.extend(f"{r['id']}: {issue}" for issue in report['issues'])
+            for key, n in report['channel_counts'].items():
+                station, interface_key = key.split(':', 1)
+                if station == 'local':
+                    counts[interface_key] += n
+                else:
+                    remote_counts[station + ':' + interface_key] += n
+            for signal in intake.get('signals', []):
+                if isinstance(signal, dict) and signal.get('transport') == 'network':
+                    network_requirements.append({'intake_id': r['id'], 'signal_id': signal.get('id'),
+                                                 'protocol': (signal.get('network') or {}).get('protocol')})
+            continue
         cls = str(p.get('signal_class', p.get('signal_type',''))).upper()
         if cls not in {'DI','DO','AI','AO','FDI','FDO'}:
             issues.append(f"{r['id']}: unknown or missing signal_class")
@@ -56,8 +79,14 @@ def signal_requirements(records: Iterable[Record], spare: float=.2) -> dict[str,
             continue
         interface = str(p.get('interface', '')).strip()
         counts[cls + (':' + interface if interface else '')] += int(q)
-    required = {k: int((Decimal(n)*(Decimal(1)+Decimal(str(fraction)))).to_integral_value(rounding=ROUND_CEILING)) for k,n in counts.items()}
-    return {'status': BLOCKED if issues else CANDIDATE, 'counts':dict(counts), 'required':required, 'spare_fraction':fraction, 'issues':issues}
+    def spare_required(groups):
+        return {k: int((Decimal(n)*(Decimal(1)+Decimal(str(fraction)))).to_integral_value(rounding=ROUND_CEILING))
+                for k, n in groups.items()}
+    return {'status': BLOCKED if issues else CANDIDATE, 'counts':dict(counts),
+            'required':spare_required(counts), 'remote_counts':dict(remote_counts),
+            'remote_required':spare_required(remote_counts),
+            'network_requirements':network_requirements, 'spare_fraction':fraction,
+            'requested_spare_fraction':requested_fraction, 'issues':issues}
 
 def _capacities(product):
     result = {}
@@ -80,7 +109,9 @@ def configure_hardware(records: Iterable[Record], catalog, spare: float=.2) -> d
     demand = signal_requirements(records, spare)
     products = list(catalog.get('products', []) if isinstance(catalog, dict) else catalog)
     issues = list(demand['issues'])
-    if demand['status'] == BLOCKED or not demand['counts']:
+    if demand['remote_counts'] or demand['network_requirements']:
+        issues.append('Remote I/O stations and network interfaces require separately verified hardware; local CPU capacity is insufficient evidence')
+    if demand['status'] == BLOCKED or issues or not demand['counts']:
         return {**demand, 'status':BLOCKED, 'issues':issues or ['No defined I/O signals'], 'candidates':[], 'selected':None}
     cpus = [p for p in products if str(p.get('kind',p.get('category',''))).lower() == 'cpu']
     modules = {str(p.get('id',p.get('article_number',''))):p for p in products if str(p.get('kind',p.get('category',''))).lower() == 'module'}

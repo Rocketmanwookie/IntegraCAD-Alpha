@@ -52,6 +52,27 @@ def schedule_rows(records: Iterable[Record], kind='signals', rules=None) -> list
     rows = []
     for r in records:
         p = _p(r)
+        if kind == 'signals' and r.get('kind') in aliases['signals'] and isinstance(p.get('intake'), dict):
+            intake = p['intake']
+            function = intake.get('function') or {}
+            device = intake.get('device') or {}
+            for signal in intake.get('signals', []):
+                if not isinstance(signal, dict):
+                    continue
+                rows.append({
+                    'id': signal.get('id', ''), 'intake_id': r['id'], 'kind': 'intake_channel',
+                    'label': signal.get('name', ''), 'function': function.get('name', ''),
+                    'area': function.get('area', ''), 'device': signal.get('device_ref') or device.get('name', ''),
+                    'plc_label': signal.get('plc_label', ''), 'signal_class': signal.get('signal_class', ''),
+                    'interface': signal.get('interface', ''), 'transport': signal.get('transport', ''),
+                    'station_id': signal.get('station_id', ''), 'wire_count': signal.get('wire_count'),
+                    'conductor_roles': signal.get('conductor_roles', []),
+                    'supply': signal.get('supply', {}), 'measurement': signal.get('measurement', {}),
+                    'network': signal.get('network', {}), 'terminal_refs': signal.get('terminal_refs', []),
+                    'source': signal.get('source', ''), 'review_status': signal.get('review_status', 'unreviewed'),
+                    'intake_readiness': intake.get('readiness_status', 'draft'),
+                })
+            continue
         # Browser placements use generic device identity unless a sourced
         # specialized family is known. Keep those selected catalog instances
         # visible here without promoting ordinary field devices or prototypes.

@@ -245,8 +245,18 @@ def terminal_metadata():
             bind(document(),record)
 
 def signal():
-    from .contract import form_defaults
-    create_record('CI_Signal','Signal',form_defaults('CI_Signal'))
+    """Create a function-linked intake with explicit channel requirements."""
+    from .signal_intake_dialog import edit_intake
+    from .objects import bind
+    from .lifecycle import transaction
+    intake = edit_intake()
+    if intake is None:
+        return
+    label = intake['function'].get('name') or intake['device'].get('name') or 'Signal requirements draft'
+    with transaction(document(), 'Create signal requirements') as project_store:
+        record = project_store.create('CI_Signal', label, {'intake': intake})
+        bind(document(), record)
+    return record
 
 def circuit():
     from .contract import form_defaults
@@ -465,35 +475,81 @@ def show_result(title, data):
     dialog.exec_()
 
 
+def signal_manager_rows(records):
+    """Flatten guided intake channels for the dock without losing owner IDs."""
+    rows = []
+    for record in records:
+        intake = record.get('properties', {}).get('intake')
+        if not isinstance(intake, dict):
+            props = record.get('properties', {})
+            rows.append((record, [props.get('function', record['label']), '',
+                                  record['label'], props.get('plc_label', ''),
+                                  props.get('signal_class', props.get('signal_type', '')),
+                                  props.get('interface', ''), 'legacy',
+                                  props.get('review_status', '')]))
+            continue
+        function = intake.get('function') or {}
+        signals = intake.get('signals') or []
+        if not signals:
+            rows.append((record, [function.get('name') or record['label'],
+                                  (intake.get('device') or {}).get('name', ''),
+                                  'No channels entered', '', '', '', '', 'draft']))
+        for signal in signals:
+            rows.append((record, [function.get('name') or record['label'],
+                                  signal.get('device_ref') or (intake.get('device') or {}).get('name', ''),
+                                  signal.get('name') or 'Unnamed channel / data item',
+                                  signal.get('plc_label', ''), signal.get('signal_class', ''), signal.get('interface', ''),
+                                  signal.get('transport', ''), signal.get('review_status', '')]))
+    return rows
+
+
 def manager():
+    """Show one visible row per actual I/O or network data item."""
     W, C = qt()
     import FreeCADGui as Gui
-    dock = W.QDockWidget('IntegraCAD Signal / I/O Manager',Gui.getMainWindow())
+    dock = W.QDockWidget('IntegraCAD Signal / I/O Manager', Gui.getMainWindow())
     dock.setObjectName('IntegraCADIOManager')
     table = W.QTableWidget()
-    records = store().list('CI_Signal')
-    table.setColumnCount(4)
-    table.setHorizontalHeaderLabels(['Label','PLC label','Type','Function'])
-    table.setRowCount(len(records))
-    for row,r in enumerate(records):
-        for col,value in enumerate([r['label'],r['properties'].get('plc_label',''),r['properties'].get('signal_class',r['properties'].get('signal_type','')),r['properties'].get('function','')]):
-            table.setItem(row,col,W.QTableWidgetItem(str(value)))
+    rows = signal_manager_rows(store().list('CI_Signal'))
+    table.setColumnCount(8)
+    table.setHorizontalHeaderLabels(['Function', 'Device', 'Channel / data item',
+                                     'PLC label', 'Class', 'Interface', 'Transport', 'Review'])
+    table.setRowCount(len(rows))
+    for row, (_, values) in enumerate(rows):
+        for col, value in enumerate(values):
+            table.setItem(row, col, W.QTableWidgetItem(str(value)))
     table.setEditTriggers(W.QAbstractItemView.NoEditTriggers)
-    def edit_selected():
-        row=table.currentRow()
-        if row<0:return
+    table.setSelectionBehavior(W.QAbstractItemView.SelectRows)
+    table.resizeColumnsToContents()
+
+    def edit_selected(row):
         from .lifecycle import transaction
         from .objects import bind
-        record=records[row]
-        data=edit_json('Edit signal',record['properties'])
-        if data is not None:
-            with transaction(document(),'Edit signal') as project_store:
-                bind(document(),project_store.update(record['id'],data))
-            dock.close()
-            manager()
-    table.cellDoubleClicked.connect(lambda row,col:edit_selected())
+        record = rows[row][0]
+        intake = record['properties'].get('intake')
+        if isinstance(intake, dict):
+            from .signal_intake_dialog import edit_intake
+            updated_intake = edit_intake(intake)
+            if updated_intake is None:
+                return
+            label = (updated_intake['function'].get('name') or
+                     updated_intake['device'].get('name') or record['label'])
+            data = dict(record['properties'], intake=updated_intake)
+        else:
+            data = edit_json('Edit signal', record['properties'])
+            if data is None:
+                return
+            label = record['label']
+        with transaction(document(), 'Edit signal requirements') as project_store:
+            if label != record['label']:
+                project_store.rename(record['id'], label)
+            bind(document(), project_store.update(record['id'], data))
+        dock.close()
+        manager()
+
+    table.cellDoubleClicked.connect(lambda row, col: edit_selected(row))
     dock.setWidget(table)
-    Gui.getMainWindow().addDockWidget(C.Qt.RightDockWidgetArea,dock)
+    Gui.getMainWindow().addDockWidget(C.Qt.RightDockWidgetArea, dock)
     dock.show()
 
 
@@ -607,6 +663,17 @@ def edit_record():
     from .lifecycle import transaction
     record=choose_record('Edit project object')
     if not record:return
+    if record['kind'] == 'CI_Signal' and isinstance(record['properties'].get('intake'), dict):
+        from .signal_intake_dialog import edit_intake
+        intake = edit_intake(record['properties']['intake'])
+        if intake is None:
+            return
+        label = intake['function'].get('name') or intake['device'].get('name') or record['label']
+        with transaction(document(), 'Edit signal requirements') as project_store:
+            project_store.rename(record['id'], label)
+            properties = dict(record['properties'], intake=intake)
+            bind(document(), project_store.update(record['id'], properties))
+        return
     data=edit_json('Edit '+record['label'],dict(label=record['label'],**record['properties']))
     if data is None:return
     label=data.pop('label')

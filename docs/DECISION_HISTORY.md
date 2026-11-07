@@ -1,6 +1,6 @@
 # IntegraCAD Alpha decision history
 
-This history records the reasons for material decisions and the evidence state at the time of the pending integration commit. It does not certify electrical design or mark the full workbench complete. The project [status](STATUS.md) and [acceptance matrix](REQUIREMENTS_ACCEPTANCE.md) track current execution and open gates.
+This history records the reasons for material decisions and the evidence state at each development checkpoint. It does not certify electrical design or mark the full workbench complete. The project [status](STATUS.md) and [acceptance matrix](REQUIREMENTS_ACCEPTANCE.md) track current execution and open gates.
 
 ## Recorded by 2026-11-06 — Alpha project restart and scope
 
@@ -21,7 +21,8 @@ This history records the reasons for material decisions and the evidence state a
 
 - `18e6ff6` established the domain, FreeCAD workflow and review foundation.
 - `0092efa` integrated portable review, native CAD validation, panel selection and the FreeCAD-style icon set.
-- `eb12ce3` added engineering guards and portable form traceability. These commit summaries describe development checkpoints, not complete product acceptance.
+- `eb12ce3` added engineering guards and portable form traceability.
+- `3a7afc6` added the hardware browser, terminal placement and agent inventory. These commit summaries describe development checkpoints, not complete product acceptance.
 
 ## 2026-11-07 — owner-corrected workflow order
 
@@ -40,9 +41,17 @@ The owner specified this sequence, superseding the earlier process and toolbar o
 
 **Reason:** required I/O drives hardware choice; exact hardware determines terminals and CAD; actual panel placement drives credible wire-length estimates; circuits and safety documentation then feed the final drawing package. The ten command IDs in the current working tree have been reordered to this sequence. Runtime FreeCAD `QAction` ordering and the end-to-end workflow still need their own recorded acceptance.
 
-## 2026-11-07 — pending integration handoff
+## 2026-11-07 — hardware integration checkpoint
 
-The working tree contains the sourced category/product hardware browser, Place Terminal command and icon, terminal-direction provenance guards, generic CPU identity handling, hardware-schedule reconciliation, agent inventory, and supporting documentation. These files are **not yet part of the `eb12ce3` commit**. The software lead reported 164 automated tests passing with resource warnings treated as errors; an isolated FreeCAD 1.1.4 macro reported 22 checks across seven native Qt forms on synthetic fixtures. The independent integration reviewer passed 29 focused tests and qualified the evidence. The user requested a commit after review; the pending commit/package must be tied to the final clean source snapshot.
+The sourced category/product hardware browser, Place Terminal command and icon, terminal-direction provenance guards, generic CPU identity handling, hardware-schedule reconciliation, agent inventory and supporting documentation entered the `3a7afc6` development checkpoint. The software lead reported 164 automated tests passing with resource warnings treated as errors; an isolated FreeCAD 1.1.4 macro reported 22 checks across seven native Qt forms on synthetic fixtures. The independent integration reviewer passed 29 focused tests and qualified the evidence. A source package for later changes must be tied to its own clean commit and test snapshot.
+
+## 2026-11-07 — guided Signal/I/O intake (current working tree)
+
+**Owner decisions:** capture every I/O point needed to control the machine before choosing hardware. Include instrumentation and sensor cases such as three-wire thermistors, thermocouples and pressure measurements. Allocate at least 20% spare capacity by compatible I/O type; a higher project setting may increase the allowance. Provide a guided GUI for entering requirements and keep the agent role files as project context. These are scope and workflow requirements, not proof that a particular sensor is compatible with a particular PLC module.
+
+**Specialist implementation recommendations:** organize entries as machine function → physical device or assembly → individually identified channel, so suggested equipment cannot silently create I/O counts. Save unknown facts as drafts and keep a candidate from becoming an approved engineering selection until required evidence is supplied. Distinguish local physical I/O, remote-station physical I/O and network data; a network telegram does not consume a local channel. Treat a thermistor's number of leads separately from its sensing technology and require a part/curve plus sourced connection path before asserting direct module compatibility. Count spare capacity separately for compatible channel/interface groups, rounding up.
+
+**Observed state:** the uncommitted `integracad/intake.py` defines function profiles and validates explicit channels; `freecad/IntegraCADAlpha/signal_intake_dialog.py` provides a native guided editor; `commands.py` now creates and edits `CI_Signal` intake records; `engineering.py` distinguishes local, remote and network demand. Focused tests in `tests/test_intake.py` cover unknown drafts, a three-wire thermistor's missing compatibility evidence, pressure versus thermocouple channels, 20% spare boundaries, and remote/network separation. This history entry records inspected source and tests, not a FreeCAD runtime acceptance or complete hardware configuration. The working tree has not yet been committed at this checkpoint.
 
 ## Open decision and acceptance records
 

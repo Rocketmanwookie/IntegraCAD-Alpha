@@ -7,10 +7,10 @@
 
 ## Work summary
 
-Reviewed engineering calculation guards, Siemens source constraints and terminal metadata provenance; identified and helped close missing-direction and conflicting-pin issues.
+Reviewed engineering calculation guards, Siemens source constraints, terminal metadata provenance and the new guided I/O intake matrix; identified missing-direction and conflicting-pin issues.
 
 ## Last reported evidence
 
-Nine focused terminal-placement tests passed; full integrated suite reported by backend at 164 tests. Real-machine standards/safety review remains open.
+Completed intake matrix consultation. Nine focused terminal-placement tests passed; the earlier integrated suite reported 164 tests. Guided I/O implementation and real-machine standards/safety review remain open.
 
 This is a snapshot of the collaboration thread, separate from the standing role profile.
