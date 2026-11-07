@@ -15,6 +15,19 @@ class ExportTests(unittest.TestCase):
     def records(self):
         return [rec('p','panel',width_mm=600,height_mm=400),rec('a','device',manufacturer='Example',part_number='ACTUAL-1',layout={'x':10,'y':10,'width':100,'height':80},projections=[{'view':'side','x':0,'y':0,'width':50,'height':80}]),rec('b','terminal'),rec('w','wire',from_id='a',to_id='b',circuit_id='c',connection_type='power')]
 
+    def test_hardware_schedule_reconciles_catalog_instances_with_physical_bom(self):
+        from integracad.exports import schedule_rows
+        records=[rec('cpu','CI_Device',device_role='cpu',article_number='CPU-X',catalog_item={'id':'CPU-X'},source={'document':'Fixture'}),
+                 rec('module','CI_Device',device_role='module',article_number='DI-X'),
+                 rec('catalog_hmi','CI_Device',device_role='hmi',catalog_file='/catalog.json',article_number='HMI-X'),
+                 rec('field','CI_Device',device_role='proximity_sensor',article_number='FIELD-X'),
+                 rec('prototype','CI_LibraryPart',device_role='cpu',catalog_item={'id':'CPU-X'})]
+        hardware=schedule_rows(records,'hardware')
+        self.assertEqual({r['id'] for r in hardware},{'cpu','module','catalog_hmi'})
+        self.assertTrue({r['id'] for r in hardware}<={r['id'] for r in schedule_rows(records,'bom')})
+        self.assertEqual(hardware[0]['source'],{'document':'Fixture'})
+        self.assertEqual(hardware[0]['article_number'],'CPU-X')
+
     def test_project_infeed_fields_are_exported(self):
         with tempfile.TemporaryDirectory() as d:
             path=export_csv([rec('p','CI_Project',voltage_v=480,phases=3)],Path(d)/'infeed.csv','infeed')

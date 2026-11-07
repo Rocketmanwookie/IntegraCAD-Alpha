@@ -36,6 +36,7 @@ belong to FreeCAD/Qt; these SVGs represent the enabled state.
 | IA_Project | project.svg | Project sheet with infeed lightning bolt |
 | IA_Import | import.svg | Shaded CAD solid with incoming arrow |
 | IA_Terminal | terminal.svg | Screw-terminal block |
+| IA_PlaceTerminal | place_terminal.svg | Terminal block, target and diagonal placement arrow |
 | IA_Signal | signal.svg | Square-wave I/O signal |
 | IA_Circuit | circuit.svg | Wired load/contactor symbol |
 | IA_Safety | safety.svg | Red shield and check |
@@ -95,3 +96,17 @@ The wiki returned an Anubis access denial in the initial browser retrieval.
 The supplied Google Lens PDF URL was not accessible through that tool; no claim
 is made that its contents were reviewed. The coordinator is checking available
 primary-source mirrors and any locally provided PDF.
+
+## Terminal placement addition
+
+`IA_PlaceTerminal` uses `place_terminal.svg`. Its target and diagonal placement
+arrow distinguish placing a terminal on a selected device from the existing
+terminal-definition workflow. The hardware category/product chooser continues
+to use `hardware.svg`, because it is the same hardware-selection action.
+
+The additional SVG was checked as XML and rendered at 16/24/32/48 px on dark
+and light backgrounds (eight additional size/theme renderings), then visually
+inspected. See [terminal placement size checks](evidence/place-terminal-sizes.png).
+There are now 26 original assets: 25 command icons and one preferences emblem.
+The existing brand SVG remains separate. GUI engineering owns registration of
+the new command and native Qt resource validation.

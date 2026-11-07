@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:integracad:agent-inventory:schema:1",
+  "title": "IntegraCAD Alpha Agent Inventory",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "project",
+    "agent_roles",
+    "runtime_instances",
+    "workflow_order",
+    "current_evidence",
+    "remaining_items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "name",
+        "repository",
+        "checkpoint",
+        "record_authority"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "repository": {
+          "type": "string"
+        },
+        "checkpoint": {
+          "type": "string"
+        },
+        "record_authority": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "agent_roles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/role"
+      }
+    },
+    "runtime_instances": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/runtime"
+      }
+    },
+    "workflow_order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "current_evidence": {
+      "type": "object"
+    },
+    "remaining_items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/remaining"
+      }
+    },
+    "workspace_note": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "role": {
+      "type": "object",
+      "required": [
+        "agent_id",
+        "display_name",
+        "record_type",
+        "source",
+        "layer",
+        "planned_wave",
+        "reports_to",
+        "roster_state",
+        "responsibility"
+      ],
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "record_type": {
+          "const": "role"
+        },
+        "source": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string"
+        },
+        "planned_wave": {
+          "type": "string"
+        },
+        "reports_to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "roster_state": {
+          "type": "string"
+        },
+        "planned_effort_percent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "responsibility": {
+          "type": "string"
+        },
+        "scope_notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "runtime": {
+      "type": "object",
+      "required": [
+        "agent_id",
+        "display_name",
+        "runtime_path",
+        "role_id",
+        "thread_status",
+        "work_summary",
+        "last_evidence"
+      ],
+      "properties": {
+        "agent_id": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "runtime_path": {
+          "type": "string"
+        },
+        "role_id": {
+          "type": "string"
+        },
+        "thread_status": {
+          "enum": [
+            "active_at_last_snapshot",
+            "completed",
+            "completed_with_write_block",
+            "credit_limited_after_handoff",
+            "unknown"
+          ]
+        },
+        "work_summary": {
+          "type": "string"
+        },
+        "last_evidence": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "remaining": {
+      "type": "object",
+      "required": [
+        "id",
+        "priority",
+        "title",
+        "details",
+        "acceptance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "details": {
+          "type": "string"
+        },
+        "acceptance": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
