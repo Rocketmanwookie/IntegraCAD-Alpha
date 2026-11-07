@@ -21,7 +21,7 @@ def _schedule_symbols(doc,page,records,page_number):
     from integracad.exports import schedule_rows
     standard_fields=('label','quantity','part_number','plc_label','from_id','to_id','color','size','size_unit')
     sections = [('BOM',schedule_rows(records,'bom'),standard_fields),
-                ('I/O',schedule_rows(records,'signals'),standard_fields),
+                ('I/O',schedule_rows(records,'signals'),('label','function','device','plc_label','signal_class','interface','transport','station_id','wire_count','review_status')),
                 ('Terminals',schedule_rows(records,'terminals'),standard_fields),
                 ('Wires',schedule_rows(records,'wires'),standard_fields)]
     forms=schedule_rows(records,'forms')

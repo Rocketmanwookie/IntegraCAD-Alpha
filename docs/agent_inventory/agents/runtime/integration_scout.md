@@ -7,10 +7,10 @@
 
 ## Work summary
 
-Independently reviewed the hardware/terminal integration, package guard and evidence limits.
+Independently reviewed hardware/terminal integration, package guards, evidence limits and the new I/O transport/channel architecture.
 
 ## Last reported evidence
 
-29 focused tests passed; confirmed source toolbar list is handed to appendToolbar, while runtime QAction order was not separately captured. Flagged IGES, real vendor metadata and full engineering acceptance as open.
+Completed transport/channel architecture consultation; earlier 29 focused tests passed. Runtime QAction order, IGES, real vendor metadata and full engineering acceptance remain open.
 
 This is a snapshot of the collaboration thread, separate from the standing role profile.

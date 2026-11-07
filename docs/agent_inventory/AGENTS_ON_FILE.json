@@ -398,8 +398,8 @@
       "runtime_path": "/root/integration_scout",
       "role_id": "integration_scout",
       "thread_status": "completed",
-      "work_summary": "Independently reviewed the hardware/terminal integration, package guard and evidence limits.",
-      "last_evidence": "29 focused tests passed; confirmed source toolbar list is handed to appendToolbar, while runtime QAction order was not separately captured. Flagged IGES, real vendor metadata and full engineering acceptance as open."
+      "work_summary": "Independently reviewed hardware/terminal integration, package guards, evidence limits and the new I/O transport/channel architecture.",
+      "last_evidence": "Completed transport/channel architecture consultation; earlier 29 focused tests passed. Runtime QAction order, IGES, real vendor metadata and full engineering acceptance remain open."
     },
     {
       "agent_id": "project_manager",
@@ -416,8 +416,8 @@
       "runtime_path": "/root/controls_engineer",
       "role_id": "controls_engineer_guy",
       "thread_status": "completed",
-      "work_summary": "Reviewed engineering calculation guards, Siemens source constraints and terminal metadata provenance; identified and helped close missing-direction and conflicting-pin issues.",
-      "last_evidence": "Nine focused terminal-placement tests passed; full integrated suite reported by backend at 164 tests. Real-machine standards/safety review remains open."
+      "work_summary": "Reviewed engineering calculation guards, Siemens source constraints, terminal metadata provenance and the new guided I/O intake matrix; identified missing-direction and conflicting-pin issues.",
+      "last_evidence": "Completed intake matrix consultation. Nine focused terminal-placement tests passed; the earlier integrated suite reported 164 tests. Guided I/O implementation and real-machine standards/safety review remain open."
     },
     {
       "agent_id": "digital_design",
@@ -444,7 +444,7 @@
       "role_id": "historian",
       "thread_status": "completed",
       "work_summary": "Assigned to review project chronology, decisions and change history before commit.",
-      "last_evidence": "Documentation/history review is in progress; completion has not yet been reported."
+      "last_evidence": "Completed pre-commit chronology/documentation review; see project changelog, workflow and acceptance documents."
     },
     {
       "agent_id": "documentation",
@@ -453,7 +453,70 @@
       "role_id": "docu_nerd",
       "thread_status": "completed",
       "work_summary": "Assigned to align workflow/status/acceptance documents and improve code readability before commit.",
-      "last_evidence": "Workflow and evidence document corrections plus focused docstrings are in progress; final review has not yet been reported."
+      "last_evidence": "Completed workflow/evidence documentation and readability review; JSON Schema and diff checks passed."
+    },
+    {
+      "agent_id": "iec_sme",
+      "display_name": "IEC Electrical Standards SME",
+      "runtime_path": "/root/iec_sme",
+      "role_id": "iec_electrical_standards_sme",
+      "thread_status": "completed",
+      "work_summary": "Reviewed the intake model for separate function, device and channel identities and IEC-style naming; kept naming separate from United States sizing.",
+      "last_evidence": "Supplied older references cannot establish current edition compliance; naming and sizing need project review."
+    },
+    {
+      "agent_id": "nfpa_sme",
+      "display_name": "NFPA/JIC Standards SME",
+      "runtime_path": "/root/nfpa_sme",
+      "role_id": "nfpa_jic_standards_sme",
+      "thread_status": "completed",
+      "work_summary": "Reviewed NFPA 79:2024 edition and applicability, optional UL 508A treatment, and source/review boundaries for electrical rules.",
+      "last_evidence": "No project compliance claim or fabrication approval is implied by the consultation."
+    },
+    {
+      "agent_id": "siemens_sme",
+      "display_name": "Siemens S7-1200 SME",
+      "runtime_path": "/root/siemens_sme",
+      "role_id": "siemens_s7_1200_sme",
+      "thread_status": "completed",
+      "work_summary": "Reviewed classic S7-1200 versus G2 family distinctions, temperature/RTD/TC/thermistor paths and exact module compatibility.",
+      "last_evidence": "Product selection and channel compatibility require exact manufacturer-backed part data."
+    },
+    {
+      "agent_id": "circuit_protection_sme",
+      "display_name": "Circuit Protection SME",
+      "runtime_path": "/root/circuit_protection_sme",
+      "role_id": "circuit_protection_sme",
+      "thread_status": "completed",
+      "work_summary": "Specified intake facts needed for load/nameplate and branch protection before proposing ratings or SCCR.",
+      "last_evidence": "Ratings and SCCR remain open until supported by project inputs, sourced rules and qualified review."
+    },
+    {
+      "agent_id": "motor_sizing_sme",
+      "display_name": "Motor Sizing SME",
+      "runtime_path": "/root/motor_sizing_sme",
+      "role_id": "motor_sizing_sme",
+      "thread_status": "completed",
+      "work_summary": "Defined conditional intake requirements for conveyor, pump, servo and braking use cases.",
+      "last_evidence": "The intake must derive channels by equipment type; fixed channel counts are not valid for every project."
+    },
+    {
+      "agent_id": "gui_expert",
+      "display_name": "GUI Expert",
+      "runtime_path": "/root/gui_expert",
+      "role_id": "gui_expert",
+      "thread_status": "active_at_last_snapshot",
+      "work_summary": "Implementing the guided native I/O intake dialog and preparing a FreeCAD smoke check.",
+      "last_evidence": "Native implementation and smoke verification are underway; guided I/O intake and 20% per compatible type are not yet complete."
+    },
+    {
+      "agent_id": "intake_qa",
+      "display_name": "Intake QA",
+      "runtime_path": "/root/intake_qa",
+      "role_id": "qa_guy",
+      "thread_status": "completed",
+      "work_summary": "Independently reviewed guided I/O intake and its mapping/readiness behavior. Reported defects in composite readiness, remote `local` alias handling and catalog key/range mapping.",
+      "last_evidence": "44 focused tests reported. Composite readiness and remote `local` alias defects, plus key range mapping, were addressed in the current working tree. Native acceptance and shared channel-mode constraints remain open; no full release claim."
     }
   ],
   "workflow_order": [
@@ -490,7 +553,9 @@
     "limitations": [
       "Runtime QAction order was not separately captured; source list is passed to appendToolbar.",
       "IGES fixture imports 0 objects/0 volume.",
-      "Latest UI changes remain uncommitted and checked-in status/report copies lag latest results."
+      "Latest UI changes remain uncommitted and checked-in status/report copies lag latest results.",
+      "Guided native I/O intake and the 20% allowance per compatible type are in progress; no completed behavior or verification is claimed here.",
+      "Intake QA identified composite readiness, remote `local` alias and catalog key/range mapping defects; working-tree fixes await native acceptance, and shared channel-mode constraints remain open."
     ]
   },
   "remaining_items": [

@@ -1,6 +1,6 @@
 # Agent profile index
 
-The inventory contains **28 standing roles** and **9 runtime-thread profiles**. A roster role is not proof of a separately staffed agent.
+The inventory contains **28 standing roles** and **16 runtime-thread profiles**. A roster role is not proof of a separately staffed agent.
 
 ## Standing roles
 
@@ -44,3 +44,11 @@ The inventory contains **28 standing roles** and **9 runtime-thread profiles**. 
 - [GUI Engineer — `gui_builder`](agents/runtime/gui_builder.md)
 - [Historian — `historian`](agents/runtime/historian.md)
 - [Documentation Agent — `documentation`](agents/runtime/documentation.md)
+
+- [IEC Electrical Standards SME — `iec_sme`](agents/runtime/iec_sme.md)
+- [NFPA/JIC Standards SME — `nfpa_sme`](agents/runtime/nfpa_sme.md)
+- [Siemens S7-1200 SME — `siemens_sme`](agents/runtime/siemens_sme.md)
+- [Circuit Protection SME — `circuit_protection_sme`](agents/runtime/circuit_protection_sme.md)
+- [Motor Sizing SME — `motor_sizing_sme`](agents/runtime/motor_sizing_sme.md)
+- [GUI Expert — `gui_expert`](agents/runtime/gui_expert.md)
+- [Intake QA — `intake_qa`](agents/runtime/intake_qa.md)

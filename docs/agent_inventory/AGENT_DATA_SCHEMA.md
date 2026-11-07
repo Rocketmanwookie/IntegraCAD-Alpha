@@ -1,6 +1,6 @@
 # Agent inventory data schema
 
-`AGENTS_ON_FILE.json` separates standing project roles from individual collaboration threads. A role on the roster does not imply an active, credentialed, or concurrently running agent. Runtime statuses describe the last known thread report.
+`AGENTS_ON_FILE.json` separates standing project roles from individual collaboration threads. A role on the roster does not imply an active, credentialed, or concurrently running agent. Runtime statuses describe the last known thread report. A completed consultation can leave implementation and engineering acceptance open; active_at_last_snapshot is ongoing work, not a completion claim.
 
 ## Top-level fields
 
