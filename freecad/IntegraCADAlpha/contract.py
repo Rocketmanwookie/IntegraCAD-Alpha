@@ -6,7 +6,12 @@ vendor electrical semantics. Coordinates are millimetres in the part frame.
 import math
 
 
-def terminal_records(data):
+def terminal_records(data, *, require_direction=False):
+    """Validate terminal vectors; bulk source imports require supplied directions.
+
+    Manual mapping callers may retain the display default. A missing source
+    direction must never acquire manufacturer attribution through that default.
+    """
     if data.get('units', 'mm') != 'mm':
         raise ValueError('Terminal metadata coordinates must be millimetres')
     result, pins = [], set()
@@ -14,6 +19,8 @@ def terminal_records(data):
         pin = str(item.get('pin', '')).strip()
         if not pin or pin in pins:
             raise ValueError('Terminal pin identifiers must be nonempty and unique')
+        if require_direction and item.get('direction') is None:
+            raise ValueError('Source terminal '+pin+' has no direction; use Place Terminal to confirm a manual direction')
         position = [float(v) for v in item['position']]
         direction = [float(v) for v in item.get('direction', [0, 0, 1])]
         if len(position) != 3 or len(direction) != 3 or not all(math.isfinite(v) for v in position + direction):

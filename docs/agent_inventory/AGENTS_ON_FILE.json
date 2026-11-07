@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-07",
+  "project": {
+    "name": "IntegraCAD Alpha",
+    "repository": "Rocketmanwookie/IntegraCAD-Alpha",
+    "checkpoint": "eb12ce3 plus uncommitted integration work",
+    "record_authority": "Role roster in the IntegraCAD Alpha project defines standing roles; runtime_instances below record collaboration threads and their last reports."
+  },
+  "agent_roles": [
+    {
+      "agent_id": "tony_cad",
+      "display_name": "Tony CAD",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_1",
+      "planned_wave": "all",
+      "reports_to": null,
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Primary project coordinator: maintain scope and verified state; coordinate architecture, specialists, implementation, independent reviews, integration, documentation and handoff; make evidence-based completion calls.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "integration_scout",
+      "display_name": "Integration Scout",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_2",
+      "planned_wave": "foundation/integration",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Vet SDKs, FreeCAD add-ons, versions, installation needs, licenses and provenance before dependencies enter the project.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "cad_asset_scout",
+      "display_name": "CAD Asset Scout",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_2",
+      "planned_wave": "assets",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Find accessible vendor CAD variants with terminal-visible geometry/metadata; coordinate unavailable access with the user; check vendor terms and redistribution rights.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "python_guy",
+      "display_name": "Python Guy",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_3",
+      "planned_wave": "domain",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Own pure Python domain logic, stable identity, graph validation and engineering services without GUI/FreeCAD imports in the domain layer.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "gui_expert",
+      "display_name": "GUI Expert",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_3",
+      "planned_wave": "FreeCAD/UI",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Own PySide dialogs, task panels, command interactions, ViewProviders and the I/O manager.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "backend_guy",
+      "display_name": "Backend Guy",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_3",
+      "planned_wave": "domain/integration",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Own transactions, command plumbing, persistence, serialization and export adapters.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "schema_guy",
+      "display_name": "Schema Guy",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_3",
+      "planned_wave": "foundation/domain",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Design and version data contracts/schemas and validate structured-format instances.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "web_interface_guy",
+      "display_name": "Web Interface Guy",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_3",
+      "planned_wave": "service",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Own portable submission/review UI and optional authenticated service. The user removed hosted deployment as a requirement; keep service optional.",
+      "scope_notes": "Portable request/review remains in scope; hosted deployment was explicitly removed by the user."
+    },
+    {
+      "agent_id": "cad_asset_importer",
+      "display_name": "CAD Asset Importer",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_3",
+      "planned_wave": "assets",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Normalize STEP/IGES/FCStd and supported terminal metadata; flag missing semantics and never fabricate vendor geometry.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "panel_builder",
+      "display_name": "Panel Builder",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_3",
+      "planned_wave": "physical_model",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Build panel/backplate, rail, wire-duct, terminal-strip and typed component placement with rail ownership.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "qa_guy",
+      "display_name": "QA Guy",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_4",
+      "planned_wave": "review",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Independently inspect correctness, security, persistence, tests and documentation claims; classify findings and disposition.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "freecad_guy",
+      "display_name": "FreeCAD Guy",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_4",
+      "planned_wave": "FreeCAD/review",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Review workbench lifecycle, command registration, FeaturePython, transactions, FCStd persistence and manual FreeCAD acceptance.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "controls_engineer_guy",
+      "display_name": "Controls Engineer Guy",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_4",
+      "planned_wave": "engineering/review",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Review PLC/I/O semantics, graph continuity, catalog/export truthfulness and source-backed electrical work; keep safety and code claims open without qualified project review.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "docu_nerd",
+      "display_name": "Docu Nerd",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_5",
+      "planned_wave": "documentation",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Keep architecture/spec/plan/API documentation aligned with verified behavior.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "historian",
+      "display_name": "Historian",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_5",
+      "planned_wave": "documentation",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Maintain changelog and decision/milestone history, including why decisions were made.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "readme_guy",
+      "display_name": "README Guy",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_5",
+      "planned_wave": "documentation/handoff",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Own repository discovery, installation and contributor/user entry-point documentation.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "manual_guy",
+      "display_name": "Manual Guy",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_5",
+      "planned_wave": "documentation/acceptance",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Write user walkthroughs and ordered GUI acceptance procedures with evidence capture.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "iec_electrical_standards_sme",
+      "display_name": "IEC Electrical Standards SME",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_0",
+      "planned_wave": "engineering_consultation",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Advise on IEC 60204-1/61439 topics and IEC naming/symbol conventions using edition and exact source locators.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "nfpa_jic_standards_sme",
+      "display_name": "NFPA/JIC Standards SME",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_0",
+      "planned_wave": "engineering_consultation",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Advise on NFPA 79/JIC conventions; keep US profiles distinct from IEC.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "siemens_s7_1200_sme",
+      "display_name": "Siemens S7-1200 SME",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_0",
+      "planned_wave": "catalog/configuration",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Verify Siemens S7-1200/TIA facts, family boundaries, product catalog and compatibility with source evidence.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "freecad_api_sme",
+      "display_name": "FreeCAD API SME",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_0",
+      "planned_wave": "foundation/integration",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Advise on FeaturePython, Addon Manager metadata and Cables API when project evidence is insufficient.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "standards_adapter_sme",
+      "display_name": "Standards Adapter SME",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_0",
+      "planned_wave": "serialization_consultation",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Review adapters for officially published formats such as PLCopen XML, AutomationML/CAEX and OPC UA NodeSet2.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "competitor_format_adapter_sme",
+      "display_name": "Competitor Format Adapter SME",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_0",
+      "planned_wave": "bounded_consultation",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Review proprietary/reverse-engineered ECAD, AutoCAD Electrical and SolidWorks Electrical compatibility; require real-tool round-trip evidence.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "conductor_sizing_code_sme",
+      "display_name": "Conductor Sizing Code SME",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_0",
+      "planned_wave": "engineering_consultation",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Review NEC/CEC conductor-sizing inputs and source-backed methods including load/protection, ambient correction, voltage drop and fault duty.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "circuit_protection_sme",
+      "display_name": "Circuit Protection SME",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_0",
+      "planned_wave": "engineering_consultation",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Review breaker/fuse/overload selection, coordination and SCCR; motor work requires joint review with Motor Sizing SME.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "motor_sizing_sme",
+      "display_name": "Motor Sizing SME",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_0",
+      "planned_wave": "engineering_consultation",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Review motor/VFD/servo sizing, branch/overload inputs and starter selection; motor work requires joint review with Circuit Protection SME.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "vendor_catalog_sme",
+      "display_name": "Vendor Catalog SME",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "layer_0",
+      "planned_wave": "catalog/assets",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Identify exact vendor variants, official catalog/CAD structures, access requirements and terms before onboarding a vendor.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    },
+    {
+      "agent_id": "digital_design",
+      "display_name": "Digital Design",
+      "record_type": "role",
+      "source": "IntegraCAD Alpha docs/AGENT_ROSTER.md",
+      "layer": "extension_role",
+      "planned_wave": "icons",
+      "reports_to": "tony_cad",
+      "roster_state": "on_file_role; does not imply a separate live or credentialed agent",
+      "planned_effort_percent": null,
+      "responsibility": "Create original FreeCAD-style toolbar SVGs; own visual consistency, command/icon mapping and 16/24/32/48px rendering checks. GUI binds icons and QA verifies native resources.",
+      "scope_notes": "Role planning percentages are omitted in the Alpha roster; null means not recorded here."
+    }
+  ],
+  "runtime_instances": [
+    {
+      "agent_id": "root",
+      "display_name": "Root coordinator",
+      "runtime_path": "/root",
+      "role_id": "tony_cad",
+      "thread_status": "active_at_last_snapshot",
+      "work_summary": "Coordinates the current project, integrates specialist findings and tracks open acceptance items.",
+      "last_evidence": "Current collaboration thread; current workflow correction supplied by user."
+    },
+    {
+      "agent_id": "backend_builder",
+      "display_name": "Software / backend lead",
+      "runtime_path": "/root/backend_builder",
+      "role_id": "backend_guy",
+      "thread_status": "completed",
+      "work_summary": "Implemented portable-form report traceability, engineering data guards, category/product placement support, terminal metadata provenance guards, generic CPU classification and hardware schedule reconciliation.",
+      "last_evidence": "164 automated tests passed; guarded FreeCAD 1.1.4 macro reported 22 checks true and seven Qt forms; git diff --check passed. Report at /tmp/integracad_hardware_terminal_lead.json was not yet copied into the project evidence folder."
+    },
+    {
+      "agent_id": "integration_scout",
+      "display_name": "Integration Scout",
+      "runtime_path": "/root/integration_scout",
+      "role_id": "integration_scout",
+      "thread_status": "completed",
+      "work_summary": "Independently reviewed the hardware/terminal integration, package guard and evidence limits.",
+      "last_evidence": "29 focused tests passed; confirmed source toolbar list is handed to appendToolbar, while runtime QAction order was not separately captured. Flagged IGES, real vendor metadata and full engineering acceptance as open."
+    },
+    {
+      "agent_id": "project_manager",
+      "display_name": "Project Manager",
+      "runtime_path": "/root/project_manager",
+      "role_id": "tony_cad",
+      "thread_status": "completed_with_write_block",
+      "work_summary": "Prepared workflow guide, status and acceptance rows; reconciled the user’s revised workflow sequence. A final evidence/doc refresh was blocked by automatic approval review.",
+      "last_evidence": "The checked-in status/evidence copies still show older 155-test / 14-check figures and need authorized consolidation."
+    },
+    {
+      "agent_id": "controls_engineer",
+      "display_name": "Controls Engineer",
+      "runtime_path": "/root/controls_engineer",
+      "role_id": "controls_engineer_guy",
+      "thread_status": "completed",
+      "work_summary": "Reviewed engineering calculation guards, Siemens source constraints and terminal metadata provenance; identified and helped close missing-direction and conflicting-pin issues.",
+      "last_evidence": "Nine focused terminal-placement tests passed; full integrated suite reported by backend at 164 tests. Real-machine standards/safety review remains open."
+    },
+    {
+      "agent_id": "digital_design",
+      "display_name": "Digital Design",
+      "runtime_path": "/root/digital_design",
+      "role_id": "digital_design",
+      "thread_status": "completed",
+      "work_summary": "Created original FreeCAD-style icons, including Place Terminal, with mapping and multi-size theme checks.",
+      "last_evidence": "Place Terminal icon rendered and visually checked at 16/24/32/48px in light and dark themes; evidence sheet place-terminal-sizes.png."
+    },
+    {
+      "agent_id": "gui_builder",
+      "display_name": "GUI Engineer",
+      "runtime_path": "/root/gui_builder",
+      "role_id": "gui_expert",
+      "thread_status": "credit_limited_after_handoff",
+      "work_summary": "Implemented the hardware browser, dedicated Place Terminal command and requested workflow-toolbar source order. Follow-up thread later exhausted workspace credits.",
+      "last_evidence": "Native work was independently integrated into a 22-check guarded FreeCAD 1.1.4 macro with seven Qt forms; metadata provenance and manual mapping were reviewed."
+    },
+    {
+      "agent_id": "historian",
+      "display_name": "Historian",
+      "runtime_path": "/root/historian",
+      "role_id": "historian",
+      "thread_status": "completed",
+      "work_summary": "Assigned to review project chronology, decisions and change history before commit.",
+      "last_evidence": "Documentation/history review is in progress; completion has not yet been reported."
+    },
+    {
+      "agent_id": "documentation",
+      "display_name": "Documentation Agent",
+      "runtime_path": "/root/documentation",
+      "role_id": "docu_nerd",
+      "thread_status": "completed",
+      "work_summary": "Assigned to align workflow/status/acceptance documents and improve code readability before commit.",
+      "last_evidence": "Workflow and evidence document corrections plus focused docstrings are in progress; final review has not yet been reported."
+    }
+  ],
+  "workflow_order": [
+    "Project Intake / Project Information Discovery",
+    "Signal / I/O definition (controls determine required hardware)",
+    "Hardware selection",
+    "Terminal Definition per selected hardware item",
+    "CAD Import and project-hardware datasheets (after exact hardware is known)",
+    "Panel Layout (panel, rails, mounting, ducts and actual components)",
+    "Wiring and route/length estimates",
+    "Circuit definition and user-authored ladder diagrams",
+    "Safety definition/review (can run in parallel with applicable hardware/circuit work; complete before final safety sheets)",
+    "Drawings / Export Project"
+  ],
+  "current_evidence": {
+    "automated_tests": {
+      "count": 164,
+      "result": "pass",
+      "resource_warnings_as_errors": true,
+      "reported_by": "backend_builder"
+    },
+    "native_freecad": {
+      "freecad_version": "1.1.4",
+      "boolean_checks": 22,
+      "actual_qt_forms": 7,
+      "result": "pass",
+      "fixture_scope": "synthetic catalog/geometry; not manufacturer acceptance"
+    },
+    "independent_focused_tests": {
+      "count": 29,
+      "result": "pass",
+      "reported_by": "integration_scout"
+    },
+    "limitations": [
+      "Runtime QAction order was not separately captured; source list is passed to appendToolbar.",
+      "IGES fixture imports 0 objects/0 volume.",
+      "Latest UI changes remain uncommitted and checked-in status/report copies lag latest results."
+    ]
+  },
+  "remaining_items": [
+    {
+      "id": "R-01",
+      "priority": "high",
+      "title": "Align UI, toolbar and all walkthroughs to the owner’s latest workflow",
+      "details": "Current user sequence: Project Intake/Project Information Discovery → Signal/I/O → Hardware → Terminal Definition per hardware → CAD Import/datasheets → Panel Layout → Wiring → Circuit/ladder → Safety → Drawings/Export Project. Existing development toolbar/docs may still reflect the prior sequence.",
+      "acceptance": "The actual visible workflow toolbar, command dependencies, onboarding guide and acceptance matrix all match this order; safety may run in parallel where appropriate; final drawings follow the completed design."
+    },
+    {
+      "id": "R-02",
+      "priority": "high",
+      "title": "Obtain and verify real electro-enhanced CAD and datasheets",
+      "details": "Get the actual selected hardware product line, CAD exports and datasheets. Inspect terminal identifiers, positions, directions, unit frames, article identity, source and license. User offered to download from 3Dfindit if the team cannot access it.",
+      "acceptance": "A real vendor file is imported and its electrical terminal semantics are demonstrated end-to-end; no red-marker screenshot or synthetic box is treated as vendor metadata."
+    },
+    {
+      "id": "R-03",
+      "priority": "high",
+      "title": "Resolve IGES native import failure",
+      "details": "The retained synthetic IGES fixture imported zero objects and zero volume, while STEP/FCStd fixtures imported geometry. Identify whether fixture generation, importer choice or rollback caused the failure.",
+      "acceptance": "Valid IGES sample creates expected geometry; invalid-file rollback leaves the project unchanged; record FreeCAD/importer version."
+    },
+    {
+      "id": "R-04",
+      "priority": "high",
+      "title": "Expand and verify the project hardware catalog",
+      "details": "Current seed has one Siemens S7-1200 G2 CPU and four local signal-module types. Add only source-backed compatible products and categories for the actual project line, including relevant PSU/field power, communication/remote I/O, HMI, terminals, safety and mounting accessories.",
+      "acceptance": "Product identifiers, ratings, family compatibility, sources/dates/locators and actual CAD/datasheets are recorded; classic/G2 families are never mixed without evidence."
+    },
+    {
+      "id": "R-05",
+      "priority": "high",
+      "title": "Supply reviewed engineering rule data and project inputs",
+      "details": "Standards edition labels do not contain NFPA 79/optional UL 508A application rules. Need actual machine/project facts, cited rule tables, manufacturer conditions and qualified controls-engineer/user dispositions for wire, load, branch, conductor, SCCR and thermal work.",
+      "acceptance": "Each populated engineering table/calculation points to a source edition and locator, captures assumptions/limits, and has review disposition; no safety/code claim inferred from tests."
+    },
+    {
+      "id": "R-06",
+      "priority": "medium",
+      "title": "Persist calculation evidence and stale-result state",
+      "details": "Store calculation inputs, catalog/rule snapshot, result, source and reviewer disposition; detect stale calculations after input changes; include results in reports and bundles. SCCR records need voltage/rating-condition preconditions.",
+      "acceptance": "Save/reopen preserves calculations; changed input marks prior result stale; exports reconcile with displayed results."
+    },
+    {
+      "id": "R-07",
+      "priority": "high",
+      "title": "Complete real-machine acceptance cases",
+      "details": "Run the conveyor baseline plus analog/networked I/O, all required load/sensor families, servo with/without braking, heater, pump/hydraulics, field wiring, safety gate/curtain/E-stop and distributed devices.",
+      "acceptance": "Signals, terminals, selected hardware, wires, circuits, ladder, safety graph and bills reconcile through save/reopen and independent QA/controls review."
+    },
+    {
+      "id": "R-08",
+      "priority": "high",
+      "title": "Close fabrication drawing and report acceptance",
+      "details": "Check actual model dimensions, rail-relative placement, title/revision, BOM and schedules, drawing completeness/overflow, reference dimensions and machine-specific safety sheets.",
+      "acceptance": "Real manufacturer geometry and project data appear correctly on printable drawings; tables do not clip; revisions, dimensions and source records reconcile."
+    },
+    {
+      "id": "R-09",
+      "priority": "high",
+      "title": "Reconcile evidence/docs, commit and rebuild the Addon archive",
+      "details": "The latest worktree is uncommitted at a development checkpoint; current checked-in status/evidence files lag the 164-test/22-native-check report. The old archive omits the latest changes. The current sandbox write root points to the legacy ControlForgeCAD checkout, which has unrelated user changes and must remain untouched.",
+      "acceptance": "Authorized write access to the IntegraCAD Alpha workspace; update agent/status/acceptance docs and report copies; commit and push reviewed changes; clean-tree packager creates a new archive tied to the commit; install/launch walkthrough succeeds."
+    },
+    {
+      "id": "R-10",
+      "priority": "medium",
+      "title": "Verify supported FreeCAD/add-on compatibility and package assets",
+      "details": "FreeCAD 1.1.4 has the current evidence; older versions and actual Addon Manager installation still require independent checks.",
+      "acceptance": "Record tested FreeCAD and Cables/Fasteners/BOM versions; new Addon archive includes all icons/docs/commands; verify clean installation and uninstall/upgrade path."
+    }
+  ],
+  "workspace_note": "This inventory is committed in the IntegraCAD Alpha repository; the separate legacy ControlForgeCAD checkout was not modified."
+}

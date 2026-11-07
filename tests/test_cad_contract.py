@@ -6,6 +6,19 @@ class CADContractTests(unittest.TestCase):
         result = terminal_records({'terminals':[{'pin':'X1:1','position':[1,2,3],'direction':[0,0,1]}]})
         self.assertEqual(result[0]['pin'], 'X1:1')
         self.assertEqual(result[0]['position'], [1.,2.,3.])
+    def test_bulk_metadata_requires_source_direction_before_any_import(self):
+        # Removing the source-direction guard would silently persist +Z as metadata.
+        for direction in ('absent',None):
+            item={'pin':'X1:1','position':[1,2,3]}
+            if direction!='absent':item['direction']=direction
+            with self.assertRaisesRegex(ValueError,'Place Terminal'):
+                terminal_records({'terminals':[item]},require_direction=True)
+        data={'units':'mm','terminals':[{'pin':'X1:1','position':[1,2,3],'direction':[0,2,0]}]}
+        imported=terminal_records(data,require_direction=True)
+        self.assertEqual(imported[0]['position'],[1.,2.,3.])
+        self.assertEqual(imported[0]['direction'],[0.,1.,0.])
+        with self.assertRaises(ValueError):terminal_records(dict(data,units='inch'),require_direction=True)
+        with self.assertRaises(ValueError):terminal_records(dict(data,terminals=data['terminals']*2),require_direction=True)
     def test_rejects_unknown_coordinate_units(self):
         with self.assertRaises(ValueError):
             terminal_records({'units':'inch','terminals':[{'pin':'1','position':[1,2,3]}]})

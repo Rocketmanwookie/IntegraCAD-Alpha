@@ -9,17 +9,18 @@ if str(ROOT) not in sys.path:
 
 STEPS = [
  ('Project','Project Setup & Infeed','project'),
- ('Import','CAD Import & Library','import_cad'),
- ('Terminal','Terminal Definition','terminal'),
  ('Signal','Signal / I/O Definition','signal'),
+ ('Hardware','S7-1200 Hardware Configuration','hardware'),
+ ('Terminal','Terminal Definition','terminal'),
+ ('Import','CAD Import & Library','import_cad'),
+ ('Panel','Control Panel Layout','panel'),
+ ('Wiring','Field Wiring & Routing','wiring'),
  ('Circuit','Circuit Resolution','circuit'),
  ('Safety','Safety Circuit Definition','safety'),
- ('Wiring','Field Wiring & Routing','wiring'),
- ('Hardware','S7-1200 Hardware Configuration','hardware'),
- ('Panel','Control Panel Layout','panel'),
  ('Documents','Documentation & Export','documents')]
+
 WORKFLOW = ['IA_' + row[0] for row in STEPS]
-SUPPORT = ['IA_Open','IA_Manager','IA_Forms','IA_Library','IA_Trace','IA_Remount','IA_TerminalMetadata','IA_Fasteners','IA_BOM','IA_Preferences','IA_Ladder','IA_Edit','IA_Calculations','IA_GlobalLibrary']
+SUPPORT = ['IA_Open','IA_Manager','IA_Forms','IA_Library','IA_Trace','IA_Remount','IA_TerminalMetadata','IA_PlaceTerminal','IA_Fasteners','IA_BOM','IA_Preferences','IA_Ladder','IA_Edit','IA_Calculations','IA_GlobalLibrary']
 
 
 def qt():
@@ -234,13 +235,13 @@ def terminal_metadata():
     if not parent:return
     path,_=W.QFileDialog.getOpenFileName(None,'Terminal metadata JSON (mm, part coordinates)','','JSON (*.json)')
     if not path:return
-    items=terminal_records(json.loads(Path(path).read_text()))
+    items=terminal_records(json.loads(Path(path).read_text()),require_direction=True)
     existing={r['properties'].get('pin') for r in store().list('CI_Terminal') if r['parent_id']==parent['id']}
     if existing.intersection(item['pin'] for item in items):
         raise ValueError('Metadata duplicates existing terminal pins; review mappings before import')
     with transaction(document(),'Import terminal metadata') as project_store:
         for item in items:
-            record=project_store.create('CI_Terminal',item['pin'],dict(item,mapping='metadata',source_path=path),parent['id'])
+            record=project_store.create('CI_Terminal',item['pin'],dict(item,mapping='metadata',direction_basis='metadata_supplied',source_path=path),parent['id'])
             bind(document(),record)
 
 def signal():
@@ -297,14 +298,74 @@ def _library_match(records,article_number,manufacturer=''):
 
 
 def hardware():
+    from .hardware_browser import HardwareBrowser
+    browser=HardwareBrowser(store())
+    if not browser.exec_():return
+    if browser.action=='configure':return configure_hardware_from_io(browser.catalog)
+    if browser.action=='place':return place_catalog_item(browser.selected,browser.source.text())
+
+
+def _catalog_kind(product):
+    """A CPU category alone conveys neither manufacturer nor hardware family."""
+    roles=product.get('roles',[])
+    role=product.get('kind') or (roles[0] if isinstance(roles,list) and roles else 'device')
+    if role=='cpu':
+        normalize=lambda value:''.join(c for c in str(value).casefold() if c.isalnum())
+        vendor=normalize(product.get('manufacturer',''))
+        families={normalize(product.get(key,'')) for key in ('family','generation','hardware_family')}
+        known={'s71200','s71200g2','simatics71200','simatics71200g2'}
+        return 'CI_SiemensS71200' if vendor in ('siemens','siemensag') and families.intersection(known) else 'CI_Device'
+    return {'enclosure':'CI_Panel','backplate':'CI_Backplate','din_rail':'CI_DINRail','wire_duct':'CI_WireDuct','terminal_strip':'CI_TerminalStrip'}.get(role,'CI_Device')
+
+
+def place_catalog_item(product,catalog_file=''):
+    """Place an explicitly selected item; preserve source and actual model facts."""
+    from .objects import bind
+    from .lifecycle import transaction
+    article=product.get('article_number',product.get('id',''))
+    if not article:raise ValueError('The selected catalog item has no article identity')
+    properties=dict(product.get('properties',{}))
+    for key,value in product.items():
+        if key!='properties':properties[key]=value
+    mounting=properties.get('mounting','')
+    data=edit_json('Place hardware item',dict(label=product.get('label',product.get('name',article)),mounting=mounting,position=[0,0,0]))
+    if data is None:return
+    if data['mounting'] not in ('DIN','Backplate','Door'):raise ValueError('Choose an actual supported mounting method')
+    if mounting in ('DIN','Backplate','Door') and data['mounting']!=mounting:
+        raise ValueError('Catalog specifies '+mounting+' mounting; a different mounting requires sourced adapter data')
+    roles=product.get('roles',[])
+    role=product.get('kind') or (roles[0] if isinstance(roles,list) and roles else 'device')
+    kind=_catalog_kind(properties)
+    parent=None if kind=='CI_Panel' else choose_record('Mount hardware item',['CI_DINRail'] if data['mounting']=='DIN' else ['CI_Panel','CI_Backplate'])
+    if kind!='CI_Panel' and not parent:return
+    properties.update(article_number=article,position=data['position'],mounting=data['mounting'],device_role=role,layout_plane='XZ',review_status='needs_review',catalog_file=catalog_file,catalog_item=product)
+    asset=_library_match(store().list('CI_LibraryPart'),article,product.get('manufacturer',''))
+    if asset:
+        properties.update(asset_path=asset['properties']['asset_path'],library_part_id=asset['id'])
+        return _place_asset(data['label'],properties,kind,parent)
+    # Only source-provided dimensions can form a labeled envelope. No terminal
+    # positions, manufacturer shapes or mounting dimensions are synthesized.
+    with transaction(document(),'Place catalog hardware') as project_store:
+        record=project_store.create(kind,data['label'],properties,parent['id'] if parent else None)
+        bind(document(),record)
+    return record
+
+
+def place_terminal():
+    from .terminal_placement import place_terminal as run
+    return run()
+
+
+def configure_hardware_from_io(catalog=None):
     import FreeCAD as App
     from integracad.engineering import configure_hardware
     from .lifecycle import transaction
     from .objects import bind
     W,_=qt()
-    path,_=W.QFileDialog.getOpenFileName(None,'Verified catalog JSON','','JSON (*.json)')
-    if not path:return
-    catalog=json.loads(Path(path).read_text())
+    if catalog is None:
+        path,_=W.QFileDialog.getOpenFileName(None,'Verified catalog JSON','','JSON (*.json)')
+        if not path:return
+        catalog=json.loads(Path(path).read_text())
     prefs=App.ParamGet('User parameter:BaseApp/Preferences/Mod/IntegraCADAlpha')
     spare=prefs.GetFloat('Spare',0.2)
     projects=store().list('CI_Project')
@@ -720,7 +781,7 @@ class Command:
     def __init__(self,label,function,identifier=''):
         self.label,self.function,self.identifier = label,function,identifier
     def GetResources(self):
-        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library'}
+        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library','IA_PlaceTerminal':'place_terminal'}
         name=special.get(self.identifier,self.identifier.removeprefix('IA_').lower())
         icon=Path(__file__).parent/'resources/icons'/(name+'.svg')
         if not icon.is_file():icon=Path(__file__).parent/'resources/icons/integracad.svg'
@@ -742,6 +803,6 @@ def register():
     import FreeCADGui as Gui
     for name,label,handler in STEPS:
         Gui.addCommand('IA_'+name,Command(label,globals()[handler],'IA_'+name))
-    handlers = [('Open','Open project',open_project),('Manager','Signal / I/O Manager',manager),('Forms','Forms and approvals',forms),('Library','Parts library',library),('Trace','Trace connections',trace),('Remount','Remount on DIN rail',remount),('TerminalMetadata','Import electrical terminal metadata',terminal_metadata),('Fasteners','Mounting hardware',fasteners),('BOM','Bill of materials',bom),('Preferences','Preferences',preferences),('Ladder','Author printable ladder',ladder),('Edit','Edit object',edit_record),('Calculations','Engineering calculations',calculations),('GlobalLibrary','Shared parts library',global_library)]
+    handlers = [('Open','Open project',open_project),('Manager','Signal / I/O Manager',manager),('Forms','Forms and approvals',forms),('Library','Parts library',library),('Trace','Trace connections',trace),('Remount','Remount on DIN rail',remount),('TerminalMetadata','Import electrical terminal metadata',terminal_metadata),('PlaceTerminal','Place Terminal',place_terminal),('Fasteners','Mounting hardware',fasteners),('BOM','Bill of materials',bom),('Preferences','Preferences',preferences),('Ladder','Author printable ladder',ladder),('Edit','Edit object',edit_record),('Calculations','Engineering calculations',calculations),('GlobalLibrary','Shared parts library',global_library)]
     for name,label,handler in handlers:
         Gui.addCommand('IA_'+name,Command(label,handler,'IA_'+name))

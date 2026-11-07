@@ -51,9 +51,16 @@ def schedule_rows(records: Iterable[Record], kind='signals', rules=None) -> list
         raise ValueError(f'Unknown schedule kind: {kind}')
     rows = []
     for r in records:
-        if kind != 'all' and r.get('kind') not in aliases[kind]:
-            continue
         p = _p(r)
+        # Browser placements use generic device identity unless a sourced
+        # specialized family is known. Keep those selected catalog instances
+        # visible here without promoting ordinary field devices or prototypes.
+        catalog_hardware=(kind=='hardware' and r.get('kind')=='CI_Device' and
+            (p.get('device_role') in {'cpu','module','signal_module'} or
+             bool(p.get('catalog_file')) or
+             (isinstance(p.get('catalog_item'),dict) and bool(p['catalog_item']))))
+        if kind != 'all' and r.get('kind') not in aliases[kind] and not catalog_hardware:
+            continue
         rows.append({'id':r['id'],'kind':r.get('kind',''),'label':r.get('label',''),'parent_id':r.get('parent_id',''),'review_status':p.get('review_status','unreviewed'),**p})
     return rows
 
