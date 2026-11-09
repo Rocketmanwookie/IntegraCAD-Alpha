@@ -243,6 +243,15 @@ def terminal_metadata():
             record=project_store.create('CI_Terminal',item['pin'],dict(item,mapping='metadata',direction_basis='metadata_supplied',source_path=path),parent['id'])
             bind(document(),record)
 
+
+def actual_io_label(intake):
+    """Name a direct I/O record without relying on the retired function page."""
+    for item in intake.get('signals', []) if isinstance(intake, dict) else []:
+        if isinstance(item, dict) and str(item.get('name', '')).strip():
+            return str(item['name']).strip()
+    return 'Actual I/O draft'
+
+
 def signal():
     """Create a direct Actual I/O intake with explicit channel requirements."""
     from .actual_io_dialog import edit_intake
@@ -251,7 +260,7 @@ def signal():
     intake = edit_intake()
     if intake is None:
         return
-    label = intake['function'].get('name') or intake['device'].get('name') or 'Signal requirements draft'
+    label = actual_io_label(intake)
     with transaction(document(), 'Create signal requirements') as project_store:
         record = project_store.create('CI_Signal', label, {'intake': intake})
         bind(document(), record)
