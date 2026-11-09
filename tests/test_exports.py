@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
-from integracad.exports import export_csv, export_svg, export_package
+from integracad.exports import draft_drawing_types, export_csv, export_svg, export_package
 
 
 def rec(identity,kind,**props):
@@ -12,6 +12,9 @@ def rec(identity,kind,**props):
 
 
 class ExportTests(unittest.TestCase):
+    def test_draft_drawing_stage_has_panel_ladder_and_power_views(self):
+        self.assertEqual(draft_drawing_types(), ('panel', 'ladder', 'single_line', 'safety'))
+
     def records(self):
         return [rec('p','panel',width_mm=600,height_mm=400),rec('a','device',manufacturer='Example',part_number='ACTUAL-1',layout={'x':10,'y':10,'width':100,'height':80},projections=[{'view':'side','x':0,'y':0,'width':50,'height':80}]),rec('b','terminal'),rec('w','wire',from_id='a',to_id='b',circuit_id='c',connection_type='power')]
 
