@@ -1,6 +1,6 @@
 import math
 import unittest
-from integracad.engineering import (signal_requirements, configure_hardware, wire_schedule, load_totals, safety_summary, layout_fit)
+from integracad.engineering import (signal_requirements, configure_hardware, wire_schedule, wire_schedule_review, load_totals, safety_summary, layout_fit)
 
 
 def record(identity, kind, **props):
@@ -8,6 +8,15 @@ def record(identity, kind, **props):
 
 
 class EngineeringTests(unittest.TestCase):
+    def test_wire_schedule_review_requires_resolved_wire_rows_before_bom(self):
+        records = [record('a', 'CI_Terminal'), record('b', 'CI_Terminal'),
+                   record('w', 'CI_Wire', from_id='a', to_id='b', circuit_id='c',
+                          wire_rule={'profile': 'project', 'source': 'rule', 'color': 'blue',
+                                     'size': 18, 'size_unit': 'AWG'})]
+        report = wire_schedule_review(records)
+        self.assertTrue(report['ready_for_bom'])
+        self.assertEqual(report['row_count'], 1)
+
     def test_spare_rounding_separates_types_and_interfaces(self):
         records=[record('s1','signal',signal_class='DI',quantity=5),record('s2','signal',signal_class='DO'),record('s3','signal',signal_class='AI',interface='4-20mA'),record('s4','signal',signal_class='AI',interface='RTD'),record('s5','signal',signal_class='FDI')]
         self.assertEqual(signal_requirements(records)['required'],{'DI':6,'DO':2,'AI:4-20mA':2,'AI:RTD':2,'FDI':2})

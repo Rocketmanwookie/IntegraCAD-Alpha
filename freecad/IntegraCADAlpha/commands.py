@@ -19,6 +19,7 @@ STEPS = [
  ('DrawingGeneration','Generate Draft Drawings','draft_drawings'),
  ('MachinePlacement','Machine Placement','machine_placement'),
  ('Wiring','Field Wiring & Routing','wiring'),
+ ('WireSchedule','Review Wire Schedule','review_wire_schedule'),
  ('Circuit','Circuit Resolution','circuit'),
  ('Safety','Safety Circuit Definition','safety'),
  ('Documents','Documentation & Export','documents')]
@@ -335,6 +336,15 @@ def wiring():
     with transaction(document(),'Connect terminals') as project_store:
         wire=create_wire(project_store,source['id'],target['id'],props)
         bind(document(),wire)
+
+
+def review_wire_schedule():
+    """Show the current source-governed wire schedule before BOM compilation."""
+    from integracad.engineering import wire_schedule_review
+    from .contract import snapshot_records
+    result = wire_schedule_review(snapshot_records(store()))
+    show_result('Wire schedule review', result)
+    return result
 
 def _library_match(records,article_number,manufacturer=''):
     """Require one unambiguous article/vendor match before borrowing geometry."""
@@ -957,7 +967,7 @@ class Command:
     def __init__(self,label,function,identifier=''):
         self.label,self.function,self.identifier = label,function,identifier
     def GetResources(self):
-        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library','IA_PlaceTerminal':'place_terminal','IA_ManagedLoads':'circuit','IA_PowerAnalysis':'calculations','IA_DrawingGeneration':'documents','IA_MachinePlacement':'panel'}
+        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library','IA_PlaceTerminal':'place_terminal','IA_ManagedLoads':'circuit','IA_PowerAnalysis':'calculations','IA_DrawingGeneration':'documents','IA_MachinePlacement':'panel','IA_WireSchedule':'wiring'}
         name=special.get(self.identifier,self.identifier.removeprefix('IA_').lower())
         icon=Path(__file__).parent/'resources/icons'/(name+'.svg')
         if not icon.is_file():icon=Path(__file__).parent/'resources/icons/integracad.svg'

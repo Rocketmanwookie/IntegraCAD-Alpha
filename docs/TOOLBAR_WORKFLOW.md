@@ -103,7 +103,13 @@ Prefer electro-enhanced manufacturer variants with terminal information. A visib
 
 **Output:** electrical connectivity and, when routed, actual Cables geometry/length. Endpoint and route changes are separate from selecting a wire's color/size rule. The installed Cables workbench is required for physical routing; missing dependencies produce an installation message. A matching reviewed wire-rule profile can populate persistent wire properties during documentation export.
 
-### 12. Circuit Resolution
+### 12. Review Wire Schedule
+
+![Routed conductor](../freecad/IntegraCADAlpha/resources/icons/wiring.svg)
+
+**Command:** `IA_WireSchedule`. Reviews each stored wire’s endpoints, circuit, sourced color/size rule and status before BOM use. A schedule becomes BOM-ready only when it has rows and no unresolved rule or endpoint facts. Routing still requires physical review.
+
+### 13. Circuit Resolution
 
 ![Wired load and contactor](../freecad/IntegraCADAlpha/resources/icons/circuit.svg)
 
@@ -111,7 +117,7 @@ Prefer electro-enhanced manufacturer variants with terminal information. A visib
 
 **Output:** a circuit/load record or an inspectable calculation result. Use **Author printable ladder** to document each circuit's user-defined contact/coil rungs. Enter electrical input power, supply type, phase/voltage and power-factor/source facts using the form's specified fields. Shaft power is not automatically electrical input power. Source-backed branch, conductor, operating-case, SCCR and thermal calculations require an explicit reviewed rule/configuration file; no universal protection size or wire color is inferred from a load name.
 
-### 13. Safety Circuit Definition
+### 14. Safety Circuit Definition
 
 ![Red safety shield](../freecad/IntegraCADAlpha/resources/icons/safety.svg)
 
@@ -119,7 +125,7 @@ Prefer electro-enhanced manufacturer variants with terminal information. A visib
 
 **Output:** traceable safety requirements and review information used in summaries and drawings. The user and controls engineer must review the machine's hazards, device choices, stop/reset behavior and supporting evidence. A selected review state or required PL/category does not demonstrate achieved safety performance or certify the machine.
 
-### 14. Documentation & Export
+### 15. Documentation & Export
 
 ![Drawing sheets and outgoing arrow](../freecad/IntegraCADAlpha/resources/icons/documents.svg)
 
