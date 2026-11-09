@@ -75,6 +75,57 @@ def validate_managed_load(load: dict[str, Any]) -> dict[str, Any]:
             issues.append('Wire length must be a finite nonnegative number')
     return {'status': 'draft' if issues else 'ready', 'issues': issues}
 
+
+def infeed_power_review(records: Iterable[Record], project: dict[str, Any]) -> dict[str, Any]:
+    """Compare recorded load FLA to the entered infeed breaker without sizing it.
+
+    This is a planning review. Demand factors, largest-motor treatment and a
+    replacement protective-device recommendation remain source-rule decisions.
+    """
+    issues, rows = [], []
+    try:
+        breaker = _number(project.get('upstream_breaker_a'), .000001)
+        voltage = _number(project.get('voltage_v'), .000001)
+        electrical_type = str(project.get('electrical_type', '')).upper()
+        phases = project.get('phases')
+        if electrical_type not in {'AC', 'DC'}:
+            raise ValueError('project supply type must be AC or DC')
+        if electrical_type == 'AC' and phases not in {1, 3}:
+            raise ValueError('project supply phases must be 1 or 3')
+    except (TypeError, ValueError) as exc:
+        return {'status': BLOCKED, 'recorded_fla_a': 0, 'utilization_pct': None,
+                'rows': [], 'issues': [str(exc)],
+                'basis': 'Recorded FLA only; source-backed demand and protection review required'}
+    total = 0.0
+    for record in records:
+        if record.get('kind') not in {'CI_Circuit', 'CI_MotorBranch', 'motor', 'heater', 'servo', 'load', 'circuit'}:
+            continue
+        props = _props(record)
+        try:
+            if str(props.get('electrical_type', '')).upper() != electrical_type:
+                raise ValueError('supply type does not match project infeed')
+            if _number(props.get('voltage_v'), .000001) != voltage or props.get('phases') != phases:
+                raise ValueError('voltage or phase does not match project infeed')
+            current = _number(props.get('current_a'), .000001)
+            quantity = _number(props.get('quantity', 1), 1)
+            if not quantity.is_integer():
+                raise ValueError('quantity must be a whole number')
+            if not _source(props.get('source')):
+                raise ValueError('load source is required')
+            contribution = current * quantity
+            total += contribution
+            rows.append({'id': record['id'], 'current_a': contribution, 'status': CANDIDATE})
+        except (TypeError, ValueError) as exc:
+            issues.append(f"{record.get('id', 'load')}: {exc}")
+            rows.append({'id': record.get('id', ''), 'status': BLOCKED, 'issues': [str(exc)]})
+    if not rows:
+        issues.append('No managed loads are available for infeed comparison')
+    utilization = 100 * total / breaker if breaker else None
+    return {'status': BLOCKED if issues else PROPOSED, 'recorded_fla_a': total,
+            'upstream_breaker_a': breaker, 'utilization_pct': utilization,
+            'rows': rows, 'issues': issues,
+            'basis': 'Recorded FLA only; source-backed demand and protection review required'}
+
 def signal_requirements(records: Iterable[Record], spare: float=.2) -> dict[str, Any]:
     """Count only explicit physical channels, with spare per compatible type.
 

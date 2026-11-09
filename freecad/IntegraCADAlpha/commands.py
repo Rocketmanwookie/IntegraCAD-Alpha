@@ -12,6 +12,7 @@ STEPS = [
  ('Signal','Signal / I/O Definition','signal'),
  ('ManagedLoads','Managed Loads','managed_loads'),
  ('Hardware','S7-1200 Hardware Configuration','hardware'),
+ ('PowerAnalysis','Power Analysis','power_analysis'),
  ('Terminal','Terminal Definition','terminal'),
  ('Import','CAD Import & Library','import_cad'),
  ('Panel','Control Panel Layout','panel'),
@@ -291,6 +292,18 @@ def managed_loads():
         record = project_store.create('CI_Circuit', data['tag'], data)
         bind(document(), record)
     return record
+
+
+def power_analysis():
+    """Show recorded-FLA versus infeed-breaker planning review."""
+    from integracad.engineering import infeed_power_review
+    from .contract import snapshot_records
+    projects = store().list('CI_Project')
+    if not projects:
+        raise ValueError('Create a project intake before power analysis')
+    result = infeed_power_review(snapshot_records(store()), projects[0]['properties'])
+    show_result('Power analysis', result)
+    return result
 
 def safety():
     from .contract import form_defaults
@@ -706,7 +719,7 @@ def edit_record():
         intake = edit_intake(record['properties']['intake'])
         if intake is None:
             return
-        label = intake['function'].get('name') or intake['device'].get('name') or record['label']
+        label = actual_io_label(intake) or record['label']
         with transaction(document(), 'Edit signal requirements') as project_store:
             project_store.rename(record['id'], label)
             properties = dict(record['properties'], intake=intake)
@@ -890,7 +903,7 @@ class Command:
     def __init__(self,label,function,identifier=''):
         self.label,self.function,self.identifier = label,function,identifier
     def GetResources(self):
-        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library','IA_PlaceTerminal':'place_terminal','IA_ManagedLoads':'circuit'}
+        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library','IA_PlaceTerminal':'place_terminal','IA_ManagedLoads':'circuit','IA_PowerAnalysis':'calculations'}
         name=special.get(self.identifier,self.identifier.removeprefix('IA_').lower())
         icon=Path(__file__).parent/'resources/icons'/(name+'.svg')
         if not icon.is_file():icon=Path(__file__).parent/'resources/icons/integracad.svg'

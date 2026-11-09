@@ -5,6 +5,21 @@ import integracad.engineering as engineering
 
 
 class ManagedLoadsTests(unittest.TestCase):
+    def test_power_review_compares_recorded_fla_to_the_entered_infeed_breaker(self):
+        self.assertTrue(hasattr(engineering, 'infeed_power_review'))
+        project = {'electrical_type': 'AC', 'voltage_v': 480, 'phases': 3,
+                   'upstream_breaker_a': 100}
+        records = [
+            {'id': 'm1', 'kind': 'CI_Circuit', 'properties': {'current_a': 42, 'quantity': 1,
+                'voltage_v': 480, 'phases': 3, 'electrical_type': 'AC', 'source': 'nameplate'}},
+            {'id': 'm2', 'kind': 'CI_Circuit', 'properties': {'current_a': 18, 'quantity': 1,
+                'voltage_v': 480, 'phases': 3, 'electrical_type': 'AC', 'source': 'nameplate'}},
+        ]
+        report = engineering.infeed_power_review(records, project)
+        self.assertEqual(report['recorded_fla_a'], 60)
+        self.assertEqual(report['utilization_pct'], 60)
+        self.assertEqual(report['status'], engineering.PROPOSED)
+
     def test_manual_motor_load_is_ready_with_required_power_facts(self):
         self.assertTrue(hasattr(engineering, 'managed_load_defaults'))
         self.assertTrue(hasattr(engineering, 'validate_managed_load'))
