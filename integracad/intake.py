@@ -126,6 +126,53 @@ _INTERFACE_CLASS = {
     'encoder': {'HSC'}, 'other': _PHYSICAL_CLASSES,
 }
 
+# Stage 2 deliberately excludes managed loads.  Motors, drives, heaters and
+# their branch circuits are collected later by the Managed Loads stage.
+_ACTUAL_IO_DEVICE_TYPES = (
+    'Pushbutton', 'Selector switch', 'Key switch', 'Emergency-stop actuator',
+    'Guard interlock', 'Light curtain', 'Safety mat', 'Pilot light', 'Stack light',
+    'Horn', 'HMI', 'Proximity sensor', 'Photoelectric sensor', 'Ultrasonic sensor',
+    'Limit switch', 'Float switch', 'Pressure switch', 'Pressure transmitter',
+    'Flow switch', 'Flow transmitter', 'Level switch', 'Level transmitter',
+    'Temperature sensor', 'Thermistor', 'RTD', 'Thermocouple', 'Encoder',
+    'Solenoid valve', 'Pneumatic valve manifold', 'Hydraulic valve', 'Relay',
+    'Contactor auxiliary contact', 'Power supply monitor', 'VFD status/control',
+    'Servo drive status/control', 'Robot controller', 'Vision system',
+    'IO-Link device', 'Network device', 'Other',
+)
+
+
+def actual_io_device_types() -> tuple[str, ...]:
+    """Device choices for Actual I/O, excluding managed-load circuits."""
+    return _ACTUAL_IO_DEVICE_TYPES
+
+
+def actual_io_type_options() -> tuple[str, ...]:
+    """The compact Stage 2 channel-type selector."""
+    return ('AI', 'AO', 'DI', 'DO', 'Other')
+
+
+def actual_io_interfaces(io_type: str) -> tuple[str, ...]:
+    """Show only the electrical choices that apply to the selected I/O type."""
+    return {
+        'AI': ('4-20 mA', '0-20 mA', '0-10 V', '1-5 V', '±10 V'),
+        'AO': ('4-20 mA', '0-20 mA', '0-10 V', '1-5 V', '±10 V'),
+        'DI': ('Dry contact', 'PNP / sourcing sensor', 'NPN / sinking sensor'),
+        'DO': ('Relay', 'Sourcing', 'Sinking'),
+        'Other': (),
+    }.get(str(io_type), ())
+
+
+def new_actual_io_intake() -> dict[str, Any]:
+    """Create the streamlined Stage 2 intake with explicit I/O only."""
+    return {
+        'schema_version': 2,
+        'signals': [],
+        'io_scope_confirmed': False,
+        'safety_function_id': None,
+        'review_status': 'unreviewed',
+    }
+
 
 def _capability_key(signal: dict[str, Any]) -> str:
     """Express a physical requirement in the catalog's exact mode vocabulary.
@@ -150,6 +197,89 @@ def _capability_key(signal: dict[str, Any]) -> str:
         return f'{cls}:{interface}:{normalized}'
     return f'{cls}:{interface}'
 
+
+def _validate_actual_io_intake(payload: dict[str, Any]) -> dict[str, Any]:
+    """Validate direct channel entry without a separate function/device record."""
+    issues: list[str] = []
+    counts: Counter[str] = Counter()
+    if payload.get('io_scope_confirmed') is not True:
+        issues.append('Confirm that every required physical I/O and network data item has been entered')
+    signals = payload.get('signals')
+    if not isinstance(signals, list) or not signals:
+        issues.append('Add each required physical I/O or network data item explicitly')
+        signals = []
+    ids: set[str] = set()
+    for index, signal in enumerate(signals, 1):
+        prefix = f'Signal {index}'
+        if not isinstance(signal, dict):
+            issues.append(f'{prefix}: expected a signal object')
+            continue
+        identity = str(signal.get('id', '')).strip()
+        if not identity or identity in ids:
+            issues.append(f'{prefix}: unique stable ID required')
+        ids.add(identity)
+        if not str(signal.get('name', '')).strip():
+            issues.append(f'{prefix}: name its command, status, or measurement')
+        device_type = str(signal.get('device_type', '')).strip()
+        if not device_type:
+            issues.append(f'{prefix}: select a device type')
+        elif device_type not in _ACTUAL_IO_DEVICE_TYPES and device_type != 'Custom':
+            issues.append(f'{prefix}: select a listed device type or Custom')
+        transport = str(signal.get('transport', 'local')).lower()
+        if transport == 'network':
+            if not str((signal.get('network') or {}).get('protocol', '')).strip():
+                issues.append(f'{prefix}: network protocol or device interface required')
+            continue
+        if transport not in {'local', 'remote'}:
+            issues.append(f'{prefix}: select local, remote physical I/O, or network')
+            continue
+        cls = str(signal.get('signal_class', 'unknown')).upper()
+        interface = str(signal.get('interface', 'unknown')).lower()
+        direction = str(signal.get('direction', 'unknown')).lower()
+        if cls == 'OTHER':
+            if not str(signal.get('other_io_type', '')).strip():
+                issues.append(f'{prefix}: describe the Other I/O type')
+            continue
+        if cls not in {'DI', 'DO', 'AI', 'AO'}:
+            issues.append(f'{prefix}: select AI, AO, DI, DO, or Other')
+            continue
+        if direction not in {'input', 'output'}:
+            issues.append(f'{prefix}: specify direction relative to controller')
+            continue
+        expected_direction = 'input' if cls in {'DI', 'AI'} else 'output'
+        if direction != expected_direction:
+            issues.append(f'{prefix}: {cls} must use {expected_direction} direction')
+            continue
+        compatible = {
+            'DI': {'dry_contact', 'pnp', 'npn'},
+            'DO': {'relay', 'sourcing', 'sinking'},
+            'AI': {'current_loop', 'voltage'},
+            'AO': {'current_loop', 'voltage'},
+        }
+        if interface not in compatible[cls]:
+            issues.append(f'{prefix}: select a compatible circuit interface for {cls}')
+            continue
+        wire_count = signal.get('wire_count')
+        if cls in {'AI', 'AO'} and (not isinstance(wire_count, int) or isinstance(wire_count, bool) or wire_count < 1):
+            issues.append(f'{prefix}: analog I/O requires a positive conductor count')
+            continue
+        if wire_count is not None and (not isinstance(wire_count, int) or isinstance(wire_count, bool) or wire_count < 1):
+            issues.append(f'{prefix}: conductor count must be a positive whole number when provided')
+            continue
+        if cls in {'AI', 'AO'}:
+            electrical_range = str((signal.get('measurement') or {}).get('electrical_range', '')).strip().lower().replace(' ', '')
+            permitted = {'4-20ma', '0-20ma'} if interface == 'current_loop' else {'0-10v', '1-5v', '±10v', '+/-10v'}
+            if electrical_range not in permitted:
+                issues.append(f'{prefix}: select a supported {"current" if interface == "current_loop" else "voltage"} range')
+                continue
+        station = str(signal.get('station_id', '')).strip() if transport == 'remote' else 'local'
+        if transport == 'remote' and (not station or station.lower() == 'local'):
+            issues.append(f'{prefix}: identify a remote I/O station distinct from local')
+            continue
+        counts[f'{station}:{_capability_key(signal)}'] += 1
+    return {'status': 'draft' if issues else 'ready_for_hardware',
+            'issues': issues, 'channel_counts': dict(counts)}
+
 def validate_intake(payload: dict[str, Any]) -> dict[str, Any]:
     """Check a draft without discarding unknown facts or assigning hardware.
 
@@ -158,7 +288,11 @@ def validate_intake(payload: dict[str, Any]) -> dict[str, Any]:
     """
     issues: list[str] = []
     counts: Counter[str] = Counter()
-    if not isinstance(payload, dict) or payload.get('schema_version') != 1:
+    if not isinstance(payload, dict):
+        return {'status': 'draft', 'issues': ['Unsupported or missing intake schema version'], 'channel_counts': {}}
+    if payload.get('schema_version') == 2:
+        return _validate_actual_io_intake(payload)
+    if payload.get('schema_version') != 1:
         return {'status': 'draft', 'issues': ['Unsupported or missing intake schema version'], 'channel_counts': {}}
     profiles = {row[0] for row in _PROFILES}
     if payload.get('profile_id') not in profiles:

@@ -244,8 +244,8 @@ def terminal_metadata():
             bind(document(),record)
 
 def signal():
-    """Create a function-linked intake with explicit channel requirements."""
-    from .signal_intake_dialog import edit_intake
+    """Create a direct Actual I/O intake with explicit channel requirements."""
+    from .actual_io_dialog import edit_intake
     from .objects import bind
     from .lifecycle import transaction
     intake = edit_intake()
@@ -380,6 +380,9 @@ def configure_hardware_from_io(catalog=None):
     projects=store().list('CI_Project')
     if projects:spare=projects[0]['properties'].get('spare_fraction',spare)
     result=configure_hardware(store().list(),catalog,spare=spare)
+    if projects:
+        from integracad.infeed_proposal import design_constraints
+        result['project_design_constraints']=design_constraints(projects[0]['properties'])
     show_result('Hardware proposal',result)
     selected=result.get('selected')
     if not selected:return
@@ -527,7 +530,7 @@ def manager():
         record = rows[row][0]
         intake = record['properties'].get('intake')
         if isinstance(intake, dict):
-            from .signal_intake_dialog import edit_intake
+            from .actual_io_dialog import edit_intake
             updated_intake = edit_intake(intake)
             if updated_intake is None:
                 return
@@ -673,7 +676,7 @@ def edit_record():
             bind(document(), project_store.update(record['id'], data))
         return
     if record['kind'] == 'CI_Signal' and isinstance(record['properties'].get('intake'), dict):
-        from .signal_intake_dialog import edit_intake
+        from .actual_io_dialog import edit_intake
         intake = edit_intake(record['properties']['intake'])
         if intake is None:
             return
@@ -728,6 +731,10 @@ def panel_system_suggestions(records,config):
     from .lifecycle import transaction
     W,_=qt()
     result=recommend_system(records,config.get('catalog',{}),config.get('requirements',{}))
+    project_record=next((r for r in records if r.get('kind')=='CI_Project'),None)
+    if project_record:
+        from integracad.infeed_proposal import design_constraints
+        result['project_design_constraints']=design_constraints(project_record.get('properties',{}))
     show_result('Panel system suggestions',result)
     choices=[]
     for proposal in result.get('proposals',[]):

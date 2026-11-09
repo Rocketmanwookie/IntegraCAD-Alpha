@@ -19,11 +19,11 @@ This walkthrough uses the installed IntegraCAD Alpha workbench and a **new, disp
 ## Create a disposable project
 
 1. Click **Project Setup & Infeed**. In the **New project database** dialog, choose a *new* `.sqlite` path inside your disposable project folder. Do not select an existing database.
-2. In **Project and infeed**, give the project a distinctive name. Leave unverified electrical values as unknown/pending rather than treating the defaults as a real machine specification. Save the dialog. Save the FreeCAD document (`.FCStd`) in the same folder.
+2. In **Project intake and infeed**, give the project a distinctive name. Try the nominal-voltage and upstream-breaker dropdowns; leave unknown ratings as Unknown. Enter a one-way breaker-to-panel length in **feet** and, if known, an expected running/load current separately from available fault current. Select an adopted NFPA 79 edition; enable UL 508A only if it applies, then select its edition/revision. Choose a few grouped equipment types and quantities, a communication protocol, and any applicable design-request flags. The conductor result should remain **Unresolved** without confirmed load facts and a sourced rule file; no AWG should be inferred merely from breaker size and length. Save the dialog and FreeCAD document (`.FCStd`) in the same folder.
 
-## Enter three function/device intakes
+## Enter three Actual I/O points
 
-For each intake, click **Signal / I/O Definition**. The dialog has **Function & device**, **Actual I/O & data**, and **Review & save** tabs. A function profile asks engineering questions; its suggested constituent devices are prompts to account for, not automatic PLC channels. Record each suggestion as `required`, `not_applicable`, `no_controller_io`, or leave `unknown` for a draft. Click **Add channel / data item** once per actual controller point, then enter that row's fields. Changing the selected row saves the edited row in the dialog.
+For each point, click **Signal / I/O Definition**. Click **Add channel**, select the device type and I/O type, then complete only the displayed fields. Use the current/voltage-range and conductor-count controls for analog I/O. Motors and their power circuits are not entered here. Check the I/O-scope confirmation before saving. Changing the selected row saves the edited row in the dialog.
 
 | Intake | Function/device entry | Illustrative explicit channels to add | Expected review behavior |
 |---|---|---|---|
