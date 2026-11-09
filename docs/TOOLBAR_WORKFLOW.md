@@ -14,17 +14,19 @@ Hardware selection can begin before physical placement. Create the panel/backpla
 
 ![Project sheet and infeed bolt](../freecad/IntegraCADAlpha/resources/icons/project.svg)
 
-**Command:** `IA_Project`. Creates a new SQLite project and a linked FreeCAD document. Choose a new database filename in its own project folder, then enter the project label and actual supply facts: voltage, AC/DC, phases, frequency, available infeed current, grounding, delta/wye, distance and conduit information as applicable.
+**Command:** `IA_Project`. Creates a new SQLite project and a linked FreeCAD document. Choose a new database filename in its own project folder. The dedicated **Project intake and infeed** form records the project name and known supply type, voltage, AC phases/frequency, available or expected current, and delta/wye arrangement. AC-only fields are disabled for DC. Leave missing measurements unknown; the form does not require invented supply ratings.
 
-The form also records standards editions, IEC naming, spare-I/O fraction and review state. Preferences provide starting values; they do not establish that those values apply to your machine. Leave genuinely unknown facts unresolved rather than accepting an assumed rating. **Output:** a project/infeed record associated with the document. To resume an existing database, use **Open project** instead.
+**Estimated facility supply point to machine disconnect/control panel distance (m)** is optional and applies only to that upstream infeed run. Device cable lengths belong to later panel and machine routing. This form has no infeed-conduit question. **Assume existing equipment grounding is adequate for intake** is a visible assumption to verify later, not an electrical inspection or approval.
+
+Optional equipment checkboxes capture expected machine needs such as drives, pumps, heating, instrumentation, remote I/O and safety. They are planning prompts; exact products and CAD follow the complete equipment and I/O discovery. The form also records NFPA 79 edition, an optional **Include UL 508A panel requirements** checkbox and edition/revision, IEC device naming, minimum I/O spare fraction, requirement source, review status and **Verified by**. Marking the project `verified` requires a name, but that name alone is not engineering approval. **Output:** a project/infeed record associated with the document. To resume an existing database, use **Open project** instead.
 
 ### 2. Signal / I/O Definition
 
 ![Square-wave I/O signal](../freecad/IntegraCADAlpha/resources/icons/signal.svg)
 
-**Command:** `IA_Signal`. Creates a signal record containing its PLC label, signal class, electrical interface, one/two/three-wire requirement, function and relevant terminal relationships. Choose the actual interface rather than assuming all digital signals are interchangeable; analog modes such as RTD, 4–20 mA and 0–10 V require matching hardware capabilities.
+**Command:** `IA_Signal`. Opens guided **Signal / I/O requirements** with searchable function/family profiles, including control, sensing, measurement and machine equipment cases. Describe what the function must do and answer the profile questions where facts are known. The **Which pieces might this function need?** choices mean **Include**, **No controller I/O**, **Does not apply** or **Not decided**. These are constituent-equipment prompts, not product selections or automatic PLC points. Manufacturer/model may be chosen later, after the equipment list is complete.
 
-**Output:** an entry used by the I/O manager, schedules and hardware-demand calculation. Use **Signal / I/O Manager** to browse the list and double-click a row to edit its properties. The signal record and a physical routed conductor are distinct: define the wire endpoints in step 7.
+On **Actual I/O & data**, add each real physical controller channel or network data item separately, then record direction, transport, class and interface. Conductor count, optional supply voltage/current and matched impedance describe the field connection; they do not create channels. The **Review & save** page shows explicit counts and unresolved questions, and permits a draft. RTD, 4–20 mA and 0–10 V paths still require compatible sourced hardware. **Output:** a function/device intake with explicit rows used by the I/O manager, schedules and hardware-demand calculation. Double-click a manager row to edit its parent intake. Physical wire endpoints are defined in step 7.
 
 ### 3. S7-1200 Hardware Configuration
 

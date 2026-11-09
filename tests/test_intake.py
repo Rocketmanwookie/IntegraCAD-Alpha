@@ -41,6 +41,31 @@ class GuidedIntakeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             new_intake('imaginary')
 
+    def test_expanded_function_menu_has_no_implicit_channels(self):
+        ids = {item['id'] for item in profile_catalog()}
+        self.assertTrue({
+            'operator.pushbutton', 'operator.selector', 'operator.stack_light',
+            'operator.horn', 'operator.hmi', 'motion.encoder',
+            'measurement.flow', 'measurement.level', 'measurement.force',
+            'measurement.vibration', 'fluid.cylinder', 'fluid.vacuum',
+            'thermal.fan', 'thermal.chiller', 'external.robot',
+            'external.vision', 'power.psu', 'power.ups', 'power.transformer',
+            'safety.estop', 'safety.guard', 'safety.light_curtain', 'custom',
+        } <= ids)
+        for key in ids:
+            self.assertEqual(new_intake(key)['signals'], [])
+
+    def test_requirements_source_can_make_intake_ready_without_product_model(self):
+        intake = self.draft('operator.pushbutton')
+        intake['device']['name'] = 'Start pushbutton'
+        intake['device']['manufacturer'] = ''
+        intake['device']['article_number'] = ''
+        intake['device']['source'] = ''
+        intake['signals'] = [signal('Start request', interface='dry_contact', wire_count=2,
+                                    conductor_roles=['contact', 'return'], device_ref='Pushbutton')]
+        intake['device']['suggested_dispositions']['Pushbutton'] = 'required'
+        self.assertEqual(validate_intake(intake)['status'], 'ready_for_hardware')
+
     def test_unknown_draft_never_becomes_default_di(self):
         intake = new_intake('measurement.temperature')
         report = validate_intake(intake)

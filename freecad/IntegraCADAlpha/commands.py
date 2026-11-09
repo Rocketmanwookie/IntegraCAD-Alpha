@@ -162,16 +162,15 @@ def project():
     if not path:return
     if Path(path).exists():
         raise ValueError('Use Open project for an existing database; choose a new path')
-    defaults = dict(label='Controls project', voltage_v=480, electrical_type='AC',phases=3, frequency_hz=60,
-        amps=None, grounding=None, delta_wye=None, distance_m=None, conduit=None,
-        electrical_profile='US NFPA79 / UL508A', naming_profile='IEC',
-        standards_editions={'NFPA79':'2024','UL508A':None}, ul508a_enabled=False, spare_fraction=0.2, engineering_review='pending')
+    from .project_intake_dialog import edit_project, project_defaults
+    defaults = project_defaults()
     pref=App.ParamGet('User parameter:BaseApp/Preferences/Mod/IntegraCADAlpha')
-    defaults['spare_fraction']=pref.GetFloat('Spare',.2)
+    defaults['spare_fraction']=max(.2,pref.GetFloat('Spare',.2))
     defaults['ul508a_enabled']=pref.GetBool('UL508AEnabled',False)
-    defaults['standards_editions']={'NFPA79':pref.GetString('NFPA79Edition','2024'),'UL508A':pref.GetString('UL508AEdition','3 (revision 2025-06-26)') if defaults['ul508a_enabled'] else None}
+    defaults['standards_editions']={'NFPA79':pref.GetString('NFPA79Edition','2024'),
+        'UL508A':pref.GetString('UL508AEdition','3 (revision 2025-06-26)') if defaults['ul508a_enabled'] else None}
     defaults['naming_profile']=pref.GetString('NamingProfile','IEC')
-    data=edit_json('Project and infeed',defaults)
+    data=edit_project(defaults)
     if data is None:return
     doc=App.newDocument('IntegraCADAlpha')
     attach(doc,ProjectStore(path))
@@ -663,6 +662,16 @@ def edit_record():
     from .lifecycle import transaction
     record=choose_record('Edit project object')
     if not record:return
+    if record['kind'] == 'CI_Project':
+        from .project_intake_dialog import edit_project
+        data = edit_project(dict(label=record['label'], **record['properties']))
+        if data is None:
+            return
+        label = data.pop('label')
+        with transaction(document(), 'Edit project intake') as project_store:
+            project_store.rename(record['id'], label)
+            bind(document(), project_store.update(record['id'], data))
+        return
     if record['kind'] == 'CI_Signal' and isinstance(record['properties'].get('intake'), dict):
         from .signal_intake_dialog import edit_intake
         intake = edit_intake(record['properties']['intake'])

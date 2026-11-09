@@ -3,7 +3,7 @@
 Generated **2026-11-07** from the Alpha project roster and the latest collaboration reports.
 
 - **28 standing roles** are listed from the Alpha roster, including the owner-added Digital Design role.
-- **16 runtime instances** distinguish actual collaboration threads from standing roles.
+- **21 runtime instances** distinguish actual collaboration threads from standing roles.
 - The latest user workflow sequence is included in the JSON and below.
 
 Files:
