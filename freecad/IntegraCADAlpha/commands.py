@@ -10,6 +10,7 @@ if str(ROOT) not in sys.path:
 STEPS = [
  ('Project','Project Setup & Infeed','project'),
  ('Signal','Signal / I/O Definition','signal'),
+ ('ManagedLoads','Managed Loads','managed_loads'),
  ('Hardware','S7-1200 Hardware Configuration','hardware'),
  ('Terminal','Terminal Definition','terminal'),
  ('Import','CAD Import & Library','import_cad'),
@@ -274,6 +275,22 @@ def circuit():
     if action=='Run engineering calculations':return calculations()
     defaults=form_defaults('CI_Circuit')
     create_record('CI_Circuit','Circuit',defaults)
+
+
+def managed_loads():
+    """Create a Stage 3 load record for later hardware and power review."""
+    from .managed_load_dialog import edit_managed_load
+    from .objects import bind
+    from .lifecycle import transaction
+    data = edit_managed_load()
+    if data is None:
+        return
+    data.update(current_a=data.pop('fla'), source=(data['datasheet_file'] if data['data_source'] == 'datasheet' else 'manual load entry'),
+                electrical_type='AC', quantity=1, review_status='unreviewed')
+    with transaction(document(), 'Create managed load') as project_store:
+        record = project_store.create('CI_Circuit', data['tag'], data)
+        bind(document(), record)
+    return record
 
 def safety():
     from .contract import form_defaults
@@ -873,7 +890,7 @@ class Command:
     def __init__(self,label,function,identifier=''):
         self.label,self.function,self.identifier = label,function,identifier
     def GetResources(self):
-        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library','IA_PlaceTerminal':'place_terminal'}
+        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library','IA_PlaceTerminal':'place_terminal','IA_ManagedLoads':'circuit'}
         name=special.get(self.identifier,self.identifier.removeprefix('IA_').lower())
         icon=Path(__file__).parent/'resources/icons'/(name+'.svg')
         if not icon.is_file():icon=Path(__file__).parent/'resources/icons/integracad.svg'

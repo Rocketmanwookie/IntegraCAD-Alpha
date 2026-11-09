@@ -34,6 +34,47 @@ def _source(value):
         return bool(value.strip())
     return isinstance(value, dict) and bool(value.get('document') or value.get('url') or value.get('title')) and bool(value.get('locator') or value.get('revision') or value.get('checked_date'))
 
+
+def managed_load_defaults() -> dict[str, Any]:
+    """Stage 3 facts for a driven load, kept separate from controller I/O."""
+    return {
+        'tag': '', 'load_type': 'motor', 'drive_method': 'vfd',
+        'data_source': 'manual', 'datasheet_file': '', 'voltage_v': None,
+        'phases': None, 'fla': None, 'continuous': True, 'wire_length_ft': None,
+    }
+
+
+def validate_managed_load(load: dict[str, Any]) -> dict[str, Any]:
+    """Validate Stage 3 intake without selecting protection or conductor sizes."""
+    issues = []
+    if not isinstance(load, dict):
+        return {'status': 'draft', 'issues': ['Managed load must be a field map']}
+    if not str(load.get('tag', '')).strip():
+        issues.append('Load tag or name is required')
+    if load.get('load_type') not in {'motor', 'heater', 'solenoid', 'valve', 'other'}:
+        issues.append('Select a managed load type')
+    if load.get('drive_method') not in {'vfd', 'contactor', 'motor_starter', 'driver'}:
+        issues.append('Select the drive method')
+    data_source = load.get('data_source')
+    if data_source not in {'manual', 'datasheet'}:
+        issues.append('Select manual data or datasheet')
+    if data_source == 'datasheet' and not str(load.get('datasheet_file', '')).strip():
+        issues.append('Select the load datasheet file')
+    if data_source == 'manual':
+        for key, label in (('voltage_v', 'Rated voltage'), ('fla', 'Full load amps')):
+            try:
+                _number(load.get(key), .000001)
+            except (ValueError, TypeError):
+                issues.append(label + ' must be a positive finite value')
+        if load.get('phases') not in {1, 3}:
+            issues.append('Select one or three phases')
+    if load.get('wire_length_ft') not in (None, ''):
+        try:
+            _number(load.get('wire_length_ft'), 0)
+        except (ValueError, TypeError):
+            issues.append('Wire length must be a finite nonnegative number')
+    return {'status': 'draft' if issues else 'ready', 'issues': issues}
+
 def signal_requirements(records: Iterable[Record], spare: float=.2) -> dict[str, Any]:
     """Count only explicit physical channels, with spare per compatible type.
 
