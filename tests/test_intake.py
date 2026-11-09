@@ -2,6 +2,7 @@
 import unittest
 from uuid import uuid4
 
+import integracad.intake as intake_api
 from integracad.intake import new_intake, profile_catalog, validate_intake
 from integracad.engineering import configure_hardware, signal_requirements
 
@@ -21,6 +22,24 @@ def record(intake):
 
 
 class GuidedIntakeTests(unittest.TestCase):
+    def test_actual_io_intake_needs_no_function_device_record(self):
+        self.assertTrue(hasattr(intake_api, 'new_actual_io_intake'))
+        self.assertTrue(hasattr(intake_api, 'actual_io_device_types'))
+        intake = intake_api.new_actual_io_intake()
+        self.assertNotIn('function', intake)
+        self.assertNotIn('device', intake)
+        self.assertIn('Pushbutton', intake_api.actual_io_device_types())
+        self.assertNotIn('Motor', intake_api.actual_io_device_types())
+        intake['signals'] = [signal('Start request', interface='dry_contact', wire_count=2,
+                                    conductor_roles=['contact', 'return'], device_type='Pushbutton')]
+        intake['io_scope_confirmed'] = True
+        self.assertEqual(validate_intake(intake)['status'], 'ready_for_hardware')
+
+    def test_actual_io_type_options_drive_only_relevant_choices(self):
+        self.assertEqual(intake_api.actual_io_type_options(), ('AI', 'AO', 'DI', 'DO', 'Other'))
+        self.assertEqual(intake_api.actual_io_interfaces('AI'), ('4-20 mA', '0-20 mA', '0-10 V', '1-5 V', '±10 V'))
+        self.assertEqual(intake_api.actual_io_interfaces('DO'), ('Relay', 'Sourcing', 'Sinking'))
+
     def draft(self, profile='custom'):
         intake = new_intake(profile)
         intake['function']['name'] = 'Conveyor zone 1'
