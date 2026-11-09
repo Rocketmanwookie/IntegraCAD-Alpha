@@ -40,7 +40,7 @@ try:
  from freecad.IntegraCADAlpha.contract import create_wire
  from freecad.IntegraCADAlpha.workbench import IntegraCADWorkbench
  Gui.addWorkbench(IntegraCADWorkbench());Gui.activateWorkbench('IntegraCADWorkbench')
- result['workflow_order']=C.WORKFLOW==['IA_Project','IA_Signal','IA_Hardware','IA_Terminal','IA_Import','IA_Panel','IA_Wiring','IA_Circuit','IA_Safety','IA_Documents']
+ result['workflow_order']=C.WORKFLOW==['IA_Project','IA_Signal','IA_ManagedLoads','IA_Hardware','IA_PowerAnalysis','IA_Terminal','IA_Import','IA_Panel','IA_DrawingGeneration','IA_MachinePlacement','IA_Wiring','IA_WireSchedule','IA_Circuit','IA_Safety','IA_Documents','IA_BOM']
  temp=Path(tempfile.mkdtemp(prefix='integracad-hardware-terminal-',dir=TEMP_ROOT))
  fixture=new_document('Fixture');obj=fixture.addObject('Part::Feature','Fixture');obj.Shape=Part.makeBox(20,10,30);fixture.recompute();Part.export([obj],str(temp/'fixture.step'));App.closeDocument(fixture.Name)
  doc=new_document('HardwareTerminal');db=ProjectStore(temp/'project.sqlite');attach(doc,db)
