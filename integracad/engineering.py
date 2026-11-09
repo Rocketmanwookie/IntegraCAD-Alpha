@@ -346,6 +346,14 @@ def wire_schedule(records: Iterable[Record], rules=None) -> dict[str,Any]:
         rows.append({'id':r['id'],'label':r.get('label',''),'from_id':p.get('from_id',''),'to_id':p.get('to_id',''),'circuit_id':p.get('circuit_id',''),'color':rule.get('color',''),'size':rule.get('size',''),'size_unit':rule.get('size_unit',''),'profile':rule.get('profile',''),'source':rule.get('source',''),'status':BLOCKED if missing else PROPOSED,'review_status':p.get('review_status','unreviewed'),'issues':missing})
     return {'status':BLOCKED if issues else PROPOSED if rows else 'not_applicable','rows':rows,'issues':issues}
 
+
+def wire_schedule_review(records: Iterable[Record], rules=None) -> dict[str, Any]:
+    """Stage 9 review gate for the stored wire schedule before BOM use."""
+    report = wire_schedule(records, rules)
+    return {**report, 'row_count': len(report['rows']),
+            'ready_for_bom': report['status'] == PROPOSED and bool(report['rows']),
+            'basis': 'Stored endpoints and sourced wire rules only; field routing review remains required'}
+
 def load_totals(records: Iterable[Record]) -> dict[str,Any]:
     """Connected input watts and current by supply domain, not code sizing.
 
