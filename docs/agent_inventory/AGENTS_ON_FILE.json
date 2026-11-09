@@ -517,6 +517,51 @@
       "thread_status": "completed",
       "work_summary": "Independently reviewed guided I/O intake and its mapping/readiness behavior. Reported defects in composite readiness, remote `local` alias handling and catalog key/range mapping.",
       "last_evidence": "44 focused tests reported. Composite readiness and remote `local` alias defects, plus key range mapping, were addressed in the current working tree. Native acceptance and shared channel-mode constraints remain open; no full release claim."
+    },
+    {
+      "agent_id": "controls_intake_review",
+      "display_name": "Controls Intake Review",
+      "runtime_path": "/root/controls_intake_review",
+      "role_id": "controls_engineer_guy",
+      "thread_status": "completed",
+      "work_summary": "Read-only controls review of Project and Signal/I/O discovery. Recommended an explicit grounding assumption, precise optional supply-to-disconnect distance, no infeed conduit field, equipment checkbox prompts, reviewer attribution and later model selection.",
+      "last_evidence": "Recommendations were handed to implementation; this consultation is not project-specific electrical or safety approval."
+    },
+    {
+      "agent_id": "gui_intake_review",
+      "display_name": "GUI Intake Review",
+      "runtime_path": "/root/gui_intake_review",
+      "role_id": "gui_expert",
+      "thread_status": "completed",
+      "work_summary": "Read-only GUI review of Project intake and Signal/I/O paths, including clearer explanation of suggested constituent equipment versus actual controller channels.",
+      "last_evidence": "Review findings were handed to the form implementers; no final native GUI acceptance is claimed by this consultation."
+    },
+    {
+      "agent_id": "project_form",
+      "display_name": "Project Form Implementation",
+      "runtime_path": "/root/project_form",
+      "role_id": "gui_expert",
+      "thread_status": "completed",
+      "work_summary": "Implemented dedicated Project intake with explicit grounding assumption, optional precise facility-supply-to-disconnect distance, no conduit question, equipment checkboxes, optional UL 508A and Verified by.",
+      "last_evidence": "Four focused tests and 186-test full suite passed at its snapshot; isolated PySide6 create/edit/cancel smoke passed, including 42 m distance, UL/VFD choices, reviewer attribution and legacy-key preservation. This does not establish full FreeCAD release acceptance."
+    },
+    {
+      "agent_id": "signal_form",
+      "display_name": "Signal Form Implementation",
+      "runtime_path": "/root/signal_form",
+      "role_id": "gui_expert",
+      "thread_status": "completed",
+      "work_summary": "Implemented 52 grouped and sorted searchable Signal/I/O profiles, a neutral Custom initial selection, safe restoration after unmatched search text, clearer suggested-piece explanation, deferred manufacturer/model fields and conditional evidence for legacy direct-module temperature paths.",
+      "last_evidence": "18 focused tests, py_compile, diff check and isolated PySide6 selector smoke passed. Full FreeCAD GUI and real-machine engineering acceptance remain open."
+    },
+    {
+      "agent_id": "intake_revision_qa",
+      "display_name": "Intake Revision QA",
+      "runtime_path": "/root/intake_revision_qa",
+      "role_id": "qa_guy",
+      "thread_status": "completed",
+      "work_summary": "Independently reviewed the revised Project and Signal/I/O intake forms, including function selection, Custom, temperature profile, unmatched search text, cancellation and project legacy-field preservation.",
+      "last_evidence": "22 focused tests passed with no P1/P2 findings. Offscreen PySide6 selector/custom/temperature/unmatched-text/cancel smoke passed; project legacy keys and Verified by were checked. Full integrated FreeCAD GUI acceptance remains open."
     }
   ],
   "workflow_order": [
@@ -533,10 +578,10 @@
   ],
   "current_evidence": {
     "automated_tests": {
-      "count": 164,
+      "count": 186,
       "result": "pass",
       "resource_warnings_as_errors": true,
-      "reported_by": "backend_builder"
+      "reported_by": "root"
     },
     "native_freecad": {
       "freecad_version": "1.1.4",

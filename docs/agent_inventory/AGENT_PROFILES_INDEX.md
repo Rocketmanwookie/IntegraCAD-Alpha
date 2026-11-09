@@ -1,6 +1,6 @@
 # Agent profile index
 
-The inventory contains **28 standing roles** and **16 runtime-thread profiles**. A roster role is not proof of a separately staffed agent.
+The inventory contains **28 standing roles** and **21 runtime-thread profiles**. A roster role is not proof of a separately staffed agent.
 
 ## Standing roles
 
@@ -52,3 +52,8 @@ The inventory contains **28 standing roles** and **16 runtime-thread profiles**.
 - [Motor Sizing SME — `motor_sizing_sme`](agents/runtime/motor_sizing_sme.md)
 - [GUI Expert — `gui_expert`](agents/runtime/gui_expert.md)
 - [Intake QA — `intake_qa`](agents/runtime/intake_qa.md)
+- [Controls Intake Review — `controls_intake_review`](agents/runtime/controls_intake_review.md)
+- [GUI Intake Review — `gui_intake_review`](agents/runtime/gui_intake_review.md)
+- [Project Form Implementation — `project_form`](agents/runtime/project_form.md)
+- [Signal Form Implementation — `signal_form`](agents/runtime/signal_form.md)
+- [Intake Revision QA — `intake_revision_qa`](agents/runtime/intake_revision_qa.md)

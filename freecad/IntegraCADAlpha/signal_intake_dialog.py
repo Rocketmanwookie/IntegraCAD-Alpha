@@ -12,12 +12,12 @@ def edit_intake(existing=None):
     from integracad.intake import profile_catalog, new_intake, validate_intake
     from .commands import qt
 
-    W, _ = qt()
-    profiles = list(profile_catalog())
+    W, C = qt()
+    profiles = sorted(profile_catalog(), key=lambda item: (item['family'], item['label']))
     by_id = {item['id']: item for item in profiles}
     if not by_id:
         raise ValueError('No intake profiles are available')
-    payload = deepcopy(existing) if existing is not None else new_intake(profiles[0]['id'])
+    payload = deepcopy(existing) if existing is not None else new_intake('custom')
     payload.setdefault('signals', [])
     payload.setdefault('function', {})
     payload.setdefault('device', {})
@@ -26,7 +26,7 @@ def edit_intake(existing=None):
     dialog.setWindowTitle('Signal / I/O requirements')
     dialog.resize(850, 780)
     outer = W.QVBoxLayout(dialog)
-    notice = W.QLabel('Define a machine function and its actual devices. Add every physical channel or network data item individually. Unknown facts may be saved as a draft.')
+    notice = W.QLabel('Describe what the machine must do, then add each actual physical I/O or network data item. Choose manufacturer and model later, after the equipment list is complete. Unknown facts may be saved as a draft.')
     notice.setWordWrap(True)
     outer.addWidget(notice)
     tabs = W.QTabWidget()
@@ -36,11 +36,17 @@ def edit_intake(existing=None):
     function_page = W.QWidget()
     function_form = W.QFormLayout(function_page)
     profile = W.QComboBox()
+    profile.setEditable(True)
+    profile.setInsertPolicy(W.QComboBox.NoInsert)
+    profile.lineEdit().setPlaceholderText('Search by function or family')
+    profile.completer().setCompletionMode(W.QCompleter.PopupCompletion)
+    profile.completer().setFilterMode(C.Qt.MatchContains)
     for item in profiles:
-        profile.addItem(item.get('label', item['id']), item['id'])
+        profile.addItem(f"{item['family']} — {item['label']}", item['id'])
     selected = profile.findData(payload.get('profile_id'))
     profile.setCurrentIndex(selected if selected >= 0 else 0)
-    function_form.addRow('Function type', profile)
+    last_valid_profile = [profile.currentIndex()]
+    function_form.addRow('Function type (type to search)', profile)
     family = W.QLabel('')
     function_form.addRow('Family', family)
     function_name = W.QLineEdit(payload['function'].get('name', ''))
@@ -55,18 +61,15 @@ def edit_intake(existing=None):
     device_name = W.QLineEdit(payload['device'].get('name', ''))
     subtype = W.QLineEdit(payload['device'].get('subtype', ''))
     selection_state = W.QComboBox()
-    selection_state.addItems(['unknown', 'existing', 'proposed', 'selected'])
-    selection_state.setCurrentText(payload['device'].get('selection_state', 'unknown'))
-    manufacturer = W.QLineEdit(payload['device'].get('manufacturer', ''))
-    article = W.QLineEdit(payload['device'].get('article_number', ''))
-    source = W.QLineEdit(payload['device'].get('source', ''))
+    selection_state.addItems(['unknown', 'existing', 'proposed'])
+    prior_state = payload['device'].get('selection_state', 'unknown')
+    if prior_state not in ('unknown', 'existing', 'proposed'):
+        selection_state.addItem(prior_state)  # Preserve an older saved value.
+    selection_state.setCurrentText(prior_state)
     function_form.addRow('Device / assembly name', device_name)
     function_form.addRow('Device subtype', subtype)
     function_form.addRow('Equipment state', selection_state)
-    function_form.addRow('Manufacturer', manufacturer)
-    function_form.addRow('Model / article', article)
-    function_form.addRow('Datasheet / source', source)
-    suggestion_group = W.QGroupBox('Account for suggested constituent devices')
+    suggestion_group = W.QGroupBox('Which pieces might this function need?')
     suggestion_form = W.QFormLayout(suggestion_group)
     function_form.addRow(suggestion_group)
     suggestion_widgets = {}
@@ -83,7 +86,7 @@ def edit_intake(existing=None):
     def sync_suggestions():
         dispositions = payload['device'].setdefault('suggested_dispositions', {})
         for device, widget in suggestion_widgets.items():
-            dispositions[device] = widget.currentText()
+            dispositions[device] = widget.currentData()
 
     def sync_requirements():
         """Keep entered answers when switching among function profiles."""
@@ -105,12 +108,24 @@ def edit_intake(existing=None):
             if row.widget():
                 row.widget().deleteLater()
         suggestion_widgets.clear()
+        explanation = W.QLabel(
+            'These are prompts for possible pieces of equipment, not selected products or automatic I/O. '
+            'Include means it is needed; add each real signal on the next tab. '
+            'No controller I/O means it exists without a controller channel. '
+            'Does not apply excludes it from this function.')
+        explanation.setWordWrap(True)
+        suggestion_form.addRow(explanation)
         suggested = item.get('suggested_devices', [])
         dispositions = payload['device'].setdefault('suggested_dispositions', {})
         for device in suggested:
             widget = W.QComboBox()
-            widget.addItems(['unknown', 'required', 'not_applicable', 'no_controller_io'])
-            widget.setCurrentText(dispositions.get(str(device), 'unknown'))
+            for label, value in (
+                ('Not decided', 'unknown'), ('Include', 'required'),
+                ('No controller I/O', 'no_controller_io'),
+                ('Does not apply', 'not_applicable')):
+                widget.addItem(label, value)
+            selected = widget.findData(dispositions.get(str(device), 'unknown'))
+            widget.setCurrentIndex(selected if selected >= 0 else 0)
             suggestion_form.addRow(str(device), widget)
             suggestion_widgets[str(device)] = widget
         for field in item.get('fields', []):
@@ -130,23 +145,55 @@ def edit_intake(existing=None):
                 widget.setToolTip(field['help'])
             requirement_form.addRow(field.get('label', key.replace('_', ' ').title()), widget)
             requirement_widgets[key] = widget
+        if profile_id == 'measurement.temperature':
+            # A legacy record may already claim a documented direct module.
+            # Show its evidence for review without asking new intake users to
+            # choose an article before Hardware/CAD selection.
+            evidence_widgets = []
+            for key, label in (
+                ('compatible_module_article', 'Documented compatible module article'),
+                ('compatibility_source', 'Manufacturer compatibility source')):
+                evidence = W.QLineEdit(str(payload['device']['requirements'].get(key, '')))
+                requirement_form.addRow(label, evidence)
+                requirement_widgets[key] = evidence
+                evidence_widgets.append(evidence)
+            def show_direct_evidence(_=None):
+                show = requirement_widgets['connection_path'].currentText() == 'Documented direct module'
+                for evidence in evidence_widgets:
+                    evidence.setVisible(show)
+                    row_label = requirement_form.labelForField(evidence)
+                    if row_label is not None:
+                        row_label.setVisible(show)
+            requirement_widgets['connection_path'].currentTextChanged.connect(show_direct_evidence)
+            show_direct_evidence()
 
     def change_profile(_=None):
+        profile_id = profile.currentData()
+        if profile_id not in by_id:
+            return  # An unfinished search is never saved as a function ID.
         sync_requirements()
         sync_suggestions()
-        payload['profile_id'] = profile.currentData()
+        payload['profile_id'] = profile_id
+        last_valid_profile[0] = profile.currentIndex()
         render_profile()
         widget = device_ref_widget[0]
         if widget is not None:
             previous = widget.currentText()
             widget.clear()
-            widget.addItems(['Custom'] + [str(x) for x in by_id[payload['profile_id']].get('suggested_devices', [])])
+            widget.addItems(['Custom'] + [str(x) for x in by_id[profile_id].get('suggested_devices', [])])
             if previous and widget.findText(previous) < 0:
                 widget.addItem(previous)
             widget.setCurrentText(previous or 'Custom')
 
+    def finish_profile_search():
+        typed = profile.currentText().strip().casefold()
+        match = next((index for index in range(profile.count())
+                      if profile.itemText(index).casefold() == typed), -1)
+        profile.setCurrentIndex(match if match >= 0 else last_valid_profile[0])
+
     render_profile()
     profile.currentIndexChanged.connect(change_profile)
+    profile.lineEdit().editingFinished.connect(finish_profile_search)
 
     # One row per channel or network data point. Editing the row preserves its ID
     # and any data from a later schema version that this dialog does not display.
@@ -229,7 +276,7 @@ def edit_intake(existing=None):
         ('Sensor technology', sensor_technology), ('Sensor part / curve', sensor_part_curve),
         ('Network protocol', network_protocol), ('Network data address', network_address),
         ('Network data type', network_data_type),
-        ('Terminal / pin references', terminal_refs), ('Datasheet / source', signal_source),
+        ('Terminal / pin references', terminal_refs), ('Requirement / reference source', signal_source),
         ('Review state', signal_review),
     ]:
         signal_form.addRow(label, widget)
@@ -397,6 +444,7 @@ def edit_intake(existing=None):
     tabs.addTab(review_page, 'Review & save')
 
     def collect():
+        finish_profile_search()
         save_signal()
         sync_requirements()
         sync_suggestions()
@@ -406,10 +454,10 @@ def edit_intake(existing=None):
                         description=description.toPlainText().strip(),
                         operating_modes=[x.strip() for x in modes.text().split(',') if x.strip()])
         device = payload['device']
+        # Manufacturer, article and datasheet fields are retained on old records,
+        # but product selection belongs to the later Hardware/CAD stages.
         device.update(name=device_name.text().strip(), subtype=subtype.text().strip(),
-                      selection_state=selection_state.currentText(),
-                      manufacturer=manufacturer.text().strip(),
-                      article_number=article.text().strip(), source=source.text().strip())
+                      selection_state=selection_state.currentText())
         payload['safety_function_id'] = safety_function.text().strip() or None
         payload['source_refs'] = [x.strip() for x in source_refs.toPlainText().splitlines() if x.strip()]
         payload['review_status'] = review_status.currentText()
