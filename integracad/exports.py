@@ -12,6 +12,11 @@ import textwrap
 from pathlib import Path
 from typing import Any, Iterable
 from .engineering import wire_schedule, safety_summary, load_totals, layout_fit
+
+
+def draft_drawing_types() -> tuple[str, ...]:
+    """Drawing views available before final machine routing and BOM release."""
+    return ('panel', 'ladder', 'single_line', 'safety')
 from .parts import bom_candidates
 
 Record = dict[str, Any]

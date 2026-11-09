@@ -16,6 +16,7 @@ STEPS = [
  ('Terminal','Terminal Definition','terminal'),
  ('Import','CAD Import & Library','import_cad'),
  ('Panel','Control Panel Layout','panel'),
+ ('DrawingGeneration','Generate Draft Drawings','draft_drawings'),
  ('Wiring','Field Wiring & Routing','wiring'),
  ('Circuit','Circuit Resolution','circuit'),
  ('Safety','Safety Circuit Definition','safety'),
@@ -487,6 +488,22 @@ def panel():
         if kind=='CI_Device':defaults.update(device_role='field_device')
     create_record(kind,kind.removeprefix('CI_'),defaults,parents)
 
+
+def draft_drawings():
+    """Export available drawing views as drafts before final routing and BOM release."""
+    from integracad.exports import draft_drawing_types, export_svg
+    from .contract import snapshot_records
+    W, _ = qt()
+    directory = W.QFileDialog.getExistingDirectory(None, 'Draft drawing output')
+    if not directory:
+        return
+    records = snapshot_records(store())
+    paths = [export_svg(records, Path(directory) / f'{drawing}_draft.svg', drawing)
+             for drawing in draft_drawing_types()]
+    show_result('Draft drawings', {'paths': [str(path) for path in paths],
+                                   'review_state': 'Draft drawings retain unresolved inputs and require review'})
+    return paths
+
 def remount():
     from .objects import bind
     from .lifecycle import transaction
@@ -918,7 +935,7 @@ class Command:
     def __init__(self,label,function,identifier=''):
         self.label,self.function,self.identifier = label,function,identifier
     def GetResources(self):
-        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library','IA_PlaceTerminal':'place_terminal','IA_ManagedLoads':'circuit','IA_PowerAnalysis':'calculations'}
+        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library','IA_PlaceTerminal':'place_terminal','IA_ManagedLoads':'circuit','IA_PowerAnalysis':'calculations','IA_DrawingGeneration':'documents'}
         name=special.get(self.identifier,self.identifier.removeprefix('IA_').lower())
         icon=Path(__file__).parent/'resources/icons'/(name+'.svg')
         if not icon.is_file():icon=Path(__file__).parent/'resources/icons/integracad.svg'
