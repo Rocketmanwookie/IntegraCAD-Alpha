@@ -1,6 +1,6 @@
 # IntegraCAD Alpha toolbar and workflow guide
 
-This guide describes the **26 registered commands** in the current development checkpoint: eleven buttons on **IntegraCAD Workflow** and fifteen on **IntegraCAD Designer**. The same commands are available from the **IntegraCAD Alpha** menu. It does not claim complete product or engineering acceptance. The dedicated **Place Terminal** action is now available on the Designer toolbar and is explained in detail below. Hardware category/product browsing and terminal-placement fixture paths have native FreeCAD 1.1.4 evidence; this is not complete real-machine acceptance.
+This guide describes the **27 registered commands** in the current development checkpoint: twelve buttons on **IntegraCAD Workflow** and fifteen on **IntegraCAD Designer**. The same commands are available from the **IntegraCAD Alpha** menu. It does not claim complete product or engineering acceptance. The dedicated **Place Terminal** action is now available on the Designer toolbar and is explained in detail below. Hardware category/product browsing and terminal-placement fixture paths have native FreeCAD 1.1.4 evidence; this is not complete real-machine acceptance.
 
 Select **IntegraCAD Alpha** in FreeCAD's workbench selector. Start with **Project Setup & Infeed** or **Open project**. Most buttons remain disabled until the active document belongs to an IntegraCAD project. Keep the SQLite database, managed assets and saved FCStd together in a project folder. Use **Forms and approvals → Export portable project bundle** when transferring the whole project.
 
@@ -8,7 +8,7 @@ Use the governing [`workflow.toml`](../workflow.toml) order: **Project Intake �
 
 Hardware selection can begin before physical placement. Create the panel/backplate and a specific DIN rail before placing a rail-mounted candidate. A device belongs beneath that particular rail; an electrical terminal mapping belongs beneath the component whose pin it identifies. You may export drafts earlier, clearly carrying unresolved/review states. Generate the final package immediately after layout, wiring and safety dependencies are ready, rather than treating drawings as a disconnected later activity.
 
-## The eleven workflow buttons
+## The twelve workflow buttons
 
 ### 1. Project Setup & Infeed
 
@@ -49,7 +49,13 @@ Choose a **Category**, then an **Individual item**. The item list cascades to th
 
 **Current limits:** category → item browsing is implemented; the catalog data remains a bounded input, not an automatic complete Siemens library. The bundled `examples/siemens-g2-catalog.json` contains one G2 CPU 1214C and four local signal-module types. Its category list only reflects available records; a missing PSU, network/HMI/thin-client/accessory category is not evidence that the design needs none. Source-governed panel/accessory suggestions remain under **Engineering calculations → Panel system suggestions**, using explicit catalog/requirement JSON. Review compatibility, field-power budgets and actual manufacturer metadata before treating a candidate as a resolved design.
 
-### 5. Terminal Definition
+### 5. Power Analysis
+
+![Engineering calculator](../freecad/IntegraCADAlpha/resources/icons/calculations.svg)
+
+**Command:** `IA_PowerAnalysis`. Compares the recorded FLA of managed loads against the Project Intake upstream breaker when voltage, phase, electrical type, quantity and source agree. It reports the recorded utilization only. Demand factors, largest-motor treatment, protection sizing and any recommended breaker remain source-backed engineering decisions.
+
+### 6. Terminal Definition
 
 ![Screw-terminal block](../freecad/IntegraCADAlpha/resources/icons/terminal.svg)
 
@@ -57,7 +63,7 @@ Choose a **Category**, then an **Individual item**. The item list cascades to th
 
 **Output:** a terminal record beneath its owning component, ready to serve as a wiring endpoint. Duplicate pin IDs on the same part are rejected. Use **Terminal Definition** for the basic owner-and-pin mapping form. The available **Place Terminal** Designer button provides a selection-aware interaction: choose an existing or metadata-backed pin, remap it while preserving wiring, or enter manual/picked coordinates. Both act on electrical points belonging to an existing component. To add a purchased rail terminal-block article, first place its physical hardware/library instance, then map its pins; the command does not infer an article or manufacturer geometry from a pin label.
 
-### 6. CAD Import & Library
+### 7. CAD Import & Library
 
 ![CAD solid and incoming arrow](../freecad/IntegraCADAlpha/resources/icons/import.svg)
 
@@ -65,7 +71,7 @@ Choose a **Category**, then an **Individual item**. The item list cascades to th
 
 Prefer electro-enhanced manufacturer variants with terminal information. A visible red terminal marker in a catalog viewer does not guarantee that the exported file contains pin IDs or electrical metadata. Import supported metadata with **Import electrical terminal metadata**, or map pins manually with step 4. **Current limit:** native synthetic STEP/FCStd acceptance passed; the recorded IGES fixture imported no geometry and remains an open import issue. Do not treat an IGES file appearing in the file chooser as proof of a successful import.
 
-### 7. Control Panel Layout
+### 8. Control Panel Layout
 
 ![Cabinet and mounting rows](../freecad/IntegraCADAlpha/resources/icons/panel.svg)
 
@@ -73,7 +79,7 @@ Prefer electro-enhanced manufacturer variants with terminal information. A visib
 
 **Output:** identity-bearing native objects in the panel structure. Place imported physical parts with the library tools where available. Generated envelope shapes are explicitly dimensional envelopes, not manufacturer-accurate models. **Remount on DIN rail** changes rail ownership; **Edit object** changes recorded fields. Validate clearances with **Engineering calculations → Panel fit**, while recognizing that a 2D fit check does not establish thermal/electrical suitability or complete enclosure sizing.
 
-### 8. Field Wiring & Routing
+### 9. Field Wiring & Routing
 
 ![Routed conductor and endpoints](../freecad/IntegraCADAlpha/resources/icons/wiring.svg)
 
@@ -85,7 +91,7 @@ Prefer electro-enhanced manufacturer variants with terminal information. A visib
 
 **Output:** electrical connectivity and, when routed, actual Cables geometry/length. Endpoint and route changes are separate from selecting a wire's color/size rule. The installed Cables workbench is required for physical routing; missing dependencies produce an installation message. A matching reviewed wire-rule profile can populate persistent wire properties during documentation export.
 
-### 9. Circuit Resolution
+### 10. Circuit Resolution
 
 ![Wired load and contactor](../freecad/IntegraCADAlpha/resources/icons/circuit.svg)
 
@@ -93,7 +99,7 @@ Prefer electro-enhanced manufacturer variants with terminal information. A visib
 
 **Output:** a circuit/load record or an inspectable calculation result. Use **Author printable ladder** to document each circuit's user-defined contact/coil rungs. Enter electrical input power, supply type, phase/voltage and power-factor/source facts using the form's specified fields. Shaft power is not automatically electrical input power. Source-backed branch, conductor, operating-case, SCCR and thermal calculations require an explicit reviewed rule/configuration file; no universal protection size or wire color is inferred from a load name.
 
-### 10. Safety Circuit Definition
+### 11. Safety Circuit Definition
 
 ![Red safety shield](../freecad/IntegraCADAlpha/resources/icons/safety.svg)
 
@@ -101,7 +107,7 @@ Prefer electro-enhanced manufacturer variants with terminal information. A visib
 
 **Output:** traceable safety requirements and review information used in summaries and drawings. The user and controls engineer must review the machine's hazards, device choices, stop/reset behavior and supporting evidence. A selected review state or required PL/category does not demonstrate achieved safety performance or certify the machine.
 
-### 11. Documentation & Export
+### 12. Documentation & Export
 
 ![Drawing sheets and outgoing arrow](../freecad/IntegraCADAlpha/resources/icons/documents.svg)
 
