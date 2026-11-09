@@ -135,6 +135,12 @@ Prefer electro-enhanced manufacturer variants with terminal information. A visib
 
 Review unresolved inputs, source/review states, schedules and physical BOM quantities against the model. Native reference dimensions are editable drawing references, not a complete tolerance/manufacturing specification. Printable ladder uses user-authored rungs; it is not exported executable PLC/TIA logic. The latest form-trace drawing smoke passed on synthetic fixtures; complete real-machine fabrication, revisions and all overflow cases remain acceptance work. Save the FCStd in the project folder before exporting a portable bundle.
 
+### 16. Bill of Materials
+
+![Cube and list](../freecad/IntegraCADAlpha/resources/icons/bom.svg)
+
+**Command:** `IA_BOM`. Creates the BillOfMaterials-workbench spreadsheet from the installed physical parts. Review source, article-number and quantity facts against the reviewed wire schedule and drawings before releasing a purchasing package. Logical signals and library prototypes are excluded.
+
 ## The fifteen Designer toolbar buttons
 
 These support the main workflow rather than replacing its engineering steps. Their icons and exact menu labels distinguish the operations.

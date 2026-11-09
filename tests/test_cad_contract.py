@@ -1,8 +1,11 @@
 import unittest
 from freecad.IntegraCADAlpha.contract import terminal_records, validate_mount
-from freecad.IntegraCADAlpha.commands import panel_layout_options
+from freecad.IntegraCADAlpha.commands import STEPS, panel_layout_options
 
 class CADContractTests(unittest.TestCase):
+    def test_workflow_exposes_bom_as_the_final_stage(self):
+        self.assertEqual(STEPS[-1][0], 'BOM')
+
     def test_panel_layout_exposes_a_plain_din_rail_action(self):
         self.assertIn(('Place DIN rail', 'CI_DINRail'), panel_layout_options())
 

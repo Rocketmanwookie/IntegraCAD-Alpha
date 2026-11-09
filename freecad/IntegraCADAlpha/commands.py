@@ -22,10 +22,11 @@ STEPS = [
  ('WireSchedule','Review Wire Schedule','review_wire_schedule'),
  ('Circuit','Circuit Resolution','circuit'),
  ('Safety','Safety Circuit Definition','safety'),
- ('Documents','Documentation & Export','documents')]
+ ('Documents','Documentation & Export','documents'),
+ ('BOM','Bill of materials','bom')]
 
 WORKFLOW = ['IA_' + row[0] for row in STEPS]
-SUPPORT = ['IA_Open','IA_Manager','IA_Forms','IA_Library','IA_Trace','IA_Remount','IA_TerminalMetadata','IA_PlaceTerminal','IA_Fasteners','IA_BOM','IA_Preferences','IA_Ladder','IA_Edit','IA_Calculations','IA_GlobalLibrary']
+SUPPORT = ['IA_Open','IA_Manager','IA_Forms','IA_Library','IA_Trace','IA_Remount','IA_TerminalMetadata','IA_PlaceTerminal','IA_Fasteners','IA_Preferences','IA_Ladder','IA_Edit','IA_Calculations','IA_GlobalLibrary']
 
 
 def qt():
