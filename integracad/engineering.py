@@ -126,6 +126,37 @@ def infeed_power_review(records: Iterable[Record], project: dict[str, Any]) -> d
             'rows': rows, 'issues': issues,
             'basis': 'Recorded FLA only; source-backed demand and protection review required'}
 
+
+def machine_placement_defaults() -> dict[str, Any]:
+    """Stage 8 placement facts; a machine drawing is optional."""
+    return {
+        'machine_drawing': '', 'mcc_location': '', 'field_run_ft': 25,
+        'load_run_ft': 30, 'slack_pct': 10, 'placement_source': '',
+    }
+
+
+def wire_length_plan(placement: dict[str, Any], *, field_devices: int, managed_loads: int) -> dict[str, Any]:
+    """Expose calculated-versus-estimated length basis without inventing routes."""
+    if not isinstance(placement, dict):
+        raise ValueError('Machine placement must be a field map')
+    try:
+        field_count = _number(field_devices, 0)
+        load_count = _number(managed_loads, 0)
+        if not field_count.is_integer() or not load_count.is_integer():
+            raise ValueError('Device counts must be whole numbers')
+        field_run = _number(placement.get('field_run_ft'), 0)
+        load_run = _number(placement.get('load_run_ft'), 0)
+        slack = _number(placement.get('slack_pct'), 0)
+    except (TypeError, ValueError) as exc:
+        raise ValueError('Machine placement estimate requires finite nonnegative values') from exc
+    has_drawing = bool(str(placement.get('machine_drawing', '')).strip())
+    base = field_count * field_run + load_count * load_run
+    return {'method': 'calculated_from_machine_drawing' if has_drawing else 'estimated',
+            'field_run_ft': field_run, 'load_run_ft': load_run, 'slack_pct': slack,
+            'base_length_ft': base, 'planned_length_ft': base * (1 + slack / 100),
+            'review_required': not has_drawing,
+            'basis': 'Machine drawing placement required for calculated routes; otherwise project estimate'}
+
 def signal_requirements(records: Iterable[Record], spare: float=.2) -> dict[str, Any]:
     """Count only explicit physical channels, with spare per compatible type.
 

@@ -17,6 +17,7 @@ STEPS = [
  ('Import','CAD Import & Library','import_cad'),
  ('Panel','Control Panel Layout','panel'),
  ('DrawingGeneration','Generate Draft Drawings','draft_drawings'),
+ ('MachinePlacement','Machine Placement','machine_placement'),
  ('Wiring','Field Wiring & Routing','wiring'),
  ('Circuit','Circuit Resolution','circuit'),
  ('Safety','Safety Circuit Definition','safety'),
@@ -504,6 +505,27 @@ def draft_drawings():
                                    'review_state': 'Draft drawings retain unresolved inputs and require review'})
     return paths
 
+
+def machine_placement():
+    """Record machine-drawing placement facts for a later wire schedule."""
+    from .machine_placement_dialog import edit_machine_placement
+    from integracad.engineering import wire_length_plan
+    from .objects import bind
+    from .lifecycle import transaction
+    data = edit_machine_placement()
+    if data is None:
+        return
+    records = store().list()
+    data['wire_length_plan'] = wire_length_plan(
+        data,
+        field_devices=sum(1 for record in records if record['kind'] == 'CI_Signal'),
+        managed_loads=sum(1 for record in records if record['kind'] == 'CI_Circuit'),
+    )
+    with transaction(document(), 'Record machine placement') as project_store:
+        record = project_store.create('CI_MachinePlacement', 'Machine placement', data)
+        bind(document(), record)
+    return record
+
 def remount():
     from .objects import bind
     from .lifecycle import transaction
@@ -935,7 +957,7 @@ class Command:
     def __init__(self,label,function,identifier=''):
         self.label,self.function,self.identifier = label,function,identifier
     def GetResources(self):
-        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library','IA_PlaceTerminal':'place_terminal','IA_ManagedLoads':'circuit','IA_PowerAnalysis':'calculations','IA_DrawingGeneration':'documents'}
+        special={'IA_TerminalMetadata':'terminal_metadata','IA_GlobalLibrary':'global_library','IA_PlaceTerminal':'place_terminal','IA_ManagedLoads':'circuit','IA_PowerAnalysis':'calculations','IA_DrawingGeneration':'documents','IA_MachinePlacement':'panel'}
         name=special.get(self.identifier,self.identifier.removeprefix('IA_').lower())
         icon=Path(__file__).parent/'resources/icons'/(name+'.svg')
         if not icon.is_file():icon=Path(__file__).parent/'resources/icons/integracad.svg'
