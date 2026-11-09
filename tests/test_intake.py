@@ -5,6 +5,7 @@ from uuid import uuid4
 import integracad.intake as intake_api
 from integracad.intake import new_intake, profile_catalog, validate_intake
 from integracad.engineering import configure_hardware, signal_requirements
+from freecad.IntegraCADAlpha.commands import actual_io_label
 
 
 def signal(name, signal_class='DI', interface='pnp', transport='local', **changes):
@@ -22,6 +23,10 @@ def record(intake):
 
 
 class GuidedIntakeTests(unittest.TestCase):
+    def test_actual_io_record_label_uses_first_channel_without_legacy_function(self):
+        self.assertEqual(actual_io_label({'signals': [{'name': 'Start request'}]}), 'Start request')
+        self.assertEqual(actual_io_label({'signals': []}), 'Actual I/O draft')
+
     def test_actual_io_intake_needs_no_function_device_record(self):
         self.assertTrue(hasattr(intake_api, 'new_actual_io_intake'))
         self.assertTrue(hasattr(intake_api, 'actual_io_device_types'))
