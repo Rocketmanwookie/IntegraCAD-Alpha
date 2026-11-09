@@ -59,7 +59,8 @@ class WorkflowPipelineTests(unittest.TestCase):
         from integracad.engineering import signal_requirements,layout_fit,safety_summary
         signal={'id':'s','kind':'CI_Signal','properties':form_defaults('CI_Signal')}
         self.assertEqual(signal_requirements([signal])['required'],{})
-        self.assertEqual(signal['properties']['intake']['signals'], [])
+        self.assertEqual(signal['properties']['intake']['schema_version'],2)
+        self.assertEqual(signal['properties']['intake']['signals'],[])
         panel={'id':'p','kind':'CI_Panel','label':'Panel','properties':form_defaults('CI_Panel')}
         self.assertEqual(layout_fit([panel])['panel_size'],[800.,1200.])
         safety=form_defaults('CI_SafetyCircuit')

@@ -41,8 +41,8 @@ def validate_mount(mounting, parent_kind):
 def form_defaults(kind):
     """Canonical native-form payloads shared with engineering regression tests."""
     if kind == 'CI_Signal':
-        from integracad.intake import new_intake
-        return dict(intake=new_intake('custom'))
+        from integracad.intake import new_actual_io_intake
+        return dict(intake=new_actual_io_intake())
     if kind == 'CI_Circuit':
         return dict(load_type='motor',electrical_type='AC',voltage_v=None,phases=3,electrical_input_w=None,current_a=None,power_factor=None,quantity=1,braking=False,source='',review_status='unreviewed')
     if kind == 'CI_SafetyCircuit':
