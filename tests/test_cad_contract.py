@@ -1,7 +1,11 @@
 import unittest
 from freecad.IntegraCADAlpha.contract import terminal_records, validate_mount
+from freecad.IntegraCADAlpha.commands import panel_layout_options
 
 class CADContractTests(unittest.TestCase):
+    def test_panel_layout_exposes_a_plain_din_rail_action(self):
+        self.assertIn(('Place DIN rail', 'CI_DINRail'), panel_layout_options())
+
     def test_terminal_metadata_keeps_pin_and_coordinates(self):
         result = terminal_records({'terminals':[{'pin':'X1:1','position':[1,2,3],'direction':[0,0,1]}]})
         self.assertEqual(result[0]['pin'], 'X1:1')

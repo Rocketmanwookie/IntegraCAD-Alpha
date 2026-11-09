@@ -452,12 +452,27 @@ def configure_hardware_from_io(catalog=None):
     show_result('Placed hardware candidate',{'articles':articles,'rail':rail['label'],'review_status':'needs_review','geometry':'Imported exact library assets where present; missing assets remain geometry-free records'})
 
 
+def panel_layout_options():
+    """Plain-language layout actions, mapped to their persisted record kinds."""
+    return (
+        ('Create enclosure / panel', 'CI_Panel'),
+        ('Create backplate', 'CI_Backplate'),
+        ('Place DIN rail', 'CI_DINRail'),
+        ('Place wire duct', 'CI_WireDuct'),
+        ('Place terminal strip', 'CI_TerminalStrip'),
+        ('Place PLC station', 'CI_SiemensS71200'),
+        ('Place device', 'CI_Device'),
+    )
+
+
 def panel():
     from .contract import form_defaults
     W,_=qt()
-    kind,ok=W.QInputDialog.getItem(None,'Panel layout','Object',['CI_Panel','CI_Backplate','CI_DINRail','CI_WireDuct','CI_TerminalStrip','CI_SiemensS71200','CI_Device'],0,False)
+    options = panel_layout_options()
+    labels = [f'{label} ({kind})' for label, kind in options]
+    selected,ok=W.QInputDialog.getItem(None,'Panel layout','Action',labels,0,False)
     if not ok:return
-    kind=str(kind)
+    kind=dict(zip(labels, (kind for _, kind in options)))[str(selected)]
     defaults=form_defaults(kind)
     if kind=='CI_Panel':
         defaults.pop('width',None);defaults.pop('height',None)
