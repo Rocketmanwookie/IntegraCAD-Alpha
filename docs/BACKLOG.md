@@ -10,8 +10,8 @@
    projects.
 3. **Job search and résumé website — nearly as important as IntegraCAD Alpha.**
    Start after IntegraCAD Alpha and priorities 1–2. The site should present
-   IntegraCAD Alpha to potential employers and include the demonstrator
-   projects below as concise, working portfolio evidence.
+   IntegraCAD Alpha and OpenCAD Alpha to potential employers, and include the
+   demonstrator projects below as concise, working portfolio evidence.
    1. PID loop-tuning trainer web app.
    2. Digital-twin representation teaching tool.
    3. Clifford demonstration of robotic kinematics.
