@@ -1,6 +1,6 @@
 from pathlib import Path
 from pathlib import Path
-import sys,json,traceback,runpy
+import sys,json,traceback,importlib
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 import freecad
@@ -9,8 +9,8 @@ import FreeCAD as App,FreeCADGui as Gui
 from PySide import QtCore,QtGui
 result={}
 try:
- runpy.run_path(str(ROOT/'InitGui.py'))
- runpy.run_path(str(ROOT/'InitGui.py'))
+ importlib.import_module('freecad.IntegraCADAlpha.init_gui')
+ importlib.reload(sys.modules['freecad.IntegraCADAlpha.init_gui'])
  Gui.activateWorkbench('IntegraCADWorkbench')
  from freecad.IntegraCADAlpha.commands import STEPS,SUPPORT,Command
  ids=['IA_'+x[0] for x in STEPS]+SUPPORT

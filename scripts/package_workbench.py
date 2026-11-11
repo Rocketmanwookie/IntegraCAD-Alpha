@@ -17,7 +17,7 @@ def main():
     # outputs are intentionally excluded by Git's normal status rules.
     dirty=subprocess.check_output(['git','status','--porcelain=v1','-z','--untracked-files=all'],cwd=root)
     if dirty:raise SystemExit('Source tree is not clean; commit intended changes before packaging')
-    required=['InitGui.py','package.xml','LICENSE','freecad/IntegraCADAlpha/init_gui.py','integracad/project.py']
+    required=['package.xml','LICENSE','freecad/IntegraCADAlpha/__init__.py','freecad/IntegraCADAlpha/init_gui.py','integracad/project.py']
     files=subprocess.check_output(['git','ls-files','-z'],cwd=root).decode().split('\0')
     files=[name for name in files if name]
     if not all(name in files for name in required):raise SystemExit('Commit the complete workbench sources before packaging')

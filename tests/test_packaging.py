@@ -15,7 +15,7 @@ class SourcePackageTests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory();self.base=Path(self.temp.name)
         self.repo=self.base/'repo';self.repo.mkdir()
         self.run_git('init','-q')
-        for name in ['InitGui.py','package.xml','LICENSE','freecad/IntegraCADAlpha/init_gui.py','integracad/project.py']:
+        for name in ['package.xml','LICENSE','freecad/IntegraCADAlpha/__init__.py','freecad/IntegraCADAlpha/init_gui.py','integracad/project.py']:
             path=self.repo/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('committed source\n')
         script=self.repo/'scripts/package_workbench.py';script.parent.mkdir();shutil.copy2(SCRIPT,script)
         self.run_git('add','.')
