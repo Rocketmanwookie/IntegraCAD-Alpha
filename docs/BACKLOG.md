@@ -8,9 +8,16 @@
    business project with its own product, legal, tax, fulfillment and customer
    service decisions; do not mix its data or credentials into engineering
    projects.
-3. **KeyPromt Lite.** Define its intended user, inputs, outputs and delivery
+3. **Job search and résumé website — nearly as important as IntegraCAD Alpha.**
+   Start after IntegraCAD Alpha and priorities 1–2. The site should present
+   IntegraCAD Alpha to potential employers and include the demonstrator
+   projects below as concise, working portfolio evidence.
+   1. PID loop-tuning trainer web app.
+   2. Digital-twin representation teaching tool.
+   3. Clifford demonstration of robotic kinematics.
+4. **KeyPromt Lite.** Define its intended user, inputs, outputs and delivery
    surface before implementation.
-4. **KHIPOS.** Define its intended user, inputs, outputs and delivery surface
+5. **KHIPOS.** Define its intended user, inputs, outputs and delivery surface
    before implementation.
 
 These are sequenced after the immediate Alpha deliverables unless you
