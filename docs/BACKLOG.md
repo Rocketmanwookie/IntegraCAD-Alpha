@@ -30,6 +30,13 @@ the active IntegraCAD Alpha and job-search priorities permit it. When resumed,
 start with a low-power used business mini PC; do not let a home-lab build delay
 current software deliverables.
 
+After IntegraCAD Alpha has completed its hands-on acceptance, enable a daily
+used-hardware scan for unusually good U.S. deals. Consider rack servers,
+GPU-ready workstations, Tesla/Quadro compute accelerators, ECC memory,
+enterprise SSDs and networking equipment; report only listings with complete
+specifications, shipping and total-price caveats. Do not purchase anything
+without explicit approval.
+
 ## Potential FreeCAD documentation contribution
 
 Prepare a small, reviewable documentation proposal that distinguishes legacy
