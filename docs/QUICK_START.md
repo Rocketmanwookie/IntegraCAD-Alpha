@@ -1,6 +1,6 @@
 # IntegraCAD Alpha — working development build
 
-This is an implementation checkpoint for FreeCAD 1.1.4, not full-product engineering acceptance. The source checkout is the workbench; a Python wheel alone does not include its root Addon entry files. For an operator walkthrough, use [I/O intake test drive](IO_INTAKE_TEST_DRIVE.md).
+This is an implementation checkpoint for FreeCAD 1.1.4, not full-product engineering acceptance. The source checkout is the workbench; its `package.xml` identifies the namespaced entry package at `freecad/IntegraCADAlpha/`. A Python wheel alone does not include those FreeCAD Addon assets. For an operator walkthrough, use [I/O intake test drive](IO_INTAKE_TEST_DRIVE.md).
 
 ## Install and select the workbench
 

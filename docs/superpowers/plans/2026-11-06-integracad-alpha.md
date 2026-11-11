@@ -37,7 +37,7 @@
 |---|---|---|
 | Domain/persistence | `integracad/project.py`, `integracad/__init__.py`, `tests/test_project.py` | Python/Backend/Schema roles through assigned domain builder |
 | Engineering/reports | `integracad/engineering.py`, `integracad/exports.py`, `tests/test_engineering.py`, `tests/test_exports.py` | Controls implementation builder with SMEs |
-| FreeCAD | `InitGui.py`, `package.xml`, `freecad/IntegraCADAlpha/`, `tests/test_cad_contract.py` | Root / FreeCAD / GUI / panel roles |
+| FreeCAD | `package.xml`, `freecad/IntegraCADAlpha/`, `tests/test_cad_contract.py` | Namespaced package / FreeCAD / GUI / panel roles |
 | Hosted service/client | `integracad_server/`, `freecad/IntegraCADAlpha/collaboration.py`, `tests/test_server.py` | Root / Web Interface role |
 | Documentation | `docs/`, `README.md` | PM/documentation agent |
 | Integrated acceptance | `examples/`, `scripts/`, integration test files | Coordinator assigns explicitly |
