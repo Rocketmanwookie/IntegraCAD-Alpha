@@ -23,6 +23,13 @@
 These are sequenced after the immediate Alpha deliverables unless you
 explicitly reprioritize them.
 
+## Home lab and always-on life-coach agent — back burner
+
+Defer hardware purchases, local-model hosting and 24/7 agent deployment until
+the active IntegraCAD Alpha and job-search priorities permit it. When resumed,
+start with a low-power used business mini PC; do not let a home-lab build delay
+current software deliverables.
+
 ## Potential FreeCAD documentation contribution
 
 Prepare a small, reviewable documentation proposal that distinguishes legacy
