@@ -1,4 +1,28 @@
-# Deferred backlog
+# Prioritized backlog
+
+## Priority order outside the current IntegraCAD Alpha delivery
+
+1. **Local AI / AI / agent-and-skill training — top tier.** Build practical,
+   local capability for training, evaluating and operating agents and skills.
+2. **Online dropshipping business — high importance.** Treat as a separate
+   business project with its own product, legal, tax, fulfillment and customer
+   service decisions; do not mix its data or credentials into engineering
+   projects.
+3. **KeyPromt Lite.** Define its intended user, inputs, outputs and delivery
+   surface before implementation.
+4. **KHIPOS.** Define its intended user, inputs, outputs and delivery surface
+   before implementation.
+
+These are sequenced after the immediate Alpha deliverables unless you
+explicitly reprioritize them.
+
+## Potential FreeCAD documentation contribution
+
+Prepare a small, reviewable documentation proposal that distinguishes legacy
+`Init.py` / `InitGui.py` workbenches from modern namespaced workbenches using
+`package.xml` and `freecad/<Package>/init_gui.py`. Base it on current official
+FreeCAD documentation and the starter kit. Do not submit or publish an
+external change without your approval.
 
 ## Rust field engineering companion — back burner
 
