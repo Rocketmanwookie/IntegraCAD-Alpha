@@ -1,15 +1,31 @@
 {
+  "runtime": "FreeCAD 1.1.4 (1.1.4R45040)",
   ".step": {
     "objects": 1,
     "volume": 6000.0
   },
   ".iges": {
-    "objects": 0,
-    "volume": 0
+    "objects": 1,
+    "volume": 6000.0
+  },
+  ".igs": {
+    "objects": 1,
+    "volume": 6000.0
   },
   ".FCStd": {
     "objects": 1,
     "volume": 6000.0
   },
-  "ok": false
+  "corrupt_iges_rollback": {
+    "rejected": true,
+    "cad_clean": true,
+    "db_clean": true
+  },
+  "empty_iges_rollback": {
+    "rejected": true,
+    "cad_clean": true,
+    "db_clean": true
+  },
+  "iges_reopen_volume": 6000.0,
+  "ok": true
 }

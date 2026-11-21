@@ -90,3 +90,113 @@ class LibraryMatchTests(unittest.TestCase):
         from freecad.IntegraCADAlpha.commands import _library_match
         records=[{'id':'s','kind':'CI_LibraryPart','properties':{'article_number':'6ES7-TEST','manufacturer':'Siemens AG'}}]
         self.assertEqual(_library_match(records,'6ES7-TEST','SIEMENS')['id'],'s')
+
+
+class AssetImportTests(unittest.TestCase):
+    def test_iges_uses_part_insert_directly_and_never_import_insert(self):
+        import sys
+        import tempfile
+        import types
+        from pathlib import Path
+        from unittest.mock import patch
+        from freecad.IntegraCADAlpha.commands import _import_asset_objects
+
+        class FakeShape:
+            def __init__(self, null=False):
+                self._null = null
+            def isNull(self):
+                return self._null
+
+        class FakeObj:
+            def __init__(self, name, shape=None):
+                self.Name = name
+                self.Shape = shape
+                self.InList = []
+                self.PropertiesList = []
+
+        class FakeDoc:
+            def __init__(self):
+                self.Name = 'TestDoc'
+                self.Objects = []
+            def getObject(self, name):
+                return next((o for o in self.Objects if o.Name == name), None)
+            def removeObject(self, name):
+                self.Objects = [o for o in self.Objects if o.Name != name]
+
+        doc = FakeDoc()
+        calls = []
+        def fail_import(*args):
+            raise AssertionError('Import.insert must not be called for IGES assets')
+        def part_insert(p, d):
+            calls.append(('Part', p, d))
+            doc.Objects.append(FakeObj('IgesSolid', FakeShape(null=False)))
+        fake_import = types.SimpleNamespace(insert=fail_import)
+        fake_part = types.SimpleNamespace(insert=part_insert)
+
+        with tempfile.TemporaryDirectory() as directory:
+            iges = Path(directory) / 'sample.iges'
+            iges.write_text('Fixture'.ljust(72) + 'S0000001\n')
+            with patch.dict(sys.modules, {'Import': fake_import, 'Part': fake_part}):
+                roots = _import_asset_objects(doc, iges)
+        self.assertEqual([c[0] for c in calls], ['Part'])
+        self.assertEqual([o.Name for o in roots], ['IgesSolid'])
+
+    def test_invalid_iges_header_is_rejected_before_occt(self):
+        import sys
+        import tempfile
+        import types
+        from pathlib import Path
+        from unittest.mock import patch
+        from freecad.IntegraCADAlpha.commands import _import_asset_objects
+
+        fake_doc = types.SimpleNamespace(Name='TestDoc', Objects=[])
+        def fail_part(*args):
+            raise AssertionError('Part.insert must not run on invalid IGES header')
+        with tempfile.TemporaryDirectory() as directory:
+            bad = Path(directory) / 'corrupt.iges'
+            bad.write_text('Not a valid IGES document\n')
+            with patch.dict(sys.modules, {'Part': types.SimpleNamespace(insert=fail_part)}):
+                with self.assertRaisesRegex(ValueError, 'valid IGES'):
+                    _import_asset_objects(fake_doc, bad)
+
+    def test_empty_null_shape_import_is_cleaned_up_and_rejected(self):
+        import sys
+        import tempfile
+        import types
+        from pathlib import Path
+        from unittest.mock import patch
+        from freecad.IntegraCADAlpha.commands import _import_asset_objects
+
+        class FakeObj:
+            def __init__(self, name):
+                self.Name = name
+                self.Shape = types.SimpleNamespace(isNull=lambda: True)
+                self.InList = []
+                self.PropertiesList = []
+
+        class FakeDoc:
+            def __init__(self):
+                self.Name = 'TestDoc'
+                self.Objects = []
+            def getObject(self, name):
+                return next((o for o in self.Objects if o.Name == name), None)
+            def removeObject(self, name):
+                self.Objects = [o for o in self.Objects if o.Name != name]
+
+        doc = FakeDoc()
+        fake_part = types.SimpleNamespace(insert=lambda p, d: doc.Objects.append(FakeObj('EmptyObj')))
+        with tempfile.TemporaryDirectory() as directory:
+            iges = Path(directory) / 'empty.igs'
+            iges.write_text('Fixture'.ljust(72) + 'S0000001\n')
+            with patch.dict(sys.modules, {'Part': fake_part}):
+                roots = _import_asset_objects(doc, iges)
+        self.assertEqual(roots, [])
+        self.assertEqual(doc.Objects, [])
+
+    def test_unsupported_asset_format_is_rejected(self):
+        import types
+        from pathlib import Path
+        from freecad.IntegraCADAlpha.commands import _import_asset_objects
+        fake_doc = types.SimpleNamespace(Name='TestDoc', Objects=[])
+        with self.assertRaisesRegex(ValueError, 'Unsupported CAD asset format'):
+            _import_asset_objects(fake_doc, Path('/tmp/not_cad.txt'))
