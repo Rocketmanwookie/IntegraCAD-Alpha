@@ -1,0 +1,343 @@
+"""Portable CSV schedules and printable SVG engineering drawings.
+
+Drawings use project geometry/relationships and user-authored ladder rungs.
+They do not synthesize manufacturer geometry or approved electrical designs.
+"""
+from __future__ import annotations
+import csv
+import html
+import json
+import math
+import textwrap
+from pathlib import Path
+from typing import Any, Iterable
+from .engineering import wire_schedule, safety_summary, load_totals, layout_fit
+
+
+def draft_drawing_types() -> tuple[str, ...]:
+    """Drawing views available before final machine routing and BOM release."""
+    return ('panel', 'ladder', 'single_line', 'safety')
+from .parts import bom_candidates
+
+Record = dict[str, Any]
+
+
+def _p(record):
+    return record.get('properties', {})
+
+
+def _text(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True) if isinstance(value,(dict,list)) else str(value if value is not None else '')
+
+
+def schedule_rows(records: Iterable[Record], kind='signals', rules=None) -> list[dict[str,Any]]:
+    """Flat export rows preserve record IDs, source and review status."""
+    records = list(records)
+    if kind in {'wires','wire'}:
+        return wire_schedule(records,rules)['rows']
+    if kind == 'safety':
+        return safety_summary(records)['rows']
+    if kind == 'loads':
+        return load_totals(records)['rows']
+    if kind == 'bom':
+        rows = []
+        for r in bom_candidates(records):
+            p = _p(r)
+            rows.append({'id':r['id'],'label':r.get('label',''),'kind':r.get('kind',''),'quantity':p.get('quantity',1),'manufacturer':p.get('manufacturer',''),'part_number':p.get('part_number',p.get('article_number','')),'source':p.get('source',''),'review_status':p.get('review_status','unreviewed'),'parent_id':r.get('parent_id','')})
+        return rows
+    aliases = {
+        'signals':{'signal','io','CI_Signal'}, 'terminals':{'terminal','terminal_strip','CI_Terminal','CI_TerminalStrip'},
+        'circuits':{'circuit','motor','heater','servo','CI_Circuit','CI_MotorBranch'},
+        'hardware':{'plc','cpu','module','hardware','CI_SiemensS71200'},
+        'forms':{'form_submission','CI_FormSubmission'}, 'infeed':{'infeed','CI_Project'},
+        'trace':{'connection','wire','cable','CI_Wire','CI_Cable'},
+    }
+    if kind not in aliases and kind != 'all':
+        raise ValueError(f'Unknown schedule kind: {kind}')
+    rows = []
+    for r in records:
+        p = _p(r)
+        if kind == 'signals' and r.get('kind') in aliases['signals'] and isinstance(p.get('intake'), dict):
+            intake = p['intake']
+            function = intake.get('function') or {}
+            device = intake.get('device') or {}
+            for signal in intake.get('signals', []):
+                if not isinstance(signal, dict):
+                    continue
+                rows.append({
+                    'id': signal.get('id', ''), 'intake_id': r['id'], 'kind': 'intake_channel',
+                    'label': signal.get('name', ''), 'function': function.get('name', ''),
+                    'area': function.get('area', ''), 'device': signal.get('device_ref') or device.get('name', ''),
+                    'plc_label': signal.get('plc_label', ''), 'signal_class': signal.get('signal_class', ''),
+                    'interface': signal.get('interface', ''), 'transport': signal.get('transport', ''),
+                    'station_id': signal.get('station_id', ''), 'wire_count': signal.get('wire_count'),
+                    'conductor_roles': signal.get('conductor_roles', []),
+                    'supply': signal.get('supply', {}), 'measurement': signal.get('measurement', {}),
+                    'network': signal.get('network', {}), 'terminal_refs': signal.get('terminal_refs', []),
+                    'source': signal.get('source', ''), 'review_status': signal.get('review_status', 'unreviewed'),
+                    'intake_readiness': intake.get('readiness_status', 'draft'),
+                })
+            continue
+        # Browser placements use generic device identity unless a sourced
+        # specialized family is known. Keep those selected catalog instances
+        # visible here without promoting ordinary field devices or prototypes.
+        catalog_hardware=(kind=='hardware' and r.get('kind')=='CI_Device' and
+            (p.get('device_role') in {'cpu','module','signal_module'} or
+             bool(p.get('catalog_file')) or
+             (isinstance(p.get('catalog_item'),dict) and bool(p['catalog_item']))))
+        if kind != 'all' and r.get('kind') not in aliases[kind] and not catalog_hardware:
+            continue
+        rows.append({'id':r['id'],'kind':r.get('kind',''),'label':r.get('label',''),'parent_id':r.get('parent_id',''),'review_status':p.get('review_status','unreviewed'),**p})
+    return rows
+
+
+def _csv_cell(value):
+    text = _text(value)
+    if isinstance(value,str) and text.lstrip().startswith(('=', '+', '-', '@')):
+        return "'" + text
+    return text
+
+
+def export_csv(records: Iterable[Record], path, kind='signals', rules=None) -> Path:
+    rows = schedule_rows(records,kind,rules)
+    columns = list(dict.fromkeys(k for row in rows for k in row)) or ['id','kind','label','review_status']
+    path = Path(path)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open('w',newline='',encoding='utf-8') as stream:
+        writer = csv.DictWriter(stream,fieldnames=columns)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({k:_csv_cell(v) for k,v in row.items()})
+    return path
+
+
+def _esc(text):
+    return html.escape(_text(text),quote=True)
+
+
+def _label(x,y,text,size=12,anchor='start',fill='#172b4d'):
+    return f'<text x="{x:g}" y="{y:g}" font-size="{size:g}" text-anchor="{anchor}" fill="{fill}">{_esc(text)}</text>'
+
+
+def _line(x1,y1,x2,y2,**attrs):
+    attributes = ' '.join(f'{k.replace("_","-")}="{_esc(v)}"' for k,v in attrs.items())
+    return f'<line x1="{x1:g}" y1="{y1:g}" x2="{x2:g}" y2="{y2:g}" {attributes}/>'
+
+
+def _rect(x,y,w,h,fill='#f4f7fb',stroke='#172b4d'):
+    return f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" fill="{fill}" stroke="{stroke}"/>'
+
+
+def _finite(v):
+    if isinstance(v,bool):
+        raise ValueError('boolean coordinate')
+    n = float(v)
+    if not math.isfinite(n):
+        raise ValueError('nonfinite coordinate')
+    return n
+
+
+def _panel_geometry(records):
+    """Draw explicit front layout plus supplied orthographic projections."""
+    fit = layout_fit(records)
+    parts = []
+    if 'panel_size' in fit:
+        width,height = fit['panel_size']
+        scale = min(900/width,430/height)
+        parts += [_label(55,120,'Panel front / supplied layout (millimetres)'),_rect(55,140,width*scale,height*scale,'white')]
+        for r in fit['rectangles']:
+            parts += [_rect(55+r['x']*scale,140+r['y']*scale,r['width']*scale,r['height']*scale),_label(58+r['x']*scale,153+r['y']*scale,r['label'] or r['id'],9)]
+        parts += [_label(55,590,f'Envelope {width:g} × {height:g} mm; plotted scale {scale:g} drawing units/mm',10)]
+    else:
+        parts.append(_label(55,145,'Panel geometry unresolved: enter panel dimensions and component layouts.'))
+    # The host may provide real 3D model projections as named 2D rectangles.
+    projections = []
+    for r in records:
+        for view in _p(r).get('projections',[]):
+            try:
+                x,y,w,h = (_finite(view[k]) for k in ('x','y','width','height'))
+                if w<=0 or h<=0:
+                    raise ValueError('projection dimensions must be positive')
+                projections.append((r,view,x,y,w,h))
+            except (ValueError,TypeError,KeyError):
+                fit['issues'].append(f"{r['id']}: invalid supplied projection")
+    ybase = 640
+    for name in dict.fromkeys(v[1].get('view','projection') for v in projections):
+        group = [v for v in projections if v[1].get('view','projection')==name]
+        minx,miny = min(v[2] for v in group),min(v[3] for v in group)
+        width = max(v[2]+v[4] for v in group)-minx
+        height = max(v[3]+v[5] for v in group)-miny
+        scale = min(900/width,300/height)
+        parts.append(_label(55,ybase-12,f'Supplied {name} view (mm)'))
+        for r,view,x,y,w,h in group:
+            parts += [_rect(55+(x-minx)*scale,ybase+(y-miny)*scale,w*scale,h*scale),_label(58+(x-minx)*scale,ybase+13+(y-miny)*scale,r.get('label',r['id']),9)]
+        ybase += height*scale+65
+    return parts,max(640,ybase),fit['issues']
+
+
+def _ladder(records):
+    parts,issues = [],[]
+    rungs = []
+    for r in records:
+        if r.get('kind') == 'ladder':
+            for rung in _p(r).get('rungs',[]):
+                rungs.append((r['id'],rung))
+    if not rungs:
+        return [_label(55,145,'No user-authored ladder rungs. I/O assignments do not define machine sequencing.')],220,['No user-authored ladder rungs']
+    y = 155
+    parts.append(_label(55,120,'User-authored ladder; NO/NC contacts and COIL/SET/RESET outputs'))
+    for index,(rid,rung) in enumerate(rungs,1):
+        contacts = rung.get('contacts',[])
+        coil = rung.get('coil',{})
+        if isinstance(coil,str):
+            coil = {'label':coil,'type':'COIL'}
+        if not coil.get('label') or coil.get('type','COIL') not in {'COIL','SET','RESET'} or not isinstance(contacts,list):
+            issues.append(f'{rid} rung {index}: invalid coil/contacts')
+            parts.append(_label(55,y,f'Rung {index} unresolved: invalid coil/contacts',12,fill='#a12525'))
+            y += 65
+            continue
+        if any(not isinstance(c,dict) or c.get('type','NO') not in {'NO','NC'} or not c.get('label') for c in contacts):
+            issues.append(f'{rid} rung {index}: unsupported or missing contact')
+            parts.append(_label(55,y,f'Rung {index} unresolved: contacts require label and NO/NC type',12,fill='#a12525'))
+            y += 65
+            continue
+        # Width expands with contacts; the SVG viewport is kept printable by
+        # compressing the spacing, never by dropping a contact.
+        spacing = min(145,650/max(1,len(contacts)))
+        parts += [_label(55,y-20,f'{index:03d} {rung.get("comment","")}',10),_line(70,y-8,70,y+28),_line(1000,y-8,1000,y+28)]
+        x = 95
+        for contact in contacts:
+            center = x+spacing/2
+            parts += [_line(x,y+10,center-12,y+10),_line(center-12,y-2,center-12,y+22),_line(center+12,y-2,center+12,y+22),_line(center+12,y+10,x+spacing,y+10),_label(center,y-8,contact['label'],10,'middle')]
+            if contact.get('type')=='NC':
+                parts.append(_line(center-17,y+25,center+17,y-5))
+            x += spacing
+        parts += [_line(70,y+10,95,y+10),_line(x,y+10,904,y+10),f'<path d="M 925 {y-3:g} Q 905 {y+10:g} 925 {y+23:g} M 955 {y-3:g} Q 975 {y+10:g} 955 {y+23:g}" fill="none"/>',_line(976,y+10,1000,y+10),_label(940,y-10,coil['label'],10,'middle')]
+        if coil.get('type') in {'SET','RESET'}:
+            parts.append(_label(940,y+15,coil['type'][0],10,'middle'))
+        y += 85
+    return parts,y+25,issues
+
+
+def _single_line(records, connection_type='power'):
+    lookup = {r['id']:r for r in records}
+    edges = []
+    issues = []
+    for r in records:
+        if r.get('kind') not in {'connection','wire','cable','CI_Wire','CI_Cable'}:
+            continue
+        p = _p(r)
+        a,b = p.get('from_id'),p.get('to_id')
+        if not a or not b or a not in lookup or b not in lookup:
+            issues.append(f"{r['id']}: unresolved endpoint")
+            continue
+        if p.get('connection_type') != connection_type:
+            continue
+        edges.append((a,b,r))
+    if not edges:
+        return [_label(55,145,f'No complete {connection_type} connections supplied for this drawing.')],220,issues+[f'No {connection_type} connections']
+    ids = list(dict.fromkeys(i for a,b,_ in edges for i in (a,b)))
+    # Every edge is retained, including cycles, rather than inferred topology.
+    positions = {rid:(110+(i%4)*245,165+(i//4)*125) for i,rid in enumerate(ids)}
+    parts = [_label(55,120,f'{connection_type.capitalize()} connection graph — topology from explicit endpoint identities')]
+    for a,b,r in edges:
+        x1,y1=positions[a]
+        x2,y2=positions[b]
+        parts += [_line(x1+70,y1+23,x2+70,y2+23,stroke='#3566a8'),_label((x1+x2)/2+70,(y1+y2)/2+12,r.get('label',r['id']),8)]
+    for rid,(x,y) in positions.items():
+        r=lookup[rid]
+        p=_p(r)
+        parts += [_rect(x,y,140,46,'white'),_label(x+70,y+17,r.get('label',rid),10,'middle'),_label(x+70,y+34,p.get('rating',r.get('kind','')),9,'middle')]
+    return parts,220+math.ceil(len(ids)/4)*125,issues
+
+
+def _table(parts,y,title,rows,fields):
+    parts.append(_label(55,y,title,14))
+    y += 24
+    if not rows:
+        parts.append(_label(55,y,'No records',10))
+        return y+35
+    step = 930/len(fields)
+    for i,f in enumerate(fields):
+        parts.append(_label(55+i*step,y,f,9))
+    y += 9
+    parts.append(_line(55,y,1010,y))
+    for row in rows:
+        wrapped=[]
+        for f in fields:
+            text=_text(row.get(f,''))
+            maxchars=max(8,int(step/5.2))
+            lines=[]
+            for paragraph in text.splitlines() or ['']:
+                lines.extend(textwrap.wrap(paragraph,width=maxchars,break_long_words=True,break_on_hyphens=False,replace_whitespace=False,drop_whitespace=False) or [''])
+            wrapped.append(lines)
+        y += 20
+        for i,lines in enumerate(wrapped):
+            for line_index,line in enumerate(lines):
+                parts.append(_label(55+i*step,y+line_index*14,line,9))
+        y += (max(len(lines) for lines in wrapped)-1)*14
+    return y+40
+
+
+def export_svg(records: Iterable[Record], path, drawing='panel', title='IntegraCAD Alpha', rules=None) -> Path:
+    """Export a framed SVG with geometry plus embedded BOM/wire schedule.
+
+    Panel: properties.layout and optional projections. Ladder: kind=ladder,
+    properties.rungs=[{contacts:[{label,type:NO|NC}],coil:{label,type:COIL|SET|RESET}}].
+    Single-line: power connection records with from_id/to_id. No invented rungs.
+    """
+    records=list(records)
+    if drawing=='panel':
+        parts,y,issues=_panel_geometry(records)
+    elif drawing=='ladder':
+        parts,y,issues=_ladder(records)
+    elif drawing in {'single_line','single-line'}:
+        parts,y,issues=_single_line(records)
+    elif drawing=='safety':
+        report=safety_summary(records)
+        parts,y,topology_issues=_single_line(records,'safety')
+        y=_table(parts,y+25,'Safety requirements and review register',report['rows'],['label','function','safe_state','review_status'])
+        issues=topology_issues+[f"{r['id']}: missing {', '.join(r['missing'])}" for r in report['rows'] if r['missing']]
+        parts.append(_label(55,y,'Safety metadata does not establish achieved performance or certification.',11))
+        y+=35
+    else:
+        raise ValueError(f'Unknown drawing type: {drawing}')
+    bom=schedule_rows(records,'bom')
+    wires=wire_schedule(records,rules)
+    y=_table(parts,y+25,'Bill of materials — instances',bom,['id','label','quantity','part_number'])
+    y=_table(parts,y,'Wire schedule — full values in companion CSV',wires['rows'],['label','from_id','to_id','color','size','size_unit','status'])
+    forms=schedule_rows(records,'forms')
+    if forms:
+        y=_table(parts,y,'Form review traceability',forms,['request_id','workflow_status','source_reviewer','local_reviewer','record_id'])
+        parts.append(_label(55,y,'Form content review is not engineering/safety approval; reviewer names are attribution only.',10))
+        y+=30
+        for form in forms:
+            if form.get('live_record_state') in ('changed_since_acceptance','removed_or_undone'):
+                issues.append(str(form['id'])+': '+form['live_record_state']+'; consult the form review and project audit')
+    all_issues=issues+wires['issues']
+    if all_issues:
+        y=_table(parts,y,'Unresolved drawing inputs',[{'issue':x} for x in all_issues],['issue'])
+    height=max(800,y+100)
+    head=[f'<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="{height*297/1100:g}mm" viewBox="0 0 1100 {height:g}">','<title>'+_esc(title+' — '+drawing)+'</title>','<style>text{font-family:DejaVu Sans,Arial,sans-serif}line,path{stroke:#172b4d;stroke-width:1.4}rect{stroke-width:1.2}</style>',_rect(25,25,1050,height-50,'white'),_label(55,65,title,22),_label(55,90,f'{drawing} | Project-authored data | Engineering review required',12),_line(45,100,1055,100)]
+    footer=[_line(45,height-70,1055,height-70),_label(55,height-48,f'{len(records)} records | {len(all_issues)} unresolved drawing inputs | No certification implied',10),'</svg>']
+    path=Path(path)
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text('\n'.join(head+parts+footer),encoding='utf-8')
+    return path
+
+
+def export_package(records: Iterable[Record], directory, rules=None) -> dict[str,Any]:
+    """Snapshot schedules, drawings and machine-readable review information."""
+    records=list(records)
+    directory=Path(directory)
+    directory.mkdir(parents=True,exist_ok=True)
+    paths=[]
+    for kind in ('signals','wires','terminals','bom','circuits','hardware','safety','forms','infeed','trace','loads','all'):
+        paths.append(export_csv(records,directory/(kind+'.csv'),kind,rules))
+    for drawing in ('panel','ladder','single_line','safety'):
+        paths.append(export_svg(records,directory/(drawing+'.svg'),drawing,rules=rules))
+    report={'record_count':len(records),'record_ids':[r['id'] for r in records],'wire_review':wire_schedule(records,rules),'load_review':load_totals(records),'safety_review':safety_summary(records),'layout_review':layout_fit(records),'form_traceability':{'rows':schedule_rows(records,'forms'),'authenticated_reviewers':False,'approval_scope':'Form content review only; not engineering or safety verification'},'basis':'Snapshot of project records; unresolved fields require engineering review'}
+    review_path=directory/'engineering_review.json'
+    review_path.write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')
+    paths.append(review_path)
+    return {'paths':[str(p) for p in paths],'review':report,'status':'exported_for_review'}

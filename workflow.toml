@@ -1,0 +1,580 @@
+[workbench]
+name = ""
+description = ""
+version = "0.1.0"
+
+[workflow]
+name = ""
+entry = "project_intake"
+stages = [
+  "project_intake",
+  "io_definition",
+  "managed_loads",
+  "plc_configuration",
+  "power_analysis",
+  "enclosure_layout",
+  "drawing_generation",
+  "machine_placement",
+  "wire_schedule",
+  "bom",
+]
+
+# ---------------------------------------------------------------
+# Stage 1: Project Intake
+# ---------------------------------------------------------------
+[[stage]]
+id = "project_intake"
+description = "Collect project identity, contact, and available power information"
+inputs = []
+outputs = ["project_record", "power_infeed"]
+next = ["io_definition"]
+
+[[stage.field]]
+id = "project_name"
+label = "Project Name"
+group = "project"
+type = "string"
+required = true
+
+[[stage.field]]
+id = "location"
+label = "Location"
+group = "project"
+type = "string"
+required = true
+
+[[stage.field]]
+id = "contact_name"
+label = "Person of Contact"
+group = "contact"
+type = "string"
+required = true
+
+[[stage.field]]
+id = "contact_email"
+label = "Email"
+group = "contact"
+type = "email"
+required = true
+
+[[stage.field]]
+id = "contact_phone"
+label = "Phone Number"
+group = "contact"
+type = "phone"
+required = true
+
+[[stage.field]]
+id = "supply_voltage"
+label = "Supply Voltage"
+group = "power"
+type = "choice"
+options = ["110V", "220V", "480V"]
+required = true
+
+[[stage.field]]
+id = "phase"
+label = "Phase"
+group = "power"
+type = "choice"
+options = ["1ph", "3ph"]
+required = true
+
+[[stage.field]]
+id = "supply_current"
+label = "Infeed Breaker Rating"
+group = "power"
+type = "choice"
+options = ["25A", "30A", "50A", "75A", "90A", "100A"]
+required = true
+# Treated as the infeed circuit breaker rating; Stage 5 compares load against it
+
+[[stage.field]]
+id = "frequency"
+label = "Frequency"
+group = "power"
+type = "choice"
+options = ["60Hz", "50Hz"]
+required = true
+default = "60Hz"
+
+# ---------------------------------------------------------------
+# Stage 2: I/O Definition
+# ---------------------------------------------------------------
+[[stage]]
+id = "io_definition"
+description = "Define channel counts, then describe each I/O point"
+inputs = ["project_record"]
+outputs = ["io_list"]
+next = ["managed_loads"]
+
+[[stage.field]]
+id = "ai_count"
+label = "Number of Analog Inputs (AI)"
+group = "counts"
+type = "integer"
+min = 0
+required = true
+
+[[stage.field]]
+id = "ao_count"
+label = "Number of Analog Outputs (AO)"
+group = "counts"
+type = "integer"
+min = 0
+required = true
+
+[[stage.field]]
+id = "di_count"
+label = "Number of Digital Inputs (DI)"
+group = "counts"
+type = "integer"
+min = 0
+required = true
+
+[[stage.field]]
+id = "do_count"
+label = "Number of Digital Outputs (DO)"
+group = "counts"
+type = "integer"
+min = 0
+required = true
+
+# One entry is generated for each channel counted above.
+[stage.point]
+repeat_for = ["ai_count", "ao_count", "di_count", "do_count"]
+
+[[stage.point.field]]
+id = "tag"
+label = "Tag / Name"
+type = "string"
+required = true
+
+[[stage.point.field]]
+id = "io_type"
+label = "I/O Type"
+type = "choice"
+options = ["AI", "AO", "DI", "DO"]
+required = true
+
+[[stage.point.field]]
+id = "polarity"
+label = "Sink or Source"
+type = "choice"
+options = ["sink", "source"]
+required = true
+
+[[stage.point.field]]
+id = "wiring"
+label = "Wiring"
+type = "choice"
+options = ["1wire", "2wire", "3wire"]
+required = true
+
+[[stage.point.field]]
+id = "signal"
+label = "Signal Description"
+type = "choice"
+options = ["0-10V", "4-20mA", "24VDC", "120VAC", "dry_contact"]
+required = true
+
+[[stage.point.field]]
+id = "description"
+label = "Description"
+type = "string"
+required = false
+
+# ---------------------------------------------------------------
+# Stage 3: Managed Loads
+# ---------------------------------------------------------------
+[[stage]]
+id = "managed_loads"
+description = "Define loads driven by a VFD, contactor, or driver"
+inputs = ["project_record", "power_infeed"]
+outputs = ["load_list"]
+next = ["plc_configuration"]
+
+[[stage.load]]
+repeat = true
+
+[[stage.load.field]]
+id = "tag"
+label = "Load Tag / Name"
+type = "string"
+required = true
+
+[[stage.load.field]]
+id = "load_type"
+label = "Load Type"
+type = "choice"
+options = ["motor", "heater", "solenoid", "valve", "other"]
+required = true
+
+[[stage.load.field]]
+id = "drive_method"
+label = "Driven By"
+type = "choice"
+options = ["vfd", "contactor", "motor_starter", "driver"]
+required = true
+
+[[stage.load.field]]
+id = "data_source"
+label = "Motor / Load Data Source"
+type = "choice"
+options = ["manual", "datasheet"]
+required = true
+
+[[stage.load.field]]
+id = "datasheet_file"
+label = "Datasheet"
+type = "file"
+required = false
+show_if = "data_source == 'datasheet'"
+
+[[stage.load.field]]
+id = "power_rating"
+label = "Power Rating (HP or kW)"
+type = "string"
+show_if = "data_source == 'manual'"
+
+[[stage.load.field]]
+id = "voltage"
+label = "Rated Voltage"
+type = "string"
+show_if = "data_source == 'manual'"
+
+[[stage.load.field]]
+id = "phase"
+label = "Phase"
+type = "choice"
+options = ["1ph", "3ph"]
+show_if = "data_source == 'manual'"
+
+[[stage.load.field]]
+id = "fla"
+label = "Full Load Amps (FLA)"
+type = "float"
+show_if = "data_source == 'manual'"
+
+[[stage.load.field]]
+id = "continuous"
+label = "Continuous Duty"
+type = "boolean"
+default = true
+
+[[stage.load.field]]
+id = "wire_length"
+label = "Wire Length (user estimate, optional)"
+type = "float"
+unit = "ft"
+required = false
+
+# ---------------------------------------------------------------
+# Stage 4: PLC Configuration
+# ---------------------------------------------------------------
+[[stage]]
+id = "plc_configuration"
+description = "Select CPU, I/O modules, power supply, and communication hardware from the I/O list plus spare capacity"
+inputs = ["io_list", "load_list", "power_infeed"]
+outputs = ["equipment_list"]
+next = ["power_analysis"]
+
+[stage.spare]
+enabled = true
+percent = 20
+apply_per = ["AI", "AO", "DI", "DO"]
+rounding = "up"
+
+[stage.configurator]
+mode = "auto"
+select_vendor = true
+default_catalog = "brand1_line1"
+
+[[stage.catalog]]
+id = "brand1_line1"
+vendor = ""
+product_line = ""
+source = "catalog/brand1_line1.toml"
+
+[[stage.step]]
+id = "size_io"
+description = "Required channels per type = ceil(count * (1 + spare)); compare to CPU onboard I/O"
+
+[[stage.step]]
+id = "select_cpu"
+description = "Smallest CPU meeting I/O capacity, memory, and communication needs"
+
+[[stage.step]]
+id = "select_modules"
+description = "Add expansion modules per type until required channels are met"
+
+[[stage.step]]
+id = "select_comms"
+description = "Add communication modules or ports for the protocols required"
+
+[[stage.step]]
+id = "select_power_supply"
+description = "Size the PLC power supply to the CPU and module load, with headroom"
+
+[stage.equipment_item]
+fields = ["id", "role", "part_number", "qty", "width_mm", "height_mm", "depth_mm", "slot_order", "input_power_w"]
+roles = ["cpu", "io_module", "power_supply", "comm_module", "backplane"]
+
+# ---------------------------------------------------------------
+# Stage 5: Power Analysis
+# ---------------------------------------------------------------
+[[stage]]
+id = "power_analysis"
+description = "Calculate total power consumption and compare it to the infeed breaker; recommend a change if needed"
+inputs = ["load_list", "equipment_list", "power_infeed"]
+outputs = ["power_summary", "infeed_recommendation"]
+next = ["enclosure_layout"]
+
+# --- Consumption ------------------------------------------------
+[stage.consumption]
+sources = ["load_list", "equipment_list"]   # managed loads plus PLC and control power
+load_basis = "fla"
+convert_to = "infeed"            # express everything as amps at the infeed voltage and phase
+largest_motor_factor = 1.25      # largest motor counted at 125%
+continuous_factor = 1.25         # other continuous loads counted at 125%
+demand_factor = 1.0              # lower it if loads never run together
+report = ["per_load_amps", "control_power_amps", "total_amps", "total_kva"]
+# Verify these factors against the electrical code edition used
+
+# --- Comparison to infeed breaker -------------------------------
+[stage.compare]
+reference = "supply_current"     # infeed breaker rating from Stage 1
+warn_at_pct = 80                 # above this, flag as tight
+fail_at_pct = 100                # above this, flag as undersized
+standard_sizes_a = [15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100, 110, 125, 150, 175, 200]
+
+# --- Recommendation ---------------------------------------------
+[stage.recommendation]
+trigger = "status != 'ok'"       # tight or undersized
+action = "suggest_next_standard_size"
+fields = ["status", "calculated_amps", "present_rating_a", "recommended_rating_a", "reason"]
+on_recommendation = "prompt_user"        # the user accepts or overrides
+on_accept = "update:project_intake.supply_current"   # also reruns dependent stages
+allow_values_outside_intake_list = true  # recommended size may exceed the intake choices
+
+# ---------------------------------------------------------------
+# Stage 6: Enclosure Layout
+# ---------------------------------------------------------------
+[[stage]]
+id = "enclosure_layout"
+description = "From the equipment list, calculate DIN rail count, enclosure size, backplate, and wire gutter"
+inputs = ["equipment_list", "load_list", "project_record"]
+outputs = ["enclosure_record", "project_tree"]
+next = ["drawing_generation"]
+
+[[stage.step]]
+id = "place_on_rails"
+description = "Distribute equipment widths across DIN rails; start a new rail when one is full"
+
+[[stage.step]]
+id = "size_wire_gutter"
+description = "Allot wire gutter between and beside rails based on wire count"
+
+[[stage.step]]
+id = "select_enclosure"
+description = "Smallest standard enclosure and backplate that fits the rails and gutter"
+
+[stage.rules]
+rail_fill_limit_pct = 80
+gutter_min_mm = 40
+
+# ---------------------------------------------------------------
+# Stage 7: Drawing Generation
+# ---------------------------------------------------------------
+[[stage]]
+id = "drawing_generation"
+description = "Generate the I/O ladder diagrams and the power distribution drawing"
+inputs = ["io_list", "load_list", "equipment_list", "enclosure_record", "power_infeed", "power_summary"]
+outputs = ["io_ladder_drawings", "power_distribution_drawing"]
+next = ["machine_placement"]
+
+[stage.drawing_options]
+formats = ["svg", "pdf", "dxf"]
+standard = "NEMA"
+title_block = "project_record"
+
+[[stage.drawing]]
+id = "io_ladder_drawings"
+type = "ladder"
+source = "io_list"
+group_by = "module"
+rung_per = "channel"
+fields_on_rung = ["tag", "channel", "signal", "wiring", "polarity", "description"]
+
+[[stage.drawing]]
+id = "power_distribution_drawing"
+type = "power_distribution"
+source = "power_infeed"
+include = ["load_list", "plc_power_supply"]
+show = ["disconnect", "branch_protection", "vfd", "contactor", "motor_starter", "load"]
+breaker_rating_from = "power_summary"   # shows the accepted infeed rating
+
+# ---------------------------------------------------------------
+# Stage 8: Machine Placement
+# ---------------------------------------------------------------
+[[stage]]
+id = "machine_placement"
+description = "Optionally place devices on the machine drawing with the MCC, then calculate or estimate wire lengths"
+inputs = ["load_list", "io_list", "equipment_list", "enclosure_record"]
+outputs = ["placement_record", "wire_length_table"]
+next = ["wire_schedule"]
+
+[[stage.field]]
+id = "machine_drawing"
+label = "Machine Drawing"
+type = "file"
+required = false
+accept = ["dxf", "dwg", "step", "pdf"]
+
+[[stage.field]]
+id = "mcc_location"
+label = "MCC / Control Panel Location"
+type = "string"
+required = false
+show_if = "machine_drawing != ''"
+
+[stage.placement]
+enabled_if = "machine_drawing != ''"
+place = ["field_devices", "managed_loads", "mcc"]
+
+[stage.wire_length]
+method_with_cad = "calculated"
+method_without_cad = "estimated"
+slack_pct = 10
+prefer_user_value = true
+confidence_flag = true
+
+[stage.wire_length.estimate_rules]
+default_field_run_ft = 25
+default_load_run_ft = 30
+
+# ---------------------------------------------------------------
+# Stage 9: Wire Schedule
+# ---------------------------------------------------------------
+[[stage]]
+id = "wire_schedule"
+description = "Build the wire schedule for every connection in the plans"
+inputs = ["io_list", "load_list", "wire_length_table", "equipment_list", "power_infeed", "power_summary"]
+outputs = ["wire_schedule"]
+next = ["bom"]
+
+[stage.wire]
+fields = ["wire_id", "from", "to", "signal", "gauge", "type", "color", "length", "length_basis"]
+
+[stage.wire.sizing]
+power = "from FLA, voltage, and length (ampacity and voltage drop)"
+control = "from signal type"
+analog = "shielded twisted pair"
+
+# --- Standardized wire colors -----------------------------------
+[stage.wire.colors]
+standard = "NFPA79"            # selectable; see the profiles below
+enforce = true                 # every wire must resolve to a color
+allow_project_override = true  # a customer spec may replace a color
+
+[[stage.wire.colors.profile]]
+id = "NFPA79"
+description = "Industrial machine panel colors"
+[stage.wire.colors.profile.map]
+power_ungrounded = "black"                 # AC or DC line and load power
+control_ac = "red"
+control_dc = "blue"
+control_external_source = "yellow"         # energized from an outside source
+neutral_ac = "white"                       # grounded AC conductor (or natural gray)
+common_dc = "white/blue"                   # grounded DC conductor
+ground = "green"                           # or green/yellow
+analog_signal = "blue"                     # DC signal pairs, shielded
+# Placeholder: confirm analog and bus cable colors with your own standard
+
+[[stage.wire.colors.profile]]
+id = "BUILDING_480_3PH"
+description = "Common 480V building distribution colors"
+[stage.wire.colors.profile.map]
+phase_a = "brown"
+phase_b = "orange"
+phase_c = "yellow"
+neutral = "gray"
+ground = "green"
+
+# Which profile applies to which wire class
+[stage.wire.colors.assignment]
+control_and_signal = "NFPA79"
+power_infeed = "NFPA79"        # change to "BUILDING_480_3PH" if the customer requires it
+
+# ---------------------------------------------------------------
+# Stage 10: Bill of Materials
+# ---------------------------------------------------------------
+[[stage]]
+id = "bom"
+description = "Compile the BOM for the plans from all earlier stages"
+inputs = ["equipment_list", "enclosure_record", "wire_schedule", "load_list", "power_summary"]
+outputs = ["bom"]
+next = []
+
+[stage.bom]
+formats = ["csv", "xlsx", "pdf"]
+fields = ["item", "part_number", "description", "qty", "unit", "source_stage"]
+sources = ["equipment_list", "enclosure_record", "wire_schedule", "load_list", "power_summary"]
+group_by = "category"
+wire_total_per = "type_and_gauge"
+wire_waste_pct = 10
+
+# ---------------------------------------------------------------
+# Project Tree (updated by every stage)
+# ---------------------------------------------------------------
+[tree]
+separator = '\'
+path_template = 'project\enclosure\dinrail\plc\module\channel'
+example = 'project\enclosure\dinrail\plc\mod1\di1'
+
+[[tree.level]]
+name = "project"
+created_by = "project_intake"
+
+[[tree.level]]
+name = "enclosure"
+created_by = "enclosure_layout"
+
+[[tree.level]]
+name = "dinrail"
+created_by = "enclosure_layout"
+
+[[tree.level]]
+name = "plc"
+created_by = "plc_configuration"
+
+[[tree.level]]
+name = "module"
+created_by = "plc_configuration"
+label_pattern = "mod{n}"
+
+[[tree.level]]
+name = "channel"
+created_by = "plc_configuration"
+label_pattern = "{io_type}{n}"
+link_to = "io_list"
+
+[[tree.branch]]
+path = 'project\power'
+created_by = "power_analysis"
+holds = ["power_summary", "infeed_recommendation"]
+
+[[tree.branch]]
+path = 'project\machine'
+created_by = "machine_placement"
+holds = ["mcc", "field_devices", "managed_loads"]
+
+[[tree.branch]]
+path = 'project\drawings'
+created_by = "drawing_generation"
+holds = ["io_ladder_drawings", "power_distribution_drawing"]
+
+[[tree.branch]]
+path = 'project\schedules'
+created_by = "wire_schedule"
+holds = ["wire_schedule", "bom"]

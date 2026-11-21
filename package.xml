@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="https://wiki.freecad.org/Package_Metadata" format="1">
+  <name>IntegraCAD Alpha</name>
+  <description>Controls engineering workbench with traceable terminals, panel layout and reviewed documentation.</description>
+  <version>0.1.0</version>
+  <date>2026-11-06</date>
+  <license file="LICENSE">MIT</license>
+  <maintainer email="lierdg@outlook.com">IntegraCAD Alpha contributors</maintainer>
+  <url type="repository" branch="develop">https://github.com/Rocketmanwookie/IntegraCAD-Alpha</url>
+  <content>
+    <workbench>
+      <name>IntegraCADAlpha</name>
+      <classname>IntegraCADWorkbench</classname>
+      <subdirectory>freecad/IntegraCADAlpha</subdirectory>
+      <icon>resources/icons/integracad.svg</icon>
+    </workbench>
+  </content>
+  <icon>freecad/IntegraCADAlpha/resources/icons/integracad.svg</icon>
+  <depend>Cables Workbench</depend>
+  <depend>Fasteners Workbench</depend>
+  <depend>Bill of Materials Workbench</depend>
+  <url type="readme">https://github.com/Rocketmanwookie/IntegraCAD-Alpha/blob/develop/README.md</url>
+</package>

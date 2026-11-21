@@ -1,0 +1,22 @@
+{
+  "moved": true,
+  "undo_db": true,
+  "undo_cad": true,
+  "redo_db": true,
+  "two_documents": true,
+  "native_move_db": true,
+  "native_undo_db": true,
+  "native_undo_cad": true,
+  "unbound_survives_native_edits": true,
+  "rollback_db": true,
+  "rollback_cad": true,
+  "cross_document_rejected": true,
+  "delete_descendants_cad": true,
+  "delete_descendants_db": true,
+  "delete_keeps_domain_signal": true,
+  "delete_removes_links": true,
+  "delete_undo_db": true,
+  "delete_undo_cad": true,
+  "reopen_database": true,
+  "ok": true
+}

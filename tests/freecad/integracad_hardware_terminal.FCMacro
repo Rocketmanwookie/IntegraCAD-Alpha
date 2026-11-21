@@ -1,0 +1,156 @@
+"""Synthetic hardware-browser/terminal acceptance in an isolated FreeCAD process.
+
+Launch with separate FreeCAD user/system parameter files and set
+INTEGRACAD_QA_ISOLATED=1. This macro refuses pre-existing documents. Optional:
+INTEGRACAD_QA_REPORT=/absolute/report.json, INTEGRACAD_QA_TEMP_ROOT=/scratch,
+INTEGRACAD_QA_CLOSE=1 to close the dedicated test process after completion.
+No real manufacturer model, terminal map or production catalog is used.
+"""
+import sys,json,tempfile,traceback,os
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+if os.environ.get('INTEGRACAD_QA_ISOLATED')!='1':
+ raise RuntimeError('Run only in an isolated FreeCAD process with INTEGRACAD_QA_ISOLATED=1 and separate parameter files')
+if not (ROOT/'integracad/project.py').is_file():
+ raise RuntimeError('Cannot locate the checkout beside this tests/freecad macro')
+sys.path.insert(0,str(ROOT))
+import freecad
+if str(ROOT/'freecad') not in freecad.__path__:freecad.__path__.append(str(ROOT/'freecad'))
+import FreeCAD as App,FreeCADGui as Gui,Part
+from PySide import QtCore,QtWidgets as W
+if App.listDocuments():
+ raise RuntimeError('Refusing hardware-terminal acceptance while unrelated documents are open')
+REPORT=Path(os.environ.get('INTEGRACAD_QA_REPORT',str(Path(tempfile.gettempdir())/'integracad_hardware_terminal.json'))).absolute()
+REPORT.parent.mkdir(parents=True,exist_ok=True)
+TEMP_ROOT=os.environ.get('INTEGRACAD_QA_TEMP_ROOT') or None
+if TEMP_ROOT:Path(TEMP_ROOT).mkdir(parents=True,exist_ok=True)
+result={};owned_documents=set();original_edit=None;original_get=None;C=None
+prefs=App.ParamGet('User parameter:BaseApp/Preferences/Mod/IntegraCADAlpha')
+_missing='__integracad_qa_unset__'
+previous_catalog=prefs.GetString('HardwareCatalog',_missing)
+def new_document(name):
+ doc=App.newDocument(name);owned_documents.add(doc.Name);return doc
+def open_document(path):
+ doc=App.openDocument(path);owned_documents.add(doc.Name);return doc
+try:
+ from integracad.project import ProjectStore
+ from freecad.IntegraCADAlpha import commands as C
+ from freecad.IntegraCADAlpha.lifecycle import attach,transaction,store_for
+ from freecad.IntegraCADAlpha.objects import bind,find_object
+ from freecad.IntegraCADAlpha.contract import create_wire
+ from freecad.IntegraCADAlpha.workbench import IntegraCADWorkbench
+ Gui.addWorkbench(IntegraCADWorkbench());Gui.activateWorkbench('IntegraCADWorkbench')
+ result['workflow_order']=C.WORKFLOW==['IA_Project','IA_Signal','IA_ManagedLoads','IA_Hardware','IA_PowerAnalysis','IA_Terminal','IA_Import','IA_Panel','IA_DrawingGeneration','IA_MachinePlacement','IA_Wiring','IA_WireSchedule','IA_Circuit','IA_Safety','IA_Documents','IA_BOM']
+ temp=Path(tempfile.mkdtemp(prefix='integracad-hardware-terminal-',dir=TEMP_ROOT))
+ fixture=new_document('Fixture');obj=fixture.addObject('Part::Feature','Fixture');obj.Shape=Part.makeBox(20,10,30);fixture.recompute();Part.export([obj],str(temp/'fixture.step'));App.closeDocument(fixture.Name)
+ doc=new_document('HardwareTerminal');db=ProjectStore(temp/'project.sqlite');attach(doc,db)
+ with transaction(doc,'Assembly'):
+  panel=db.create('CI_Panel','Panel',{'width':400,'height':600,'depth':150,'layout_plane':'XZ'})
+  rail=db.create('CI_DINRail','Rail',{'position':[50,0,40],'width':250,'height':35,'depth':7.5,'layout_plane':'XZ'},panel['id'])
+  asset=db.import_asset(temp/'fixture.step')
+  lib=db.create('CI_LibraryPart','Synthetic imported fixture',{'article_number':'CPU-T','manufacturer':'Fixture','asset_path':asset})
+  for record in (panel,rail,lib):bind(doc,record)
+  C._restore_asset_geometry(doc,db,lib,find_object(doc,lib['id']))
+ source={'document':'Synthetic fixture catalog only','revision':'test'}
+ products=[{'article_number':'CPU-T','manufacturer':'Fixture','kind':'cpu','label':'Fixture CPU','mounting':'DIN','source':source,'terminals':[{'pin':'X1:1','position':[1,2,3],'direction':[0,0,1]},{'pin':'X1:2','position':[4,2,3],'direction':[0,0,1]}]}, {'article_number':'DI-A','manufacturer':'Fixture','kind':'module','label':'Input A','source':source}, {'article_number':'DI-B','manufacturer':'Fixture','kind':'module','label':'Input B','source':source}]
+ catalog=temp/'catalog.json';catalog.write_text(json.dumps({'description':'Synthetic GUI test catalog, not vendor data','products':products}))
+ App.ParamGet('User parameter:BaseApp/Preferences/Mod/IntegraCADAlpha').SetString('HardwareCatalog',str(catalog))
+ overrides={};native_forms=[];original_edit=C.edit_json;original_get=W.QInputDialog.getItem;wanted_pin=''
+ def fill_form(title,defaults):
+  values=dict(defaults);values.update(overrides)
+  def fill():
+   modal=W.QApplication.activeModalWidget()
+   if modal is None:QtCore.QTimer.singleShot(10,fill);return
+   form=modal.findChild(W.QScrollArea).widget().layout()
+   for i,(key,value) in enumerate(values.items()):
+    field=form.itemAt(i,W.QFormLayout.FieldRole).widget()
+    if isinstance(field,W.QCheckBox):field.setChecked(value)
+    elif isinstance(field,W.QComboBox):field.setCurrentText(str(value))
+    elif isinstance(field,W.QPlainTextEdit):field.setPlainText(json.dumps(value))
+    else:field.setText('' if value is None else str(value))
+   native_forms.append(title);modal.accept()
+  QtCore.QTimer.singleShot(0,fill);return original_edit(title,defaults)
+ C.edit_json=fill_form
+ def get_item(parent,title,label,items,*args):
+  if title!='Place Terminal':return items[0],True
+  def choose_pin():
+   modal=W.QApplication.activeModalWidget()
+   if modal is None:QtCore.QTimer.singleShot(10,choose_pin);return
+   combo=modal.findChild(W.QComboBox)
+   if combo is None:QtCore.QTimer.singleShot(10,choose_pin);return
+   index=next(i for i in range(combo.count()) if wanted_pin in combo.itemText(i));combo.setCurrentIndex(index);modal.accept()
+  QtCore.QTimer.singleShot(0,choose_pin);return original_get(parent,title,label,items,*args)
+ W.QInputDialog.getItem=get_item
+ def choose_hardware():
+  modal=W.QApplication.activeModalWidget()
+  if modal is None:QtCore.QTimer.singleShot(10,choose_hardware);return
+  category=modal.findChild(W.QComboBox,'hardwareCategory');search=modal.findChild(W.QLineEdit,'hardwareSearch');items=modal.findChild(W.QComboBox,'hardwareItem')
+  if category is None:QtCore.QTimer.singleShot(10,choose_hardware);return
+  category.setCurrentText('Signal module');result['category_cascade']=items.count()==2
+  search.setText('DI-B');result['search_filters_items']=items.count()==1 and 'DI-B' in items.currentText()
+  category.setCurrentText('CPU');search.setText('CPU-T');result['cpu_category_item']=items.count()==1 and 'CPU-T' in items.currentText()
+  detail=modal.findChild(W.QPlainTextEdit,'hardwareItemDetails').toPlainText();result['catalog_source_visible']='Synthetic fixture catalog only' in detail and 'X1:1' in detail
+  next(button for button in modal.findChildren(W.QPushButton) if button.text()=='Place selected item').click()
+ overrides={'label':'Placed CPU','position':[10,0,20]};QtCore.QTimer.singleShot(0,choose_hardware);C.hardware()
+ cpu=next(r for r in db.list('CI_Device') if r['properties'].get('device_role')=='cpu');cpuobj=find_object(doc,cpu['id']);geometry=next(child for child in cpuobj.Group if getattr(child,'IntegraAsset',''))
+ result['generic_cpu_not_siemens']=cpu['kind']=='CI_Device'
+ result['hardware_actual_library_geometry']=cpu['parent_id']==rail['id'] and not geometry.Shape.isNull()
+ result['dedicated_command_registered']='IA_PlaceTerminal' in Gui.listCommands()
+ result['dedicated_icon']=Path(C.Command('Place Terminal',lambda:None,'IA_PlaceTerminal').GetResources()['Pixmap']).name=='place_terminal.svg'
+ # Exercise the actual bulk command: reject the entire mixed source packet
+ # before mutation, then accept complete source vectors with explicit provenance.
+ bulk=temp/'bulk-terminals.json';bulk_entries=[{'pin':'B1','position':[0,0,0],'direction':[1,0,0]},{'pin':'B2','position':[1,0,0]}]
+ bulk.write_text(json.dumps({'units':'mm','terminals':bulk_entries}))
+ original_choose=C.choose_record;original_open=W.QFileDialog.getOpenFileName
+ try:
+  C.choose_record=lambda *args,**kwargs:lib
+  W.QFileDialog.getOpenFileName=lambda *args,**kwargs:(str(bulk),'JSON (*.json)')
+  before_bulk=len(db.list('CI_Terminal'))
+  try:C.terminal_metadata();result['bulk_missing_direction_atomic_rejection']=False
+  except ValueError as exc:result['bulk_missing_direction_atomic_rejection']='Place Terminal' in str(exc) and len(db.list('CI_Terminal'))==before_bulk
+  bulk_entries[1]['direction']=[0,1,0];bulk.write_text(json.dumps({'units':'mm','terminals':bulk_entries}))
+  C.terminal_metadata()
+  imported=[t for t in db.list('CI_Terminal') if t['parent_id']==lib['id']]
+  result['bulk_source_direction_provenance']=len(imported)==2 and all(t['properties']['mapping']=='metadata' and t['properties']['direction_basis']=='metadata_supplied' for t in imported)
+ finally:
+  C.choose_record=original_choose;W.QFileDialog.getOpenFileName=original_open
+ Gui.Selection.clearSelection();Gui.Selection.addSelection(geometry)
+ wanted_pin='X1:1';overrides={};first=C.place_terminal();point=find_object(doc,first['id']).getGlobalPlacement().Base
+ result['metadata_pin_position']=first['properties']['position']==[1.,2.,3.] and all(abs(a-b)<1e-7 for a,b in zip([point.x,point.y,point.z],[61,2,63]))
+ Gui.Selection.clearSelection();Gui.Selection.addSelection(geometry);wanted_pin='X1:1';overrides={'pin':'X1:1-USER'};renamed=C.place_terminal()
+ result['pin_identifier_edit_is_manual']=renamed['id']==first['id'] and renamed['properties']['position']==[1.,2.,3.] and renamed['properties']['mapping']=='manual'
+ Gui.Selection.clearSelection();Gui.Selection.addSelection(geometry);wanted_pin='X1:1-USER';overrides={'pin':'X1:1'};C.place_terminal()
+ Gui.Selection.clearSelection();world=cpuobj.getGlobalPlacement().multVec(App.Vector(7,8,9));Gui.Selection.addSelection(doc.Name,geometry.Name,'Vertex1',world.x,world.y,world.z)
+ wanted_pin='Manual coordinates';overrides={'pin':'M1','label':'Manual terminal'};manual=C.place_terminal()
+ result['manual_pick_position']=manual['properties']['position']==[7.,8.,9.] and manual['properties']['mapping']=='manual'
+ with transaction(doc,'Wire'):
+  wire=create_wire(db,first['id'],manual['id'],{'label':'Wire'});bind(doc,wire)
+ connection=db.connections()[0]['id']
+ Gui.Selection.clearSelection();Gui.Selection.addSelection(geometry);wanted_pin='X1:1';overrides={'position':[3,2,1]};moved=C.place_terminal()
+ result['remap_preserves_identity_and_wiring']=moved['id']==first['id'] and db.connections()[0]['id']==connection and moved['properties']['mapping']=='manual'
+ before=len(db.list('CI_Terminal'));Gui.Selection.clearSelection();Gui.Selection.addSelection(geometry);wanted_pin='Manual coordinates';overrides={'pin':'X1:1','position':[0,0,0]}
+ try:C.place_terminal();result['duplicate_rejected']=False
+ except ValueError:result['duplicate_rejected']=len(db.list('CI_Terminal'))==before
+ doc.undo();result['undo_remap']=db.get(first['id'])['properties']['position']==[1.,2.,3.]
+ doc.redo();result['redo_remap']=db.get(first['id'])['properties']['position']==[3.,2.,1.]
+ saved=temp/'project.FCStd';doc.saveAs(str(saved));App.closeDocument(doc.Name);doc=open_document(str(saved));db=store_for(doc)
+ result['reopen_preserves_terminals_and_wiring']=db.get(first['id'])['parent_id']==cpu['id'] and db.connections()[0]['id']==connection and len(db.list('CI_Terminal'))==4
+ result['real_native_forms']=len(native_forms);result['ok']=all(value for key,value in result.items() if key!='real_native_forms');result['output']=str(temp)
+except Exception:
+ result['error']=traceback.format_exc();result['ok']=False
+finally:
+ if C is not None and original_edit is not None:C.edit_json=original_edit
+ if original_get is not None:W.QInputDialog.getItem=original_get
+ if previous_catalog==_missing:prefs.RemString('HardwareCatalog')
+ else:prefs.SetString('HardwareCatalog',previous_catalog)
+ for name in owned_documents:
+  if name in App.listDocuments():App.closeDocument(name)
+ result['cleanup_restores_hooks']=(C is None or original_edit is None or C.edit_json is original_edit) and (original_get is None or W.QInputDialog.getItem==original_get)
+ result['cleanup_restores_catalog']=prefs.GetString('HardwareCatalog',_missing)==previous_catalog
+ result['cleanup_closes_owned_documents']=not any(name in App.listDocuments() for name in owned_documents)
+ result['ok']=result.get('ok',False) and all(result[key] for key in ('cleanup_restores_hooks','cleanup_restores_catalog','cleanup_closes_owned_documents'))
+ temporary=REPORT.with_name(REPORT.name+'.tmp')
+ temporary.write_text(json.dumps(result,indent=2))
+ temporary.replace(REPORT)
+ if os.environ.get('INTEGRACAD_QA_CLOSE')=='1':
+  QtCore.QTimer.singleShot(100,Gui.getMainWindow().close)
