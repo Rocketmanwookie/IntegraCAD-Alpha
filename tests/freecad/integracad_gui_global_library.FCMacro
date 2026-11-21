@@ -1,0 +1,129 @@
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+import sys,json,traceback,tempfile
+from pathlib import Path
+sys.path.insert(0,str(ROOT))
+import freecad
+freecad.__path__.append(str(ROOT/'freecad'))
+import FreeCAD as App,FreeCADGui as Gui,Part
+from PySide import QtCore,QtWidgets
+result={}
+try:
+ from freecad.IntegraCADAlpha import commands as C
+ from freecad.IntegraCADAlpha.objects import find_object
+ from freecad.IntegraCADAlpha.lifecycle import store_for,marker
+ temp=Path(tempfile.mkdtemp(prefix='integracad-gui-'))
+ fixture=App.newDocument('SyntheticFixture');shape=fixture.addObject('Part::Feature','Fixture');shape.Label='Synthetic library geometry (test only)';shape.Shape=Part.makeBox(20,10,15);fixture.recompute()
+ Part.export([shape],str(temp/'fixture.step'));fixture.saveAs(str(temp/'fixture.FCStd'));App.closeDocument(fixture.Name)
+ metadata=temp/'terminals.json';metadata.write_text(json.dumps({'units':'mm','terminals':[{'pin':'X1:1','position':[2,3,4]},{'pin':'X1:2','position':[5,3,4]}]}))
+ forms=[];overrides={};file_path='';panel_kind='CI_Panel';choice_overrides={}
+ original_edit=C.edit_json
+ def fill_form(title,defaults):
+  expected=dict(defaults);expected.update(overrides)
+  def fill():
+   dialog=QtWidgets.QApplication.activeModalWidget()
+   if dialog is None:
+    QtCore.QTimer.singleShot(10,fill);return
+   scroll=dialog.findChild(QtWidgets.QScrollArea);form=scroll.widget().layout()
+   for i,(key,value) in enumerate(expected.items()):
+    field=form.itemAt(i,QtWidgets.QFormLayout.FieldRole).widget()
+    if isinstance(field,QtWidgets.QCheckBox):field.setChecked(bool(value))
+    elif isinstance(field,QtWidgets.QComboBox):field.setCurrentText(str(value))
+    elif isinstance(field,QtWidgets.QPlainTextEdit):field.setPlainText(json.dumps(value))
+    else:field.setText('' if value is None else str(value))
+   forms.append(title);dialog.accept()
+  QtCore.QTimer.singleShot(0,fill)
+  return original_edit(title,defaults)
+ C.edit_json=fill_form
+ QtWidgets.QFileDialog.getSaveFileName=lambda *args,**kwargs:(str(temp/'project.sqlite'),'')
+ QtWidgets.QFileDialog.getOpenFileName=lambda *args,**kwargs:(str(file_path),'')
+ QtWidgets.QFileDialog.getExistingDirectory=lambda *args,**kwargs:str(temp/'drawings')
+ def get_item(parent,title,label,values,*args):
+  values=list(values)
+  wanted=choice_overrides.get(title)
+  if title=='Panel layout':wanted=panel_kind
+  if wanted:
+   return next(v for v in values if wanted in str(v)),True
+  return values[0],True
+ QtWidgets.QInputDialog.getItem=get_item
+ C.show_result=lambda title,data:None
+ C.project();doc=App.ActiveDocument;db=C.store()
+ result['project_linked']=marker(doc) is not None
+ overrides={'label':'Panel','width_mm':400,'height_mm':600,'depth':150};panel_kind='CI_Panel';C.panel()
+ overrides={'label':'Rail','position':[30,40,0],'width':300};panel_kind='CI_DINRail';C.panel()
+ overrides={'label':'Power supply','position':[5,6,0],'device_role':'power_supply'};panel_kind='CI_Device';C.panel()
+ device=db.list('CI_Device')[0];device_obj=find_object(doc,device['id']);geom=device_obj.Group[0]
+ global_point=device_obj.getGlobalPlacement().multVec(App.Vector(1,2,3))
+ Gui.Selection.clearSelection();Gui.Selection.addSelection(doc.Name,geom.Name,'Vertex1',global_point.x,global_point.y,global_point.z)
+ overrides={'pin':'P1','label':'Power terminal'};C.terminal();Gui.Selection.clearSelection()
+ terminal=db.list('CI_Terminal')[0]
+ result['manual_terminal_local']=terminal['properties']['position']==[1.,2.,3.]
+ overrides={'label':'Start signal','plc_label':'Start_PB','function':'Start conveyor'};C.signal()
+ file_path=temp/'fixture.step';overrides={'label':'Synthetic library','manufacturer':'Test fixture only','article_number':'TEST-CPU','generation':'Classic S7-1200'};C.import_cad()
+ part=db.list('CI_LibraryPart')[0];asset=Path(db.path).parent/part['properties']['asset_path']
+ result['step_managed_asset']=asset.is_file() and not Path(part['properties']['asset_path']).is_absolute()
+ choice_overrides={'Part for electrical metadata':'Synthetic library'};file_path=metadata;C.terminal_metadata()
+ before=len(db.list('CI_Terminal'))
+ try:C.terminal_metadata();result['duplicate_metadata_rejected']=False
+ except ValueError:result['duplicate_metadata_rejected']=len(db.list('CI_Terminal'))==before
+ choice_overrides={};overrides={'label':'Fixture instance','position':[50,0,0]};C.library()
+ instance=next(r for r in db.list('CI_Device') if r['label']=='Fixture instance')
+ daughters=[r for r in db.list('CI_Terminal') if r['parent_id']==instance['id']]
+ result['instance_terminal_daughters']=len(daughters)==2 and all(r['id'] not in {t['id'] for t in db.list('CI_Terminal') if t['parent_id']==part['id']} for r in daughters)
+ result['instance_independent_geometry']=len(find_object(doc,instance['id']).Group)>2
+ p0=find_object(doc,daughters[0]['id']).getGlobalPlacement().Base
+ result['instance_terminal_world']=all(abs(a-b)<1e-7 for a,b in zip([p0.x,p0.y,p0.z],[82,43,4]))
+ choice_overrides={'Wiring':'Connect terminal endpoints','Source terminal':'P1','Destination terminal':'X1:1'}
+ overrides={'label':'Test wire','connection_type':'signal','wire_rule':{'profile':'Test rule only','source':'Synthetic fixture','color':'blue','size':18,'size_unit':'AWG'}};C.wiring()
+ result['wire_graph']=len(db.list('CI_Wire'))==1 and len(db.connections())==1
+ # Hardware command through actual handler with only file/action selection injected.
+ catalog=temp/'catalog.json';catalog.write_text(json.dumps({'products':[{'id':'TEST-CPU','kind':'cpu','source':'Synthetic fixture catalog only','capacities':{'DI:PNP':4}}]}))
+ file_path=catalog;choice_overrides={'Hardware proposal':'Place selected hardware candidate'};C.hardware()
+ stations=db.list('CI_SiemensS71200');result['hardware_rail_daughter']=len(stations)==1 and db.get(stations[0]['parent_id'])['kind']=='CI_DINRail'
+ result['hardware_library_geometry']=bool(find_object(doc,stations[0]['id']).Group)
+ # FCStd import fixture through same actual import command.
+ file_path=temp/'fixture.FCStd';overrides={'label':'Synthetic FCStd library','manufacturer':'Test fixture','article_number':'TEST-FCSTD','generation':'Classic S7-1200'};choice_overrides={};C.import_cad()
+ result['fcstd_import']=any(r['label']=='Synthetic FCStd library' for r in db.list('CI_LibraryPart'))
+ saved=temp/'project.FCStd';doc.recompute();doc.saveAs(str(saved));count=len(db.list());App.closeDocument(doc.Name)
+ doc=App.openDocument(str(saved));restored=store_for(doc)
+ result['reopen_same_database']=restored.path==temp/'project.sqlite' and len(restored.list())==count
+ App.closeDocument(doc.Name)
+ file_path=temp/'project.sqlite';C.open_project();doc=App.ActiveDocument;fresh=C.store()
+ asset_records=[r for r in fresh.list() if r['properties'].get('asset_path')]
+ result['database_only_rebuild_geometry']=bool(asset_records) and all(any(getattr(child,'IntegraAsset','') for child in find_object(doc,r['id']).Group) for r in asset_records)
+ result['database_only_preserves_ids']=len(fresh.list())==count and {r['id'] for r in fresh.list()}=={r['id'] for r in fresh.snapshot()['objects']}
+ result['database_only_terminal_count']=len(fresh.list('CI_Terminal'))==7
+ instance=fresh.get(instance['id']);mapped=next(r for r in fresh.list('CI_Terminal') if r['parent_id']==instance['id'])
+ position=find_object(doc,mapped['id']).getGlobalPlacement().Base
+ result['database_only_terminal_world']=all(abs(a-b)<1e-7 for a,b in zip([position.x,position.y,position.z],[82,43,4]))
+ doc.saveAs(str(temp/'rebuilt.FCStd'))
+ shared=temp/'shared-library';shared.mkdir()
+ QtWidgets.QFileDialog.getExistingDirectory=lambda *args,**kwargs:str(shared)
+ choice_overrides={'Shared parts library':'Publish project part','Part to publish':'Synthetic library'};C.global_library()
+ original_prototype=next(r for r in fresh.list('CI_LibraryPart') if r['label']=='Synthetic library')
+ original_terminal_ids={r['id'] for r in fresh.list('CI_Terminal') if r['parent_id']==original_prototype['id']}
+ QtWidgets.QFileDialog.getSaveFileName=lambda *args,**kwargs:(str(temp/'receiver.sqlite'),'')
+ overrides={'label':'Receiver project'};C.project();doc=App.ActiveDocument;receiver=C.store()
+ choice_overrides={'Shared parts library':'Import shared part'};C.global_library()
+ retrieved=receiver.list('CI_LibraryPart')[0];mapped=[r for r in receiver.list('CI_Terminal') if r['parent_id']==retrieved['id']]
+ result['shared_library_native_geometry']=any(getattr(child,'IntegraAsset','') for child in find_object(doc,retrieved['id']).Group)
+ result['shared_library_independent_ids']=retrieved['id']!=original_prototype['id'] and len(mapped)==2 and not original_terminal_ids.intersection(r['id'] for r in mapped)
+ result['shared_library_managed_asset']=(receiver.path.parent/retrieved['properties']['asset_path']).is_file()
+ before_shared=len(receiver.list());C.global_library();result['shared_import_idempotent']=len(receiver.list())==before_shared
+ overrides={'label':'Receiver panel','width_mm':300,'height_mm':500,'depth':150};panel_kind='CI_Panel';C.panel()
+ overrides={'label':'Receiver rail','position':[10,20,0],'width':250};panel_kind='CI_DINRail';C.panel()
+ overrides={'label':'Shared instance','position':[30,0,0]};choice_overrides={};C.library()
+ placed=next(r for r in receiver.list('CI_Device') if r['label']=='Shared instance')
+ placed_term=next(r for r in receiver.list('CI_Terminal') if r['parent_id']==placed['id'] and r['properties']['pin']=='X1:1')
+ point=find_object(doc,placed_term['id']).getGlobalPlacement().Base
+ result['shared_placement_terminal_world']=all(abs(a-b)<1e-7 for a,b in zip([point.x,point.y,point.z],[42,23,4]))
+ result['shared_placement_rail_daughter']=receiver.get(placed['parent_id'])['kind']=='CI_DINRail'
+ doc.saveAs(str(temp/'receiver.FCStd'))
+ result['real_native_forms']=len(forms)
+ result['ok']=all(v for k,v in result.items() if k!='real_native_forms') and len(forms)>=9
+ result['output']=str(temp)
+ App.closeDocument(doc.Name)
+except Exception:result['error']=traceback.format_exc()
+Path('/tmp/integracad_gui_global_library.json').write_text(json.dumps(result,indent=2))
+for name in list(App.listDocuments()):App.closeDocument(name)
+QtCore.QTimer.singleShot(100,Gui.getMainWindow().close)

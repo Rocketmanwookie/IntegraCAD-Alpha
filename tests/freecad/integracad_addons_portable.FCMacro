@@ -1,0 +1,90 @@
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+import sys,json,traceback,tempfile
+from pathlib import Path
+sys.path.insert(0,str(ROOT))
+import freecad
+freecad.__path__.append(str(ROOT/'freecad'))
+import FreeCAD as App,FreeCADGui as Gui
+result={}
+try:
+ from integracad.project import ProjectStore
+ from freecad.IntegraCADAlpha.lifecycle import attach,transaction,store_for
+ from freecad.IntegraCADAlpha.objects import bind,find_object
+ from freecad.IntegraCADAlpha.contract import create_wire
+ from freecad.IntegraCADAlpha.integrations import route_wire,create_fastener,create_bom
+ temp=Path(tempfile.mkdtemp(prefix='integracad-addons-'))
+ doc=App.newDocument('AddonAcceptance');db=ProjectStore(temp/'project.sqlite');attach(doc,db)
+ with transaction(doc,'Create assembly'):
+  panel=db.create('CI_Panel','Panel',{'width':400,'height':600,'depth':150})
+  a=db.create('CI_Terminal','X1:1',{'position':[10,10,10]},panel['id'])
+  b=db.create('CI_Terminal','X2:1',{'position':[100,100,10]},panel['id'])
+  for record in (panel,a,b):bind(doc,record)
+  wire=create_wire(db,a['id'],b['id'],{'label':'Wire1','connection_type':'signal'})
+  bind(doc,wire)
+ try:
+  route=route_wire(doc,db,wire['id'],[[100,10,10]])
+  result['cables']={'object':route.Name,'proxy':type(route.Proxy).__name__,'points':len(route.Points),'length_m':db.get(wire['id'])['properties']['length_m'],'shape_edges':len(route.Shape.Edges)}
+  import math
+  original_length=db.get(wire['id'])['properties']['length_m']
+  route_name=route.Name
+  wire_identity=wire['id']
+  edge_id=next(e['id'] for e in db.connections() if e['properties'].get('wire_id')==wire_identity)
+  doc.openTransaction('Native Cables point editing')
+  route.Points=[App.Vector(10,10,10),App.Vector(100,50,10),App.Vector(100,100,10)]
+  doc.recompute();doc.commitTransaction()
+  expected=(math.sqrt(90**2+40**2)+50)/1000
+  result['native_route_points_sync']=abs(db.get(wire_identity)['properties']['length_m']-expected)<1e-9
+  result['native_route_edge_sync']=abs(next(e for e in db.connections() if e['id']==edge_id)['properties']['length_m']-expected)<1e-9
+  result['native_route_stable_identity']=db.get(wire_identity)['properties']['cables_object']==route_name
+  doc.undo()
+  result['native_route_undo_db']=abs(db.get(wire_identity)['properties']['length_m']-original_length)<1e-9
+  doc.redo()
+  result['native_route_redo_db']=abs(db.get(wire_identity)['properties']['length_m']-expected)<1e-9
+  doc.openTransaction('Native Cables placement editing')
+  route=doc.getObject(route_name)
+  route.Placement.Base=App.Vector(25,0,0)
+  doc.recompute();doc.commitTransaction()
+  result['native_route_placement_sync']=db.get(wire_identity)['properties']['route_points_mm'][0]==[35.,10.,10.]
+  before_interior=db.get(wire_identity)['properties']['route_points_mm'][1]
+  doc.openTransaction('Move mapped terminal')
+  mapped=find_object(doc,a['id'])
+  mapped.Placement.Base=App.Vector(60,10,10)
+  doc.recompute();doc.commitTransaction()
+  result['mapped_terminal_refresh_start']=db.get(wire_identity)['properties']['route_points_mm'][0]==[60.,10.,10.]
+  result['mapped_terminal_preserve_interior']=db.get(wire_identity)['properties']['route_points_mm'][1]==before_interior
+  doc.undo()
+  result['mapped_terminal_undo_route']=db.get(wire_identity)['properties']['route_points_mm'][0]==[35.,10.,10.]
+  doc.redo()
+  result['mapped_terminal_redo_route']=db.get(wire_identity)['properties']['route_points_mm'][0]==[60.,10.,10.]
+
+
+ except Exception:result['cables_error']=traceback.format_exc()
+ try:
+  screw=create_fastener(doc,db,panel['id'])
+  result['fasteners']={'object':screw.Name,'proxy':type(screw.Proxy).__name__,'volume':screw.Shape.Volume,'identity':screw.IntegraID,'parent':db.get(screw.IntegraID)['parent_id']}
+ except Exception:result['fasteners_error']=traceback.format_exc()
+ try:
+  sheet=create_bom(doc,db)
+  result['bom']={'object':sheet.Name,'label':sheet.Label,'columns':[sheet.getContents(c+'1') for c in 'ABCDEFGHI'],'row2':[sheet.getContents(c+'2') for c in 'ABCDEFGHI']}
+ except Exception:result['bom_error']=traceback.format_exc()
+ doc.saveAs(str(temp/'addon-acceptance.FCStd'));result['saved']=str(temp/'addon-acceptance.FCStd')
+ App.closeDocument(doc.Name)
+ doc=App.openDocument(str(temp/'addon-acceptance.FCStd'))
+ restored=store_for(doc)
+ result['native_route_reopen']=restored.get(wire_identity)['properties']['route_points_mm'][0]==[60.,10.,10.]
+ result['native_route_reopen_edge_identity']=next(e for e in restored.connections() if e['properties'].get('wire_id')==wire_identity)['id']==edge_id
+ from integracad.bundle import export_bundle,import_bundle
+ export_bundle(restored,temp/'project-bundle.zip',files=['addon-acceptance.FCStd'])
+ imported_db=import_bundle(temp/'project-bundle.zip',temp/'relocated')
+ App.closeDocument(doc.Name)
+ doc=App.openDocument(str(temp/'relocated/addon-acceptance.FCStd'))
+ relocated=store_for(doc)
+ result['bundle_actual_cad_reopens']=relocated.path==imported_db.resolve()
+ result['bundle_actual_route_preserved']=relocated.get(wire_identity)['properties']['route_points_mm'][0]==[60.,10.,10.]
+
+ App.closeDocument(doc.Name)
+except Exception:result['error']=traceback.format_exc()
+Path('/tmp/integracad_addons_portable.json').write_text(json.dumps(result,indent=2))
+from PySide import QtCore
+QtCore.QTimer.singleShot(100,Gui.getMainWindow().close)
