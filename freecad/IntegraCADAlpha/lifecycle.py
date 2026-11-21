@@ -41,7 +41,8 @@ def attach(doc, project_store):
             state.addProperty('App::PropertyString','Snapshot','IntegraCAD')
         state.DatabasePath = str(project_store.path)
         state.Snapshot = json.dumps(project_store.snapshot(),sort_keys=True)
-        state.ViewObject.Visibility = False
+        if state.ViewObject is not None:
+            state.ViewObject.Visibility = False
         _stores[doc.Name] = project_store
         doc.UndoMode = 1
         if _observer is None:

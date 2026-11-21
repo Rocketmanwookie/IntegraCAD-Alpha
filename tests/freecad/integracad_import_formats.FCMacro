@@ -1,0 +1,131 @@
+"""Native STEP, IGES, IGS, FCStd import and corrupt/empty IGES rollback verification (R10)."""
+from pathlib import Path
+import sys, json, tempfile, traceback
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+import freecad
+if str(ROOT / 'freecad') not in freecad.__path__:
+    freecad.__path__.append(str(ROOT / 'freecad'))
+import FreeCAD as App, Part
+
+result = {}
+try:
+    from integracad.project import ProjectStore
+    from freecad.IntegraCADAlpha.commands import _place_asset
+    from freecad.IntegraCADAlpha.lifecycle import attach
+    from freecad.IntegraCADAlpha.objects import find_object
+
+    temp = Path(tempfile.mkdtemp(prefix='integracad-import-formats-'))
+    box = Part.makeBox(10, 20, 30)  # Expected volume: 6000.0 mm^3
+
+    fixtures = {}
+    for ext in ('.step', '.iges', '.igs'):
+        fpath = temp / ('fixture' + ext)
+        if ext == '.step':
+            box.exportStep(str(fpath))
+        else:
+            box.exportIges(str(fpath))
+        fixtures[ext] = fpath
+
+    src = App.newDocument('ImportFixtureSrc')
+    src_obj = src.addObject('Part::Feature', 'FixtureBox')
+    src_obj.Shape = box
+    src.recompute()
+    fcstd_path = temp / 'fixture.FCStd'
+    src.saveAs(str(fcstd_path))
+    App.closeDocument(src.Name)
+    fixtures['.FCStd'] = fcstd_path
+
+    doc = App.newDocument('ImportFormatsVerify')
+    App.setActiveDocument(doc.Name)
+    db = ProjectStore(temp / 'project.sqlite')
+    attach(doc, db)
+
+    format_ok = True
+    for ext, fpath in fixtures.items():
+        managed = db.import_asset(fpath)
+        rec = _place_asset(
+            'Fixture ' + ext,
+            {'manufacturer': 'Synthetic', 'article_number': 'FIX-' + ext.lstrip('.'), 'asset_path': managed},
+            'CI_LibraryPart',
+        )
+        part_obj = find_object(doc, rec['id'])
+        geom = [c for c in part_obj.Group if hasattr(c, 'Shape') and not c.Shape.isNull()]
+        vol = round(sum(c.Shape.Volume for c in geom), 3)
+        result[ext] = {'objects': len(geom), 'volume': vol}
+        if len(geom) != 1 or abs(vol - 6000.0) > 1e-3:
+            format_ok = False
+
+    saved_fcstd = temp / 'import_formats_verify.FCStd'
+    doc.recompute()
+    doc.saveAs(str(saved_fcstd))
+
+    # 1. Corrupt IGES (bad header) rejection & clean rollback
+    corrupt_path = temp / 'corrupt.iges'
+    corrupt_path.write_text('Not a valid IGES document\n')
+    before_objs = {o.Name for o in doc.Objects}
+    before_snap = db.snapshot()
+    corrupt_raised = False
+    try:
+        managed_bad = db.import_asset(corrupt_path)
+        _place_asset(
+            'Corrupt IGES',
+            {'manufacturer': 'Synthetic', 'article_number': 'BAD-IGES', 'asset_path': managed_bad},
+            'CI_LibraryPart',
+        )
+    except ValueError:
+        corrupt_raised = True
+    result['corrupt_iges_rollback'] = {
+        'rejected': corrupt_raised,
+        'cad_clean': {o.Name for o in doc.Objects} == before_objs,
+        'db_clean': db.snapshot() == before_snap,
+    }
+
+    # 2. Valid IGES header with 0 geometry entities -> clean Part.insert + rollback
+    empty_iges = temp / 'empty.iges'
+    empty_iges.write_text(
+        'Empty IGES'.ljust(72) + 'S0000001\n'
+        + '1H,,1H;,,,,,,16HOpen CASCADE 7.9,,32,38,6,308,15,,1.,2,2HMM;'.ljust(72) + 'G0000001\n'
+        + 'S      1G      1D      0P      0'.ljust(72) + 'T0000001\n'
+    )
+    before_objs2 = {o.Name for o in doc.Objects}
+    before_snap2 = db.snapshot()
+    empty_raised = False
+    try:
+        managed_empty = db.import_asset(empty_iges)
+        _place_asset(
+            'Empty IGES',
+            {'manufacturer': 'Synthetic', 'article_number': 'EMPTY-IGES', 'asset_path': managed_empty},
+            'CI_LibraryPart',
+        )
+    except ValueError:
+        empty_raised = True
+    result['empty_iges_rollback'] = {
+        'rejected': empty_raised,
+        'cad_clean': {o.Name for o in doc.Objects} == before_objs2,
+        'db_clean': db.snapshot() == before_snap2,
+    }
+
+    App.closeDocument(doc.Name)
+
+    # Verify reopen preserves IGES geometry
+    reopened = App.openDocument(str(saved_fcstd))
+    iges_parts = [o for o in reopened.Objects if getattr(o, 'IntegraKind', None) == 'CI_LibraryPart' and '.iges' in o.Label]
+    reopen_vol = 0.0
+    if iges_parts:
+        reopen_vol = round(sum(c.Shape.Volume for c in iges_parts[0].Group if hasattr(c, 'Shape') and not c.Shape.isNull()), 3)
+    result['iges_reopen_volume'] = reopen_vol
+    App.closeDocument(reopened.Name)
+
+    result['ok'] = (
+        format_ok
+        and all(result['corrupt_iges_rollback'].values())
+        and all(result['empty_iges_rollback'].values())
+        and abs(reopen_vol - 6000.0) < 1e-3
+    )
+except Exception:
+    result['error'] = traceback.format_exc()
+    result['ok'] = False
+
+Path('/tmp/integracad_import_formats.json').write_text(json.dumps(result, indent=2))

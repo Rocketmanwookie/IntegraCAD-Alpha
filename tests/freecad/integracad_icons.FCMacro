@@ -1,30 +1,52 @@
 from pathlib import Path
-from pathlib import Path
-import sys,json,traceback,importlib
-ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT))
+import sys, json, traceback, importlib
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 import freecad
-if str(ROOT/'freecad') not in freecad.__path__:freecad.__path__.append(str(ROOT/'freecad'))
-import FreeCAD as App,FreeCADGui as Gui
-from PySide import QtCore,QtGui
-result={}
+if str(ROOT / 'freecad') not in freecad.__path__:
+    freecad.__path__.append(str(ROOT / 'freecad'))
+import FreeCAD as App, FreeCADGui as Gui
+from PySide import QtCore, QtGui, QtWidgets
+result = {}
 try:
- importlib.import_module('freecad.IntegraCADAlpha.init_gui')
- importlib.reload(sys.modules['freecad.IntegraCADAlpha.init_gui'])
- Gui.activateWorkbench('IntegraCADWorkbench')
- from freecad.IntegraCADAlpha.commands import STEPS,SUPPORT,Command
- ids=['IA_'+x[0] for x in STEPS]+SUPPORT
- paths=[];valid=[]
- for identifier in ids:
-  resource=Command(identifier,lambda:None,identifier).GetResources()
-  path=resource['Pixmap'];paths.append(path)
-  valid.append(all(not QtGui.QIcon(path).pixmap(size,size).isNull() for size in (16,24,32,48)))
- result['count']=len(ids)
- result['unique_paths']=len(set(paths))
- result['all_native_qicons_render']=all(valid)
- result['registration_idempotent']='IntegraCADWorkbench' in Gui.listWorkbenches()
- result['toolbars_native']=Gui.activeWorkbench().name()=='IntegraCADWorkbench'
- result['ok']=len(ids)==24 and len(set(paths))==24 and all(valid) and result['registration_idempotent']
-except Exception:result['error']=traceback.format_exc()
-Path('/tmp/integracad_icons.json').write_text(json.dumps(result,indent=2))
-QtCore.QTimer.singleShot(100,Gui.getMainWindow().close)
+    importlib.import_module('freecad.IntegraCADAlpha.init_gui')
+    importlib.reload(sys.modules['freecad.IntegraCADAlpha.init_gui'])
+    Gui.activateWorkbench('IntegraCADWorkbench')
+    from freecad.IntegraCADAlpha.commands import WORKFLOW, SUPPORT, Command
+    ids = WORKFLOW + SUPPORT
+    paths = []
+    valid = []
+    for identifier in ids:
+        resource = Command(identifier, lambda: None, identifier).GetResources()
+        path = resource['Pixmap']
+        paths.append(path)
+        valid.append(all(not QtGui.QIcon(path).pixmap(size, size).isNull() for size in (16, 24, 32, 48)))
+    mw = Gui.getMainWindow()
+    tb_actions = {}
+    for tb in mw.findChildren(QtWidgets.QToolBar):
+        title = tb.windowTitle() or tb.objectName()
+        if title in ('IntegraCAD Workflow', 'IntegraCAD Designer'):
+            tb_actions[title] = [a.objectName() for a in tb.actions() if not a.isSeparator()]
+    result['count'] = len(ids)
+    result['workflow_count'] = len(WORKFLOW)
+    result['support_count'] = len(SUPPORT)
+    result['unique_icon_paths'] = len(set(paths))
+    result['all_native_qicons_render'] = all(valid)
+    result['registration_idempotent'] = 'IntegraCADWorkbench' in Gui.listWorkbenches()
+    result['toolbars_native'] = Gui.activeWorkbench().name() == 'IntegraCADWorkbench'
+    result['runtime_workflow_order'] = tb_actions.get('IntegraCAD Workflow', [])
+    result['runtime_designer_order'] = tb_actions.get('IntegraCAD Designer', [])
+    result['workflow_order_matches'] = result['runtime_workflow_order'] == WORKFLOW
+    result['designer_order_matches'] = result['runtime_designer_order'] == SUPPORT
+    result['ok'] = (
+        len(ids) == 30
+        and all(valid)
+        and result['registration_idempotent']
+        and result['toolbars_native']
+        and result['workflow_order_matches']
+        and result['designer_order_matches']
+    )
+except Exception:
+    result['error'] = traceback.format_exc()
+Path('/tmp/integracad_icons.json').write_text(json.dumps(result, indent=2))
+QtCore.QTimer.singleShot(100, Gui.getMainWindow().close)

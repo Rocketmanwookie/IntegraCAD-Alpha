@@ -712,18 +712,52 @@ def global_library():
     show_result('Shared part imported',{'label':record['label'],'project_id':record['id'],'next':'Place this prototype through Parts library'})
 
 
+def _has_importable_geometry(objects):
+    for obj in objects:
+        shape = getattr(obj, 'Shape', None)
+        if shape is not None and not shape.isNull():
+            return True
+    return False
+
+
+def _is_iges_header(asset):
+    try:
+        with asset.open('rb') as stream:
+            head = stream.read(4096)
+    except OSError:
+        return False
+    line = head.splitlines()[0] if head else b''
+    return len(line) >= 73 and line[72:73] in (b'S', b'G') and b'\0' not in line
+
+
 def _import_asset_objects(doc,asset):
     """Import geometry while keeping source FCStd identities outside host ownership."""
-    import Import
+    suffix=asset.suffix.lower()
+    if suffix not in ('.step','.stp','.iges','.igs','.fcstd'):
+        raise ValueError('Unsupported CAD asset format: '+suffix)
     before={o.Name for o in doc.Objects}
-    if asset.suffix.lower()=='.fcstd':doc.mergeProject(str(asset))
-    else:Import.insert(str(asset),doc.Name)
+    if suffix=='.fcstd':
+        doc.mergeProject(str(asset))
+    elif suffix in ('.iges','.igs'):
+        # FreeCAD 1.1.4 / OCCT 7.9 Import.insert silently drops valid IGES solids
+        # and segfaults in Import::ReaderIges::read on invalid IGES input.
+        if not _is_iges_header(asset):
+            raise ValueError('File contents do not identify a valid IGES document')
+        import Part
+        Part.insert(str(asset),doc.Name)
+    else:
+        import Import
+        Import.insert(str(asset),doc.Name)
     imported=[o for o in doc.Objects if o.Name not in before]
     for obj in list(imported):
         if obj.Name.startswith('IntegraCADProjectState') and hasattr(obj,'DatabasePath') and hasattr(obj,'Snapshot'):
             doc.removeObject(obj.Name);imported.remove(obj);continue
         for prop in ('IntegraID','IntegraKind','IntegraProperties'):
             if prop in obj.PropertiesList:obj.removeProperty(prop)
+    if imported and not _has_importable_geometry(imported):
+        for obj in list(imported):
+            if doc.getObject(obj.Name):doc.removeObject(obj.Name)
+        return []
     return [obj for obj in imported if not any(parent in imported for parent in obj.InList)]
 
 

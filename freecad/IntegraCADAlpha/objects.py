@@ -91,13 +91,15 @@ def bind(doc, record, obj=None):
         feature.Shape = Part.makeBox(float(props['width']), float(props['depth']), float(props['height']))
         obj.addObject(feature)
         EnvelopeProxy(feature)
-        ViewProvider(feature.ViewObject)
+        if feature.ViewObject is not None:
+            ViewProvider(feature.ViewObject)
     if record['kind'] == 'CI_Terminal' and hasattr(obj, 'Group') and not obj.Group:
         import Part
         feature = doc.addObject('PartDesign::FeaturePython', 'TerminalMarker')
         feature.Shape = Part.makeSphere(1.5)
         obj.addObject(feature)
-        feature.ViewObject.ShapeColor = (0.9, 0.1, 0.1)
+        if feature.ViewObject is not None:
+            feature.ViewObject.ShapeColor = (0.9, 0.1, 0.1)
     doc.recompute()
     return obj
 
