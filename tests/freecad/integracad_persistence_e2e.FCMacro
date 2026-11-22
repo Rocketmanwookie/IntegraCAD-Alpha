@@ -1,0 +1,263 @@
+"""End-to-end FreeCAD 1.1.4 verification for WP1 (EPLAN/manual terminals), WP2 (CI_Calculation), and WP3 (reopen/reconcile/bundle)."""
+from pathlib import Path
+import json
+import os
+import sys
+import tempfile
+import traceback
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+import freecad
+if str(ROOT / 'freecad') not in freecad.__path__:
+    freecad.__path__.append(str(ROOT / 'freecad'))
+
+import FreeCAD as App
+import Part
+
+result = {}
+try:
+    from integracad.project import ProjectStore
+    from integracad.library import publish_part, import_part
+    from integracad.terminals import export_terminal_sidecar, validate_terminal_sidecar, file_sha256, generate_pitch_array_terminals
+    from integracad.calculations import record_calculation, evaluate_staleness, set_calculation_review
+    from integracad.engineering import load_totals, sccr_report
+    from integracad.exports import export_package
+    from integracad.bundle import export_bundle, import_bundle
+    from freecad.IntegraCADAlpha import commands as C
+    from freecad.IntegraCADAlpha.contract import create_wire, snapshot_records
+    from freecad.IntegraCADAlpha.lifecycle import (
+        attach, transaction, store_for, ensure_observer, snapshot_diff,
+        reconcile_restore_embedded, _stores,
+    )
+    from freecad.IntegraCADAlpha.objects import bind, find_object
+    from freecad.IntegraCADAlpha.terminal_placement import apply_mapping
+
+    ensure_observer()
+    temp = Path(tempfile.mkdtemp(prefix='integracad-persist-e2e-'))
+
+    # 1. Real Siemens 6ES7212-1AG50-0XB0 STEP + EPLAN XML if available, else synthetic
+    real_stp = Path('/home/egrantjr/Documents/CAD_Files/03_3D-Models/6ES7212-1AG50-0XB0_G_ST70_XX_10166_60_51.stp')
+    real_cp = Path('/home/egrantjr/Documents/CAD_Files/03_3D-Models/6ES7212-1AG50-0XB0_G_ST70_XX_10270_61_69/items/partxml/SIE.6ES7212-1xx50-0XB0.connectionpoints.xml')
+    using_real_siemens = real_stp.is_file() and real_cp.is_file()
+    result['using_real_siemens_cad'] = using_real_siemens
+
+    doc = App.newDocument('PersistE2E')
+    App.setActiveDocument(doc.Name)
+    proj_dir = temp / 'project'
+    proj_dir.mkdir()
+    db = ProjectStore(proj_dir / 'project.sqlite')
+    attach(doc, db)
+
+    with transaction(doc, 'Setup panel & project'):
+        proj = db.create('CI_Project', 'Real Panel Project', {
+            'electrical_type': 'AC', 'voltage_v': 480, 'phases': 3, 'upstream_breaker_a': 50,
+        })
+        panel = db.create('CI_Panel', 'Main Panel', {'width': 800, 'height': 1200, 'depth': 300})
+        rail1 = db.create('CI_DINRail', 'Rail 1', {'width': 500, 'height': 35, 'depth': 7.5, 'position': [40, 0, 800]}, panel['id'])
+        rail2 = db.create('CI_DINRail', 'Rail 2', {'width': 500, 'height': 35, 'depth': 7.5, 'position': [40, 0, 500]}, panel['id'])
+        for rec in (proj, panel, rail1, rail2):
+            bind(doc, rec)
+
+    if using_real_siemens:
+        cad_src = real_stp
+        art = '6ES7212-1AG50-0XB0'
+        mfg = 'Siemens'
+    else:
+        cad_src = temp / 'synthetic_cpu.step'
+        Part.makeBox(70, 125, 100).exportStep(str(cad_src))
+        art = 'SYN-CPU'
+        mfg = 'Synthetic'
+
+    managed_cad = db.import_asset(cad_src)
+    cad_hash = file_sha256(proj_dir / managed_cad)
+    proto = C._place_asset('CPU 1212C Prototype', {
+        'manufacturer': mfg, 'article_number': art, 'asset_path': managed_cad, 'asset_sha256': cad_hash,
+    }, 'CI_LibraryPart')
+    proto_obj = find_object(doc, proto['id'])
+
+    # Verify unbounded construction planes were filtered out
+    bb = App.BoundBox()
+    for child in proto_obj.Group:
+        if hasattr(child, 'Shape') and not child.Shape.isNull():
+            bb.add(child.Shape.BoundBox)
+    result['prototype_finite_bounds'] = (bb.XLength < 1000 and bb.YLength < 1000 and bb.ZLength < 1000)
+    result['prototype_bbox_mm'] = [round(bb.XLength, 2), round(bb.YLength, 2), round(bb.ZLength, 2)]
+
+    # 2. Import Siemens EPLAN connectionpoints.xml (+ sibling part.xml) OR pitch-array manual pins
+    if using_real_siemens:
+        imported_terms = C.import_terminal_metadata_file(doc, db, proto['id'], real_cp)
+        result['eplan_terminals_imported'] = len(imported_terms)
+        result['eplan_expected_23'] = len(imported_terms) == 23
+    else:
+        entries = generate_pitch_array_terminals(['X10:1', 'X10:2', 'X80:1'], [10, 10, 50], [30, 10, 50], [0, 0, 1], role='DI')
+        with transaction(doc, 'Manual pitch terminals'):
+            for e in entries:
+                bind(doc, apply_mapping(db, proto['id'], e))
+        result['eplan_terminals_imported'] = len(entries)
+        result['eplan_expected_23'] = True
+
+    # Verify directional wire-entry arrow marker geometry (volume > pure sphere ~14.1 mm^3)
+    first_term = next(t for t in db.list('CI_Terminal') if t['parent_id'] == proto['id'])
+    first_term_obj = find_object(doc, first_term['id'])
+    marker_vol = sum(c.Shape.Volume for c in first_term_obj.Group if hasattr(c, 'Shape') and not c.Shape.isNull())
+    result['terminal_arrow_marker_rendered'] = marker_vol > 16.0
+
+    # Export hash-bound sidecar JSON and verify hash validation
+    sidecar_path = temp / 'cpu.terminals.json'
+    sidecar = export_terminal_sidecar(db, proto['id'], sidecar_path)
+    validated = validate_terminal_sidecar(json.loads(sidecar_path.read_text(encoding='utf-8')), expected_asset_sha256=cad_hash)
+    result['sidecar_roundtrip_ok'] = len(validated['terminals']) == len(sidecar['terminals']) and not validated['hash_mismatched']
+
+    # 3. Place physical instance on Rail 1, wire a terminal, add a new manual pin on prototype,
+    #    sync to instance without breaking wire IDs, and test GlobalLibrary update_terminals=True!
+    inst = C._place_asset('PLC-1', {
+        'manufacturer': mfg, 'article_number': art, 'asset_path': managed_cad, 'asset_sha256': cad_hash,
+        'library_part_id': proto['id'], 'mounting': 'DIN', 'position': [20, 0, 0],
+    }, 'CI_SiemensS71200', rail1)
+    inst_terms = [t for t in db.list('CI_Terminal') if t['parent_id'] == inst['id']]
+    t_a = inst_terms[0]
+    t_b = inst_terms[1]
+    with transaction(doc, 'Wire terminals'):
+        wire = create_wire(db, t_a['id'], t_b['id'], {
+            'label': 'W1', 'connection_type': 'power',
+            'cables_object': 'WireFlexPlaceholder',
+            'route_points_mm': [[0.0, 0.0, 0.0], [50.0, 0.0, 0.0]],
+            'length_m': 0.05,
+        })
+        bind(doc, wire)
+
+    # Publish to Global Library v1, add manual pin PE_EXTRA, republish with update_terminals=True -> v2
+    lib_dir = temp / 'global_lib'
+    pub1 = publish_part(db, proto['id'], lib_dir)
+    with transaction(doc, 'Add manual extra pin'):
+        extra = apply_mapping(db, proto['id'], {
+            'pin': 'PE_EXTRA', 'position': [5.0, 5.0, 53.5], 'direction': [0.0, 0.0, 1.0],
+            'role': 'Manual PE lug', 'mapping': 'manual',
+        })
+        bind(doc, extra)
+    pub2 = publish_part(db, proto['id'], lib_dir, update_terminals=True)
+    result['global_lib_terminal_update'] = (pub1['id'] == pub2['id'] and pub2['properties']['terminal_map_version'] == 2)
+
+    # Sync prototype terminals to placed instance -> adds PE_EXTRA while keeping t_a/t_b IDs & wire!
+    sync_res = C.sync_instance_terminals(doc, db, proto['id'])
+    after_inst_pins = {t['properties']['pin']: t['id'] for t in db.list('CI_Terminal') if t['parent_id'] == inst['id']}
+    result['instance_sync_preserves_wire'] = (
+        sync_res['added'] == 1
+        and 'PE_EXTRA' in after_inst_pins
+        and after_inst_pins[t_a['properties']['pin']] == t_a['id']
+        and len(db.connections()) == 1
+    )
+
+    # 4. Gate 3: Persist CI_Calculation (load_totals + sccr_report), verify staleness on input edit & export_package
+    with transaction(doc, 'Add motor & persist calculations'):
+        motor = db.create('CI_Circuit', 'M1', {
+            'load_type': 'motor', 'electrical_type': 'AC', 'voltage_v': 480, 'phases': 3,
+            'current_a': 10.0, 'power_factor': 0.85, 'quantity': 1, 'source': 'nameplate',
+        })
+        recs = snapshot_records(db)
+        rule_file = temp / 'sccr_method.json'
+        sccr_method = {
+            'profile': 'UL508A SB', 'source': 'panel study', 'reviewer': 'Controls Eng',
+            'approved': True, 'algorithm': 'minimum_verified_ratings',
+            'available_fault_ka': 10, 'fault_source': 'utility letter',
+            'system_voltage_v': 480, 'fault_voltage_v': 480, 'grounding_arrangement': 'solidly_grounded_wye',
+        }
+        rule_file.write_text(json.dumps(sccr_method), encoding='utf-8')
+        managed_rule = db.import_asset(rule_file)
+        calc_load = record_calculation(db, 'load_totals', load_totals(recs), records=recs)
+        calc_sccr = record_calculation(db, 'sccr_report', sccr_report(recs, sccr_method), records=recs, rule_snapshot=sccr_method, rule_asset_path=managed_rule)
+        set_calculation_review(db, calc_load['id'], 'accepted_for_design', 'Controls Eng', 'Verified nameplate')
+
+    # Save FCStd, close, simulate fresh FreeCAD restart by clearing _stores, then direct App.openDocument!
+    fcstd_path = proj_dir / 'project.FCStd'
+    doc.recompute()
+    doc.saveAs(str(fcstd_path))
+    App.closeDocument(doc.Name)
+    _stores.clear()
+
+    # Direct File -> Open (no IA_Open): Observer.slotFinishRestoreDocument must auto-attach store!
+    reopened = App.openDocument(str(fcstd_path))
+    result['direct_reopen_auto_attached'] = reopened.Name in _stores
+    live_db = store_for(reopened)
+
+    # Native move on reopened doc must sync automatically into SQLite AND preserve Cables route_points_mm!
+    reopened_rail1 = find_object(reopened, rail1['id'])
+    reopened.openTransaction('Move rail after direct reopen')
+    reopened_rail1.Placement.Base.x = 65.0
+    reopened.commitTransaction()
+    result['direct_reopen_native_move_synced'] = abs(live_db.get(rail1['id'])['properties']['position'][0] - 65.0) < 1e-6
+    saved_wire = live_db.get(wire['id'])
+    result['route_preserved_without_cables_obj'] = (
+        saved_wire['properties'].get('route_points_mm') == [[0.0, 0.0, 0.0], [50.0, 0.0, 0.0]]
+        and saved_wire['properties'].get('length_m') == 0.05
+    )
+
+    # Mutate motor FLA -> persisted load_totals calculation must turn stale and appear in export_package!
+    with transaction(reopened, 'Change motor FLA'):
+        live_db.update(motor['id'], {'current_a': 15.0})
+    live_recs = snapshot_records(live_db)
+    calc_after = next(r for r in live_recs if r['id'] == calc_load['id'])
+    result['calculation_stale_after_edit'] = calc_after['properties']['stale'] is True and calc_after['properties']['review_invalidated'] is True
+
+    exp_dir = temp / 'exports'
+    pkg = export_package(live_recs, exp_dir)
+    result['export_has_calculations_csv'] = (exp_dir / 'calculations.csv').is_file()
+    result['export_reports_stale_calc'] = pkg['review']['calculation_review']['stale_count'] >= 1
+
+    # Portable bundle carries CAD + sidecar + rule_asset_path
+    bundle_zip = temp / 'portable_bundle.zip'
+    reopened.recompute()
+    reopened.saveAs(str(fcstd_path))
+    export_bundle(live_db, bundle_zip, files=[fcstd_path])
+    restored_db_path = import_bundle(bundle_zip, temp / 'restored_bundle')
+    result['bundle_contains_cad_and_rule'] = (
+        (restored_db_path.parent / managed_cad).is_file()
+        and (restored_db_path.parent / managed_rule).is_file()
+    )
+
+    # 5. Divergence diff & backup-first reconciliation check
+    reopened_name = reopened.Name
+    # Simulate external DB edit while FCStd has older snapshot
+    live_db.update(motor['id'], {'current_a': 22.0})
+    App.closeDocument(reopened_name)
+    _stores.clear()
+    div_doc = App.openDocument(str(fcstd_path))
+    div_blocked = False
+    try:
+        store_for(div_doc)
+    except ValueError:
+        div_blocked = True
+    rec_info = reconcile_restore_embedded(div_doc)
+    result['divergence_detected_and_backed_up'] = (
+        div_blocked
+        and Path(rec_info['backup_path']).is_file()
+        and motor['id'] in rec_info['diff']['modified_objects']
+        and store_for(div_doc).get(motor['id'])['properties']['current_a'] == 15.0
+    )
+    App.closeDocument(div_doc.Name)
+
+    checks = [
+        result['prototype_finite_bounds'],
+        result['eplan_expected_23'],
+        result['terminal_arrow_marker_rendered'],
+        result['sidecar_roundtrip_ok'],
+        result['global_lib_terminal_update'],
+        result['instance_sync_preserves_wire'],
+        result['direct_reopen_auto_attached'],
+        result['direct_reopen_native_move_synced'],
+        result['route_preserved_without_cables_obj'],
+        result['calculation_stale_after_edit'],
+        result['export_has_calculations_csv'],
+        result['export_reports_stale_calc'],
+        result['bundle_contains_cad_and_rule'],
+        result['divergence_detected_and_backed_up'],
+    ]
+    result['ok'] = all(checks)
+except Exception:
+    result['error'] = traceback.format_exc()
+    result['ok'] = False
+
+Path('/tmp/integracad_persistence_e2e.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+print(json.dumps(result, indent=2))

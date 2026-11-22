@@ -729,6 +729,23 @@ def sccr_report(records: Iterable[Record], method) -> dict[str,Any]:
         fault=_number(method.get('available_fault_ka'),.000001,'kA')
         if not _source(method.get('fault_source')):
             raise ValueError('available fault-current source required')
+        missing_preconditions=[]
+        system_v=None
+        if method.get('system_voltage_v') is not None:
+            system_v=_number(method.get('system_voltage_v'),.000001,'V')
+        else:
+            missing_preconditions.append('method.system_voltage_v')
+        if method.get('fault_voltage_v') is not None:
+            fault_v=_number(method.get('fault_voltage_v'),.000001,'V')
+            if system_v is not None and abs(fault_v-system_v)>1e-6:
+                raise ValueError('fault_voltage_v must match system_voltage_v')
+        elif system_v is not None:
+            missing_preconditions.append('method.fault_voltage_v')
+        if not method.get('grounding_arrangement'):
+            missing_preconditions.append('method.grounding_arrangement')
+        for pre in method.get('method_preconditions',[]):
+            if not isinstance(pre,dict) or pre.get('verified') is not True or not _source(pre.get('evidence_source')):
+                raise ValueError('unverified SCCR method precondition requires verified=True and evidence_source')
         lookup={r['id']:r for r in records}
         edges=[r for r in records if r.get('kind') in {'connection','wire','cable','CI_Wire','CI_Cable'} and _props(r).get('connection_type')=='power']
         ids={i for r in edges for i in (_props(r).get('from_id'),_props(r).get('to_id'))}
@@ -745,9 +762,19 @@ def sccr_report(records: Iterable[Record], method) -> dict[str,Any]:
             if members.intersection(covered):
                 raise ValueError('overlapping combination evidence requires explicit engineering disposition')
             rating=_number(combination.get('sccr_ka'),.000001,'kA')
+            combo_v=combination.get('sccr_rated_voltage_v')
+            if combo_v is not None:
+                combo_v_num=_number(combo_v,.000001,'V')
+                if system_v is not None and combo_v_num<system_v:
+                    raise ValueError('combination sccr_rated_voltage_v is below system_voltage_v')
+            elif system_v is not None:
+                missing_preconditions.append('combination:' + ','.join(sorted(members)) + ':sccr_rated_voltage_v')
             for identity in members:
                 covered[identity]=rating
-            evidence.append({'component_ids':sorted(members),'sccr_ka':rating,'source':combination['source']})
+            entry={'component_ids':sorted(members),'sccr_ka':rating,'source':combination['source']}
+            if combo_v is not None:entry['sccr_rated_voltage_v']=combo_v_num
+            if combination.get('verified_conditions'):entry['verified_conditions']=combination['verified_conditions']
+            evidence.append(entry)
         for identity in sorted(ids):
             if identity in covered:
                 continue
@@ -755,17 +782,32 @@ def sccr_report(records: Iterable[Record], method) -> dict[str,Any]:
             if p.get('sccr_not_applicable') is True:
                 if not _source(p.get('sccr_exclusion_source')):
                     raise ValueError(f'{identity}: exclusion source required')
-                evidence.append({'component_ids':[identity],'status':'not_applicable','source':p['sccr_exclusion_source']})
+                entry={'component_ids':[identity],'status':'not_applicable','source':p['sccr_exclusion_source']}
+                if p.get('sccr_exclusion_reason'):entry['reason']=p['sccr_exclusion_reason']
+                evidence.append(entry)
                 continue
             if not _source(p.get('sccr_source')):
                 raise ValueError(f'{identity}: SCCR source required')
             rating=_number(p.get('sccr_ka'),.000001,'kA')
+            comp_v=p.get('sccr_rated_voltage_v')
+            if comp_v is not None:
+                comp_v_num=_number(comp_v,.000001,'V')
+                if system_v is not None and comp_v_num<system_v:
+                    raise ValueError(f'{identity}: sccr_rated_voltage_v ({comp_v_num} V) is below system_voltage_v ({system_v} V)')
+            elif system_v is not None:
+                missing_preconditions.append(f'{identity}:sccr_rated_voltage_v')
+            if p.get('voltage_rating_type')=='slash' and method.get('grounding_arrangement') and method.get('grounding_arrangement')!='solidly_grounded_wye':
+                raise ValueError(f'{identity}: slash-rated voltage device requires solidly_grounded_wye system verification')
             covered[identity]=rating
-            evidence.append({'component_ids':[identity],'sccr_ka':rating,'source':p['sccr_source']})
+            entry={'component_ids':[identity],'sccr_ka':rating,'source':p['sccr_source']}
+            if comp_v is not None:entry['sccr_rated_voltage_v']=comp_v_num
+            if p.get('voltage_rating_type'):entry['voltage_rating_type']=p['voltage_rating_type']
+            if p.get('required_upstream_ocpd'):entry['required_upstream_ocpd']=p['required_upstream_ocpd']
+            evidence.append(entry)
         if not covered:
             raise ValueError('no applicable verified ratings')
         rating=min(covered.values())
-        return {'status':PROPOSED,'sccr_ka':rating,'available_fault_ka':fault,'adequate_for_supplied_fault':rating>=fault,'evidence':evidence,'method':method,'power_edge_ids':[r['id'] for r in edges],'basis':'supplied reviewed method; no certification or unstated combination uplift'}
+        return {'status':PROPOSED,'sccr_ka':rating,'available_fault_ka':fault,'adequate_for_supplied_fault':rating>=fault,'evidence':evidence,'method':method,'power_edge_ids':[r['id'] for r in edges],'missing_preconditions':missing_preconditions,'basis':'supplied reviewed method; no certification or unstated combination uplift'}
     except (ValueError,TypeError,KeyError) as exc:
         issues.append(str(exc))
     return {'status':BLOCKED,'sccr_ka':None,'issues':issues,'basis':'unresolved evidence cannot establish panel SCCR'}

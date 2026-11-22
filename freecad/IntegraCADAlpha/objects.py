@@ -47,6 +47,25 @@ def validate_record_geometry(props):
             raise ValueError('Envelope dimensions must be positive finite numbers')
 
 
+def _terminal_marker_shape(props):
+    """Render terminal contact sphere plus a directional wire-entry arrow when known."""
+    import FreeCAD as App
+    import Part
+    sphere = Part.makeSphere(1.5)
+    direction = props.get('direction')
+    if isinstance(direction, (list, tuple)) and len(direction) == 3:
+        try:
+            vec = App.Vector(float(direction[0]), float(direction[1]), float(direction[2]))
+            if vec.Length > 1e-9:
+                vec.normalize()
+                stem = Part.makeCylinder(0.45, 3.5, App.Vector(0, 0, 0), vec)
+                tip = Part.makeCone(1.1, 0.0, 2.2, vec * 3.5, vec)
+                return sphere.fuse(stem).fuse(tip)
+        except Exception:
+            pass
+    return sphere
+
+
 def bind(doc, record, obj=None):
     validate_record_geometry(record['properties'])
     if obj is not None and obj.Document is not doc:
@@ -93,13 +112,15 @@ def bind(doc, record, obj=None):
         EnvelopeProxy(feature)
         if feature.ViewObject is not None:
             ViewProvider(feature.ViewObject)
-    if record['kind'] == 'CI_Terminal' and hasattr(obj, 'Group') and not obj.Group:
-        import Part
-        feature = doc.addObject('PartDesign::FeaturePython', 'TerminalMarker')
-        feature.Shape = Part.makeSphere(1.5)
-        obj.addObject(feature)
-        if feature.ViewObject is not None:
-            feature.ViewObject.ShapeColor = (0.9, 0.1, 0.1)
+    if record['kind'] == 'CI_Terminal' and hasattr(obj, 'Group'):
+        marker = next((c for c in obj.Group if c.Name.startswith('TerminalMarker')), None)
+        if marker is None and not obj.Group:
+            marker = doc.addObject('PartDesign::FeaturePython', 'TerminalMarker')
+            obj.addObject(marker)
+        if marker is not None:
+            marker.Shape = _terminal_marker_shape(props)
+            if marker.ViewObject is not None:
+                marker.ViewObject.ShapeColor = (0.9, 0.1, 0.1)
     doc.recompute()
     return obj
 

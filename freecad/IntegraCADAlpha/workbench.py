@@ -12,6 +12,8 @@ class IntegraCADWorkbench(Gui.Workbench):
         register()
         from .preferences import register_preferences
         register_preferences()
+        from .lifecycle import ensure_observer
+        ensure_observer()
         self.appendToolbar('IntegraCAD Workflow', WORKFLOW)
         self.appendMenu('IntegraCAD Alpha', WORKFLOW + ['Separator'] + SUPPORT)
         self.appendToolbar('IntegraCAD Designer', SUPPORT)
