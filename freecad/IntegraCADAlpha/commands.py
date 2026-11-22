@@ -206,6 +206,7 @@ def open_project():
                 pending.remove(record)
 
 def import_cad():
+    from integracad.terminals import file_sha256
     W,_=qt()
     path,_=W.QFileDialog.getOpenFileName(None,'Import manufacturer CAD (prefer electro-enhanced)','','CAD (*.step *.stp *.iges *.igs *.FCStd)')
     if not path:return
@@ -213,41 +214,168 @@ def import_cad():
     if data is None:return
     managed=store().import_asset(path)
     data['asset_path']=managed
+    data['asset_sha256']=file_sha256(store().path.parent/managed)
     _place_asset(data.pop('label'),data,'CI_LibraryPart')
 
 def terminal():
     import FreeCADGui as Gui
-    from .objects import find_object
+    from .objects import find_object,bind
+    from .lifecycle import transaction
+    from .terminal_placement import apply_mapping,_ancestor_device
+    project=store()
     parent=choose_record('Part containing terminal',['CI_Device','CI_LibraryPart','CI_SiemensS71200','CI_TerminalStrip'])
     if not parent:return
-    defaults=dict(pin='',position=[0,0,0],direction=[0,0,1],role='',mapping='manual')
+    defaults=dict(label=parent['label']+'.Terminal',pin='',position=[0,0,0],direction=[0,0,1],role='',mapping='manual')
     selection=Gui.Selection.getSelectionEx()
-    if selection and selection[0].PickedPoints:
-        point=selection[0].PickedPoints[0]
-        obj=find_object(document(),parent['id'])
-        if obj is None:raise ValueError('Part has no CAD object in this document')
-        local=obj.getGlobalPlacement().inverse().multVec(point)
-        defaults['position']=[local.x,local.y,local.z]
-    record=create_record('CI_Terminal','Terminal',defaults,parent=parent)
+    for item in selection:
+        owner=_ancestor_device(project,item.Object)
+        if owner and owner['id']==parent['id'] and item.PickedPoints:
+            obj=find_object(document(),parent['id'])
+            if obj is None:raise ValueError('Part has no CAD object in this document')
+            local=obj.getGlobalPlacement().inverse().multVec(item.PickedPoints[0])
+            defaults['position']=[local.x,local.y,local.z]
+            break
+    data=edit_json('Terminal · '+parent['label'],defaults)
+    if data is None:return
+    label=data.pop('label')
+    if label==parent['label']+'.Terminal' and data.get('pin'):
+        label=parent['label']+'.'+str(data['pin'])
+    with transaction(document(),'Create terminal') as project_store:
+        record=apply_mapping(project_store,parent['id'],data,label=label)
+        bind(document(),record)
     return record
 
-def terminal_metadata():
+
+def import_terminal_metadata_file(doc,project_store,parent_id,path,*,allow_hash_mismatch=False):
+    """Import validated JSON or Siemens EPLAN XML/EDZ terminal metadata onto a part."""
+    from integracad.terminals import load_terminal_metadata_file,validate_terminal_sidecar,file_sha256,terminal_map_digest
     from .contract import terminal_records
     from .objects import bind
     from .lifecycle import transaction
-    W,_=qt()
-    parent=choose_record('Part for electrical metadata',['CI_LibraryPart','CI_Device','CI_SiemensS71200'])
-    if not parent:return
-    path,_=W.QFileDialog.getOpenFileName(None,'Terminal metadata JSON (mm, part coordinates)','','JSON (*.json)')
-    if not path:return
-    items=terminal_records(json.loads(Path(path).read_text()),require_direction=True)
-    existing={r['properties'].get('pin') for r in store().list('CI_Terminal') if r['parent_id']==parent['id']}
+    parent=project_store.get(parent_id)
+    raw=load_terminal_metadata_file(path)
+    expected_hash=parent['properties'].get('asset_sha256')
+    if not expected_hash and parent['properties'].get('asset_path'):
+        candidate=project_store.path.parent/parent['properties']['asset_path']
+        if candidate.is_file():expected_hash=file_sha256(candidate)
+    validated=validate_terminal_sidecar(raw,expected_asset_sha256=expected_hash or None,allow_hash_mismatch=allow_hash_mismatch)
+    items=terminal_records(validated,require_direction=True)
+    existing={r['properties'].get('pin') for r in project_store.list('CI_Terminal') if r['parent_id']==parent_id}
     if existing.intersection(item['pin'] for item in items):
         raise ValueError('Metadata duplicates existing terminal pins; review mappings before import')
-    with transaction(document(),'Import terminal metadata') as project_store:
+    managed_sidecar=None
+    p_obj=Path(path)
+    if p_obj.is_file():
+        managed_sidecar=project_store.import_asset(p_obj)
+    created=[]
+    with transaction(doc,'Import terminal metadata') as store_tx:
         for item in items:
-            record=project_store.create('CI_Terminal',item['pin'],dict(item,mapping='metadata',direction_basis='metadata_supplied',source_path=path),parent['id'])
-            bind(document(),record)
+            tprops=dict(item)
+            tprops.setdefault('mapping','metadata')
+            tprops.setdefault('direction_basis','metadata_supplied')
+            tprops.setdefault('review_status','needs_review')
+            if managed_sidecar:
+                tprops['sidecar_asset_path']=managed_sidecar
+            else:
+                tprops['source_name']=p_obj.name
+            record=store_tx.create('CI_Terminal',item['pin'],tprops,parent_id)
+            bind(doc,record)
+            created.append(record)
+        all_terms=[t['properties'] for t in store_tx.list('CI_Terminal') if t.get('parent_id')==parent_id]
+        part_updates={'terminal_map_sha256':terminal_map_digest(all_terms),'terminal_metadata':validated.get('source_format','json_sidecar')}
+        if managed_sidecar:part_updates['sidecar_asset_path']=managed_sidecar
+        if expected_hash and not parent['properties'].get('asset_sha256'):part_updates['asset_sha256']=expected_hash
+        store_tx.update(parent_id,part_updates)
+    return created
+
+
+def sync_instance_terminals(doc,project_store,library_part_id):
+    """Propagate new or updated prototype terminals to placed instances without breaking wire IDs."""
+    from .objects import bind
+    from .lifecycle import transaction
+    templates=[r for r in project_store.list('CI_Terminal') if r.get('parent_id')==library_part_id]
+    instances=[r for r in project_store.list() if r['properties'].get('library_part_id')==library_part_id]
+    updated_count=0
+    added_count=0
+    with transaction(doc,'Sync prototype terminals to instances') as store_tx:
+        for inst in instances:
+            existing_terms=[t for t in store_tx.list('CI_Terminal') if t.get('parent_id')==inst['id']]
+            by_lib={t['properties'].get('library_terminal_id'):t for t in existing_terms if t['properties'].get('library_terminal_id')}
+            by_pin={t['properties'].get('pin',t['label']):t for t in existing_terms}
+            for tmpl in templates:
+                tprops=dict(tmpl['properties'],library_terminal_id=tmpl['id'])
+                target=by_lib.get(tmpl['id']) or by_pin.get(tmpl['properties'].get('pin',tmpl['label']))
+                if target is not None:
+                    updated=store_tx.update(target['id'],tprops)
+                    bind(doc,updated)
+                    updated_count+=1
+                else:
+                    daughter=store_tx.create('CI_Terminal',tmpl['label'],tprops,inst['id'])
+                    bind(doc,daughter)
+                    added_count+=1
+    return {'instances':len(instances),'updated':updated_count,'added':added_count}
+
+
+def terminal_metadata():
+    from integracad.terminals import export_terminal_sidecar,generate_pitch_array_terminals
+    from .objects import bind
+    from .lifecycle import transaction
+    from .terminal_placement import apply_mapping
+    W,_=qt()
+    action,ok=W.QInputDialog.getItem(
+        None,'Terminal metadata',
+        'Action',
+        ['Import metadata (JSON / EPLAN XML / EDZ)','Export part terminals to sidecar JSON','Batch pitch-array manual pins','Sync prototype terminals to placed instances'],
+        0,False,
+    )
+    if not ok:return
+    if action=='Export part terminals to sidecar JSON':
+        parent=choose_record('Part to export terminals from',['CI_LibraryPart','CI_Device','CI_SiemensS71200','CI_TerminalStrip'])
+        if not parent:return
+        out,_=W.QFileDialog.getSaveFileName(None,'Export terminal sidecar JSON',parent['label']+'.terminals.json','JSON (*.json)')
+        if not out:return
+        sidecar=export_terminal_sidecar(store(),parent['id'],out)
+        show_result('Terminal sidecar exported',{'path':out,'terminals':len(sidecar['terminals']),'asset_sha256':sidecar['asset_sha256'],'terminal_map_sha256':sidecar['terminal_map_sha256']})
+        return
+    if action=='Sync prototype terminals to placed instances':
+        parent=choose_record('Prototype to sync',['CI_LibraryPart'])
+        if not parent:return
+        summary=sync_instance_terminals(document(),store(),parent['id'])
+        show_result('Prototype terminals synced',summary)
+        return
+    if action=='Batch pitch-array manual pins':
+        parent=choose_record('Part for pitch-array terminals',['CI_LibraryPart','CI_Device','CI_SiemensS71200','CI_TerminalStrip'])
+        if not parent:return
+        data=edit_json('Batch pitch-array pins (local mm)',dict(
+            pin_names='X1:1, X1:2, X1:3, X1:4',
+            start_position=[0.0,0.0,0.0],
+            end_position=[15.0,0.0,0.0],
+            direction=[0.0,0.0,1.0],
+            role='',
+            terminal_class='',
+            common_group='',
+            voltage_domain='',
+            pinout_source='',
+        ))
+        if data is None:return
+        pins=[p.strip() for p in str(data['pin_names']).split(',') if p.strip()]
+        entries=generate_pitch_array_terminals(
+            pins,data['start_position'],data['end_position'],data['direction'],
+            role=data['role'],terminal_class=data['terminal_class'],
+            common_group=data['common_group'],voltage_domain=data['voltage_domain'],
+            pinout_source=data['pinout_source'],
+        )
+        with transaction(document(),'Create pitch-array terminals') as project_store:
+            for entry in entries:
+                rec=apply_mapping(project_store,parent['id'],entry)
+                bind(document(),rec)
+        show_result('Pitch-array terminals created',{'part':parent['label'],'count':len(entries)})
+        return
+    parent=choose_record('Part for electrical metadata',['CI_LibraryPart','CI_Device','CI_SiemensS71200','CI_TerminalStrip'])
+    if not parent:return
+    path,_=W.QFileDialog.getOpenFileName(None,'Terminal metadata (JSON, Siemens EPLAN XML, or EDZ)','','Terminal metadata (*.json *.xml *.edz)')
+    if not path:return
+    import_terminal_metadata_file(document(),store(),parent['id'],path)
 
 
 def actual_io_label(intake):
@@ -299,14 +427,19 @@ def managed_loads():
 
 
 def power_analysis():
-    """Show recorded-FLA versus infeed-breaker planning review."""
+    """Show and persist recorded-FLA versus infeed-breaker planning review."""
     from integracad.engineering import infeed_power_review
+    from integracad.calculations import record_calculation
     from .contract import snapshot_records
+    from .lifecycle import transaction
     projects = store().list('CI_Project')
     if not projects:
         raise ValueError('Create a project intake before power analysis')
-    result = infeed_power_review(snapshot_records(store()), projects[0]['properties'])
-    show_result('Power analysis', result)
+    records = snapshot_records(store())
+    result = infeed_power_review(records, projects[0]['properties'])
+    with transaction(document(), 'Persist power analysis') as project_store:
+        saved = record_calculation(project_store, 'infeed_power_review', result, records=records)
+    show_result('Power analysis', dict(result, calculation_id=saved['id'], calc_version=saved['properties']['calc_version']))
     return result
 
 def safety():
@@ -340,11 +473,16 @@ def wiring():
 
 
 def review_wire_schedule():
-    """Show the current source-governed wire schedule before BOM compilation."""
+    """Show and persist the current source-governed wire schedule before BOM compilation."""
     from integracad.engineering import wire_schedule_review
+    from integracad.calculations import record_calculation
     from .contract import snapshot_records
-    result = wire_schedule_review(snapshot_records(store()))
-    show_result('Wire schedule review', result)
+    from .lifecycle import transaction
+    records = snapshot_records(store())
+    result = wire_schedule_review(records)
+    with transaction(document(), 'Persist wire schedule review') as project_store:
+        saved = record_calculation(project_store, 'wire_schedule_review', result, records=records)
+    show_result('Wire schedule review', dict(result, calculation_id=saved['id'], calc_version=saved['properties']['calc_version']))
     return result
 
 def _library_match(records,article_number,manufacturer=''):
@@ -688,13 +826,13 @@ def global_library():
     directory=W.QFileDialog.getExistingDirectory(None,'Shared parts library',prefs.GetString('GlobalLibraryPath',''))
     if not directory:return
     prefs.SetString('GlobalLibraryPath',directory)
-    action,ok=W.QInputDialog.getItem(None,'Shared parts library','Action',['Publish project part','Import shared part'],0,False)
+    action,ok=W.QInputDialog.getItem(None,'Shared parts library','Action',['Publish project part','Publish & update shared terminals','Import shared part','Import & update local terminals'],0,False)
     if not ok:return
-    if action=='Publish project part':
+    if action in ('Publish project part','Publish & update shared terminals'):
         part=choose_record('Part to publish',['CI_LibraryPart'])
         if part:
-            shared=publish_part(store(),part['id'],directory)
-            show_result('Part published',{'label':shared['label'],'shared_id':shared['id'],'library':directory})
+            shared=publish_part(store(),part['id'],directory,update_terminals=(action=='Publish & update shared terminals'))
+            show_result('Part published',{'label':shared['label'],'shared_id':shared['id'],'library':directory,'terminal_map_version':shared['properties'].get('terminal_map_version',1)})
         return
     parts=list_parts(directory)
     if not parts:raise ValueError('The shared library contains no parts')
@@ -703,19 +841,38 @@ def global_library():
     if not ok:return
     source=parts[labels.index(selected)]
     with transaction(document(),'Import shared library part') as project_store:
-        record=import_part(project_store,directory,source['id'])
+        record=import_part(project_store,directory,source['id'],update_terminals=(action=='Import & update local terminals'))
         container=bind(document(),record)
         if not any(getattr(obj,'IntegraAsset','') for obj in container.Group):
             _restore_asset_geometry(document(),project_store,record,container)
         for terminal in project_store.list('CI_Terminal'):
             if terminal['parent_id']==record['id']:bind(document(),terminal)
-    show_result('Shared part imported',{'label':record['label'],'project_id':record['id'],'next':'Place this prototype through Parts library'})
+    show_result('Shared part imported',{'label':record['label'],'project_id':record['id'],'terminal_map_version':record['properties'].get('terminal_map_version',1),'next':'Place this prototype through Parts library'})
+
+
+def _is_unbounded_construction(obj):
+    """Detect unbounded datum/construction Part shapes without touching App::Origin axes/planes."""
+    type_id = getattr(obj, 'TypeId', '')
+    if type_id in ('App::Origin', 'App::Line', 'App::Plane'):
+        return False
+    if any(getattr(p, 'TypeId', '') == 'App::Origin' for p in getattr(obj, 'InList', [])):
+        return False
+    shape = getattr(obj, 'Shape', None)
+    if shape is None or shape.isNull():
+        return False
+    bb = getattr(shape, 'BoundBox', None)
+    if bb is None:
+        return False
+    try:
+        return max(bb.XLength, bb.YLength, bb.ZLength) >= 1e6
+    except Exception:
+        return False
 
 
 def _has_importable_geometry(objects):
     for obj in objects:
         shape = getattr(obj, 'Shape', None)
-        if shape is not None and not shape.isNull():
+        if shape is not None and not shape.isNull() and not _is_unbounded_construction(obj):
             return True
     return False
 
@@ -751,6 +908,8 @@ def _import_asset_objects(doc,asset):
     imported=[o for o in doc.Objects if o.Name not in before]
     for obj in list(imported):
         if obj.Name.startswith('IntegraCADProjectState') and hasattr(obj,'DatabasePath') and hasattr(obj,'Snapshot'):
+            doc.removeObject(obj.Name);imported.remove(obj);continue
+        if _is_unbounded_construction(obj):
             doc.removeObject(obj.Name);imported.remove(obj);continue
         for prop in ('IntegraID','IntegraKind','IntegraProperties'):
             if prop in obj.PropertiesList:obj.removeProperty(prop)
@@ -824,6 +983,16 @@ def edit_record():
             properties = dict(record['properties'], intake=intake)
             bind(document(), project_store.update(record['id'], properties))
         return
+    if record['kind'] == 'CI_Terminal' and record.get('parent_id'):
+        from .terminal_placement import apply_mapping
+        data = edit_json('Edit terminal · ' + record['label'], dict(label=record['label'], **record['properties']))
+        if data is None:
+            return
+        label = data.pop('label')
+        with transaction(document(), 'Edit terminal ' + label) as project_store:
+            updated = apply_mapping(project_store, record['parent_id'], data, existing_id=record['id'], label=label)
+            bind(document(), updated)
+        return
     data=edit_json('Edit '+record['label'],dict(label=record['label'],**record['properties']))
     if data is None:return
     label=data.pop('label')
@@ -835,11 +1004,34 @@ def edit_record():
 
 def calculations():
     from integracad import engineering as E
+    from integracad.calculations import record_calculation,evaluate_staleness
     from .contract import snapshot_records
+    from .lifecycle import transaction
     W,_=qt()
-    action,ok=W.QInputDialog.getItem(None,'Engineering calculations','Calculation',['Load totals','Operating cases','Branch selection','Conductor sizing','SCCR evidence','Thermal budget','Safety summary','Panel fit','Panel system suggestions'],0,False)
+    action,ok=W.QInputDialog.getItem(
+        None,'Engineering calculations','Calculation',
+        ['Load totals','Operating cases','Branch selection','Conductor sizing','SCCR evidence','Thermal budget','Safety summary','Panel fit','Panel system suggestions','Persisted calculation history'],
+        0,False,
+    )
     if not ok:return
     records=snapshot_records(store())
+    if action=='Persisted calculation history':
+        calcs=[r for r in store().list('CI_Calculation')]
+        summary=[dict(id=r['id'],label=r['label'],calc_type=r['properties'].get('calc_type'),calc_version=r['properties'].get('calc_version'),calc_status=r['properties'].get('calc_status'),review_disposition=r['properties'].get('review_disposition'),reviewer=r['properties'].get('reviewer',''),**evaluate_staleness(r,records,all_calc_records=calcs)) for r in calcs]
+        show_result('Persisted calculations',{'count':len(summary),'calculations':summary})
+        return
+    calc_map={
+        'Load totals':'load_totals',
+        'Operating cases':'operating_cases',
+        'Branch selection':'branch_proposals',
+        'Conductor sizing':'conductor_sizing',
+        'SCCR evidence':'sccr_report',
+        'Thermal budget':'thermal_budget',
+        'Safety summary':'safety_summary',
+        'Panel fit':'layout_fit',
+    }
+    rule_snapshot=None
+    rule_asset_path=None
     if action=='Load totals':result=E.load_totals(records)
     elif action=='Safety summary':result=E.safety_summary(records)
     elif action=='Panel fit':result=E.layout_fit(records)
@@ -847,16 +1039,24 @@ def calculations():
         path,_=W.QFileDialog.getOpenFileName(None,'Source-backed rule / calculation JSON','','JSON (*.json)')
         if not path:return
         config=json.loads(Path(path).read_text())
-        if action=='Panel system suggestions':return panel_system_suggestions(records,config)
+        rule_snapshot=config
+        rule_asset_path=store().import_asset(path)
+        if action=='Panel system suggestions':
+            return panel_system_suggestions(records,config,rule_asset_path=rule_asset_path)
         if action=='Operating cases':result=E.operating_cases(records,config.get('cases',[]))
         elif action=='Branch selection':result=E.branch_proposals(records,config.get('catalog',{}),config.get('rules',{}))
         elif action=='Conductor sizing':result=E.conductor_sizing(records,config)
         elif action=='SCCR evidence':result=E.sccr_report(records,config)
         else:result=E.thermal_budget(records,config)
-    show_result(str(action),result)
+    with transaction(document(),'Persist '+str(action)) as project_store:
+        saved=record_calculation(
+            project_store,calc_map[action],result,
+            records=records,rule_snapshot=rule_snapshot,rule_asset_path=rule_asset_path,
+        )
+    show_result(str(action),dict(result,calculation_id=saved['id'],calc_version=saved['properties']['calc_version'],persisted=True))
 
 
-def panel_system_suggestions(records,config):
+def panel_system_suggestions(records,config,*,rule_asset_path=None):
     """Explain catalog-constrained proposals and optionally place one chosen item.
 
     The JSON input is {catalog: {products: [...]}, requirements: {items: [...]}}.
@@ -865,6 +1065,7 @@ def panel_system_suggestions(records,config):
     No vendor product, mounting method, or geometry is supplied by this dialog.
     """
     from integracad.panel_configurator import recommend_system
+    from integracad.calculations import record_calculation
     from .objects import bind
     from .lifecycle import transaction
     W,_=qt()
@@ -873,6 +1074,8 @@ def panel_system_suggestions(records,config):
     if project_record:
         from integracad.infeed_proposal import design_constraints
         result['project_design_constraints']=design_constraints(project_record.get('properties',{}))
+    with transaction(document(),'Persist panel system suggestions') as project_store:
+        record_calculation(project_store,'panel_system_suggestions',result,records=records,rule_snapshot=config,rule_asset_path=rule_asset_path)
     show_result('Panel system suggestions',result)
     choices=[]
     for proposal in result.get('proposals',[]):

@@ -66,6 +66,7 @@ def create_wire(project, source_id, target_id, properties):
 def snapshot_records(project):
     """Canonical object/edge view for all reports, keeping physical wires once."""
     from integracad.portable import form_records
+    from integracad.calculations import enrich_calculation_records
     records=project.list()
     forms=form_records(project)
     by_id={record['id']:record for record in records}
@@ -82,4 +83,4 @@ def snapshot_records(project):
             continue
         p.update(from_id=edge['source_id'],to_id=edge['target_id'])
         records.append(dict(id=edge['id'],kind='connection',label=p.get('label',edge['id']),parent_id=None,properties=p))
-    return records
+    return enrich_calculation_records(records)

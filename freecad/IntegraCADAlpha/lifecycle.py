@@ -26,9 +26,46 @@ def equivalent_snapshots(left,right):
     return canonical(left)==canonical(right)
 
 
-def attach(doc, project_store):
+def ensure_observer():
+    """Register the FreeCAD document observer once so direct FCStd opens stay synced."""
     global _observer
     import FreeCAD as App
+    if _observer is None:
+        _observer = Observer()
+        App.addDocumentObserver(_observer)
+    return _observer
+
+
+def snapshot_diff(db_snapshot, embedded_snapshot):
+    """Compare database and embedded FCStd snapshots for bounded divergence recovery."""
+    db_objs = {r['id']: r for r in db_snapshot.get('objects', [])}
+    emb_objs = {r['id']: r for r in embedded_snapshot.get('objects', [])}
+    db_conns = {c['id']: c for c in db_snapshot.get('connections', [])}
+    emb_conns = {c['id']: c for c in embedded_snapshot.get('connections', [])}
+    return {
+        'equivalent': equivalent_snapshots(db_snapshot, embedded_snapshot),
+        'added_in_db': sorted(set(db_objs) - set(emb_objs)),
+        'removed_in_db': sorted(set(emb_objs) - set(db_objs)),
+        'modified_objects': sorted(k for k in set(db_objs).intersection(emb_objs) if db_objs[k] != emb_objs[k]),
+        'added_connections_in_db': sorted(set(db_conns) - set(emb_conns)),
+        'removed_connections_in_db': sorted(set(emb_conns) - set(db_conns)),
+        'modified_connections': sorted(k for k in set(db_conns).intersection(emb_conns) if db_conns[k] != emb_conns[k]),
+    }
+
+
+def _resolve_db_candidate(doc, state):
+    candidate = Path(state.DatabasePath)
+    relocated = False
+    if doc.FileName:
+        local = Path(doc.FileName).parent / candidate.name
+        if local.exists():
+            if local != candidate:
+                relocated = True
+            candidate = local
+    return candidate, relocated
+
+
+def attach(doc, project_store):
     from integracad.portable import project_id
     project_id(project_store)
     _busy.add(doc.Name)
@@ -45,9 +82,7 @@ def attach(doc, project_store):
             state.ViewObject.Visibility = False
         _stores[doc.Name] = project_store
         doc.UndoMode = 1
-        if _observer is None:
-            _observer = Observer()
-            App.addDocumentObserver(_observer)
+        ensure_observer()
     finally:
         _busy.discard(doc.Name)
 
@@ -55,17 +90,14 @@ def attach(doc, project_store):
 def store_for(doc):
     if doc is None:
         raise ValueError('Open an IntegraCAD project first')
+    ensure_observer()
     if doc.Name in _stores:
         return _stores[doc.Name]
     state = marker(doc)
     if state is None:
         raise ValueError('This document is not linked to an IntegraCAD project')
     from integracad.project import ProjectStore
-    candidate = Path(state.DatabasePath)
-    # Prefer a relocated project sidecar alongside the saved document.
-    if doc.FileName:
-        local = Path(doc.FileName).parent/candidate.name
-        if local.exists(): candidate = local
+    candidate, relocated = _resolve_db_candidate(doc, state)
     embedded = json.loads(state.Snapshot)
     exists = candidate.exists()
     project_store = ProjectStore(candidate)
@@ -74,8 +106,56 @@ def store_for(doc):
     elif not equivalent_snapshots(project_store.snapshot(),embedded):
         project_store.close()
         raise ValueError('Saved CAD snapshot differs from its database. Open the project database explicitly to reconcile; no data was overwritten.')
+    if relocated:
+        _busy.add(doc.Name)
+        try:
+            state.DatabasePath = str(candidate)
+        finally:
+            _busy.discard(doc.Name)
     _stores[doc.Name] = project_store
     return project_store
+
+
+def reconcile_restore_embedded(doc):
+    """Backup the live SQLite database, then restore the document's embedded snapshot."""
+    from datetime import datetime, timezone
+    from integracad.project import ProjectStore
+    state = marker(doc)
+    if state is None:
+        raise ValueError('This document is not linked to an IntegraCAD project')
+    candidate, _ = _resolve_db_candidate(doc, state)
+    embedded = json.loads(state.Snapshot)
+    project_store = ProjectStore(candidate)
+    backup_path = None
+    if candidate.exists():
+        stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+        backup_path = candidate.parent / f'{candidate.stem}.pre-reconcile-{stamp}{candidate.suffix}'
+        project_store.backup(backup_path)
+    diff = snapshot_diff(project_store.snapshot(), embedded)
+    project_store.replace_snapshot(embedded)
+    project_store.set_metadata('last_reconciliation', {
+        'mode': 'restore_embedded',
+        'backup_path': str(backup_path) if backup_path else '',
+        'diff': diff,
+    })
+    attach(doc, project_store)
+    return {'mode': 'restore_embedded', 'backup_path': str(backup_path) if backup_path else '', 'diff': diff}
+
+
+def reconcile_use_database(doc):
+    """Bind the authoritative SQLite database and return its snapshot for CAD rebuild."""
+    from integracad.project import ProjectStore
+    state = marker(doc)
+    if state is None:
+        raise ValueError('This document is not linked to an IntegraCAD project')
+    candidate, _ = _resolve_db_candidate(doc, state)
+    if not candidate.exists():
+        raise ValueError('Project database not found: ' + str(candidate))
+    embedded = json.loads(state.Snapshot)
+    project_store = ProjectStore(candidate)
+    diff = snapshot_diff(project_store.snapshot(), embedded)
+    attach(doc, project_store)
+    return {'mode': 'use_database', 'database_path': str(candidate), 'diff': diff, 'store': project_store}
 
 
 def _deleted_descendants(records, deleted):
@@ -92,11 +172,18 @@ def _deleted_descendants(records, deleted):
 
 
 def _route_properties(doc,props):
-    """Read actual Cables points in world millimetres, not stale schedule data."""
+    """Read actual Cables points in world millimetres without wiping persisted routes."""
     name=props.get('cables_object')
     if not name:return {}
     route=doc.getObject(name)
     if route is None:
+        # Preserve persisted route coordinates across DB-only reopens or missing addon.
+        if props.get('route_points_mm'):
+            return dict(
+                route_status='unrebuilt_missing_cad_route',
+                route_points_mm=props['route_points_mm'],
+                length_m=props.get('length_m'),
+            )
         return dict(route_status='unresolved_missing_route',route_points_mm=[],length_m=None)
     if not hasattr(route,'Points') or not hasattr(route,'getGlobalPlacement'):
         raise ValueError('Linked Cables route lacks editable route-point geometry')
@@ -226,7 +313,7 @@ def transaction(doc,label='IntegraCAD change'):
 class Observer:
     def slotChangedObject(self,obj,prop):
         doc=obj.Document
-        if prop not in ('Placement','Points','Label','Group','IntegraProperties') or doc.Name in _busy:
+        if prop not in ('Placement','Points','Label','Group','IntegraProperties') or doc.Name in _busy or getattr(doc,'Restoring',False):
             return
         managed=bool(getattr(obj,'IntegraID',None))
         if not managed and prop in ('Placement','Points') and marker(doc):
@@ -264,8 +351,21 @@ class Observer:
             _busy.discard(doc.Name)
     def slotUndoDocument(self,doc): self._restore(doc)
     def slotRedoDocument(self,doc): self._restore(doc)
+    def _auto_attach(self,doc):
+        if doc is None or getattr(doc,'Restoring',False) or doc.Name in _stores or doc.Name in _busy:
+            return
+        if marker(doc):
+            try:
+                store_for(doc)
+            except Exception as exc:
+                import FreeCAD as App
+                App.Console.PrintError('IntegraCAD document restore: '+str(exc)+'\n')
     def slotStartSaveDocument(self,doc,filename):
         if marker(doc): synchronize(doc)
+    def slotActivateDocument(self,doc):
+        self._auto_attach(doc)
+    def slotRecomputedDocument(self,doc):
+        self._auto_attach(doc)
     def slotDeletedDocument(self,doc):
         _deleting.pop(doc.Name,None)
         project_store = _stores.pop(doc.Name,None)

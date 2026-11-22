@@ -57,9 +57,10 @@ def export_bundle(store,path,files=()):
     for value in files:
         name,source=_local_file(base,value);selected[name]=source
     for record in store.list():
-        value=record['properties'].get('asset_path')
-        if value:
-            name,source=_local_file(base,value);selected[name]=source
+        props=record.get('properties',{})
+        for key,value in props.items():
+            if (key=='asset_path' or key.endswith('_asset_path')) and isinstance(value,str) and value:
+                name,source=_local_file(base,value);selected[name]=source
     database_name=_name(store.path.name)
     if database_name==MANIFEST or MANIFEST in selected or database_name in selected:
         raise ValueError('Selected files collide with the project database or manifest')

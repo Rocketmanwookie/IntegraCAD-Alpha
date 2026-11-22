@@ -14,6 +14,7 @@ from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
 from .project import ProjectStore
+from .terminals import terminal_map_digest
 
 _ALLOWED = {'.step', '.stp', '.iges', '.igs', '.fcstd'}
 
@@ -100,12 +101,13 @@ def _terminals(store, part_id):
     return result
 
 
-def _transfer(source, part_id, target):
+def _transfer(source, part_id, target, *, update_terminals: bool = False):
     part = source.get(part_id)
     if part['kind'] != 'CI_LibraryPart':
         raise ValueError('Choose a CI_LibraryPart prototype to transfer')
     asset = _asset(source, part['properties'])
     terminals = _terminals(source, part_id)
+    terminal_sha = terminal_map_digest([props for _, props in terminals])
     checksum = _hash(asset)
     identity = json.dumps([checksum, part['properties'].get('manufacturer', ''),
                            part['properties'].get('article_number', part['properties'].get('part_number', ''))],
@@ -119,7 +121,30 @@ def _transfer(source, part_id, target):
             existing_asset = _asset(target, existing['properties'])
             if _hash(existing_asset) != checksum:
                 raise ValueError('Existing managed library asset was modified; restore or publish a new revision')
-            return existing
+            existing_terms = [t for t in target.list('CI_Terminal') if t.get('parent_id') == existing['id']]
+            existing_sha = terminal_map_digest([t['properties'] for t in existing_terms])
+            if not update_terminals or existing_sha == terminal_sha:
+                return existing
+            # Explicitly update prototype terminals while preserving IDs for matching pins.
+            by_pin = {t['properties'].get('pin', t['label']): t for t in existing_terms}
+            incoming_pins = set()
+            for label, props in terminals:
+                pin = props['pin']
+                incoming_pins.add(pin)
+                if pin in by_pin:
+                    target.update(by_pin[pin]['id'], props)
+                    if label != by_pin[pin]['label']:
+                        target.rename(by_pin[pin]['id'], label)
+                else:
+                    target.create('CI_Terminal', label, props, existing['id'])
+            for pin, old in by_pin.items():
+                if pin not in incoming_pins:
+                    target.delete(old['id'])
+            next_version = int(existing['properties'].get('terminal_map_version', 1)) + 1
+            return target.update(existing['id'], {
+                'terminal_map_sha256': terminal_sha,
+                'terminal_map_version': next_version,
+            })
         properties = json.loads(json.dumps(part['properties'], allow_nan=False))
         for field in ('asset_path', 'position', 'rotation', 'layout', 'library_part_id'):
             properties.pop(field, None)
@@ -128,7 +153,12 @@ def _transfer(source, part_id, target):
         properties['asset_path'] = target.import_asset(asset)
         if _hash(target.path.parent / properties['asset_path']) != checksum:
             raise ValueError('CAD source changed during transfer; retry with a stable file')
-        properties.update(global_library_key=key, asset_sha256=checksum)
+        properties.update(
+            global_library_key=key,
+            asset_sha256=checksum,
+            terminal_map_sha256=terminal_sha,
+            terminal_map_version=1,
+        )
         created = target.create('CI_LibraryPart', part['label'], properties)
         for label, props in terminals:
             target.create('CI_Terminal', label, props, created['id'])
@@ -144,14 +174,14 @@ def _validated_part(project, part_id):
     return part
 
 
-def publish_part(project, part_id, library_directory):
+def publish_part(project, part_id, library_directory, *, update_terminals: bool = False):
     """Copy a project prototype and terminal metadata into the chosen library."""
     _validated_part(project, part_id)
     directory = _directory(library_directory)
     if directory / 'library.sqlite' == project.path:
         return project.get(part_id)
     with ProjectStore(directory / 'library.sqlite') as library:
-        return _transfer(project, part_id, library)
+        return _transfer(project, part_id, library, update_terminals=update_terminals)
 
 
 def list_parts(library_directory):
@@ -163,7 +193,7 @@ def list_parts(library_directory):
         return library.list('CI_LibraryPart')
 
 
-def import_part(project, library_directory, part_id):
+def import_part(project, library_directory, part_id, *, update_terminals: bool = False):
     """Copy a shared prototype into a portable project; never share live UUIDs."""
     directory = _directory(library_directory)
     database = directory / 'library.sqlite'
@@ -172,4 +202,4 @@ def import_part(project, library_directory, part_id):
     if database == project.path:
         return _validated_part(project, part_id)
     with ProjectStore(database) as library:
-        return _transfer(library, part_id, project)
+        return _transfer(library, part_id, project, update_terminals=update_terminals)

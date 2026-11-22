@@ -90,7 +90,8 @@ class ExportTests(unittest.TestCase):
     def test_package_contains_snapshot_records_and_unresolved_review(self):
         with tempfile.TemporaryDirectory() as d:
             result=export_package(self.records(),d)
-            self.assertEqual(len(result['paths']),17)
+            self.assertEqual(len(result['paths']),18)
+            self.assertTrue((Path(d)/'calculations.csv').is_file())
             report=json.loads((Path(d)/'engineering_review.json').read_text())
             self.assertEqual(report['record_ids'],['p','a','b','w'])
             self.assertEqual(report['wire_review']['status'],'blocked_missing_input')

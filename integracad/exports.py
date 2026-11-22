@@ -12,6 +12,7 @@ import textwrap
 from pathlib import Path
 from typing import Any, Iterable
 from .engineering import wire_schedule, safety_summary, load_totals, layout_fit
+from .calculations import evaluate_staleness
 
 
 def draft_drawing_types() -> tuple[str, ...]:
@@ -39,6 +40,33 @@ def schedule_rows(records: Iterable[Record], kind='signals', rules=None) -> list
         return safety_summary(records)['rows']
     if kind == 'loads':
         return load_totals(records)['rows']
+    if kind == 'calculations':
+        calcs = [r for r in records if r.get('kind') == 'CI_Calculation']
+        rows = []
+        for r in calcs:
+            p = _p(r)
+            state = evaluate_staleness(r, records, all_calc_records=calcs)
+            rows.append({
+                'id': r['id'],
+                'label': r.get('label', ''),
+                'calc_type': p.get('calc_type', ''),
+                'calc_version': p.get('calc_version', 1),
+                'computed_at': p.get('computed_at', ''),
+                'calc_status': p.get('calc_status', ''),
+                'freshness': state['freshness'],
+                'stale': state['stale'],
+                'stale_reasons': '; '.join(state['stale_reasons']),
+                'review_disposition': p.get('review_disposition', p.get('review_status', 'needs_review')),
+                'review_invalidated': state['review_invalidated'],
+                'reviewer': p.get('reviewer', ''),
+                'reviewed_at': p.get('reviewed_at', ''),
+                'rule_profile': p.get('rule_profile', ''),
+                'rule_source': p.get('rule_source', ''),
+                'rule_sha256': p.get('rule_sha256', ''),
+                'unresolved_count': p.get('unresolved_count', 0),
+                'certified': False,
+            })
+        return rows
     if kind == 'bom':
         rows = []
         for r in bom_candidates(records):
@@ -332,11 +360,13 @@ def export_package(records: Iterable[Record], directory, rules=None) -> dict[str
     directory=Path(directory)
     directory.mkdir(parents=True,exist_ok=True)
     paths=[]
-    for kind in ('signals','wires','terminals','bom','circuits','hardware','safety','forms','infeed','trace','loads','all'):
+    for kind in ('signals','wires','terminals','bom','circuits','hardware','safety','forms','infeed','trace','loads','calculations','all'):
         paths.append(export_csv(records,directory/(kind+'.csv'),kind,rules))
     for drawing in ('panel','ladder','single_line','safety'):
         paths.append(export_svg(records,directory/(drawing+'.svg'),drawing,rules=rules))
-    report={'record_count':len(records),'record_ids':[r['id'] for r in records],'wire_review':wire_schedule(records,rules),'load_review':load_totals(records),'safety_review':safety_summary(records),'layout_review':layout_fit(records),'form_traceability':{'rows':schedule_rows(records,'forms'),'authenticated_reviewers':False,'approval_scope':'Form content review only; not engineering or safety verification'},'basis':'Snapshot of project records; unresolved fields require engineering review'}
+    calc_rows=schedule_rows(records,'calculations')
+    calc_records=[dict(r,properties=dict(_p(r),**evaluate_staleness(r,records))) for r in records if r.get('kind')=='CI_Calculation']
+    report={'record_count':len(records),'record_ids':[r['id'] for r in records],'wire_review':wire_schedule(records,rules),'load_review':load_totals(records),'safety_review':safety_summary(records),'layout_review':layout_fit(records),'calculation_review':{'rows':calc_rows,'records':calc_records,'stale_count':sum(1 for row in calc_rows if row['stale']),'authenticated_reviewers':False,'certified':False,'approval_scope':'Persisted calculation snapshots for engineering review; stale results require recomputation and re-review'},'form_traceability':{'rows':schedule_rows(records,'forms'),'authenticated_reviewers':False,'approval_scope':'Form content review only; not engineering or safety verification'},'basis':'Snapshot of project records; unresolved fields require engineering review'}
     review_path=directory/'engineering_review.json'
     review_path.write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')
     paths.append(review_path)
