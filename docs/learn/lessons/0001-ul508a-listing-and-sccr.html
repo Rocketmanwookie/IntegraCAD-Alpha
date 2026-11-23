@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lesson 01: UL 508A Listing Gate &amp; SCCR — IntegraCAD Alpha</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/quiz.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <strong>01 UL 508A</strong>
+    <a href="0002-nfpa79-and-standards-guardrails.html">02 NFPA 79 &amp; Guardrails</a>
+    <a href="0003-category-3-safety-architecture.html">03 Category 3 Safety</a>
+    <a href="0004-hazardous-locations-and-explosion-proof.html">04 Hazardous Locations</a>
+    <a href="../reference/standards-guardrails-cheatsheet.html">Quick Reference</a>
+  </nav>
+
+  <h1>01. UL 508A Universal Part Listing &amp; SCCR</h1>
+  <p class="subtitle">Case 1 · UL 508A Edition 3 (Rev. 2025-06-26) · 6-minute lesson</p>
+
+  <div class="callout">
+    <strong>Mission tie-in:</strong> In a UL 508A build, every component in your parts database and exported PDF must prove its UL status—one overlooked unlisted part or 10 kA power block can fail an entire panel inspection.
+  </div>
+
+  <h2>1. Listed vs. Recognized (Why CoAs Matter)</h2>
+  <p>Under UL 508A, components fall into two distinct approval categories that our <strong>UL 508A Listing Gate</strong> must never blur:</p>
+  <ul>
+    <li><strong>UL Listed</strong> (e.g., UL 489 breakers <code>DIVQ</code>, UL 248 fuses <code>JDDZ</code>): Evaluated as standalone end-use products within their marked ratings.</li>
+    <li><strong>UL Recognized Component</strong> (backward-UR mark, e.g., terminal blocks <code>XCFR2</code>, supplementary protectors <code>QVNU2</code>): Evaluated only for factory installation <em>subject to Conditions of Acceptability (CoAs)</em>—such as mandatory upstream fuse classes or spacing limits.</li>
+  </ul>
+  <p>That is why IntegraCAD Alpha requires <code>ul_status</code>, <code>ul_ccn</code>, <code>ul_file_number</code>, and—for every Recognized component—explicit reviewer sign-off on its CoAs before clearing the PDF export gate.</p>
+
+  <h2>2. Two Classic UL 508A Panel Traps</h2>
+  <div class="callout danger">
+    <strong>Trap A — UL 1077 in a Branch Slot:</strong> A UL 1077 supplementary protector (<code>QVNU2</code>) looks just like a DIN circuit breaker, but it is <em>hard-blocked</em> from acting as a Feeder or Branch-Circuit OCPD. It may sit only <strong>downstream</strong> of a UL 489 breaker or UL 248 branch fuse.
+  </div>
+  <div class="callout warn">
+    <strong>Trap B — The Feeder vs. Branch SCCR Weakest Link:</strong> Under Supplement SB, overall Panel SCCR equals the <em>lowest</em> effective SCCR across the power path. An unmarked power distribution block (PDB) on the Feeder side can drag a 65 kA panel down to 10 kA (Table SB4.1 default). Current-limiting feeder fuses (SB4.3) can uplift downstream branch ratings <em>only</em> when upstream of the weak part and permitted by primary let-through tables and CoAs.
+  </div>
+
+  <h2>Retrieval Practice</h2>
+
+  <div class="quiz-card" data-explanation="A UL Recognized component carries binding Conditions of Acceptability (CoAs) that must be verified and documented by a reviewer before UL 508A readiness can pass.">
+    <p class="q-prompt">Q1. Your UL 508A BOM contains a UL Recognized terminal block (XCFR2). What must the Listing Gate require?</p>
+    <div class="quiz-options">
+      <button data-correct="false">Treat it identically to a fully UL Listed breaker automatically.</button>
+      <button data-correct="true">Record its UL file and require Conditions of Acceptability review.</button>
+      <button data-correct="false">Reject every UL Recognized component from industrial control panels immediately.</button>
+    </div>
+    <p class="quiz-feedback"></p>
+  </div>
+
+  <div class="quiz-card" data-explanation="UL 1077 devices (QVNU2) are supplementary protectors only; UL 508A requires a UL 489 breaker or UL 248 fuse as the branch-circuit protective device upstream.">
+    <p class="q-prompt">Q2. Where is a UL 1077 supplementary protector allowed inside a UL 508A control panel?</p>
+    <div class="quiz-options">
+      <button data-correct="true">Only downstream of a verified UL 489 or UL 248 BCPD.</button>
+      <button data-correct="false">Directly on the incoming main feeder busbar without upstream fuses.</button>
+      <button data-correct="false">Anywhere as a direct drop-in replacement for a motor branch breaker.</button>
+    </div>
+    <p class="quiz-feedback"></p>
+  </div>
+
+  <h2>Primary Source to Consult</h2>
+  <p>Consult <a href="https://www.shopulstandards.com/ProductDetail.aspx?productId=UL508a">UL 508A Edition 3 (Rev. June 26, 2025)</a>—specifically Supplement SB (Tables SB4.1–SB4.4) and Section 66—and verify exact tables before encoding numeric rules.</p>
+
+  <footer>
+    Next: <a href="0002-nfpa79-and-standards-guardrails.html">Lesson 02 — NFPA 79:2024 &amp; Cross-Standard Guardrails &rarr;</a> · Have a question about UL 508A CoAs or SCCR? Ask your agent anytime.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lesson 04: Explosion-Proof &amp; Hazardous Environments — IntegraCAD Alpha</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/quiz.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="0001-ul508a-listing-and-sccr.html">01 UL 508A</a>
+    <a href="0002-nfpa79-and-standards-guardrails.html">02 NFPA 79 &amp; Guardrails</a>
+    <a href="0003-category-3-safety-architecture.html">03 Category 3 Safety</a>
+    <strong>04 Hazardous Locations</strong>
+    <a href="../reference/standards-guardrails-cheatsheet.html">Quick Reference</a>
+  </nav>
+
+  <h1>04. Explosion-Proof &amp; Hazardous Environment Builds</h1>
+  <p class="subtitle">Case 4 · NEC Art. 500/504/505/506, NEMA 7/9, NFPA 496 Purge &amp; Intrinsic Safety · 7-minute lesson</p>
+
+  <div class="callout">
+    <strong>Mission tie-in:</strong> In a classified area with flammable gases, vapors, or combustible dusts, ordinary-location control panel parts (including standard S7-1200 PLCs) are ignition sources and must be <strong>hard-blocked</strong> unless protected by a verified hazardous-location strategy.
+  </div>
+
+  <h2>1. Never Blend Class/Division and Zones</h2>
+  <p>Project intake must declare one exact classification system before selecting hardware:</p>
+  <ul>
+    <li><strong>NEC Art. 500 (Class/Division):</strong> Class I (Gas/Vapor), Class II (Dust), Class III (Fibers); Division 1 (normal presence) vs Division 2 (abnormal); Groups A–G; Temperature Code (T1–T6).</li>
+    <li><strong>NEC Art. 505 / 506 (Zones):</strong> Zone 0/1/2 (Gas) or Zone 20/21/22 (Dust); Groups IIC/IIB/IIA or IIIC/IIIB/IIIA; T-Code. <em>Never silently convert Div 1 &harr; Zone 1 or Zone 0.</em></li>
+  </ul>
+
+  <h2>2. The Three Protection Strategies</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Strategy</th>
+        <th>Governing Standard</th>
+        <th>How It Works &amp; Key Software Guardrail</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A. Explosion-Proof / Dust-Ignitionproof</strong></td>
+        <td>UL 1203 (NEMA 7 / NEMA 9), NEC 501.15</td>
+        <td>Contains an internal explosion without igniting outside atmosphere. No open filter fans; closed-box T-code thermal limit; UL 1203 operators; conduit seal-offs required.</td>
+      </tr>
+      <tr>
+        <td><strong>B. Purged &amp; Pressurized</strong></td>
+        <td>NFPA 496 (Type X, Y, Z)</td>
+        <td>Maintains positive clean-air pressure inside cabinet. <strong>Type X</strong> (Div 1 &rarr; Unclassified) requires automatic main power cut-off on pressure loss. <strong>Type Z</strong> (Div 2 &rarr; Unclassified) requires continuous pressure-loss alarm. <strong>Type Y</strong> (Div 1 &rarr; Div 2) <em>still blocks ordinary-location parts</em>—internals must be Div 2 nonincendive (UL 121201)!</td>
+      </tr>
+      <tr>
+        <td><strong>C. Intrinsic Safety (IS)</strong></td>
+        <td>NEC Art. 504, UL 913, UL 698A</td>
+        <td>Limits loop energy below ignition threshold via barriers/isolators in safe area. Must prove all five entity inequalities (<code>Uo&le;Ui</code>, <code>Io&le;Ii</code>, <code>Po&le;Pi</code>, <code>Co&ge;Ci+Ccable</code>, <code>Lo&ge;Li+Lcable</code>) + light-blue ducts + physical separation/50 mm spacing.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Retrieval Practice</h2>
+
+  <div class="quiz-card" data-explanation="NFPA 496 Type Y only lowers a Division 1 area inside the enclosure to Division 2—so ordinary-location parts remain hard-blocked and all internals must be Div 2 rated (UL 121201).">
+    <p class="q-prompt">Q1. A Class I Division 1 panel uses NFPA 496 Type Y pressurization. Can you install ordinary-location S7-1200 hardware inside?</p>
+    <div class="quiz-options">
+      <button data-correct="false">Yes, because any NFPA 496 purge lowers the interior to unclassified.</button>
+      <button data-correct="true">No, Type Y lowers Div 1 to Div 2, blocking ordinary parts.</button>
+      <button data-correct="false">Yes, as long as a pressure-loss alarm horn is mounted outside.</button>
+    </div>
+    <p class="quiz-feedback"></p>
+  </div>
+
+  <div class="quiz-card" data-explanation="Intrinsic Safety entity verification requires checking cable capacitance and inductance (Co >= Ci + Ccable and Lo >= Li + Lcable); missing cable parameters must block readiness.">
+    <p class="q-prompt">Q2. What happens in an Intrinsic Safety loop if field cable capacitance and inductance are unknown?</p>
+    <div class="quiz-options">
+      <button data-correct="true">Entity verification cannot pass and the loop remains an unresolved blocker.</button>
+      <button data-correct="false">The workbench assumes zero cable reactance for runs under 100 feet.</button>
+      <button data-correct="false">Standard NFPA 79 blue control wire satisfies IS entity rules automatically.</button>
+    </div>
+    <p class="quiz-feedback"></p>
+  </div>
+
+  <h2>Primary Source to Consult</h2>
+  <p>Consult <a href="https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70">NFPA 70 (NEC) Articles 500, 504, 505, 506</a> and <strong>NFPA 496</strong> before encoding hazardous-location conduit seal or purge timing tables.</p>
+
+  <footer>
+    Previous: <a href="0003-category-3-safety-architecture.html">&larr; 03 Category 3 Safety</a> · Review all four pillars on the <a href="../reference/standards-guardrails-cheatsheet.html">Printable Quick Reference</a> · Ask your agent anytime for follow-up drills or to record a learning record!
+  </footer>
+</body>
+</html>

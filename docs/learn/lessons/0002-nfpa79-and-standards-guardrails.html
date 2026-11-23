@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lesson 02: NFPA 79:2024 &amp; Standards Profile Guardrails — IntegraCAD Alpha</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/quiz.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="0001-ul508a-listing-and-sccr.html">01 UL 508A</a>
+    <strong>02 NFPA 79 &amp; Guardrails</strong>
+    <a href="0003-category-3-safety-architecture.html">03 Category 3 Safety</a>
+    <a href="0004-hazardous-locations-and-explosion-proof.html">04 Hazardous Locations</a>
+    <a href="../reference/standards-guardrails-cheatsheet.html">Quick Reference</a>
+  </nav>
+
+  <h1>02. NFPA 79:2024 &amp; Cross-Standard Guardrails</h1>
+  <p class="subtitle">Case 2 · Machinery Baseline vs. Panel, IEC &amp; NEC Rules · 6-minute lesson</p>
+
+  <div class="callout">
+    <strong>Mission tie-in:</strong> NFPA 79 governs <em>industrial machinery</em>, UL 508A governs <em>control panel construction</em>, NEC governs <em>site installation</em>, and IEC 60204-1 is the <em>international machinery counterpart</em>. Treating them as one blended preset causes dangerous wiring and compliance errors.
+  </div>
+
+  <h2>1. High-Impact NFPA 79:2024 Implementation Rules</h2>
+  <ul>
+    <li><strong>Main Disconnect &amp; Excepted Circuits (Ch. 5):</strong> Single lockable main supply disconnect; any circuit staying energized with main OFF requires a separate disconnect, warning placard, and <strong>Orange</strong> wiring.</li>
+    <li><strong>Mandatory SPD on Safety Circuits (§7.8.1):</strong> If the machine contains any safety circuit, an UL 1449 Surge Protective Device is mandatory.</li>
+    <li><strong>Stop Categories (Ch. 9):</strong> E-Stop must be <strong>Category 0</strong> (immediate power cut) or <strong>Category 1</strong> (controlled stop then power cut); <strong>Category 2 is prohibited</strong> for E-Stop.</li>
+    <li><strong>Wire &amp; Operator Colors (Ch. 10 &amp; Ch. 13):</strong> Black = power, Red = AC control, Blue = ungrounded DC control, White/Gray = grounded AC neutral, Green/Yellow = PE, Orange = live with main OFF.</li>
+  </ul>
+
+  <h2>2. Why Profile Isolation Guardrails Are Non-Negotiable</h2>
+  <div class="callout danger">
+    <strong>The Fatal Blue-Wire Collision:</strong> Under <strong>IEC 60204-1</strong>, light blue means <em>Grounded AC Neutral</em>. Under <strong>NFPA 79:2024</strong>, blue means <em>Ungrounded DC Control</em> while AC neutral is White/Gray! Silently falling back between standards creates shock and troubleshooting hazards.
+  </div>
+  <p>IntegraCAD Alpha stores a <strong>four-part composite profile tuple</strong>—<code>(machinery_standard, panel_construction_standard, installation_code, device_naming_convention)</code>—with two strict laws:</p>
+  <ol>
+    <li><strong>Stricter-Wins Composition:</strong> When UL 508A (panel-only) relaxes E-Stop, NFPA 79 (machinery) still enforces mandatory E-Stop and main disconnect.</li>
+    <li><strong>Naming ≠ Sizing:</strong> Fixed IEC 81346 tags (<code>-Q1</code>, <code>-K1</code>, <code>-M1</code>) format tag labels only—they never unlock IEC mm² wire tables or substitute IEC <code>Icu</code> for UL 508A SCCR on a US panel.</li>
+  </ol>
+
+  <h2>Retrieval Practice</h2>
+
+  <div class="quiz-card" data-explanation="Under NFPA 79:2024 §13.2, blue is ungrounded DC control and white/natural gray is grounded AC neutral—whereas IEC 60204-1 uses light blue for AC neutral. Cross-standard guardrails must block mixing them.">
+    <p class="q-prompt">Q1. Why must the Standards Profile Guardrail reject IEC 60204-1 wire rules inside an NFPA 79 project?</p>
+    <div class="quiz-options">
+      <button data-correct="false">IEC panels never use protective earth conductors inside metal enclosures.</button>
+      <button data-correct="false">NFPA 79 forbids using IEC 81346 device reference tags on schematics.</button>
+      <button data-correct="true">Blue means DC control in NFPA 79 but AC neutral in IEC.</button>
+    </div>
+    <p class="quiz-feedback"></p>
+  </div>
+
+  <div class="quiz-card" data-explanation="When NFPA 79:2024 and UL 508A are combined, the stricter requirement governs: NFPA 79 mandates machinery E-stop (Cat 0 or Cat 1) and §7.8.1 surge protection for safety circuits.">
+    <p class="q-prompt">Q2. A project enables both NFPA 79:2024 and UL 508A. UL 508A makes E-Stop optional. What should the workbench enforce?</p>
+    <div class="quiz-options">
+      <button data-correct="true">Enforce NFPA 79's stricter mandatory Cat 0/1 E-Stop and SPD rules.</button>
+      <button data-correct="false">Waive NFPA 79 E-Stop rules because UL 508A is the newer revision.</button>
+      <button data-correct="false">Allow Category 2 E-Stop whenever a VFD performs controlled deceleration.</button>
+    </div>
+    <p class="quiz-feedback"></p>
+  </div>
+
+  <h2>Primary Source to Consult</h2>
+  <p>Consult <a href="https://www.nfpa.org/codes-and-standards/nfpa-79-standard-development/79?tab=3">NFPA 79:2024</a>—especially Chapters 5, 7 (§7.8.1), 9, 10, 12, 13, 17, and 18—to verify exact conductor gauges and test thresholds.</p>
+
+  <footer>
+    Previous: <a href="0001-ul508a-listing-and-sccr.html">&larr; 01 UL 508A</a> · Next: <a href="0003-category-3-safety-architecture.html">03 Category 3 Safety Architecture &rarr;</a> · Ask your agent any follow-up questions.
+  </footer>
+</body>
+</html>
