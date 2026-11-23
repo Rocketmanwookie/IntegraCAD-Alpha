@@ -1,0 +1,17 @@
+{
+  "runtime": "FreeCAD 1.1.4 (R45040)",
+  "project_dialog_cancel_no_side_effect": true,
+  "project_dialog_save_valid": true,
+  "controlled_load_cancel_no_side_effect": true,
+  "controlled_load_save_valid": true,
+  "configurator_live_proposal_ok": true,
+  "r43_empty_search_disables_place": true,
+  "r43_category_switch_invalidates_stale_selection": true,
+  "r43_cancel_no_side_effect": true,
+  "r44_invalid_owner_rejected": true,
+  "r44_nonfinite_coords_rejected": true,
+  "reopen_preserves_controlled_load_and_terminal": true,
+  "passed_checks": 11,
+  "total_checks": 11,
+  "ok": true
+}
