@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Standards Guardrails Quick Reference — IntegraCAD Alpha</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a href="../lessons/0001-ul508a-listing-and-sccr.html">01 UL 508A</a>
+    <a href="../lessons/0002-nfpa79-and-standards-guardrails.html">02 NFPA 79 &amp; Guardrails</a>
+    <a href="../lessons/0003-category-3-safety-architecture.html">03 Category 3 Safety</a>
+    <a href="../lessons/0004-hazardous-locations-and-explosion-proof.html">04 Hazardous Locations</a>
+    <strong>Quick Reference</strong>
+  </nav>
+
+  <h1>Standards Guardrails Quick Reference</h1>
+  <p class="subtitle">Printable cheat sheet for IntegraCAD Alpha's four vetted compliance pillars.</p>
+
+  <div class="callout warn">
+    <strong>Acceptance Boundary:</strong> IntegraCAD Alpha produces an <strong>Acceptance Documentation Package</strong> for qualified human engineering review. Software never grants UL 508A listing, NFPA 79 compliance, NEC compliance, or achieved ISO 13849-1 Performance Level.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Case</th>
+        <th>Hard Software Guardrail</th>
+        <th>Fatal Trap Prevented</th>
+        <th>Blocking Defect Trigger</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. UL 508A</strong><br>(Ed. 3, Rev. 2025-06-26)</td>
+        <td><strong>UL 508A Listing Gate:</strong> every part must record <code>UL_Listed</code> or <code>UL_Recognized</code>, CCN, File #, CoA review, and Feeder/Branch SCCR.</td>
+        <td>Using a <code>UL 1077</code> supplementary protector as branch OCPD, or overlooking a 10 kA Table SB4.1 PDB bottleneck.</td>
+        <td>Any <code>Unlisted</code>/<code>Unverified</code> part, unreviewed Recognized CoA, or <code>panel_sccr_ka &lt; available_fault_ka</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>2. NFPA 79:2024</strong><br>+ Profile Isolation</td>
+        <td>Composite profile tuple; zero silent fallback across NFPA 79 / UL 508A / IEC 60204-1 / NEC; stricter-wins when combining NFPA 79 + UL 508A.</td>
+        <td>Mixing IEC Light Blue AC Neutral with NFPA 79 Blue DC Control, or substituting IEC <code>Icu</code> for UL 508A SCCR.</td>
+        <td>Profile mismatch, missing §7.8.1 SPD when safety circuits exist, or Category 2 E-Stop.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Category 3 Safety</strong><br>(ISO 13849-1)</td>
+        <td>Dual-channel I/L/O, mirror-NC EDM feedback, monitored manual reset, Annex F CCF checklist (&ge; 65 pts), and hard-block on standard S7-1200 I/O.</td>
+        <td>Wiring a dual-channel E-Stop into a standard non-fail-safe S7-1200 CPU (e.g. <code>1214C</code>) and claiming Cat 3.</td>
+        <td><code>safety_rated != True</code> device in shutdown path, single-channel path, or missing EDM link.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Hazardous Locations</strong><br>(NEC 500/504/505, NFPA 496)</td>
+        <td>Explicit Class/Div vs Zone separation; hard-block <code>ordinary</code> parts unless inside validated Type X/Z purge; enforce 5 IS entity inequalities.</td>
+        <td>Translating Div 1 &harr; Zone 1 silently, or putting ordinary parts inside a Type Y purge (which still requires Div 2 parts).</td>
+        <td>Unclassified request, ordinary part outside Type X/Z purge, or missing cable $C$/$L$ in IS loop.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Canonical Glossary Alignment</h2>
+  <ul>
+    <li><strong>Configurator</strong> — Guided Siemens S7-1200 workflow querying Actual I/O and Controlled Loads.</li>
+    <li><strong>Controlled Load</strong> — Driven power circuit branch (motor, VFD, servo, hydraulic, pump, heat strip) governed by Motor Plate facts.</li>
+    <li><strong>Motor Plate</strong> — Physical nameplate/sticker ratings driving overload (nameplate FLA) vs. branch SCPD/conductor (NEC Table FLC).</li>
+    <li><strong>Acceptance Documentation Package</strong> — Full traceable documentation handed to a qualified engineer for human review.</li>
+  </ul>
+
+  <footer>
+    Companion docs: <code>GLOSSARY.md</code> · <code>docs/ControlPanelStandard.md</code> · <code>docs/STANDARDS_GUARDRAILS_AND_GAPS.md</code> · Ask your agent anytime to drill deeper or update a lesson.
+  </footer>
+</body>
+</html>

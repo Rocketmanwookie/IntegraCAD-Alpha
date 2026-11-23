@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lesson 03: Category 3 Safety Architecture — IntegraCAD Alpha</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/quiz.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <a href="0001-ul508a-listing-and-sccr.html">01 UL 508A</a>
+    <a href="0002-nfpa79-and-standards-guardrails.html">02 NFPA 79 &amp; Guardrails</a>
+    <strong>03 Category 3 Safety</strong>
+    <a href="0004-hazardous-locations-and-explosion-proof.html">04 Hazardous Locations</a>
+    <a href="../reference/standards-guardrails-cheatsheet.html">Quick Reference</a>
+  </nav>
+
+  <h1>03. Category 3 Safety Architecture (ISO 13849-1)</h1>
+  <p class="subtitle">Case 3 · Single-Fault Tolerance, EDM, CCF &amp; the Standard S7-1200 Hard Block · 6-minute lesson</p>
+
+  <div class="callout">
+    <strong>Mission tie-in:</strong> Checking a "Category 3" box on Project Intake does not make a machine safe. Category 3 dictates a specific dual-channel hardware architecture across Input, Logic, and Output—and strictly bans standard non-fail-safe S7-1200 PLC I/O from the shutdown path.
+  </div>
+
+  <h2>1. The Four Structural Pillars of Category 3</h2>
+  <ol>
+    <li><strong>Dual-Channel Redundancy (Single-Fault Tolerance):</strong> Two independent channels across Input (dual NC / OSSD), Logic (safety relay or F-CPU), and Output (two series force-guided contactors or dual-channel STO) so no single fault causes loss of the safety function.</li>
+    <li><strong>Fault Detection &amp; EDM:</strong> Inputs check cross-circuit/discrepancy faults; redundant output contactors wire mechanically linked <strong>mirror NC contacts</strong> back into an External Device Monitoring (EDM) loop so a welded contactor blocks restart.</li>
+    <li><strong>Common Cause Failure (CCF) Defense:</strong> ISO 13849-1 Annex F requires scoring &ge; 65 / 100 across separation, diversity, overvoltage/SPD protection, EMC, and environmental margins so one event cannot defeat both channels simultaneously.</li>
+    <li><strong>Monitored Manual Reset:</strong> Releasing an E-Stop or closing a guard never restarts motion—a deliberate supervised reset outside the hazard zone plus a separate Start command is mandatory.</li>
+  </ol>
+
+  <h2>2. Why Standard Siemens S7-1200 I/O Is Hard-Blocked</h2>
+  <div class="callout danger">
+    <strong>Hard Guardrail:</strong> A standard S7-1200 CPU (e.g., <code>6ES7214-1AH50-0XB0</code> CPU 1214C) and standard SMs (<code>SM 1221</code>, <code>SM 1222</code>) run single-channel non-diverse logic without safety test pulses or certified safe shutdown states (<code>safety_rated = False</code>). Even wiring two E-Stop contacts to two standard inputs <strong>cannot</strong> satisfy Category 3!
+  </div>
+  <p>Valid Category 3 logic solvers in IntegraCAD Alpha are strictly:</p>
+  <ul>
+    <li><strong>Option A:</strong> Dedicated external safety relay or safety controller (Pilz, Banner, Sick, Phoenix Contact, Allen-Bradley), with standard S7-1200 reading non-safety aux diagnostics only.</li>
+    <li><strong>Option B:</strong> Certified <strong>Siemens S7-1200 Fail-Safe F-CPU</strong> (e.g., G2 <code>1214FC</code>) + fail-safe F-I/O (<code>SM 1226</code>) / PROFIsafe STO drives—never mixing Classic and G2.</li>
+  </ul>
+
+  <h2>Retrieval Practice</h2>
+
+  <div class="quiz-card" data-explanation="Standard S7-1200 CPUs lack certified dual-channel fail-safe architecture and diagnostic test pulses. Valid Cat 3 solvers are dedicated safety relays/controllers or certified fail-safe F-CPUs + F-I/O.">
+    <p class="q-prompt">Q1. Can a designer meet Category 3 by wiring both E-Stop contacts into two inputs on a standard CPU 1214C?</p>
+    <div class="quiz-options">
+      <button data-correct="false">Yes, because two separate digital inputs provide full single-fault tolerance.</button>
+      <button data-correct="true">No, standard non-fail-safe CPUs are hard-blocked from safety shutdown paths.</button>
+      <button data-correct="false">Yes, provided the PLC ladder adds a discrepancy timer in software.</button>
+    </div>
+    <p class="quiz-feedback"></p>
+  </div>
+
+  <div class="quiz-card" data-explanation="Mechanically linked mirror NC contacts wired to the safety relay's EDM input detect a welded contactor and prevent the circuit from resetting on the next cycle.">
+    <p class="q-prompt">Q2. What is the purpose of wiring mirror NC contactor contacts into an EDM feedback loop?</p>
+    <div class="quiz-options">
+      <button data-correct="false">To supply extra 24 VDC holding power to the contactor coils.</button>
+      <button data-correct="false">To bypass manual reset automatically once the guard door closes.</button>
+      <button data-correct="true">To detect a welded output contactor and block unsafe restart.</button>
+    </div>
+    <p class="quiz-feedback"></p>
+  </div>
+
+  <h2>Primary Source to Consult</h2>
+  <p>Consult <a href="https://www.iso.org/standard/73481.html">ISO 13849-1</a> (Category 3 block diagram, Annex F CCF scoring, Annex K PL/PFH<sub>d</sub>) and validate real safety designs with a qualified safety engineer / SISTEMA.</p>
+
+  <footer>
+    Previous: <a href="0002-nfpa79-and-standards-guardrails.html">&larr; 02 NFPA 79 &amp; Guardrails</a> · Next: <a href="0004-hazardous-locations-and-explosion-proof.html">04 Hazardous Locations &rarr;</a> · Ask your agent any follow-up questions.
+  </footer>
+</body>
+</html>
