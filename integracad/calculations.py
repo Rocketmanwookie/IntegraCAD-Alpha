@@ -53,7 +53,7 @@ def _props(record: Record) -> dict[str, Any]:
 
 def _is_load_record(record: Record) -> bool:
     kind = record.get('kind', '')
-    return kind in {'CI_Circuit', 'CI_MotorBranch', 'CI_ManagedLoad', 'load', 'motor', 'heater', 'servo', 'circuit'}
+    return kind in {'CI_Circuit', 'CI_MotorBranch', 'CI_ManagedLoad', 'CI_ControlledLoad', 'load', 'motor', 'heater', 'servo', 'circuit'}
 
 
 def _is_wire_record(record: Record) -> bool:

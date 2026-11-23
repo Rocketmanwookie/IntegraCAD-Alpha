@@ -40,6 +40,41 @@ def schedule_rows(records: Iterable[Record], kind='signals', rules=None) -> list
         return safety_summary(records)['rows']
     if kind == 'loads':
         return load_totals(records)['rows']
+    if kind == 'controlled_loads':
+        from .controlled_loads import derive_controlled_load_requirements, normalize_controlled_load
+        projects = [r for r in records if r.get('kind') == 'CI_Project']
+        profile = _p(projects[0]) if projects else {}
+        rows = []
+        for r in records:
+            if r.get('kind') not in {'CI_ControlledLoad', 'CI_ManagedLoad', 'CI_Circuit', 'CI_MotorBranch', 'motor', 'heater', 'servo', 'load', 'circuit'}:
+                continue
+            norm = normalize_controlled_load(r)
+            derived = derive_controlled_load_requirements(norm, profile)
+            plate = norm['motor_plate']
+            rows.append({
+                'id': r['id'],
+                'tag': norm['tag'],
+                'kind': r.get('kind', ''),
+                'branch_category': derived['branch_category'],
+                'voltage_v': plate.get('connected_voltage_v', norm.get('voltage_v', '')),
+                'phases': plate.get('phases', norm.get('phases', '')),
+                'nameplate_fla_a': plate.get('nameplate_fla_a', ''),
+                'nec_table_flc_a': plate.get('nec_table_flc_a', ''),
+                'rated_shaft_power': (
+                    f"{plate['rated_shaft_power_value']} {plate['rated_shaft_power_unit']}"
+                    if plate.get('rated_shaft_power_value') not in (None, '') else ''
+                ),
+                'service_factor': plate.get('service_factor', ''),
+                'nema_code_letter': plate.get('nema_code_letter', ''),
+                'has_holding_brake': plate.get('has_holding_brake', False),
+                'required_panel_roles': ', '.join(derived['required_panel_roles']),
+                'bcpd_basis': derived['bcpd_basis'],
+                'overload_basis': derived['overload_basis'],
+                'status': derived['status'],
+                'missing_fields': '; '.join(derived['missing_motor_plate_fields']),
+                'review_status': _p(r).get('review_status', 'unreviewed'),
+            })
+        return rows
     if kind == 'calculations':
         calcs = [r for r in records if r.get('kind') == 'CI_Calculation']
         rows = []
@@ -75,7 +110,7 @@ def schedule_rows(records: Iterable[Record], kind='signals', rules=None) -> list
         return rows
     aliases = {
         'signals':{'signal','io','CI_Signal'}, 'terminals':{'terminal','terminal_strip','CI_Terminal','CI_TerminalStrip'},
-        'circuits':{'circuit','motor','heater','servo','CI_Circuit','CI_MotorBranch'},
+        'circuits':{'circuit','motor','heater','servo','CI_Circuit','CI_MotorBranch','CI_ManagedLoad','CI_ControlledLoad'},
         'hardware':{'plc','cpu','module','hardware','CI_SiemensS71200'},
         'forms':{'form_submission','CI_FormSubmission'}, 'infeed':{'infeed','CI_Project'},
         'trace':{'connection','wire','cable','CI_Wire','CI_Cable'},

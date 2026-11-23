@@ -35,6 +35,16 @@ def _source(value):
     return isinstance(value, dict) and bool(value.get('document') or value.get('url') or value.get('title')) and bool(value.get('locator') or value.get('revision') or value.get('checked_date'))
 
 
+from .controlled_loads import (
+    CONTROLLED_LOAD_CATEGORIES,
+    controlled_load_defaults,
+    derive_controlled_load_requirements,
+    motor_plate_defaults,
+    normalize_controlled_load,
+    validate_controlled_load,
+    validate_motor_plate,
+)
+
 def managed_load_defaults() -> dict[str, Any]:
     """Stage 3 facts for a driven load, kept separate from controller I/O."""
     return {
@@ -98,7 +108,7 @@ def infeed_power_review(records: Iterable[Record], project: dict[str, Any]) -> d
                 'basis': 'Recorded FLA only; source-backed demand and protection review required'}
     total = 0.0
     for record in records:
-        if record.get('kind') not in {'CI_Circuit', 'CI_MotorBranch', 'motor', 'heater', 'servo', 'load', 'circuit'}:
+        if record.get('kind') not in {'CI_Circuit', 'CI_MotorBranch', 'CI_ManagedLoad', 'CI_ControlledLoad', 'motor', 'heater', 'servo', 'load', 'circuit'}:
             continue
         props = _props(record)
         try:
@@ -366,7 +376,7 @@ def load_totals(records: Iterable[Record]) -> dict[str,Any]:
     currents = defaultdict(float)
     for r in records:
         p = _props(r)
-        if r.get('kind') not in {'load','motor','heater','servo','circuit','CI_Circuit','CI_MotorBranch'} or p.get('exclude_from_loads'):
+        if r.get('kind') not in {'load','motor','heater','servo','circuit','CI_Circuit','CI_MotorBranch','CI_ManagedLoad','CI_ControlledLoad'} or p.get('exclude_from_loads'):
             continue
         try:
             kind = str(p.get('electrical_type','')).upper()
