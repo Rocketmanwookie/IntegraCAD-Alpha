@@ -210,3 +210,304 @@ def ul508a_gate_for_records(records: Iterable[Record]) -> dict[str, Any]:
     """Convenience helper evaluating the UL 508A Listing Gate on a full record list."""
     recs = list(records)
     return evaluate_ul508a_listing_gate(_project_props(recs), bom_candidates(recs))
+
+
+def standards_profile_tuple(project: dict[str, Any] | None) -> dict[str, str]:
+    """Return a composite, non-conflated standards profile tuple for a project."""
+    proj = _project_props(project or {})
+    explicit = proj.get('standards_profile') if isinstance(proj.get('standards_profile'), dict) else {}
+    editions = proj.get('standards_editions') if isinstance(proj.get('standards_editions'), dict) else {}
+    elec = str(proj.get('electrical_profile') or '').upper()
+    if explicit.get('machinery_standard'):
+        machinery = str(explicit['machinery_standard'])
+    elif 'IEC' in elec and 'NFPA' not in elec:
+        machinery = 'IEC_60204_1'
+    else:
+        nfpa_ed = str(editions.get('NFPA79') or '2024').strip()
+        machinery = f'NFPA_79_{nfpa_ed}'
+    if explicit.get('panel_construction_standard'):
+        panel_std = str(explicit['panel_construction_standard'])
+    elif proj.get('ul508a_enabled'):
+        ul_ed = str(editions.get('UL508A') or '3 (revision 2025-06-26)').strip()
+        panel_std = f'UL_508A_{ul_ed}'
+    else:
+        panel_std = 'NONE'
+    install = str(explicit.get('installation_code') or ('IEC_60364' if machinery.startswith('IEC') else 'NEC'))
+    naming = str(explicit.get('device_naming_convention') or (
+        'IEC_81346' if str(proj.get('naming_profile') or 'IEC').upper().startswith('IEC') else 'NFPA_JIC'
+    ))
+    return {
+        'machinery_standard': machinery,
+        'panel_construction_standard': panel_std,
+        'installation_code': install,
+        'device_naming_convention': naming,
+    }
+
+
+def evaluate_is_entity_loop(
+    barrier: dict[str, Any],
+    field_device: dict[str, Any],
+    cable: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Check all five NEC Art. 504 / UL 698A Intrinsic Safety entity inequalities."""
+    issues: list[str] = []
+    if not isinstance(barrier, dict) or not isinstance(field_device, dict):
+        return {'valid': False, 'issues': ['Barrier and field device entity parameter maps are required']}
+    cable = cable if isinstance(cable, dict) else {}
+
+    def _req(mapping: dict[str, Any], *keys: str, label: str) -> float | None:
+        for k in keys:
+            val = mapping.get(k)
+            if val not in (None, '') and not isinstance(val, bool):
+                try:
+                    num = float(val)
+                    if math.isfinite(num) and num >= 0:
+                        return num
+                except (TypeError, ValueError):
+                    pass
+        issues.append(f'Missing or invalid numeric IS entity parameter: {label}')
+        return None
+
+    uo = _req(barrier, 'Uo', 'Voc', 'uo', 'voc', label='barrier Uo/Voc')
+    io = _req(barrier, 'Io', 'Isc', 'io', 'isc', label='barrier Io/Isc')
+    po = _req(barrier, 'Po', 'po', label='barrier Po')
+    co = _req(barrier, 'Co', 'Ca', 'co', 'ca', label='barrier Co/Ca')
+    lo = _req(barrier, 'Lo', 'La', 'lo', 'la', label='barrier Lo/La')
+
+    ui = _req(field_device, 'Ui', 'Vmax', 'ui', 'vmax', label='field device Ui/Vmax')
+    ii = _req(field_device, 'Ii', 'Imax', 'ii', 'imax', label='field device Ii/Imax')
+    pi = _req(field_device, 'Pi', 'pi', label='field device Pi')
+    ci = _req(field_device, 'Ci', 'ci', label='field device Ci')
+    li = _req(field_device, 'Li', 'li', label='field device Li')
+
+    cc = _req(cable, 'Ccable', 'C_cable', 'c_cable', label='cable capacitance C_cable')
+    lc = _req(cable, 'Lcable', 'L_cable', 'l_cable', label='cable inductance L_cable')
+
+    if uo is not None and ui is not None and uo > ui:
+        issues.append(f'IS voltage violation: barrier Uo ({uo}) > field Ui ({ui})')
+    if io is not None and ii is not None and io > ii:
+        issues.append(f'IS current violation: barrier Io ({io}) > field Ii ({ii})')
+    if po is not None and pi is not None and po > pi:
+        issues.append(f'IS power violation: barrier Po ({po}) > field Pi ({pi})')
+    if co is not None and ci is not None and cc is not None and co < ci + cc:
+        issues.append(f'IS capacitance violation: barrier Co ({co}) < Ci + C_cable ({ci + cc})')
+    if lo is not None and li is not None and lc is not None and lo < li + lc:
+        issues.append(f'IS inductance violation: barrier Lo ({lo}) < Li + L_cable ({li + lc})')
+
+    return {'valid': not issues, 'issues': issues}
+
+
+def evaluate_standards_guardrails(
+    records: Iterable[Record],
+    rules: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Evaluate NFPA 79, UL 508A, IEC isolation, Category 3, and HazLoc guardrails."""
+    recs = list(records)
+    proj = _project_props(recs)
+    profile = standards_profile_tuple(proj)
+    machinery = profile['machinery_standard'].upper()
+    is_nfpa79 = machinery.startswith('NFPA_79')
+    is_iec = machinery.startswith('IEC_60204')
+    ul508a_on = bool(proj.get('ul508a_enabled'))
+    parts = bom_candidates(recs)
+    by_id = {r['id']: r for r in recs if 'id' in r}
+
+    findings: list[dict[str, Any]] = []
+
+    def add(standard: str, severity: str, code: str, message: str, affected_ids: list[str], source_ref: str, resolution: str):
+        findings.append({
+            'standard': standard,
+            'severity': severity,
+            'code': code,
+            'message': message,
+            'affected_ids': affected_ids,
+            'source_reference': source_ref,
+            'resolution_required': resolution,
+        })
+
+    # 1. Cross-standard wire profile / color / unit isolation
+    by_circuit = (rules or {}).get('circuits', rules or {}) if isinstance(rules, dict) else {}
+    for r in recs:
+        if r.get('kind') not in {'wire', 'cable', 'CI_Wire', 'CI_Cable'}:
+            continue
+        p = _props(r)
+        rule = p.get('wire_rule') or by_circuit.get(str(p.get('circuit_id', '')), {})
+        if not isinstance(rule, dict) or not rule:
+            continue
+        r_prof = str(rule.get('profile') or '').upper()
+        r_color = str(rule.get('color') or '').strip().lower().replace(' ', '_')
+        r_unit = str(rule.get('size_unit') or '').strip()
+        net_role = str(p.get('conductor_role') or rule.get('conductor_role') or '').strip().lower()
+        if is_nfpa79 and 'IEC' in r_prof and 'NFPA' not in r_prof:
+            add('NFPA 79 / IEC Isolation', 'blocker', 'cross_standard_wire_profile_conflict',
+                f"Wire '{r['id']}' uses IEC rule profile '{rule.get('profile')}' inside an NFPA 79 project",
+                [r['id']], 'NFPA 79:2024 Ch. 13 / ADR-0002', 'Supply an NFPA 79 wire rule without silently mixing IEC profiles')
+        if is_iec and 'NFPA' in r_prof and 'IEC' not in r_prof:
+            add('IEC 60204-1 / NFPA Isolation', 'blocker', 'cross_standard_wire_profile_conflict',
+                f"Wire '{r['id']}' uses NFPA rule profile '{rule.get('profile')}' inside an IEC 60204-1 project",
+                [r['id']], 'IEC 60204-1 / ADR-0002', 'Supply an IEC 60204-1 wire rule')
+        if is_nfpa79 and ul508a_on and r_unit == 'mm2' and not rule.get('dual_rated_awg_verified'):
+            add('UL 508A / NFPA 79', 'blocker', 'cross_standard_unit_conflict',
+                f"Wire '{r['id']}' specifies mm2 sizing in a US NFPA 79 / UL 508A build without verified AWG equivalence",
+                [r['id']], 'NFPA 79:2024 Ch. 12 / UL 508A', 'Use sourced AWG/kcmil conductor sizing or verified dual-rated AWG equivalence')
+        if is_nfpa79 and net_role in {'ac_neutral', 'neutral'} and r_color in {'blue', 'light_blue'}:
+            add('NFPA 79:2024', 'blocker', 'nfpa79_iec_blue_neutral_collision',
+                f"Wire '{r['id']}' assigns blue/light-blue to AC neutral under NFPA 79 (blue is ungrounded DC control in NFPA 79; white/gray is AC neutral)",
+                [r['id']], 'NFPA 79:2024 §13.2', 'Change grounded AC neutral conductor color to white or natural gray')
+
+    # 2. NFPA 79 machinery mandates (stricter-wins even when UL 508A is enabled)
+    safety_circuits = [r for r in recs if r.get('kind') in {'safety_circuit', 'CI_SafetyCircuit'}]
+    if is_nfpa79 and safety_circuits:
+        has_spd = any(
+            str(_props(p).get('device_role') or _props(p).get('role') or '').lower() == 'spd'
+            or str(_props(p).get('ul_ccn') or '').upper() == 'VZCA'
+            for p in parts
+        )
+        if not has_spd:
+            add('NFPA 79:2024', 'blocker', 'nfpa79_7_8_1_missing_spd',
+                'Machine includes safety circuits but no UL 1449 Surge Protective Device (SPD) is present',
+                [r['id'] for r in safety_circuits], 'NFPA 79:2024 §7.8.1', 'Add a UL 1449 SPD with marked SCCR to the panel power supply')
+    for sc in safety_circuits:
+        sp = _props(sc)
+        stop_cat = str(sp.get('stop_category') or '').strip().lower()
+        fn = str(sp.get('function') or '').lower()
+        if is_nfpa79 and ('estop' in fn or 'e-stop' in fn or 'emergency' in fn) and stop_cat in {'2', 'cat_2', 'cat 2', 'category 2', 'category_2'}:
+            add('NFPA 79:2024', 'blocker', 'nfpa79_cat2_estop_prohibited',
+                f"Safety circuit '{sc['id']}' specifies Stop Category 2 for E-Stop; only Category 0 or Category 1 is permitted",
+                [sc['id']], 'NFPA 79:2024 §9.2.5', 'Change E-Stop stop_category to Category 0 or Category 1')
+
+    # 3. Category 3 Safety Architecture guardrails (ISO 13849-1)
+    cat3_active = bool(proj.get('safety_category_3_requested')) or any(
+        '3' in str(_props(sc).get('target_category') or _props(sc).get('required_performance') or '')
+        and 'cat' in str(_props(sc).get('target_category') or _props(sc).get('required_performance') or '').lower()
+        for sc in safety_circuits
+    )
+    if cat3_active:
+        if not safety_circuits:
+            add('ISO 13849-1 Cat 3', 'blocker', 'cat3_no_safety_circuit',
+                'Category 3 safety architecture is requested on project intake, but no CI_SafetyCircuit is defined',
+                [], 'ISO 13849-1 Category 3', 'Define dual-channel safety circuit(s) with safety-rated logic solver, EDM, and manual reset')
+        for sc in safety_circuits:
+            sp = _props(sc)
+            channels = sp.get('channels')
+            dual = bool(sp.get('dual_channel')) or (isinstance(channels, int) and not isinstance(channels, bool) and channels >= 2) or (bool(sp.get('channel_a')) and bool(sp.get('channel_b')))
+            if not dual:
+                add('ISO 13849-1 Cat 3', 'blocker', 'cat3_single_channel_prohibited',
+                    f"Safety circuit '{sc['id']}' lacks verified dual-channel architecture required for Category 3 single-fault tolerance",
+                    [sc['id']], 'ISO 13849-1 Category 3', 'Model independent Channel A and Channel B inputs/outputs')
+            if not (sp.get('edm_feedback_node_id') or sp.get('edm_monitored') is True or sp.get('sto_dual_channel') is True):
+                add('ISO 13849-1 Cat 3', 'blocker', 'cat3_missing_edm_monitoring',
+                    f"Safety circuit '{sc['id']}' is missing EDM mirror-contact feedback or dual-channel STO fault detection",
+                    [sc['id']], 'ISO 13849-1 Category 3', 'Wire force-guided mirror NC contacts to EDM feedback or use certified dual-channel STO')
+            ccf = sp.get('ccf_score')
+            valid_ccf = isinstance(ccf, (int, float)) and not isinstance(ccf, bool) and math.isfinite(ccf) and ccf >= 65
+            if not valid_ccf:
+                add('ISO 13849-1 Cat 3', 'blocker', 'cat3_ccf_below_65_or_missing',
+                    f"Safety circuit '{sc['id']}' requires an ISO 13849-1 Annex F CCF score >= 65 (recorded: {ccf})",
+                    [sc['id']], 'ISO 13849-1 Annex F', 'Complete and document Annex F Common Cause Failure mitigations (>= 65 points)')
+            reset_val = str(sp.get('reset_behavior') or '').strip().lower()
+            if not reset_val or 'auto' in reset_val:
+                add('ISO 13849-1 Cat 3', 'blocker', 'cat3_missing_manual_reset',
+                    f"Safety circuit '{sc['id']}' requires a monitored manual reset separate from machine Start",
+                    [sc['id']], 'ISO 13849-1 / NFPA 79 §9.2.5', 'Specify supervised manual reset outside the hazard zone')
+
+            # Hard block standard non-fail-safe PLC hardware in safety shutdown path
+            referenced_ids: list[str] = []
+            if sp.get('logic_solver_id'):
+                referenced_ids.append(str(sp['logic_solver_id']))
+            for key in ('device_ids', 'actuator_ids', 'input_ids'):
+                if isinstance(sp.get(key), list):
+                    referenced_ids.extend(str(x) for x in sp[key])
+            for dev_id in referenced_ids:
+                dev = by_id.get(dev_id)
+                if not dev:
+                    continue
+                dp = _props(dev)
+                if dp.get('safety_rated') is not True:
+                    add('ISO 13849-1 Cat 3', 'blocker', 'cat3_standard_plc_prohibited',
+                        f"Non-safety-rated device '{dev_id}' ({dp.get('article_number') or dev.get('label')}) is hard-blocked from Category 3 safety circuit '{sc['id']}'",
+                        [sc['id'], dev_id], 'ISO 13849-1 Category 3 / ADR-0002',
+                        'Use a dedicated safety relay/controller or certified fail-safe F-CPU + F-I/O (safety_rated=True)')
+
+    # 4. Explosion-Proof & Hazardous Environment guardrails
+    haz = proj.get('hazardous_location') if isinstance(proj.get('hazardous_location'), dict) else {}
+    haz_text = str(proj.get('hazardous_location_classification') or '').strip()
+    haz_active = bool(proj.get('explosion_proof_requested')) or bool(haz.get('classified')) or bool(haz_text)
+    if haz_active:
+        system = str(haz.get('code_system') or '').strip()
+        has_div = system == 'NEC_500_Class_Div' or ('div' in haz_text.lower() or 'class ' in haz_text.lower())
+        has_zone = system == 'NEC_505_Zone' or ('zone ' in haz_text.lower())
+        if has_div and has_zone:
+            add('NEC Art. 500/505', 'blocker', 'hazloc_system_conflict',
+                'Hazardous location mixes Class/Division (NEC 500) and Zone (NEC 505/506) classifications in one declaration',
+                [], 'NEC Art. 500 & 505', 'Declare either NEC Art. 500 Class/Division or NEC Art. 505/506 Zone explicitly without silent conversion')
+        if not (has_div or has_zone):
+            add('NEC Art. 500/505', 'blocker', 'hazloc_missing_classification',
+                'Hazardous/explosion-proof build requested without explicit NEC Class/Division/Group/T-code or Zone classification',
+                [], 'NEC Art. 500 / 505', 'Record exact site hazardous area classification and T-code before selecting hardware')
+
+        strategy = str(haz.get('protection_strategy') or '').strip().lower()
+        valid_strategies = {'nema_7_9', 'nfpa496_type_x', 'nfpa496_type_y', 'nfpa496_type_z', 'intrinsic_safety'}
+        if strategy not in valid_strategies:
+            add('NEC / NFPA 496', 'blocker', 'hazloc_missing_protection_strategy',
+                'Hazardous location requires an explicit protection strategy (nema_7_9, nfpa496_type_x/y/z, or intrinsic_safety)',
+                [], 'UL 1203 / NFPA 496 / NEC 504', 'Select and document the hazardous-location protection strategy')
+
+        purge_verified = False
+        if strategy == 'nfpa496_type_x':
+            if haz.get('purge_power_cutoff_interlock') is True and haz.get('conduit_seals_present') is True:
+                purge_verified = True
+            else:
+                add('NFPA 496 Type X', 'blocker', 'hazloc_type_x_missing_interlock',
+                    'NFPA 496 Type X pressurization requires an automatic main power cut-off interlock and conduit pressure seals',
+                    [], 'NFPA 496 Type X', 'Model Type X purge controller with automatic power cut-off and conduit seals')
+        elif strategy == 'nfpa496_type_z':
+            if haz.get('purge_pressure_alarm') is True and haz.get('conduit_seals_present') is True:
+                purge_verified = True
+            else:
+                add('NFPA 496 Type Z', 'blocker', 'hazloc_type_z_missing_alarm',
+                    'NFPA 496 Type Z pressurization requires continuous pressure-loss alarm and conduit pressure seals',
+                    [], 'NFPA 496 Type Z', 'Model Type Z purge controller with continuous alarm and conduit seals')
+        elif strategy == 'nema_7_9':
+            if haz.get('conduit_seals_present') is not True:
+                add('NEC 501.15', 'blocker', 'hazloc_missing_conduit_seals',
+                    'NEMA 7/9 explosion-proof enclosure requires NEC 501.15 conduit seal-off fittings',
+                    [], 'NEC 501.15 / UL 1203', 'Add UL 1203 conduit seal-off fittings at enclosure and boundary entries')
+
+        for p_rec in parts:
+            pp = _props(p_rec)
+            rating = str(pp.get('hazloc_rating') or 'ordinary').strip().lower()
+            role = str(pp.get('device_role') or pp.get('role') or '').strip().lower()
+            if strategy == 'nema_7_9' and role == 'thermal_cooling':
+                add('UL 1203 NEMA 7/9', 'blocker', 'hazloc_open_filter_fan_prohibited',
+                    f"Open filter fan '{p_rec['id']}' is prohibited on a NEMA 7/9 explosion-proof enclosure",
+                    [p_rec['id']], 'UL 1203', 'Use closed-box thermal conduction or hazardous-rated closed-loop cooling')
+            if rating == 'ordinary' and not purge_verified:
+                reason = (
+                    f"Ordinary-location part '{p_rec['id']}' is hard-blocked under NFPA 496 Type Y (interior remains Div 2 / Zone 2)"
+                    if strategy == 'nfpa496_type_y' else
+                    f"Ordinary-location part '{p_rec['id']}' is hard-blocked in a classified hazardous location without validated Type X/Z pressurization"
+                )
+                add('NEC Art. 500/505 / NFPA 496', 'blocker', 'hazloc_ordinary_part_blocked',
+                    reason, [p_rec['id']], 'UL 1203 / UL 121201 / NFPA 496',
+                    'Replace with hazardous-rated hardware (Class_Div/Zone) or enclose inside a validated Type X/Z pressurized cabinet')
+
+        for loop in haz.get('is_loops', []) if isinstance(haz.get('is_loops'), list) else []:
+            if not isinstance(loop, dict):
+                continue
+            check = evaluate_is_entity_loop(loop.get('barrier') or {}, loop.get('field_device') or {}, loop.get('cable'))
+            if not check['valid']:
+                add('NEC Art. 504 / UL 698A', 'blocker', 'hazloc_is_entity_violation',
+                    f"IS loop '{loop.get('id', 'unnamed')}' failed entity verification: {'; '.join(check['issues'])}",
+                    [str(loop.get('id', ''))], 'NEC Art. 504 / UL 698A',
+                    'Supply matching barrier, field device, and cable C/L parameters satisfying all five IS entity inequalities')
+
+    blockers = [f for f in findings if f['severity'] == 'blocker']
+    return {
+        'profile_tuple': profile,
+        'status': 'blocked_guardrail_defect' if blockers else 'ready_for_engineering_review',
+        'blocker_count': len(blockers),
+        'findings': findings,
+        'certified': False,
+        'basis': 'Deterministic Standards Profile Guardrails; software never certifies code compliance or achieved safety PL/Category',
+    }
