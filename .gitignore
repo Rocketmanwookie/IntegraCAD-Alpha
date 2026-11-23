@@ -11,3 +11,4 @@ work/
 build/
 dist/
 *.egg-info/
+BUILD_INFO.json
