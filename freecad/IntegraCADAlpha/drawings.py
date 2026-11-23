@@ -19,11 +19,17 @@ def template(path,title,number):
 def _schedule_symbols(doc,page,records,page_number):
     """Native symbols retain schedules in the editable drawing document."""
     from integracad.exports import schedule_rows
+    from integracad.standards import ul508a_gate_for_records
     standard_fields=('label','quantity','part_number','plc_label','from_id','to_id','color','size','size_unit')
-    sections = [('BOM',schedule_rows(records,'bom'),standard_fields),
+    ul508a=ul508a_gate_for_records(records)
+    bom_fields=('label','quantity','part_number','ul_status','ul_ccn','ul_file_number') if ul508a['enabled'] else standard_fields
+    sections = [('BOM',schedule_rows(records,'bom'),bom_fields),
                 ('I/O',schedule_rows(records,'signals'),('label','function','device','plc_label','signal_class','interface','transport','station_id','wire_count','review_status')),
                 ('Terminals',schedule_rows(records,'terminals'),standard_fields),
                 ('Wires',schedule_rows(records,'wires'),standard_fields)]
+    if ul508a['enabled']:
+        sections.append(('UL 508A Component Audit — ' + ul508a['banner'], ul508a['rows'],
+                         ('label','article_number','ul_status','ul_ccn','ul_file_number','coa_status','gate_status')))
     forms=schedule_rows(records,'forms')
     if forms:
         sections.append(('Form review traceability',forms,

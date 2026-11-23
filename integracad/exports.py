@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any, Iterable
 from .engineering import wire_schedule, safety_summary, load_totals, layout_fit
 from .calculations import evaluate_staleness
+from .standards import ul508a_gate_for_records
 
 
 def draft_drawing_types() -> tuple[str, ...]:
@@ -102,11 +103,24 @@ def schedule_rows(records: Iterable[Record], kind='signals', rules=None) -> list
                 'certified': False,
             })
         return rows
+    if kind == 'ul508a':
+        return ul508a_gate_for_records(records)['rows']
     if kind == 'bom':
         rows = []
         for r in bom_candidates(records):
             p = _p(r)
-            rows.append({'id':r['id'],'label':r.get('label',''),'kind':r.get('kind',''),'quantity':p.get('quantity',1),'manufacturer':p.get('manufacturer',''),'part_number':p.get('part_number',p.get('article_number','')),'source':p.get('source',''),'review_status':p.get('review_status','unreviewed'),'parent_id':r.get('parent_id','')})
+            cert = p.get('certification') if isinstance(p.get('certification'), dict) else {}
+            rows.append({
+                'id': r['id'], 'label': r.get('label', ''), 'kind': r.get('kind', ''),
+                'quantity': p.get('quantity', 1), 'manufacturer': p.get('manufacturer', ''),
+                'part_number': p.get('part_number', p.get('article_number', '')),
+                'ul_status': p.get('ul_status', p.get('ul508a_status', cert.get('ul_status', ''))),
+                'ul_ccn': p.get('ul_ccn', p.get('ul_category_code', cert.get('ul_ccn', ''))),
+                'ul_file_number': p.get('ul_file_number', cert.get('ul_file_number', '')),
+                'source': p.get('source', ''),
+                'review_status': p.get('review_status', 'unreviewed'),
+                'parent_id': r.get('parent_id', ''),
+            })
         return rows
     aliases = {
         'signals':{'signal','io','CI_Signal'}, 'terminals':{'terminal','terminal_strip','CI_Terminal','CI_TerminalStrip'},
@@ -367,7 +381,15 @@ def export_svg(records: Iterable[Record], path, drawing='panel', title='IntegraC
         raise ValueError(f'Unknown drawing type: {drawing}')
     bom=schedule_rows(records,'bom')
     wires=wire_schedule(records,rules)
-    y=_table(parts,y+25,'Bill of materials — instances',bom,['id','label','quantity','part_number'])
+    ul508a=ul508a_gate_for_records(records)
+    bom_fields=['id','label','quantity','part_number','ul_status','ul_file_number'] if ul508a['enabled'] else ['id','label','quantity','part_number']
+    y=_table(parts,y+25,'Bill of materials — instances',bom,bom_fields)
+    if ul508a['enabled']:
+        parts.append(_label(55,y-10,ul508a['banner'],10,fill='#a12525' if ul508a['blockers'] else '#172b4d'))
+        y+=18
+        y=_table(parts,y,'UL 508A Component Audit Schedule',ul508a['rows'],['label','article_number','ul_status','ul_ccn','ul_file_number','coa_status','gate_status'])
+        for blocker in ul508a['blockers']:
+            issues.append(f"UL508A [{blocker['code']}]: {blocker['message']}")
     y=_table(parts,y,'Wire schedule — full values in companion CSV',wires['rows'],['label','from_id','to_id','color','size','size_unit','status'])
     forms=schedule_rows(records,'forms')
     if forms:
@@ -401,7 +423,10 @@ def export_package(records: Iterable[Record], directory, rules=None) -> dict[str
         paths.append(export_svg(records,directory/(drawing+'.svg'),drawing,rules=rules))
     calc_rows=schedule_rows(records,'calculations')
     calc_records=[dict(r,properties=dict(_p(r),**evaluate_staleness(r,records))) for r in records if r.get('kind')=='CI_Calculation']
-    report={'record_count':len(records),'record_ids':[r['id'] for r in records],'wire_review':wire_schedule(records,rules),'load_review':load_totals(records),'safety_review':safety_summary(records),'layout_review':layout_fit(records),'calculation_review':{'rows':calc_rows,'records':calc_records,'stale_count':sum(1 for row in calc_rows if row['stale']),'authenticated_reviewers':False,'certified':False,'approval_scope':'Persisted calculation snapshots for engineering review; stale results require recomputation and re-review'},'form_traceability':{'rows':schedule_rows(records,'forms'),'authenticated_reviewers':False,'approval_scope':'Form content review only; not engineering or safety verification'},'basis':'Snapshot of project records; unresolved fields require engineering review'}
+    ul508a_review=ul508a_gate_for_records(records)
+    if ul508a_review['enabled']:
+        paths.append(export_csv(records,directory/'ul508a_audit.csv','ul508a',rules))
+    report={'record_count':len(records),'record_ids':[r['id'] for r in records],'wire_review':wire_schedule(records,rules),'load_review':load_totals(records),'safety_review':safety_summary(records),'layout_review':layout_fit(records),'ul508a_review':ul508a_review,'calculation_review':{'rows':calc_rows,'records':calc_records,'stale_count':sum(1 for row in calc_rows if row['stale']),'authenticated_reviewers':False,'certified':False,'approval_scope':'Persisted calculation snapshots for engineering review; stale results require recomputation and re-review'},'form_traceability':{'rows':schedule_rows(records,'forms'),'authenticated_reviewers':False,'approval_scope':'Form content review only; not engineering or safety verification'},'basis':'Snapshot of project records; unresolved fields require engineering review'}
     review_path=directory/'engineering_review.json'
     review_path.write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')
     paths.append(review_path)
