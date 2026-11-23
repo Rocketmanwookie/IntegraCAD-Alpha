@@ -51,7 +51,120 @@ ROLE_FACTS = {
  'indicator':('power_voltage','function'),
  'fastener':('standard','diameter','length','material'),
 }
-_CPU_ROLES={'hmi','thin_client','communications','remote_io'}
+_CPU_ROLES={'hmi','thin_client','communications','remote_io','plc_module'}
+
+STANDARD_PANEL_SUBSYSTEMS = {
+    'enclosure_mechanical': {
+        'label': 'Enclosure & Mechanical',
+        'roles': ('enclosure', 'backplate', 'din_rail', 'din_accessory', 'cable_entry', 'fastener', 'enclosure_accessory'),
+        'industry_leaders': ('Rittal', 'Hoffman (nVent)', 'Saginaw', 'Phoenix Contact', 'Weidmuller', 'WAGO', 'Roxtec', 'icotek'),
+    },
+    'main_infeed_disconnect': {
+        'label': 'Main Infeed & Disconnecting Means',
+        'roles': ('disconnect', 'interlock', 'line_side_shroud', 'excepted_disconnect'),
+        'industry_leaders': ('Eaton', 'Schneider Electric', 'ABB', 'Allen-Bradley', 'Socomec'),
+    },
+    'power_distribution_protection': {
+        'label': 'Power Distribution & Circuit Protection',
+        'roles': ('power_distribution_block', 'circuit_breaker', 'fuse_assembly', 'supplementary_protector', 'power_monitor_relay', 'power_meter'),
+        'industry_leaders': ('Mersen', 'Marathon Special Products', 'Eaton Bussmann', 'Littelfuse', 'Schneider Electric', 'ABB', 'Phoenix Contact'),
+    },
+    'motor_controlled_loads': {
+        'label': 'Motor & Controlled-Load Branches',
+        'roles': ('motor_starter', 'contactor', 'overload_relay', 'vfd', 'soft_starter', 'servo_drive', 'drive_accessory', 'ssr', 'relay'),
+        'industry_leaders': ('Yaskawa', 'ABB', 'Eaton', 'Schneider Electric', 'Danfoss', 'Allen-Bradley', 'Carlo Gavazzi', 'Finder', 'Phoenix Contact'),
+    },
+    'control_power_24vdc': {
+        'label': 'Control Power & 24 VDC Distribution',
+        'roles': ('control_transformer', 'power_supply', 'dc_circuit_protector', 'dc_ups', 'panel_utility'),
+        'industry_leaders': ('Puls', 'Phoenix Contact', 'Mean Well', 'Weidmuller', 'Murrelektronik', 'Hammond Power Solutions'),
+    },
+    'plc_io_siemens_s7_1200': {
+        'label': 'PLC & I/O (Siemens S7-1200 Core)',
+        'roles': ('plc_cpu', 'plc_module', 'communications', 'remote_io', 'signal_conditioner'),
+        'industry_leaders': ('Siemens (S7-1200 Classic/G2 segregated)', 'Phoenix Contact', 'Pepperl+Fuchs', 'Turck', 'Balluff'),
+    },
+    'communications_hmi': {
+        'label': 'Communications & HMI',
+        'roles': ('network_switch', 'network_gateway', 'hmi', 'thin_client'),
+        'industry_leaders': ('Hirschmann', 'Moxa', 'Phoenix Contact', 'HMS Anybus', 'Siemens', 'Pro-face', 'Red Lion'),
+    },
+    'safety_circuits': {
+        'label': 'Safety Circuits',
+        'roles': ('safety_controller', 'safety_contactor', 'safety_device'),
+        'industry_leaders': ('Pilz', 'Banner', 'Sick', 'Phoenix Contact', 'Allen-Bradley Guardmaster', 'Schmersal', 'Siemens F-CPU/3SK'),
+    },
+    'pilot_operator_devices': {
+        'label': 'Pilot & Operator Devices',
+        'roles': ('pushbutton', 'indicator', 'stack_light', 'horn', 'door_interface_port'),
+        'industry_leaders': ('Eaton', 'Schneider Electric', 'ABB', 'Allen-Bradley', 'Patlite', 'Banner', 'Werma', 'Grace Technologies'),
+    },
+    'wiring_terminals_management': {
+        'label': 'Wiring, Terminals & Wire Management',
+        'roles': ('terminal_strip', 'wire_duct', 'conductor_material', 'cable_management'),
+        'industry_leaders': ('Phoenix Contact', 'Weidmuller', 'WAGO', 'Panduit', 'Southwire', 'Belden', 'LAPP', 'icotek'),
+    },
+    'thermal_management': {
+        'label': 'Thermal Management',
+        'roles': ('thermal_cooling', 'thermal_ac_hx', 'thermal_control'),
+        'industry_leaders': ('Pfannenberg', 'Rittal', 'Stego', 'Hoffman (nVent)'),
+    },
+    'grounding_bonding_surge': {
+        'label': 'Grounding, Bonding & Surge Protection',
+        'roles': ('ground_bar', 'ground_terminal', 'bonding_jumper', 'spd'),
+        'industry_leaders': ('ERICO (nVent)', 'Panduit', 'Phoenix Contact', 'Weidmuller', 'CITEL', 'Mersen'),
+    },
+    'labeling_documentation': {
+        'label': 'Labeling & Documentation',
+        'roles': ('nameplate', 'wire_device_marker', 'documentation_kit'),
+        'industry_leaders': ('Brady', 'Panduit', 'Phoenix Contact', 'Weidmuller', 'Hoffman', 'Rittal'),
+    },
+}
+
+EXTENDED_ROLE_FACTS = {
+    **ROLE_FACTS,
+    'din_accessory': ('accessory_type', 'compatible_rail_profiles'),
+    'cable_entry': ('entry_type', 'nema_ul_type'),
+    'enclosure_accessory': ('accessory_type',),
+    'line_side_shroud': ('ip_rating', 'wire_range_awg'),
+    'excepted_disconnect': ('rated_voltage', 'rated_current', 'poles', 'lockable'),
+    'power_distribution_block': ('poles', 'rated_voltage', 'rated_current', 'sccr_ka'),
+    'fuse_assembly': ('fuse_class', 'poles', 'rated_voltage', 'rated_current'),
+    'supplementary_protector': ('poles', 'rated_voltage', 'rated_current'),
+    'power_monitor_relay': ('monitored_voltage_v', 'phases'),
+    'power_meter': ('rated_voltage_v',),
+    'motor_starter': ('starter_type', 'sccr_ka'),
+    'overload_relay': ('relay_type', 'trip_class'),
+    'vfd': ('input_voltage_v', 'rated_output_current_a', 'sccr_ka'),
+    'soft_starter': ('input_voltage_v', 'rated_output_current_a'),
+    'servo_drive': ('input_voltage_v', 'continuous_current_a', 'sccr_ka'),
+    'drive_accessory': ('accessory_type',),
+    'ssr': ('rated_voltage_v', 'rated_current_a'),
+    'control_transformer': ('primary_voltages_v', 'secondary_voltages_v', 'va_rating'),
+    'dc_circuit_protector': ('channels', 'rated_voltage_dc'),
+    'dc_ups': ('ups_type', 'rated_voltage_dc', 'rated_current_a'),
+    'panel_utility': ('utility_type', 'voltage_v'),
+    'plc_cpu': ('generation', 'capacities', 'expansion_power_ma'),
+    'plc_module': ('generation', 'capacities', 'power_ma', 'power_rail_v'),
+    'signal_conditioner': ('input_signal_type', 'output_signal_type'),
+    'network_switch': ('port_count_copper', 'managed'),
+    'network_gateway': ('protocols_side_a', 'protocols_side_b'),
+    'safety_controller': ('controller_type', 'max_category', 'max_pl'),
+    'safety_contactor': ('force_guided_mirror_nc', 'coil_voltage', 'ac3_current_a'),
+    'door_interface_port': ('interfaces', 'nema_ul_type'),
+    'conductor_material': ('wire_type', 'gauge_awg_or_mm2', 'voltage_rating_v'),
+    'cable_management': ('accessory_type',),
+    'thermal_cooling': ('cooling_type', 'nema_ul_type'),
+    'thermal_ac_hx': ('unit_type', 'cooling_capacity_w_at_l35l35', 'nema_ul_type'),
+    'thermal_control': ('device_type',),
+    'ground_bar': ('material', 'positions'),
+    'ground_terminal': ('wire_range_awg', 'color'),
+    'bonding_jumper': ('equivalent_awg', 'length_mm'),
+    'spd': ('spd_type', 'nominal_voltage_v', 'sccr_ka'),
+    'nameplate': ('label_type', 'material'),
+    'wire_device_marker': ('marker_type',),
+    'documentation_kit': ('pocket_size',),
+}
 
 
 def _source(value):
