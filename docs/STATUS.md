@@ -1,27 +1,28 @@
 # Project status
 
-QA snapshot: **2026-11-21**, restored from `131a76d` development archive into `/home/egrantjr/Work/IntegraCAD-Alpha` with Gate 1 live runtime verification, Gate 2 R10 IGES import/rollback + real Siemens EPLAN R11 terminal extraction, and Gate 3 calculation/persistence lifecycle fixes (`WP1`, `WP2`, `WP3`). **Full-scope real-machine acceptance remains in progress.** This is not a production-ready or complete-release assertion.
+QA snapshot: **2026-11-23**, on `main` (`origin/main` synced to `Rocketmanwookie/IntegraCAD-Alpha`) in `/home/egrantjr/Work/IntegraCAD-Alpha` with Gate 1 live runtime verification, Gate 2 R10 IGES import/rollback + real Siemens EPLAN R11 terminal extraction, Gate 3 calculation/persistence lifecycle fixes (`WP1`, `WP2`, `WP3`), duplicate-`BUILD_INFO.json` packaging fix (`#1`), canonical domain glossary (`GLOSSARY.md`), ADRs (`docs/adr/`), `ControlPanelStandard.md`, and `STANDARDS_GUARDRAILS_AND_GAPS.md`. **Full-scope real-machine acceptance remains in progress.** This workbench produces an **Acceptance Documentation Package** for qualified human engineer review; it is not a production-ready or self-certifying compliance tool.
 
 ## Confirmed scope and decisions
 
 - The complete original IntegraCAD Alpha feature set remains required; no skeleton/deferred-feature substitution.
-- Local workspace: `/home/egrantjr/Documents/IntegraCAD Alpha`; private GitHub target: `Rocketmanwookie/IntegraCAD-Alpha`. MIT project license selected. The original checkout remains separate and untouched.
+- Local workspace: `/home/egrantjr/Work/IntegraCAD-Alpha`; private GitHub target: `Rocketmanwookie/IntegraCAD-Alpha` (`main`, with historical `develop` preserved at `131a76d`). MIT project license selected.
 - Portable email/file request-response exchange with local reviewer attribution **supersedes the earlier hosted/authenticated internet requirement**. Optional service code is secondary; live hosting/public deployment is not a delivery gate. Local names and packet checksums do not authenticate email identity.
 - Use electro-enhanced terminal metadata when available, with manual mapping otherwise. Arbitrary unlabeled-CAD recognition is not required. DIN-mounted devices are daughters of their particular rail and retain electrical identities through remount/move/undo/reopen.
 - Deliver printable ladder/I/O documentation, framed native geometry and schedules/BOM embedded in drawings.
 - NFPA 79:2024 baseline and optional UL 508A edition 3 / revision 2025-06-26 were identified from primary metadata. Edition labels alone do not establish applicable rule tables, ratings or manufacturer combinations. IEC naming remains a separate convention.
+- Canonical domain terms (`Configurator`, `Controlled Load`, `Motor Plate`, `Acceptance Documentation Package`, `UL 508A Listing Gate`, `Standards Profile Guardrail`) live in [`GLOSSARY.md`](../GLOSSARY.md), architectural decisions in [`docs/adr/`](adr/), complete 13-subsystem panel requirements in [`ControlPanelStandard.md`](ControlPanelStandard.md), and SME-vetted standards guardrails/gaps in [`STANDARDS_GUARDRAILS_AND_GAPS.md`](STANDARDS_GUARDRAILS_AND_GAPS.md). Open implementation work is tracked on GitHub Issues (`#2`–`#9`).
 
 ## Current evidence
 
-**Latest coordinator-run suite after guided-I/O intake, hardware-demand and schedule changes:**
+**Latest verified full unit suite on `main` (`f36ffe5`):**
 
 ```text
 PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest discover -s tests -q
-Ran 186 tests in 4.779s
+Ran 224 tests in 8.778s
 OK
 ```
 
-The coordinator ran this full suite on the current working tree. Earlier Integration Scout and independent intake-QA passes were focused reviews. This count applies to changing source, not an already packaged release. Earlier 112/134/137/142/180-test reports are historical snapshots. An intermediate red run observed tests before form projection landed; that specific failure is now resolved by a green rerun.
+Earlier 112/134/137/142/180/186/209/213-test reports are historical snapshots superseded by the verified `main` run above. Passing unit tests are software verification evidence, not engineering approval or safety certification.
 
 | Surface / requirement IDs | Evidence and bounds |
 |---|---|
