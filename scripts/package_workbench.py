@@ -25,6 +25,7 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(args.output,'w',ZIP_DEFLATED) as archive:
         for name in files:
+            if name=='BUILD_INFO.json':continue
             path=root/name
             if not path.is_file() or path.is_symlink():raise SystemExit('Unexpected tracked entry: '+name)
             if path.suffix.lower() in ('.sqlite','.db','.fcstd','.pdf') or path.name=='.env':
@@ -33,6 +34,8 @@ def main():
         archive.writestr('IntegraCADAlpha/BUILD_INFO.json',json.dumps({'commit':commit,'status':'development checkpoint; see docs/STATUS.md'},indent=2))
     with ZipFile(args.output) as archive:
         if archive.testzip():raise SystemExit('Archive validation failed')
+        names=archive.namelist()
+        if len(names)!=len(set(names)):raise SystemExit('Archive contains duplicate entries')
     print(args.output)
     print('Source commit:',commit)
 

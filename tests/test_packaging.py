@@ -29,9 +29,22 @@ class SourcePackageTests(unittest.TestCase):
     def test_clean_archive_matches_its_recorded_commit(self):
         result=self.package();self.assertEqual(result.returncode,0,result.stderr)
         with ZipFile(self.archive) as archive:
+            names=archive.namelist()
+            self.assertEqual(len(names),len(set(names)),'Archive must not contain duplicate entries')
             info=json.loads(archive.read('IntegraCADAlpha/BUILD_INFO.json'))
             self.assertEqual(info['commit'],self.run_git('rev-parse','HEAD').strip())
             self.assertEqual(archive.read('IntegraCADAlpha/integracad/project.py'),b'committed source\n')
+    def test_tracked_build_info_does_not_create_duplicate_zip_entry(self):
+        (self.repo/'BUILD_INFO.json').write_text(json.dumps({'commit':'0000000stale'})+'\n')
+        self.run_git('add','BUILD_INFO.json')
+        self.run_git('-c','user.name=Package Test','-c','user.email=package-test@example.invalid','commit','-qm','Track stale BUILD_INFO')
+        result=self.package();self.assertEqual(result.returncode,0,result.stderr)
+        with ZipFile(self.archive) as archive:
+            names=archive.namelist()
+            self.assertEqual(names.count('IntegraCADAlpha/BUILD_INFO.json'),1)
+            self.assertEqual(len(names),len(set(names)))
+            info=json.loads(archive.read('IntegraCADAlpha/BUILD_INFO.json'))
+            self.assertEqual(info['commit'],self.run_git('rev-parse','HEAD').strip())
     def test_modified_or_staged_source_refuses_misleading_archive(self):
         path=self.repo/'integracad/project.py';path.write_text('uncommitted changes\n')
         for staged in [False,True]:
