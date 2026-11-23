@@ -53,9 +53,14 @@ The sourced category/product hardware browser, Place Terminal command and icon, 
 
 **Observed state:** the uncommitted `integracad/intake.py` defines function profiles and validates explicit channels; `freecad/IntegraCADAlpha/signal_intake_dialog.py` provides a native guided editor; `commands.py` now creates and edits `CI_Signal` intake records; `engineering.py` distinguishes local, remote and network demand. Focused tests in `tests/test_intake.py` cover unknown drafts, a three-wire thermistor's missing compatibility evidence, pressure versus thermocouple channels, 20% spare boundaries, and remote/network separation. This history entry records inspected source and tests, not a FreeCAD runtime acceptance or complete hardware configuration. The working tree has not yet been committed at this checkpoint.
 
+## 2026-11-21 to 2026-11-23 — Gates 1–3 closure, domain model & standards guardrails
+
+- **Gates 1–3 landed on `main` (`e4acbbb`, `11aa7b7`, `f36ffe5`):** Verified `30/30` live FreeCAD 1.1.4 commands/toolbars, fixed IGES import via `Part.insert` with header guard and rollback (`ok=true`), implemented real Siemens EPLAN `connectionpoints.xml`/`part.xml` terminal extraction (`6ES7212-1AG50-0XB0`, 23 terminals), implemented versioned `CI_Calculation` persistence with stale detection and SCCR preconditions, fixed duplicate `BUILD_INFO.json` ZIP packaging (`#1`), and pushed `main` to `origin/main`.
+- **Canonical domain vocabulary & ADRs (`51c9803`):** Established `GLOSSARY.md` (`Configurator`, `Controlled Load`, `Motor Plate`, `Acceptance Documentation Package`, `UL 508A Listing Gate`, `Standards Profile Guardrail`), ADRs `0001`–`0003`, the 13-subsystem `docs/ControlPanelStandard.md`, and SME-vetted `docs/STANDARDS_GUARDRAILS_AND_GAPS.md`. Interactive learning materials were exported to standalone workspace `/home/egrantjr/Work/IntegraCAD-Learn`.
+
 ## Open decision and acceptance records
 
-- Obtain an actual electro-enhanced Siemens CAD export and datasheets for the selected products; inspect terminal IDs, positions and directions before claiming vendor metadata support.
-- Resolve the native IGES fixture failure (the retained report records zero imported objects/volume).
-- Complete source-backed product catalogs, applicable engineering rules, versioned calculation results, real-machine/safety review, drawing overflow and fabrication reconciliation.
+- Expand real manufacturer CAD/EPLAN terminal mappings beyond `6ES7212-1AG50-0XB0` for project BOM parts.
+- Obtain missing primary normative texts (UL 508A Ed. 3 Rev. 2025-06-26, NFPA 79:2024, NFPA 496, UL 698A/1203/121201, IEC 60204-1) before encoding numeric lookup tables.
+- Complete implementation tickets `#3`–`#9` (UL 508A Listing Gate, Standards Profile Guardrails, Controlled Loads + Motor Plate, S7-1200 Configurator, Acceptance Documentation Package exports, TechDraw overflow, and integrated FreeCAD GUI acceptance) followed by human engineering/safety review and a clean release Addon ZIP.
 - Preserve the distinction between standing roster roles and actual delegated runtime threads; the [agent inventory](agent_inventory/AGENTS_ON_FILE.json) records both as a dated snapshot.
