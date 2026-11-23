@@ -13,7 +13,57 @@ from pathlib import Path
 from typing import Any, Iterable
 from .engineering import wire_schedule, safety_summary, load_totals, layout_fit
 from .calculations import evaluate_staleness
-from .standards import evaluate_standards_guardrails, ul508a_gate_for_records
+from .standards import evaluate_standards_guardrails, standards_profile_tuple, ul508a_gate_for_records
+
+ACCEPTANCE_DISCLAIMER = (
+    'IntegraCAD Alpha generates Acceptance Documentation Packages for qualified engineer review. '
+    'Passing through software never grants engineering approval, UL listing, code compliance, or safety certification.'
+)
+ACCEPTANCE_BLOCKED_BANNER = 'BLOCKED - UNRESOLVED DEFECTS (NOT READY FOR ENGINEERING ACCEPTANCE)'
+ACCEPTANCE_READY_BANNER = 'ACCEPTANCE DOCUMENTATION PACKAGE - FOR QUALIFIED ENGINEER REVIEW ONLY'
+
+
+def acceptance_documentation_summary(records: Iterable[Record], rules=None) -> dict[str, Any]:
+    """Aggregate UL 508A, Standards Guardrail, and calculation-staleness blockers for engineer handoff."""
+    recs = list(records)
+    projects = [r for r in recs if r.get('kind') in {'CI_Project', 'project', 'infeed'}]
+    proj = _p(projects[0]) if projects else {}
+    ul508a = ul508a_gate_for_records(recs)
+    guardrails = evaluate_standards_guardrails(recs, rules=rules)
+    calcs = [r for r in recs if r.get('kind') == 'CI_Calculation']
+    stale_calcs = []
+    for c in calcs:
+        state = evaluate_staleness(c, recs, all_calc_records=calcs)
+        if state['stale']:
+            stale_calcs.append({'id': c['id'], 'calc_type': _p(c).get('calc_type', ''), 'reasons': state['stale_reasons']})
+
+    blockers: list[dict[str, Any]] = []
+    for b in ul508a.get('blockers', []):
+        blockers.append({'source': 'ul508a_listing_gate', 'code': b['code'], 'message': b['message']})
+    for f in guardrails.get('findings', []):
+        if f.get('severity') == 'blocker':
+            blockers.append({'source': 'standards_guardrails', 'code': f['code'], 'message': f['message']})
+    for sc in stale_calcs:
+        blockers.append({
+            'source': 'calculation_staleness',
+            'code': 'stale_calculation',
+            'message': f"Calculation '{sc['id']}' ({sc['calc_type']}) is stale: {'; '.join(sc['reasons'])}",
+        })
+
+    return {
+        'package_type': 'Acceptance Documentation Package',
+        'standards_profile': standards_profile_tuple(proj),
+        'status': 'blocked_unresolved_defects' if blockers else 'ready_for_engineer_review',
+        'blocker_count': len(blockers),
+        'blockers': blockers,
+        'ul508a_status': ul508a['status'],
+        'guardrails_status': guardrails['status'],
+        'stale_calculation_count': len(stale_calcs),
+        'banner': ACCEPTANCE_BLOCKED_BANNER if blockers else ACCEPTANCE_READY_BANNER,
+        'disclaimer': ACCEPTANCE_DISCLAIMER,
+        'certified': False,
+        'approved_by_software': False,
+    }
 
 
 def draft_drawing_types() -> tuple[str, ...]:
@@ -399,12 +449,17 @@ def export_svg(records: Iterable[Record], path, drawing='panel', title='IntegraC
         for form in forms:
             if form.get('live_record_state') in ('changed_since_acceptance','removed_or_undone'):
                 issues.append(str(form['id'])+': '+form['live_record_state']+'; consult the form review and project audit')
+    summary=acceptance_documentation_summary(records,rules=rules)
+    for b in summary['blockers']:
+        if b['source']!='ul508a_listing_gate':
+            issues.append(f"{b['source']} [{b['code']}]: {b['message']}")
     all_issues=issues+wires['issues']
     if all_issues:
         y=_table(parts,y,'Unresolved drawing inputs',[{'issue':x} for x in all_issues],['issue'])
-    height=max(800,y+100)
-    head=[f'<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="{height*297/1100:g}mm" viewBox="0 0 1100 {height:g}">','<title>'+_esc(title+' — '+drawing)+'</title>','<style>text{font-family:DejaVu Sans,Arial,sans-serif}line,path{stroke:#172b4d;stroke-width:1.4}rect{stroke-width:1.2}</style>',_rect(25,25,1050,height-50,'white'),_label(55,65,title,22),_label(55,90,f'{drawing} | Project-authored data | Engineering review required',12),_line(45,100,1055,100)]
-    footer=[_line(45,height-70,1055,height-70),_label(55,height-48,f'{len(records)} records | {len(all_issues)} unresolved drawing inputs | No certification implied',10),'</svg>']
+    height=max(800,y+120)
+    banner_color='#a12525' if summary['blocker_count'] else '#172b4d'
+    head=[f'<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="{height*297/1100:g}mm" viewBox="0 0 1100 {height:g}">','<title>'+_esc(title+' — '+drawing)+'</title>','<style>text{font-family:DejaVu Sans,Arial,sans-serif}line,path{stroke:#172b4d;stroke-width:1.4}rect{stroke-width:1.2}</style>',_rect(25,25,1050,height-50,'white'),_label(55,60,title,22),_label(55,82,f'{drawing} | {summary["banner"]}',11,fill=banner_color),_label(55,97,'Project-authored data | Engineering review required',10),_line(45,104,1055,104)]
+    footer=[_line(45,height-78,1055,height-78),_label(55,height-58,f'{len(records)} records | {len(all_issues)} unresolved drawing inputs | {summary["blocker_count"]} acceptance blockers | No certification implied',10),_label(55,height-40,summary['disclaimer'],8.5),'</svg>']
     path=Path(path)
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text('\n'.join(head+parts+footer),encoding='utf-8')
@@ -425,9 +480,10 @@ def export_package(records: Iterable[Record], directory, rules=None) -> dict[str
     calc_records=[dict(r,properties=dict(_p(r),**evaluate_staleness(r,records))) for r in records if r.get('kind')=='CI_Calculation']
     ul508a_review=ul508a_gate_for_records(records)
     guardrails_review=evaluate_standards_guardrails(records,rules=rules)
+    acceptance_summary=acceptance_documentation_summary(records,rules=rules)
     if ul508a_review['enabled']:
         paths.append(export_csv(records,directory/'ul508a_audit.csv','ul508a',rules))
-    report={'record_count':len(records),'record_ids':[r['id'] for r in records],'wire_review':wire_schedule(records,rules),'load_review':load_totals(records),'safety_review':safety_summary(records),'layout_review':layout_fit(records),'ul508a_review':ul508a_review,'standards_guardrails':guardrails_review,'calculation_review':{'rows':calc_rows,'records':calc_records,'stale_count':sum(1 for row in calc_rows if row['stale']),'authenticated_reviewers':False,'certified':False,'approval_scope':'Persisted calculation snapshots for engineering review; stale results require recomputation and re-review'},'form_traceability':{'rows':schedule_rows(records,'forms'),'authenticated_reviewers':False,'approval_scope':'Form content review only; not engineering or safety verification'},'basis':'Snapshot of project records; unresolved fields require engineering review'}
+    report={'record_count':len(records),'record_ids':[r['id'] for r in records],'acceptance_summary':acceptance_summary,'wire_review':wire_schedule(records,rules),'load_review':load_totals(records),'safety_review':safety_summary(records),'layout_review':layout_fit(records),'ul508a_review':ul508a_review,'standards_guardrails':guardrails_review,'calculation_review':{'rows':calc_rows,'records':calc_records,'stale_count':sum(1 for row in calc_rows if row['stale']),'authenticated_reviewers':False,'certified':False,'approval_scope':'Persisted calculation snapshots for engineering review; stale results require recomputation and re-review'},'form_traceability':{'rows':schedule_rows(records,'forms'),'authenticated_reviewers':False,'approval_scope':'Form content review only; not engineering or safety verification'},'basis':'Acceptance Documentation Package snapshot for qualified engineer review; unresolved fields require engineering review'}
     review_path=directory/'engineering_review.json'
     review_path.write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')
     paths.append(review_path)

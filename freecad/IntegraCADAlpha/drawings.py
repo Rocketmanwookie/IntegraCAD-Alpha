@@ -9,27 +9,32 @@ import textwrap
 def _e(value): return html.escape(str(value),quote=True)
 
 
-def template(path,title,number):
+def template(path,title,number,total_sheets=None,banner='ACCEPTANCE DOCUMENTATION PACKAGE - FOR QUALIFIED ENGINEER REVIEW ONLY'):
+    sheet_label=f'Sheet {number} of {total_sheets}' if total_sheets else f'Sheet {number}'
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:freecad="http://www.freecadweb.org/wiki/index.php?title=Svg_Namespace" width="420mm" height="297mm" viewBox="0 0 420 297">
 <g id="Border" fill="none" stroke="black" stroke-width="0.3"><rect x="10" y="10" width="400" height="277"/><rect x="15" y="28" width="120" height="170"/><rect x="140" y="28" width="120" height="170"/><rect x="265" y="28" width="140" height="170"/><path d="M10 265H410 M300 265V287"/></g>
-<g font-family="sans-serif" font-size="4"><text x="16" y="22">FRONT</text><text x="141" y="22">SIDE</text><text x="266" y="22">TOP</text><text x="16" y="273">{_e(title)}</text><text x="16" y="282">IntegraCAD Alpha · Engineering review required</text><text x="305" y="273">Sheet {number}</text><text x="305" y="282">Dimensions in mm</text></g></svg>'''
+<g font-family="sans-serif" font-size="4"><text x="16" y="22">FRONT</text><text x="141" y="22">SIDE</text><text x="266" y="22">TOP</text><text x="16" y="273">{_e(title)}</text><text x="16" y="282" font-size="2.6">{_e(banner)} | Not certified by software</text><text x="305" y="273">{_e(sheet_label)}</text><text x="305" y="282">Dimensions in mm</text></g></svg>'''
     Path(path).write_text(svg,encoding='utf-8')
 
 
 def _schedule_symbols(doc,page,records,page_number):
     """Native symbols retain schedules in the editable drawing document."""
-    from integracad.exports import schedule_rows
+    from integracad.exports import acceptance_documentation_summary, schedule_rows
     from integracad.standards import ul508a_gate_for_records
     standard_fields=('label','quantity','part_number','plc_label','from_id','to_id','color','size','size_unit')
+    summary=acceptance_documentation_summary(records)
     ul508a=ul508a_gate_for_records(records)
     bom_fields=('label','quantity','part_number','ul_status','ul_ccn','ul_file_number') if ul508a['enabled'] else standard_fields
-    sections = [('BOM',schedule_rows(records,'bom'),bom_fields),
+    sections = [('Acceptance Documentation Package', [{'banner': summary['banner'], 'disclaimer': summary['disclaimer']}], ('banner', 'disclaimer')),
+                ('BOM',schedule_rows(records,'bom'),bom_fields),
                 ('I/O',schedule_rows(records,'signals'),('label','function','device','plc_label','signal_class','interface','transport','station_id','wire_count','review_status')),
                 ('Terminals',schedule_rows(records,'terminals'),standard_fields),
                 ('Wires',schedule_rows(records,'wires'),standard_fields)]
     if ul508a['enabled']:
-        sections.append(('UL 508A Component Audit — ' + ul508a['banner'], ul508a['rows'],
+        sections.append(('UL 508A Component Audit - ' + ul508a['banner'], ul508a['rows'],
                          ('label','article_number','ul_status','ul_ccn','ul_file_number','coa_status','gate_status')))
+    if summary['blockers']:
+        sections.append(('Acceptance Blockers', summary['blockers'], ('source', 'code', 'message')))
     forms=schedule_rows(records,'forms')
     if forms:
         sections.append(('Form review traceability',forms,
@@ -130,13 +135,17 @@ def create_drawings(doc,records,directory,title='Control panel',include_enclosur
         if r['kind'] in ('CI_Panel','IA_Panel'):
             p=r['properties'];extent=max(extent,float(p.get('width_mm',p.get('width',1))),float(p.get('height_mm',p.get('height',1))))
     scale=min(1.,110./extent)
+    from integracad.exports import acceptance_documentation_summary
+    summary=acceptance_documentation_summary(records)
+    chunks=list(_schedule_symbols(doc,None,records,0))
+    total_sheets=len(chunks)
     pages=[]
-    for i,lines in enumerate(_schedule_symbols(doc,None,records,0),1):
+    for i,lines in enumerate(chunks,1):
         page=doc.addObject('TechDraw::DrawPage','IA_Drawing')
         page.Label=f'{title} — {i}'
         tpl=doc.addObject('TechDraw::DrawSVGTemplate','IA_Template')
         path=out/f'sheet-{i:03d}-template.svg'
-        template(path,title,i)
+        template(path,title,i,total_sheets=total_sheets,banner=summary['banner'])
         tpl.Template=str(path)
         page.Template=tpl
         for name,direction,x,y in [('Front',(0,-1,0),75,184),('Side',(1,0,0),200,184),('Top',(0,0,1),335,184)]:
