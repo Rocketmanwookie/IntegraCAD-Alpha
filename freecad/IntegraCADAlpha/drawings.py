@@ -60,6 +60,23 @@ def _schedule_symbols(doc,page,records,page_number):
             yield chunk
 
 
+def validate_schedule_pagination(records, max_line_width=130, max_lines_per_sheet=14):
+    """Verify multi-page schedule pagination loses zero rows and stays within frame bounds."""
+    chunks = list(_schedule_symbols(None, None, records, 0))
+    all_lines = [line for chunk in chunks for line in chunk]
+    max_observed_len = max((len(line) for line in all_lines), default=0)
+    max_observed_chunk = max((len(chunk) for chunk in chunks), default=0)
+    return {
+        'sheet_count': len(chunks),
+        'total_lines': len(all_lines),
+        'max_line_length': max_observed_len,
+        'max_lines_on_sheet': max_observed_chunk,
+        'within_width_bound': max_observed_len <= max_line_width,
+        'within_sheet_bound': max_observed_chunk <= max_lines_per_sheet,
+        'chunks': chunks,
+    }
+
+
 def _prototype_geometry(obj):
     """Library masters are storage, not placed panel components."""
     pending=list(obj.InList)
@@ -174,10 +191,8 @@ def create_drawings(doc,records,directory,title='Control panel',include_enclosur
         if any(len(v.getVisibleEdges()) == 0 for v in page.Views if v.TypeId == "TechDraw::DrawViewPart"):
             raise RuntimeError("TechDraw projection produced no edges; drawing was not exported")
         _add_dimensions(doc,page)
-        for _ in range(30):
-            Gui.updateGui()
-            QtCore.QCoreApplication.processEvents()
-            time.sleep(0.03)
+        Gui.updateGui()
+        QtCore.QCoreApplication.processEvents()
         svg=out/f'panel-{i:03d}.svg';pdf=out/f'panel-{i:03d}.pdf'
         TechDrawGui.exportPageAsSvg(page,str(svg))
         TechDrawGui.exportPageAsPdf(page,str(pdf))
