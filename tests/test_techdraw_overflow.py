@@ -8,6 +8,19 @@ def _rec(rid, kind, label=None, **props):
 
 
 class TechDrawOverflowPaginationTests(unittest.TestCase):
+    def test_long_ul_audit_heading_wraps_without_losing_review_disclaimer(self):
+        records = [
+            _rec('p1', 'CI_Project', ul508a_enabled=True),
+            _rec('d1', 'CI_Device', part_number='X', ul_status='UL_Listed',
+                 ul_ccn='NRAQ', ul_file_number='E116536',
+                 source={'document': 'UL', 'locator': 'NRAQ.E116536'}),
+        ]
+        report = validate_schedule_pagination(records)
+        self.assertTrue(report['within_width_bound'])
+        text = ''.join(line for chunk in report['chunks'] for line in chunk)
+        self.assertIn('UL 508A Component Audit - Acceptance Documentation Package', text)
+        self.assertIn('Software output does NOT confer UL Listing or NITW certification.', text)
+
     def test_55_rows_with_long_part_numbers_and_uuids_paginate_without_loss(self):
         records = [_rec('p1', 'CI_Project', ul508a_enabled=True)]
         expected_tokens = []

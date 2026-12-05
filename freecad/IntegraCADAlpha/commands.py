@@ -386,6 +386,11 @@ def actual_io_label(intake):
     return 'Actual I/O draft'
 
 
+def actual_io_update(record, intake):
+    """Build the shared record update for any Actual I/O edit entry point."""
+    return actual_io_label(intake), dict(record['properties'], intake=intake)
+
+
 def signal():
     """Create a direct Actual I/O intake with explicit channel requirements."""
     from .actual_io_dialog import edit_intake
@@ -759,20 +764,30 @@ def manager():
     """Show one visible row per actual I/O or network data item."""
     W, C = qt()
     import FreeCADGui as Gui
-    dock = W.QDockWidget('IntegraCAD Signal / I/O Manager', Gui.getMainWindow())
+    main = Gui.getMainWindow()
+    dock = main.findChild(W.QDockWidget, 'IntegraCADIOManager')
+    if dock is not None:
+        dock._integracad_refresh()
+        dock.show()
+        dock.raise_()
+        return
+    dock = W.QDockWidget('IntegraCAD Signal / I/O Manager', main)
     dock.setObjectName('IntegraCADIOManager')
     table = W.QTableWidget()
-    rows = signal_manager_rows(store().list('CI_Signal'))
+    rows = []
     table.setColumnCount(8)
     table.setHorizontalHeaderLabels(['Function', 'Device', 'Channel / data item',
                                      'PLC label', 'Class', 'Interface', 'Transport', 'Review'])
-    table.setRowCount(len(rows))
-    for row, (_, values) in enumerate(rows):
-        for col, value in enumerate(values):
-            table.setItem(row, col, W.QTableWidgetItem(str(value)))
     table.setEditTriggers(W.QAbstractItemView.NoEditTriggers)
     table.setSelectionBehavior(W.QAbstractItemView.SelectRows)
-    table.resizeColumnsToContents()
+
+    def refresh():
+        rows[:] = signal_manager_rows(store().list('CI_Signal'))
+        table.setRowCount(len(rows))
+        for row, (_, values) in enumerate(rows):
+            for col, value in enumerate(values):
+                table.setItem(row, col, W.QTableWidgetItem(str(value)))
+        table.resizeColumnsToContents()
 
     def edit_selected(row):
         from .lifecycle import transaction
@@ -784,9 +799,7 @@ def manager():
             updated_intake = edit_intake(intake)
             if updated_intake is None:
                 return
-            label = (updated_intake['function'].get('name') or
-                     updated_intake['device'].get('name') or record['label'])
-            data = dict(record['properties'], intake=updated_intake)
+            label, data = actual_io_update(record, updated_intake)
         else:
             data = edit_json('Edit signal', record['properties'])
             if data is None:
@@ -796,12 +809,13 @@ def manager():
             if label != record['label']:
                 project_store.rename(record['id'], label)
             bind(document(), project_store.update(record['id'], data))
-        dock.close()
-        manager()
+        refresh()
 
     table.cellDoubleClicked.connect(lambda row, col: edit_selected(row))
     dock.setWidget(table)
-    Gui.getMainWindow().addDockWidget(C.Qt.RightDockWidgetArea, dock)
+    dock._integracad_refresh = refresh
+    main.addDockWidget(C.Qt.RightDockWidgetArea, dock)
+    refresh()
     dock.show()
 
 
@@ -985,10 +999,9 @@ def edit_record():
         intake = edit_intake(record['properties']['intake'])
         if intake is None:
             return
-        label = actual_io_label(intake) or record['label']
+        label, properties = actual_io_update(record, intake)
         with transaction(document(), 'Edit signal requirements') as project_store:
             project_store.rename(record['id'], label)
-            properties = dict(record['properties'], intake=intake)
             bind(document(), project_store.update(record['id'], properties))
         return
     if record['kind'] == 'CI_Terminal' and record.get('parent_id'):

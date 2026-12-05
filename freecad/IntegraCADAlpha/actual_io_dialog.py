@@ -19,20 +19,61 @@ def _migrate(existing, factory):
     result.update(signals=deepcopy(existing.get('signals') or []),
                   io_scope_confirmed=bool(existing.get('io_scope_confirmed', False)),
                   safety_function_id=existing.get('safety_function_id'),
-                  legacy_function_device=deepcopy({key: existing.get(key) for key in
-                      ('profile_id', 'function', 'device', 'source_refs')}))
+                  review_status=existing.get('review_status', 'unreviewed'),
+                  legacy_function_device=deepcopy({key: value for key, value in existing.items()
+                      if key not in ('schema_version', 'signals', 'io_scope_confirmed',
+                                     'safety_function_id', 'review_status')}))
     return result
+
+
+class ActualIODraft:
+    """Own the editable copy of an intake and its channel changes."""
+
+    def __init__(self, existing=None):
+        from integracad.intake import new_actual_io_intake
+        self.payload = _migrate(existing, new_actual_io_intake)
+        self.payload.setdefault('signals', [])
+
+    def update(self, index, values):
+        self.payload['signals'][index].update(values)
+
+    def apply_fields(self, index, values, previous):
+        """Change only fields the user edited, preserving unrepresented data."""
+        row = self.payload['signals'][index]
+        changes = {}
+        if values[0] != previous[0]: changes['name'] = values[0]
+        if values[1] != previous[1]:
+            changes.update(device_type=values[1], device_ref=values[1])
+        if values[2] != previous[2]:
+            selected = values[2]
+            changes.update(signal_class=selected or 'unknown', direction='input' if selected in {'AI', 'DI'} else
+                           'output' if selected in {'AO', 'DO'} else 'none')
+        if values[3] != previous[3] or values[2] != previous[2]:
+            circuit, electrical_range = _VALUES.get(values[3], ('unknown', None))
+            changes['interface'] = circuit
+            row.setdefault('measurement', {})['electrical_range'] = electrical_range
+        if values[4] != previous[4]: changes['wire_count'] = values[4] or None
+        if values[5] != previous[5]: changes['other_io_type'] = values[5] or None
+        if values[6] != previous[6]:
+            changes.update(transport='remote' if values[6] else 'local', station_id=values[6] or None)
+        self.update(index, changes)
+
+    def add(self, row):
+        self.payload['signals'].append(row)
+
+    def remove(self, index):
+        self.payload['signals'].pop(index)
 
 
 def edit_intake(existing=None):
     """Create one explicit controller I/O row at a time."""
     from integracad.intake import (actual_io_device_types, actual_io_interfaces,
-                                   actual_io_type_options, new_actual_io_intake,
+                                   actual_io_type_options,
                                    validate_intake)
     from .commands import qt
     W, _ = qt()
-    payload = _migrate(existing, new_actual_io_intake)
-    payload.setdefault('signals', [])
+    draft = ActualIODraft(existing)
+    payload = draft.payload
     dialog = W.QDialog()
     dialog.setWindowTitle('Actual I/O definition')
     dialog.resize(740, 680)
@@ -78,7 +119,7 @@ def edit_intake(existing=None):
     layout.addWidget(state)
     buttons = W.QDialogButtonBox(W.QDialogButtonBox.Save | W.QDialogButtonBox.Cancel)
     layout.addWidget(buttons)
-    current, loading = [-1], [False]
+    current, loading, loaded = [-1], [False], [None]
 
     def select(combo, value):
         index = combo.findText(str(value))
@@ -90,13 +131,19 @@ def edit_intake(existing=None):
     def kind():
         return io_type.currentText() if io_type.currentText() in actual_io_type_options() else ''
 
+    def field_values():
+        return (name.text().strip(), device.currentText().strip(), kind(),
+                interface.currentText(), conductors.value(), other.text().strip(),
+                station.text().strip())
+
     def refresh_fields(*_):
         selected = kind()
         prior = interface.currentText()
         interface.blockSignals(True)
         interface.clear()
         interface.addItems(['Select'] + list(actual_io_interfaces(selected)))
-        select(interface, prior)
+        index = interface.findText(prior)
+        interface.setCurrentIndex(index if index >= 0 else 0)
         interface.blockSignals(False)
         analog, is_other = selected in {'AI', 'AO'}, selected == 'Other'
         for widget, visible in ((interface, not is_other), (conductors, analog), (other, is_other)):
@@ -109,20 +156,13 @@ def edit_intake(existing=None):
         index = current[0]
         if loading[0] or not (0 <= index < len(payload['signals'])):
             return
-        selected = kind()
-        circuit, electrical_range = _VALUES.get(interface.currentText(), ('unknown', None))
         row = payload['signals'][index]
-        row.update(name=name.text().strip(), device_type=device.currentText().strip(),
-                   device_ref=device.currentText().strip(), signal_class=selected or 'unknown',
-                   interface=circuit, direction='input' if selected in {'AI', 'DI'} else
-                   'output' if selected in {'AO', 'DO'} else 'none',
-                   transport='remote' if station.text().strip() else 'local',
-                   station_id=station.text().strip() or None,
-                   wire_count=conductors.value() or None,
-                   other_io_type=other.text().strip() or None)
-        row.setdefault('measurement', {})['electrical_range'] = electrical_range
-        row.setdefault('supply', {})
-        row.setdefault('network', {})
+        values = field_values()
+        previous = loaded[0]
+        if previous is None:
+            return
+        draft.apply_fields(index, values, previous)
+        loaded[0] = values
         listing.item(index).setText(row['name'] or 'Unnamed I/O point')
 
     def load_row(index):
@@ -144,6 +184,7 @@ def edit_intake(existing=None):
         station.setText(row.get('station_id') or '')
         loading[0] = False
         refresh_fields()
+        loaded[0] = field_values()
 
     def pick(index):
         if not loading[0]:
@@ -152,7 +193,8 @@ def edit_intake(existing=None):
 
     def add_row():
         save_row()
-        payload['signals'].append({'id': str(uuid4()), 'name': '', 'device_type': '', 'device_ref': '',
+        default_device = actual_io_device_types()[0]
+        draft.add({'id': str(uuid4()), 'name': '', 'device_type': default_device, 'device_ref': default_device,
             'signal_class': 'unknown', 'interface': 'unknown', 'direction': 'unknown',
             'transport': 'local', 'station_id': None, 'wire_count': None, 'measurement': {},
             'supply': {}, 'network': {}, 'other_io_type': None})
@@ -163,12 +205,16 @@ def edit_intake(existing=None):
         index = listing.currentRow()
         if index >= 0:
             loading[0], current[0] = True, -1
-            payload['signals'].pop(index)
+            draft.remove(index)
             listing.takeItem(index)
             loading[0] = False
-            load_row(min(index, len(payload['signals']) - 1) if payload['signals'] else -1)
+            next_row = min(index, len(payload['signals']) - 1) if payload['signals'] else -1
+            listing.setCurrentRow(next_row)
+            load_row(next_row)
 
     def report(*_):
+        if loading[0]:
+            return
         save_row()
         payload['io_scope_confirmed'] = scope.isChecked()
         result = validate_intake(payload)
@@ -180,6 +226,7 @@ def edit_intake(existing=None):
     add.clicked.connect(add_row)
     remove.clicked.connect(remove_row)
     io_type.currentTextChanged.connect(refresh_fields)
+    io_type.currentTextChanged.connect(lambda *_: report())
     for widget in (name, other, station):
         widget.textChanged.connect(report)
     for widget in (device, interface):
@@ -188,6 +235,8 @@ def edit_intake(existing=None):
     scope.toggled.connect(report)
     for row in payload['signals']:
         listing.addItem(row.get('name') or 'Unnamed I/O point')
+    if payload['signals']:
+        listing.setCurrentRow(0)
     load_row(0 if payload['signals'] else -1)
     report()
 
