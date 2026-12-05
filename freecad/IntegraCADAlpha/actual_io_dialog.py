@@ -40,6 +40,18 @@ class ActualIODraft:
     def apply_fields(self, index, values, previous):
         """Change only fields the user edited, preserving unrepresented data."""
         row = self.payload['signals'][index]
+        if values[2] == 'Network':
+            changes = {'signal_class': 'unknown', 'direction': 'none', 'transport': 'network'}
+            if values[2] != previous[2]:
+                changes['station_id'] = None
+            network = deepcopy(row.get('network') or {})
+            if values[7] != previous[7]: network['protocol'] = values[7] or None
+            if values[8] != previous[8]: network['interface'] = values[8] or None
+            changes['network'] = network
+            if values[0] != previous[0]: changes['name'] = values[0]
+            if values[1] != previous[1]: changes.update(device_type=values[1], device_ref=values[1])
+            self.update(index, changes)
+            return
         changes = {}
         if values[0] != previous[0]: changes['name'] = values[0]
         if values[1] != previous[1]:
@@ -57,6 +69,8 @@ class ActualIODraft:
         if values[5] != previous[5]: changes['other_io_type'] = values[5] or None
         if values[6] != previous[6]:
             changes.update(transport='remote' if values[6] else 'local', station_id=values[6] or None)
+        if previous[2] == 'Network' and values[2] != previous[2]:
+            changes.update(transport='local', station_id=None)
         self.update(index, changes)
 
     def add(self, row):
@@ -98,8 +112,12 @@ def edit_intake(existing=None):
     device.setEditable(True)
     device.addItems(list(actual_io_device_types()) + ['Custom'])
     io_type = W.QComboBox()
-    io_type.addItems(['Select I/O type'] + list(actual_io_type_options()))
+    io_type.addItems(['Select I/O type'] + list(actual_io_type_options()) + ['Network'])
     interface = W.QComboBox()
+    network_protocol = W.QLineEdit()
+    network_protocol.setPlaceholderText('e.g. PROFINET, Modbus TCP')
+    network_interface = W.QLineEdit()
+    network_interface.setPlaceholderText('e.g. PLC device, holding register')
     conductors = W.QSpinBox()
     conductors.setRange(0, 32)
     conductors.setSpecialValueText('Select')
@@ -110,7 +128,8 @@ def edit_intake(existing=None):
     for label, widget in (('Channel / data item name', name), ('Device type', device),
                           ('I/O type', io_type), ('Circuit interface / signal range', interface),
                           ('Conductors / leads', conductors), ('Other I/O type', other),
-                          ('Remote station, if applicable', station)):
+                          ('Remote station, if applicable', station),
+                          ('Network protocol', network_protocol), ('Network interface / data item', network_interface)):
         form.addRow(label, widget)
     scope = W.QCheckBox('I have entered every required controller I/O point')
     scope.setChecked(bool(payload.get('io_scope_confirmed', False)))
@@ -130,12 +149,13 @@ def edit_intake(existing=None):
         combo.setCurrentIndex(index if index >= 0 else 0)
 
     def kind():
-        return io_type.currentText() if io_type.currentText() in actual_io_type_options() else ''
+        selected = io_type.currentText()
+        return selected if selected in (*actual_io_type_options(), 'Network') else ''
 
     def field_values():
         return (name.text().strip(), device.currentText().strip(), kind(),
                 interface.currentText(), conductors.value(), other.text().strip(),
-                station.text().strip())
+                station.text().strip(), network_protocol.text().strip(), network_interface.text().strip())
 
     def refresh_fields(*_):
         selected = kind()
@@ -146,8 +166,9 @@ def edit_intake(existing=None):
         index = interface.findText(prior)
         interface.setCurrentIndex(index if index >= 0 else 0)
         interface.blockSignals(False)
-        analog, is_other = selected in {'AI', 'AO'}, selected == 'Other'
-        for widget, visible in ((interface, not is_other), (conductors, analog), (other, is_other)):
+        analog, is_other, is_network = selected in {'AI', 'AO'}, selected == 'Other', selected == 'Network'
+        for widget, visible in ((interface, not is_other and not is_network), (conductors, analog), (other, is_other),
+                                (network_protocol, is_network), (network_interface, is_network)):
             widget.setVisible(visible)
             label = form.labelForField(widget)
             if label:
@@ -169,12 +190,12 @@ def edit_intake(existing=None):
     def load_row(index):
         loading[0], current[0] = True, index
         enabled = 0 <= index < len(payload['signals'])
-        for widget in (name, device, io_type, interface, conductors, other, station):
+        for widget in (name, device, io_type, interface, conductors, other, station, network_protocol, network_interface):
             widget.setEnabled(enabled)
         row = payload['signals'][index] if enabled else {}
         name.setText(row.get('name', ''))
         select(device, row.get('device_type') or row.get('device_ref') or '')
-        select(io_type, row.get('signal_class', ''))
+        select(io_type, 'Network' if row.get('transport') == 'network' else row.get('signal_class', ''))
         refresh_fields()
         value = (row.get('measurement') or {}).get('electrical_range')
         label = next((label for label, stored in _VALUES.items()
@@ -183,6 +204,9 @@ def edit_intake(existing=None):
         conductors.setValue(row.get('wire_count') or 0)
         other.setText(row.get('other_io_type') or '')
         station.setText(row.get('station_id') or '')
+        network = row.get('network') or {}
+        network_protocol.setText(str(network.get('protocol') or ''))
+        network_interface.setText(str(network.get('interface') or ''))
         loading[0] = False
         refresh_fields()
         loaded[0] = field_values()
@@ -228,7 +252,7 @@ def edit_intake(existing=None):
     remove.clicked.connect(remove_row)
     io_type.currentTextChanged.connect(refresh_fields)
     io_type.currentTextChanged.connect(lambda *_: report())
-    for widget in (name, other, station):
+    for widget in (name, other, station, network_protocol, network_interface):
         widget.textChanged.connect(report)
     for widget in (device, interface):
         widget.currentTextChanged.connect(report)
