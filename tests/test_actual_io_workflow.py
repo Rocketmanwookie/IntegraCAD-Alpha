@@ -225,6 +225,46 @@ class ManagerTests(unittest.TestCase):
         self.assertIsNone(result)
         self.assertEqual(existing, original)
 
+    def test_name_and_device_edits_preserve_other_physical_and_network_data(self):
+        app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+        existing = {'schema_version': 2, 'signals': [
+            {'id': 'physical', 'name': 'Start', 'device_type': 'Pushbutton', 'device_ref': 'Pushbutton',
+             'signal_class': 'DI', 'direction': 'input', 'transport': 'local', 'interface': 'dry_contact',
+             'measurement': {}, 'supply': {}, 'custom': 'keep'},
+            {'id': 'network', 'name': 'Drive status', 'device_type': '', 'device_ref': '',
+             'signal_class': 'unknown', 'direction': 'none', 'transport': 'network', 'interface': 'unknown',
+             'network': {'protocol': 'PROFINET', 'interface': 'Status word'}, 'custom': 'also keep'}],
+            'io_scope_confirmed': True}
+
+        def interact():
+            dialog = app.activeModalWidget()
+            listing = dialog.findChild(QtWidgets.QListWidget)
+            form = dialog.findChild(QtWidgets.QGroupBox).layout()
+            def field(index):
+                return form.itemAt(index, QtWidgets.QFormLayout.FieldRole).widget()
+            listing.setCurrentRow(0)
+            field(0).setText('Run request')
+            field(1).setCurrentText('Selector switch')
+            listing.setCurrentRow(1)
+            field(0).setText('Drive ready')
+            field(7).setText('Modbus TCP')
+            dialog.findChild(QtWidgets.QDialogButtonBox).button(QtWidgets.QDialogButtonBox.Save).click()
+            if dialog.isVisible():
+                dialog.reject()
+
+        with patch.object(commands, 'qt', return_value=(QtWidgets, QtCore)), \
+             patch.object(QtWidgets.QMessageBox, 'warning'):
+            QtCore.QTimer.singleShot(0, interact)
+            result = actual_io_dialog.edit_intake(existing)
+        self.assertIsNotNone(result)
+        physical, network = result['signals']
+        self.assertEqual((physical['name'], physical['device_type'], physical['device_ref']),
+                         ('Run request', 'Selector switch', 'Selector switch'))
+        self.assertEqual(physical['custom'], 'keep')
+        self.assertEqual(network['name'], 'Drive ready')
+        self.assertEqual(network['network'], {'protocol': 'Modbus TCP', 'interface': 'Status word'})
+        self.assertEqual(network['custom'], 'also keep')
+
     def test_network_point_edit_selection_and_removal_preserve_remote_physical_point(self):
         app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
         existing = {'schema_version': 2, 'signals': [
