@@ -66,7 +66,7 @@ class ManagerTests(unittest.TestCase):
         def interact():
             dialog = app.activeModalWidget()
             next(button for button in dialog.findChildren(QtWidgets.QPushButton)
-                 if button.text() == 'Add channel').click()
+                 if button.text() == 'Add I/O Point').click()
             form = dialog.findChild(QtWidgets.QGroupBox).layout()
             io_type = form.itemAt(2, QtWidgets.QFormLayout.FieldRole).widget()
             interface = form.itemAt(3, QtWidgets.QFormLayout.FieldRole).widget()
@@ -87,7 +87,7 @@ class ManagerTests(unittest.TestCase):
         def interact():
             dialog = app.activeModalWidget()
             next(button for button in dialog.findChildren(QtWidgets.QPushButton)
-                 if button.text() == 'Add channel').click()
+                 if button.text() == 'Add I/O Point').click()
             form = dialog.findChild(QtWidgets.QGroupBox).layout()
             def field(index):
                 return form.itemAt(index, QtWidgets.QFormLayout.FieldRole).widget()
@@ -119,7 +119,7 @@ class ManagerTests(unittest.TestCase):
         def interact():
             dialog = app.activeModalWidget()
             next(button for button in dialog.findChildren(QtWidgets.QPushButton)
-                 if button.text() == 'Add channel').click()
+                 if button.text() == 'Add I/O Point').click()
             form = dialog.findChild(QtWidgets.QGroupBox).layout()
             def field(index):
                 return form.itemAt(index, QtWidgets.QFormLayout.FieldRole).widget()
@@ -138,9 +138,71 @@ class ManagerTests(unittest.TestCase):
         self.assertEqual([row['transport'] for row in result['signals']], ['remote', 'network'])
         self.assertEqual(result['signals'][1]['network'], {
             'protocol': 'PROFINET', 'interface': 'Drive device / speed setpoint'})
+        self.assertEqual(result['signals'][1]['device_type'], '')
         report = validate_intake(result)
         self.assertEqual(report['channel_counts'], {'R1:DI:PNP': 1})
         self.assertEqual(report['status'], 'ready_for_hardware')
+
+    def test_network_data_point_without_physical_device_type_persists_from_both_edit_entry_points(self):
+        from integracad.intake import validate_intake
+        from integracad.project import ProjectStore
+        app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+        main = QtWidgets.QMainWindow()
+        gui = types.SimpleNamespace(getMainWindow=lambda: main)
+
+        @contextmanager
+        def interact_dialog():
+            def interact():
+                dialog = app.activeModalWidget()
+                form = dialog.findChild(QtWidgets.QGroupBox).layout()
+                form.itemAt(0, QtWidgets.QFormLayout.FieldRole).widget().setText('Drive status')
+                form.itemAt(2, QtWidgets.QFormLayout.FieldRole).widget().setCurrentText('Network')
+                form.itemAt(7, QtWidgets.QFormLayout.FieldRole).widget().setText('PROFINET')
+                form.itemAt(8, QtWidgets.QFormLayout.FieldRole).widget().setText('Status word')
+                dialog.findChild(QtWidgets.QDialogButtonBox).button(QtWidgets.QDialogButtonBox.Save).click()
+                if dialog.isVisible():
+                    dialog.reject()
+            QtCore.QTimer.singleShot(0, interact)
+            with patch.object(QtWidgets.QMessageBox, 'warning'):
+                yield
+
+        network = {'id': 'drive-status', 'name': 'Drive status', 'device_type': '',
+                   'signal_class': 'unknown', 'direction': 'none', 'transport': 'network',
+                   'interface': 'unknown', 'network': {}, 'measurement': {}, 'supply': {}}
+        intake = {'schema_version': 2, 'signals': [network], 'io_scope_confirmed': True}
+
+        with tempfile.TemporaryDirectory() as temp:
+            with ProjectStore(Path(temp) / 'project.sqlite') as db:
+                record = db.create('CI_Signal', 'Drive status', {'intake': intake, 'other': 4})
+
+                @contextmanager
+                def transaction(_doc, _title):
+                    yield db
+
+                with patch.object(commands, 'choose_record', return_value=record), \
+                     patch.object(commands, 'document', return_value=object()), \
+                     patch('freecad.IntegraCADAlpha.lifecycle.transaction', transaction), \
+                     patch('freecad.IntegraCADAlpha.objects.bind'), \
+                     patch.object(commands, 'qt', return_value=(QtWidgets, QtCore)), \
+                     patch.dict(sys.modules, {'FreeCADGui': gui}):
+                    with interact_dialog():
+                        commands.edit_record()
+                    saved = db.list('CI_Signal')[0]
+                    self.assertEqual(saved['properties']['intake']['signals'][0]['device_type'], '')
+                    self.assertEqual(saved['properties']['intake']['signals'][0]['network'],
+                                     {'protocol': 'PROFINET', 'interface': 'Status word'})
+                    self.assertEqual(saved['properties']['other'], 4)
+
+                    with patch.object(commands, 'store', return_value=db):
+                        commands.manager()
+                    dock = main.findChild(QtWidgets.QDockWidget, 'IntegraCADIOManager')
+                    with interact_dialog():
+                        dock.widget().cellDoubleClicked.emit(0, 0)
+                    saved = db.list('CI_Signal')[0]
+                    self.assertEqual(saved['properties']['intake']['signals'][0]['network'],
+                                     {'protocol': 'PROFINET', 'interface': 'Status word'})
+                    self.assertEqual(validate_intake(saved['properties']['intake'])['channel_counts'], {})
+        main.close()
 
     def test_network_edit_is_cancelled_without_changing_stored_payload(self):
         app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])

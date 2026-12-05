@@ -43,7 +43,7 @@ class ActualIODraft:
         if values[2] == 'Network':
             changes = {'signal_class': 'unknown', 'direction': 'none', 'transport': 'network'}
             if values[2] != previous[2]:
-                changes['station_id'] = None
+                changes.update(station_id=None, device_type='', device_ref='')
             network = deepcopy(row.get('network') or {})
             if values[7] != previous[7]: network['protocol'] = values[7] or None
             if values[8] != previous[8]: network['interface'] = values[8] or None
@@ -93,18 +93,18 @@ def edit_intake(existing=None):
     dialog.setWindowTitle('Actual I/O definition')
     dialog.resize(740, 680)
     layout = W.QVBoxLayout(dialog)
-    intro = W.QLabel('Add every controller channel here. Select the I/O type first; only relevant fields appear. Motors and managed-load circuits are entered later.')
+    intro = W.QLabel('Add every required I/O Point here. Select the point type first; only relevant fields appear. Motors and managed-load circuits are entered later.')
     intro.setWordWrap(True)
     layout.addWidget(intro)
     listing = W.QListWidget()
     layout.addWidget(listing)
     actions = W.QHBoxLayout()
-    add = W.QPushButton('Add channel')
+    add = W.QPushButton('Add I/O Point')
     remove = W.QPushButton('Remove selected')
     actions.addWidget(add)
     actions.addWidget(remove)
     layout.addLayout(actions)
-    group = W.QGroupBox('Selected channel')
+    group = W.QGroupBox('Selected I/O Point')
     form = W.QFormLayout(group)
     layout.addWidget(group)
     name = W.QLineEdit()
@@ -125,8 +125,8 @@ def edit_intake(existing=None):
     other.setPlaceholderText('Describe the special I/O or data item')
     station = W.QLineEdit()
     station.setPlaceholderText('Optional remote station; blank is local')
-    for label, widget in (('Channel / data item name', name), ('Device type', device),
-                          ('I/O type', io_type), ('Circuit interface / signal range', interface),
+    for label, widget in (('I/O Point name', name), ('Physical device type', device),
+                          ('I/O Point type', io_type), ('Physical Channel interface / signal range', interface),
                           ('Conductors / leads', conductors), ('Other I/O type', other),
                           ('Remote station, if applicable', station),
                           ('Network protocol', network_protocol), ('Network interface / data item', network_interface)):
@@ -134,7 +134,7 @@ def edit_intake(existing=None):
     scope = W.QCheckBox('I have entered every required controller I/O point')
     scope.setChecked(bool(payload.get('io_scope_confirmed', False)))
     layout.addWidget(scope)
-    state = W.QLabel('Add a channel to begin.')
+    state = W.QLabel('Add an I/O Point to begin.')
     state.setWordWrap(True)
     layout.addWidget(state)
     buttons = W.QDialogButtonBox(W.QDialogButtonBox.Save | W.QDialogButtonBox.Cancel)
@@ -167,7 +167,8 @@ def edit_intake(existing=None):
         interface.setCurrentIndex(index if index >= 0 else 0)
         interface.blockSignals(False)
         analog, is_other, is_network = selected in {'AI', 'AO'}, selected == 'Other', selected == 'Network'
-        for widget, visible in ((interface, not is_other and not is_network), (conductors, analog), (other, is_other),
+        for widget, visible in ((device, not is_network), (interface, not is_other and not is_network),
+                                (conductors, analog), (other, is_other),
                                 (network_protocol, is_network), (network_interface, is_network)):
             widget.setVisible(visible)
             label = form.labelForField(widget)
@@ -185,7 +186,7 @@ def edit_intake(existing=None):
             return
         draft.apply_fields(index, values, previous)
         loaded[0] = values
-        listing.item(index).setText(row['name'] or 'Unnamed I/O point')
+        listing.item(index).setText(row['name'] or 'Unnamed I/O Point')
 
     def load_row(index):
         loading[0], current[0] = True, index
@@ -223,7 +224,7 @@ def edit_intake(existing=None):
             'signal_class': 'unknown', 'interface': 'unknown', 'direction': 'unknown',
             'transport': 'local', 'station_id': None, 'wire_count': None, 'measurement': {},
             'supply': {}, 'network': {}, 'other_io_type': None})
-        listing.addItem('Unnamed I/O point')
+        listing.addItem('Unnamed I/O Point')
         listing.setCurrentRow(len(payload['signals']) - 1)
 
     def remove_row():

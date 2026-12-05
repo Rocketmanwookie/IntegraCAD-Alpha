@@ -58,6 +58,18 @@ class GuidedIntakeTests(unittest.TestCase):
         report = validate_intake(intake)
         self.assertTrue(any('network interface' in issue.lower() for issue in report['issues']))
 
+    def test_network_data_point_does_not_require_a_physical_device_type(self):
+        intake = intake_api.new_actual_io_intake()
+        intake['io_scope_confirmed'] = True
+        intake['signals'] = [{
+            'id': 'drive-status', 'name': 'Drive status', 'device_type': '',
+            'signal_class': 'unknown', 'direction': 'none', 'transport': 'network',
+            'interface': 'unknown', 'network': {'protocol': 'PROFINET', 'interface': 'Status word'},
+        }]
+        report = validate_intake(intake)
+        self.assertEqual(report['issues'], [])
+        self.assertEqual(report['channel_counts'], {})
+
     def test_actual_io_type_options_drive_only_relevant_choices(self):
         self.assertEqual(intake_api.actual_io_type_options(), ('AI', 'AO', 'DI', 'DO', 'Other'))
         self.assertEqual(intake_api.actual_io_interfaces('AI'), ('4-20 mA', '0-20 mA', '0-10 V', '1-5 V', '±10 V'))
