@@ -40,16 +40,20 @@ def _schedule_symbols(doc,page,records,page_number):
         sections.append(('Form review traceability',forms,
                          ('label','request_id','workflow_status','source_reviewer','local_reviewer','record_id','approval_scope')))
     lines = []
+
+    def append_wrapped(value):
+        for paragraph in value.splitlines() or ['']:
+            lines.extend(textwrap.wrap(paragraph, width=130, break_long_words=True,
+                                       break_on_hyphens=False, replace_whitespace=False,
+                                       drop_whitespace=False) or [''])
+
     for heading,rows,fields in sections:
-        lines.append(heading)
+        append_wrapped(heading)
         for row in rows:
             line=' | '.join(str(row.get(k,'')) for k in fields if row.get(k) is not None and row.get(k)!='')
             # Preserve every value across wrapped lines; the common chunking
             # below creates further sheets rather than omitting review links.
-            for paragraph in line.splitlines() or ['']:
-                lines.extend(textwrap.wrap(paragraph,width=130,break_long_words=True,
-                                           break_on_hyphens=False,replace_whitespace=False,
-                                           drop_whitespace=False) or [''])
+            append_wrapped(line)
     chunks = [lines[i:i+14] for i in range(0,len(lines),14)] or [[]]
     for index,chunk in enumerate(chunks):
         if index:
