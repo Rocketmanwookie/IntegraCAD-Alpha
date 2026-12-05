@@ -29,8 +29,10 @@ class ConfiguratorWorkflowTests(unittest.TestCase):
         app = SimpleNamespace(ParamGet=lambda _: SimpleNamespace(GetFloat=lambda *a: 0.2))
         self.stack.enter_context(patch.dict(sys.modules, FreeCAD=app))
         self.input = Mock(return_value=('Keep proposal only', True))
+        self.warning = Mock()
         self.stack.enter_context(patch.object(commands, 'qt', return_value=(
-            SimpleNamespace(QInputDialog=SimpleNamespace(getItem=self.input)), None)))
+            SimpleNamespace(QInputDialog=SimpleNamespace(getItem=self.input),
+                            QMessageBox=SimpleNamespace(warning=self.warning)), None)))
         self.stack.enter_context(patch.object(commands, 'store', return_value=self.store))
         self.stack.enter_context(patch.object(commands, 'document', return_value=object()))
         self.show = self.stack.enter_context(patch.object(commands, 'show_result'))
@@ -45,20 +47,37 @@ class ConfiguratorWorkflowTests(unittest.TestCase):
                 yield self.store
         self.stack.enter_context(patch('freecad.IntegraCADAlpha.lifecycle.transaction', transaction))
 
-    def test_blocked_proposal_with_selected_station_cannot_place(self):
+    def test_blocked_proposal_can_place_after_specification_warning(self):
         props = dict(self.project['properties'], safety_category_3_requested=True)
         self.store.update(self.project['id'], properties=props)
-        before = self.store.snapshot()
+        self.input.return_value = ('Place selected hardware candidate', True)
+
+        def warn_before_placement(*args):
+            self.assertEqual(self.transactions, [])
+            self.choose.assert_not_called()
+        self.warning.side_effect = warn_before_placement
         commands.configure_hardware_from_io(self.catalog)
-        result = self.show.call_args.args[1]
+        result = self.show.call_args_list[0].args[1]
         self.assertEqual(result['status'], 'blocked_missing_input')
         self.assertIsNotNone(result['plc_station']['selected'])
         self.assertEqual(len(result['panel_subsystems']), 13)
         self.assertIn('power_budgets', result)
-        self.assertTrue(any('safety_rated=False' in issue for issue in result['issues']))
-        self.input.assert_not_called()
+        self.warning.assert_called_once()
+        warning_text = self.warning.call_args.args[2]
+        self.assertIn('does not meet the specifications', warning_text)
+        self.assertIn('safety_rated=False', warning_text)
+        cpu, = self.store.list('CI_SiemensS71200')
+        self.assertEqual(cpu['properties']['review_status'], 'needs_review')
+        self.assertEqual(cpu['parent_id'], self.rail['id'])
+
+    def test_blocked_proposal_only_keeps_findings_without_mutation(self):
+        self.store.update(self.project['id'], properties=dict(
+            self.project['properties'], safety_category_3_requested=True))
+        before = self.store.snapshot()
+        commands.configure_hardware_from_io(self.catalog)
+        self.assertEqual(self.show.call_args.args[1]['status'], 'blocked_missing_input')
+        self.warning.assert_not_called()
         self.choose.assert_not_called()
-        self.assertEqual(self.transactions, [])
         self.assertEqual(self.store.snapshot(), before)
 
     def test_proposal_only_displays_full_result_without_mutation(self):

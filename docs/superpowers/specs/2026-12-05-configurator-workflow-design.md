@@ -27,10 +27,14 @@ The recommendation was approved by the user instruction “make changes”.
   Preserve project spare settings and the Configurator's minimum 20% spare rule.
 - Display the complete Configurator result, including unresolved findings and
   project design constraints, before offering any placement action.
-- If the overall result is blocked, or no PLC station is selected, return after
-  displaying the result. Do not request a rail or mutate CAD/database state.
-  This conservative placement policy was included in the approved design.
-- Otherwise offer proposal-only or explicit placement. Read selected CPU/modules
+- If no PLC station is selected, return after displaying the result.
+- If a station is selected, offer proposal-only or explicit placement even when
+  the overall proposal is blocked. On choosing placement for a blocked proposal,
+  show a warning that the configuration does not meet the specifications, listing
+  unresolved findings, before rail selection or mutation. Keep the blocked status
+  and review state unchanged. This supersedes the initial placement prohibition
+  following explicit user correction.
+- Read selected CPU/modules
   and selection basis from the nested `plc_station` result.
 - Preserve sourced library matching, exact available geometry, geometry-free
   fallback records, DIN Rail Ownership, station identities, review state, and the
@@ -46,8 +50,8 @@ configuration, and returning a proposal. It owns calculation and guardrail
 orchestration. No new adapter is justified for these pure computations.
 
 The FreeCAD caller owns user interaction and CAD mutation. It must check the
-overall proposal status before using `plc_station.selected`; a selected station
-alone does not mean the full proposal is ready for placement.
+overall proposal status to warn before placing `plc_station.selected`; placement
+does not mean the full proposal meets specifications.
 
 Do not infer a generation restriction from the bundled catalog. Retain the
 Configurator's generation segregation behavior and expose any discovered gaps
@@ -64,12 +68,12 @@ software checks continues to mean a proposal for qualified engineer review.
 
 Test through the callable workflow using controlled user-interaction and FreeCAD
 stand-ins: the full proposal reaches the display; a blocked proposal with a
-selected station cannot reach placement; cancellation causes no mutation; an
+selected station warns before reaching placement; cancellation causes no mutation; an
 unblocked selected station preserves CPU/module identities and review metadata.
 Exercise a real Configurator blocker through this workflow so tests detect a
 future return to the lower-level selector.
 
 Run relevant Configurator and hardware tests, then the documented Python suite.
 Update the toolbar workflow documentation. Native FreeCAD acceptance must check
-the result display, cancel, blocked placement, and successful transaction behavior;
+the result display, cancel, warning before blocked-proposal placement, and successful transaction behavior;
 report explicitly if that runtime verification cannot be performed.

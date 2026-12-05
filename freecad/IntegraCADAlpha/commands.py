@@ -578,9 +578,14 @@ def configure_hardware_from_io(catalog=None):
     show_result('Hardware proposal',result)
     station=result['plc_station']
     selected=station.get('selected')
-    if result['status']==BLOCKED or not selected:return
+    if not selected:return
     action,ok=W.QInputDialog.getItem(None,'Hardware proposal','Next action',['Keep proposal only','Place selected hardware candidate'],0,False)
     if not ok or action!='Place selected hardware candidate':return
+    if result['status']==BLOCKED:
+        W.QMessageBox.warning(None,'Configuration does not meet specifications',
+            'This configuration does not meet the specifications. '
+            'You may place the selected hardware, but unresolved findings still require review.\n\n'
+            +'\n'.join(str(issue) for issue in result['issues']))
     rail=choose_record('DIN rail for the PLC and modules',['CI_DINRail'])
     if not rail:return
     products=catalog.get('products',[]) if isinstance(catalog,dict) else catalog
