@@ -48,10 +48,11 @@ class ActualIODraft:
             selected = values[2]
             changes.update(signal_class=selected or 'unknown', direction='input' if selected in {'AI', 'DI'} else
                            'output' if selected in {'AO', 'DO'} else 'none')
-        if values[3] != previous[3] or values[2] != previous[2]:
+        if values[2] != 'Other' and (values[3] != previous[3] or values[2] != previous[2]):
             circuit, electrical_range = _VALUES.get(values[3], ('unknown', None))
             changes['interface'] = circuit
-            row.setdefault('measurement', {})['electrical_range'] = electrical_range
+            if values[2] in {'AI', 'AO'}:
+                row.setdefault('measurement', {})['electrical_range'] = electrical_range
         if values[4] != previous[4]: changes['wire_count'] = values[4] or None
         if values[5] != previous[5]: changes['other_io_type'] = values[5] or None
         if values[6] != previous[6]:
