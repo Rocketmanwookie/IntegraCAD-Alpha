@@ -227,8 +227,11 @@ def _validate_actual_io_intake(payload: dict[str, Any]) -> dict[str, Any]:
             issues.append(f'{prefix}: select a listed device type or Custom')
         transport = str(signal.get('transport', 'local')).lower()
         if transport == 'network':
-            if not str((signal.get('network') or {}).get('protocol', '')).strip():
-                issues.append(f'{prefix}: network protocol or device interface required')
+            network = signal.get('network') or {}
+            if not isinstance(network, dict) or not str(network.get('protocol', '')).strip():
+                issues.append(f'{prefix}: network protocol required')
+            if not isinstance(network, dict) or not str(network.get('interface', '')).strip():
+                issues.append(f'{prefix}: network interface required')
             continue
         if transport not in {'local', 'remote'}:
             issues.append(f'{prefix}: select local, remote physical I/O, or network')
