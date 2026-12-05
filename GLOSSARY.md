@@ -21,8 +21,20 @@ The guided Siemens S7-1200 selection workflow that queries the user for required
 _Avoid_: Auto-selector, sizing wizard, hardware picker
 
 **Actual I/O**:
-Individual physical controller channels (AI, AO, DI, DO, or Other) and network data points that a PLC must sense or command, distinct from driven power-circuit loads.
+The project's declared set of **I/O Points** that a PLC must sense or command, distinct from driven power-circuit branches modeled as **Controlled Loads**.
 _Avoid_: Signal list, PLC tags, soft I/O, automatic equipment I/O
+
+**I/O Point**:
+A single controller-facing requirement represented as either a **Physical Channel** or a **Network Data Point**.
+_Avoid_: Signal (when referring to both physical and network requirements)
+
+**Physical Channel**:
+An individual controller input or output (AI, AO, DI, DO, or Other) tied to a physical electrical connection at a local or remote I/O station and counted against compatible module capacity; network transport from a remote station does not make it a **Network Data Point**.
+_Avoid_: PLC tag, soft I/O
+
+**Network Data Point**:
+An individual protocol value exchanged with a controller that does not represent a physical electrical I/O connection and does not consume physical channel capacity.
+_Avoid_: Physical I/O, channel
 
 **Controlled Load**:
 A driven electrical circuit branch—such as a direct-on-line motor, VFD- or controller-driven motor, hydraulic motor, pump motor, or high-current heat strip—that carries standards-driven branch protection, disconnect, and control requirements separate from PLC logic I/O.
