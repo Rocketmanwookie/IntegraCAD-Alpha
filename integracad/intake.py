@@ -220,11 +220,6 @@ def _validate_actual_io_intake(payload: dict[str, Any]) -> dict[str, Any]:
         ids.add(identity)
         if not str(signal.get('name', '')).strip():
             issues.append(f'{prefix}: name its command, status, or measurement')
-        device_type = str(signal.get('device_type', '')).strip()
-        if not device_type:
-            issues.append(f'{prefix}: select a device type')
-        elif device_type not in _ACTUAL_IO_DEVICE_TYPES and device_type != 'Custom':
-            issues.append(f'{prefix}: select a listed device type or Custom')
         transport = str(signal.get('transport', 'local')).lower()
         if transport == 'network':
             network = signal.get('network') or {}
@@ -233,6 +228,11 @@ def _validate_actual_io_intake(payload: dict[str, Any]) -> dict[str, Any]:
             if not isinstance(network, dict) or not str(network.get('interface', '')).strip():
                 issues.append(f'{prefix}: network interface required')
             continue
+        device_type = str(signal.get('device_type', '')).strip()
+        if not device_type:
+            issues.append(f'{prefix}: select a device type')
+        elif device_type not in _ACTUAL_IO_DEVICE_TYPES and device_type != 'Custom':
+            issues.append(f'{prefix}: select a listed device type or Custom')
         if transport not in {'local', 'remote'}:
             issues.append(f'{prefix}: select local, remote physical I/O, or network')
             continue
