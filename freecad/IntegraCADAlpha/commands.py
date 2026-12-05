@@ -557,7 +557,8 @@ def place_terminal():
 
 def configure_hardware_from_io(catalog=None):
     import FreeCAD as App
-    from integracad.engineering import configure_hardware
+    from integracad.configurator import run_s7_1200_configurator
+    from integracad.engineering import BLOCKED
     from .lifecycle import transaction
     from .objects import bind
     W,_=qt()
@@ -567,15 +568,17 @@ def configure_hardware_from_io(catalog=None):
         catalog=json.loads(Path(path).read_text())
     prefs=App.ParamGet('User parameter:BaseApp/Preferences/Mod/IntegraCADAlpha')
     spare=prefs.GetFloat('Spare',0.2)
-    projects=store().list('CI_Project')
+    records=store().list()
+    projects=[r for r in records if r['kind']=='CI_Project']
     if projects:spare=projects[0]['properties'].get('spare_fraction',spare)
-    result=configure_hardware(store().list(),catalog,spare=spare)
+    result=run_s7_1200_configurator(records,catalog,spare=spare)
     if projects:
         from integracad.infeed_proposal import design_constraints
         result['project_design_constraints']=design_constraints(projects[0]['properties'])
     show_result('Hardware proposal',result)
-    selected=result.get('selected')
-    if not selected:return
+    station=result['plc_station']
+    selected=station.get('selected')
+    if result['status']==BLOCKED or not selected:return
     action,ok=W.QInputDialog.getItem(None,'Hardware proposal','Next action',['Keep proposal only','Place selected hardware candidate'],0,False)
     if not ok or action!='Place selected hardware candidate':return
     rail=choose_record('DIN rail for the PLC and modules',['CI_DINRail'])
@@ -583,13 +586,13 @@ def configure_hardware_from_io(catalog=None):
     products=catalog.get('products',[]) if isinstance(catalog,dict) else catalog
     by_id={str(p.get('id',p.get('article_number',''))):p for p in products}
     articles=[selected['cpu']]+selected['modules']
-    library=store().list('CI_LibraryPart')
+    library=[r for r in records if r['kind']=='CI_LibraryPart']
     station_id=None
     with transaction(document(),'Place hardware proposal') as project_store:
         for index,article in enumerate(articles):
             product=by_id[article]
             kind='CI_SiemensS71200' if index==0 else 'CI_Device'
-            props=dict(product,mounting='DIN',article_number=article,source=product['source'],review_status='needs_review',station_id=station_id,device_role='cpu' if index==0 else 'signal_module',selection_basis=result['selection_basis'])
+            props=dict(product,mounting='DIN',article_number=article,source=product['source'],review_status='needs_review',station_id=station_id,device_role='cpu' if index==0 else 'signal_module',selection_basis=station['selection_basis'])
             label=product.get('label',article)
             asset=_library_match(library,article,product.get('manufacturer',''))
             if asset:
