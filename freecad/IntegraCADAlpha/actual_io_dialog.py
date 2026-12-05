@@ -1,5 +1,6 @@
 """Direct Stage 2 Actual I/O entry; no separate function/device page."""
 from copy import deepcopy
+from typing import NamedTuple
 from uuid import uuid4
 
 
@@ -10,6 +11,28 @@ _VALUES = {
     'PNP / sourcing sensor': ('pnp', None), 'NPN / sinking sensor': ('npn', None),
     'Relay': ('relay', None), 'Sourcing': ('sourcing', None), 'Sinking': ('sinking', None),
 }
+
+
+class _EditorFields(NamedTuple):
+    name: str
+    device_type: str
+    io_type: str
+    interface: str
+    wire_count: int
+    other_io_type: str
+    station_id: str
+    network_protocol: str
+    network_interface: str
+
+
+def _identity_changes(values, previous):
+    """Return shared name and device edits for either I/O Point kind."""
+    changes = {}
+    if values.name != previous.name:
+        changes['name'] = values.name
+    if values.device_type != previous.device_type:
+        changes.update(device_type=values.device_type, device_ref=values.device_type)
+    return changes
 
 
 def _migrate(existing, factory):
@@ -40,36 +63,37 @@ class ActualIODraft:
     def apply_fields(self, index, values, previous):
         """Change only fields the user edited, preserving unrepresented data."""
         row = self.payload['signals'][index]
-        if values[2] == 'Network':
+        if values.io_type == 'Network':
             changes = {'signal_class': 'unknown', 'direction': 'none', 'transport': 'network'}
-            if values[2] != previous[2]:
+            changes.update(_identity_changes(values, previous))
+            if values.io_type != previous.io_type:
                 changes.update(station_id=None, device_type='', device_ref='')
             network = deepcopy(row.get('network') or {})
-            if values[7] != previous[7]: network['protocol'] = values[7] or None
-            if values[8] != previous[8]: network['interface'] = values[8] or None
+            if values.network_protocol != previous.network_protocol:
+                network['protocol'] = values.network_protocol or None
+            if values.network_interface != previous.network_interface:
+                network['interface'] = values.network_interface or None
             changes['network'] = network
-            if values[0] != previous[0]: changes['name'] = values[0]
-            if values[1] != previous[1]: changes.update(device_type=values[1], device_ref=values[1])
             self.update(index, changes)
             return
-        changes = {}
-        if values[0] != previous[0]: changes['name'] = values[0]
-        if values[1] != previous[1]:
-            changes.update(device_type=values[1], device_ref=values[1])
-        if values[2] != previous[2]:
-            selected = values[2]
+        changes = _identity_changes(values, previous)
+        if values.io_type != previous.io_type:
+            selected = values.io_type
             changes.update(signal_class=selected or 'unknown', direction='input' if selected in {'AI', 'DI'} else
                            'output' if selected in {'AO', 'DO'} else 'none')
-        if values[2] != 'Other' and (values[3] != previous[3] or values[2] != previous[2]):
-            circuit, electrical_range = _VALUES.get(values[3], ('unknown', None))
+        if values.io_type != 'Other' and (values.interface != previous.interface or values.io_type != previous.io_type):
+            circuit, electrical_range = _VALUES.get(values.interface, ('unknown', None))
             changes['interface'] = circuit
-            if values[2] in {'AI', 'AO'}:
+            if values.io_type in {'AI', 'AO'}:
                 row.setdefault('measurement', {})['electrical_range'] = electrical_range
-        if values[4] != previous[4]: changes['wire_count'] = values[4] or None
-        if values[5] != previous[5]: changes['other_io_type'] = values[5] or None
-        if values[6] != previous[6]:
-            changes.update(transport='remote' if values[6] else 'local', station_id=values[6] or None)
-        if previous[2] == 'Network' and values[2] != previous[2]:
+        if values.wire_count != previous.wire_count:
+            changes['wire_count'] = values.wire_count or None
+        if values.other_io_type != previous.other_io_type:
+            changes['other_io_type'] = values.other_io_type or None
+        if values.station_id != previous.station_id:
+            changes.update(transport='remote' if values.station_id else 'local',
+                           station_id=values.station_id or None)
+        if previous.io_type == 'Network' and values.io_type != previous.io_type:
             changes.update(transport='local', station_id=None)
         self.update(index, changes)
 
@@ -153,9 +177,10 @@ def edit_intake(existing=None):
         return selected if selected in (*actual_io_type_options(), 'Network') else ''
 
     def field_values():
-        return (name.text().strip(), device.currentText().strip(), kind(),
-                interface.currentText(), conductors.value(), other.text().strip(),
-                station.text().strip(), network_protocol.text().strip(), network_interface.text().strip())
+        return _EditorFields(name.text().strip(), device.currentText().strip(), kind(),
+                             interface.currentText(), conductors.value(), other.text().strip(),
+                             station.text().strip(), network_protocol.text().strip(),
+                             network_interface.text().strip())
 
     def refresh_fields(*_):
         selected = kind()
