@@ -195,13 +195,13 @@ class ManagerTests(unittest.TestCase):
 
                     with patch.object(commands, 'store', return_value=db):
                         commands.manager()
-                    dock = main.findChild(QtWidgets.QDockWidget, 'IntegraCADIOManager')
-                    with interact_dialog():
-                        dock.widget().cellDoubleClicked.emit(0, 0)
-                    saved = db.list('CI_Signal')[0]
-                    self.assertEqual(saved['properties']['intake']['signals'][0]['network'],
-                                     {'protocol': 'PROFINET', 'interface': 'Status word'})
-                    self.assertEqual(validate_intake(saved['properties']['intake'])['channel_counts'], {})
+                        dock = main.findChild(QtWidgets.QDockWidget, 'IntegraCADIOManager')
+                        with interact_dialog():
+                            dock.widget().cellDoubleClicked.emit(0, 0)
+                        saved = db.list('CI_Signal')[0]
+                        self.assertEqual(saved['properties']['intake']['signals'][0]['network'],
+                                         {'protocol': 'PROFINET', 'interface': 'Status word'})
+                        self.assertEqual(validate_intake(saved['properties']['intake'])['channel_counts'], {})
         main.close()
 
     def test_network_edit_is_cancelled_without_changing_stored_payload(self):
