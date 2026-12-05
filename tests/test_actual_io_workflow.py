@@ -128,6 +128,36 @@ class ManagerTests(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertEqual(result['signals'][0], original)
 
+    def test_changing_analog_point_to_digital_preserves_unrepresented_measurement(self):
+        app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+        channel = {'id': 'analog', 'name': 'Pressure', 'device_type': 'Pressure transmitter',
+                   'signal_class': 'AI', 'interface': 'current_loop', 'direction': 'input',
+                   'transport': 'local', 'wire_count': 2,
+                   'measurement': {'electrical_range': '4-20 mA', 'calibration': 'keep'},
+                   'supply': {'voltage_v': 24}, 'network': {}}
+        existing = {'schema_version': 2, 'signals': [channel], 'io_scope_confirmed': True}
+
+        def interact():
+            dialog = app.activeModalWidget()
+            form = dialog.findChild(QtWidgets.QGroupBox).layout()
+            def field(index):
+                return form.itemAt(index, QtWidgets.QFormLayout.FieldRole).widget()
+            field(0).setText('Pressure switch')
+            field(2).setCurrentText('DI')
+            field(3).setCurrentText('Dry contact')
+            dialog.findChild(QtWidgets.QDialogButtonBox).button(QtWidgets.QDialogButtonBox.Save).click()
+            if dialog.isVisible():
+                dialog.reject()
+
+        with patch.object(commands, 'qt', return_value=(QtWidgets, QtCore)), \
+             patch.object(QtWidgets.QMessageBox, 'warning'):
+            QtCore.QTimer.singleShot(0, interact)
+            result = actual_io_dialog.edit_intake(existing)
+        self.assertIsNotNone(result)
+        self.assertEqual(result['signals'][0]['signal_class'], 'DI')
+        self.assertEqual(result['signals'][0]['measurement'], channel['measurement'])
+        self.assertEqual(result['signals'][0]['supply'], channel['supply'])
+
     def test_channel_switch_remove_and_cancel_preserve_original(self):
         app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
         existing = {'schema_version': 2, 'signals': [
