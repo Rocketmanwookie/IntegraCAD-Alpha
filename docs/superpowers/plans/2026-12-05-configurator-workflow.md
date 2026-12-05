@@ -18,3 +18,7 @@ Native FreeCAD checks remain separate from Python stand-in coverage. No new depe
 ## Verification result
 
 Nine Configurator/workflow tests passed. Full suite: 252 tests, one failure and one skip. The TechDraw overflow failure also reproduces from an isolated archive of unchanged HEAD. SME/spec and standards reviews found no actionable issues. Native FreeCAD verification was not performed.
+
+## User policy correction
+
+Blocked proposals with a selected station may be placed. Warn that the configuration does not meet specifications and list findings before rail selection or mutation. Retain review state and unresolved status. Regression now verifies warning-before-placement and proposal-only behavior.
