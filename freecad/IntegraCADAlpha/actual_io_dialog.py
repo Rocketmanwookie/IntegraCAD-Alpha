@@ -103,10 +103,12 @@ class ActualIODraft:
                            station_id=values.station_id or None)
         if previous.io_type == 'Network' and values.io_type != previous.io_type:
             changes.update(transport='local', station_id=None)
-            prior = row.pop('prior_device_type', None)
+            prior = row.get('prior_device_type')
             if not row.get('device_type') and 'device_type' not in changes:
                 changes['device_type'] = prior or values.device_type
         self.update(index, changes)
+        if previous.io_type == 'Network' and values.io_type != previous.io_type:
+            row.pop('prior_device_type', None)  # the stash is single-use; do not leave it stale
 
     def add(self, row):
         self.payload['signals'].append(row)

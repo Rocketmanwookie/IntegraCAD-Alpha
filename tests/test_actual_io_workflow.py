@@ -30,7 +30,7 @@ class ActualIODraftTests(unittest.TestCase):
         base.update(changes)
         return actual_io_dialog._EditorFields(**base)
 
-    def test_saving_an_unchanged_network_point_keeps_its_class_and_direction(self):
+    def test_saving_an_unchanged_network_data_point_keeps_its_class_and_direction(self):
         for direction in ('input', 'output', 'bidirectional', 'none'):
             with self.subTest(direction=direction):
                 row = {'id': 'n1', 'name': 'Status', 'device_type': 'VFD status/control',
@@ -42,7 +42,7 @@ class ActualIODraftTests(unittest.TestCase):
                 saved = draft.payload['signals'][0]
                 self.assertEqual((saved['signal_class'], saved['direction']), ('unknown', direction))
 
-    def test_network_point_without_stored_classification_uses_unknown_defaults(self):
+    def test_network_data_point_without_stored_classification_uses_unknown_defaults(self):
         row = {'id': 'n1', 'name': 'Status', 'transport': 'network',
                'network': {'protocol': 'PROFINET', 'interface': 'Status word'}}
         draft = actual_io_dialog.ActualIODraft({'schema_version': 2, 'signals': [row]})
@@ -107,7 +107,7 @@ class ActualIODraftTests(unittest.TestCase):
 
 @unittest.skipIf(QtWidgets is None, 'PySide6 is unavailable; run scripts/run_qt_tests.py under FreeCAD')
 class ManagerTests(unittest.TestCase):
-    def test_point_switched_to_network_and_back_through_the_dialog_keeps_its_device(self):
+    def test_point_switched_to_network_data_point_and_back_through_the_dialog_keeps_its_device(self):
         app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
         existing = {'schema_version': 2, 'io_scope_confirmed': True, 'signals': [
             {'id': 'p1', 'name': 'Start', 'device_type': 'Pushbutton', 'device_ref': 'Pushbutton-7',
@@ -145,8 +145,12 @@ class ManagerTests(unittest.TestCase):
         row = back['signals'][0]
         self.assertEqual((row['device_type'], row['device_ref'], row['transport']),
                          ('Pushbutton', 'Pushbutton-7', 'local'))
+        self.assertNotIn('prior_device_type', row)
+        from integracad.intake import validate_intake
+        self.assertEqual(validate_intake(as_network)['status'], 'ready_for_hardware')
+        self.assertEqual(validate_intake(back)['status'], 'ready_for_hardware')
 
-    def test_opening_and_saving_an_unchanged_network_point_through_the_dialog_keeps_its_direction(self):
+    def test_opening_and_saving_an_unchanged_network_data_point_through_the_dialog_keeps_its_direction(self):
         app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
         existing = {'schema_version': 2, 'io_scope_confirmed': True, 'signals': [
             {'id': 'n1', 'name': 'Status', 'device_type': 'VFD status/control', 'signal_class': 'unknown',

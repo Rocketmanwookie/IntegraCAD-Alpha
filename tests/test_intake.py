@@ -56,6 +56,17 @@ class GuidedIntakeTests(unittest.TestCase):
                     self.assertEqual(report['status'], 'draft')
                     self.assertTrue(any(f'network {key}' in issue.lower() for issue in report['issues']))
 
+    def test_legacy_schema_network_data_point_also_requires_an_interface(self):
+        intake = new_intake('measurement.temperature')
+        for interface, expect_issue in ((None, True), ('  ', True), ('Status word', False)):
+            with self.subTest(interface=interface):
+                intake['signals'] = [
+                    {'id': 'network-1', 'name': 'Drive status', 'signal_class': 'unknown',
+                     'direction': 'none', 'transport': 'network', 'interface': 'unknown',
+                     'network': {'protocol': 'PROFINET', 'interface': interface}}]
+                issues = validate_intake(intake)['issues']
+                self.assertEqual(any('network interface required' in issue for issue in issues), expect_issue)
+
     def test_network_data_points_require_protocol_interface_and_skip_physical_counts(self):
         intake = intake_api.new_actual_io_intake()
         intake['io_scope_confirmed'] = True
