@@ -20,6 +20,7 @@ Incoming imports and literal references from other scanned files:
 
 - [docs/FILE_CLEANUP_AUDIT.md](docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 130.
 - [scripts/explain_repository.py](scripts/explain_repository.py.md) — literal reference on line 37.
+- [tests/test_retired_modules.py](tests/test_retired_modules.py.md) — literal reference on line 11.
 
 ## Line-by-line walkthrough
 

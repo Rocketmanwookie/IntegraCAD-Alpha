@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **235 project files**, **231 text files**, and **23,998 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **235 project files**, **231 text files**, and **23,999 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -95,7 +95,7 @@ Tells FreeCAD Addon Manager the package identity, workbench class, namespaced so
 
 **Connects to:** [LICENSE](files/LICENSE.md), [freecad/IntegraCADAlpha/resources/icons/integracad.svg](files/freecad/IntegraCADAlpha/resources/icons/integracad.svg.md)
 
-**Referenced by:** [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/evidence/2026-11-06-final-package-qa.md](files/docs/evidence/2026-11-06-final-package-qa.md.md), [docs/evidence/2026-11-06-source-package-audit.md](files/docs/evidence/2026-11-06-source-package-audit.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md)
+**Referenced by:** [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/evidence/2026-11-06-final-package-qa.md](files/docs/evidence/2026-11-06-final-package-qa.md.md), [docs/evidence/2026-11-06-source-package-audit.md](files/docs/evidence/2026-11-06-source-package-audit.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
 
 ### pyproject.toml
 
@@ -105,7 +105,7 @@ Configures Python packaging, Python-version requirements, package discovery, and
 
 **Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [integracad/__init__.py](files/integracad/__init__.py.md), [integracad_server/__init__.py](files/integracad_server/__init__.py.md)
 
-**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
 
 ### workflow.toml
 
@@ -115,7 +115,7 @@ Describes the intended ten-stage workflow, inputs, outputs, forms, and tree layo
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/WORKFLOW_ALIGNMENT.md](files/docs/WORKFLOW_ALIGNMENT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/WORKFLOW_ALIGNMENT.md](files/docs/WORKFLOW_ALIGNMENT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
 
 ## docs (108 files)
 
@@ -2341,7 +2341,7 @@ Automated regression tests for repository guide. Protect line coverage, referenc
 
 Automated regression tests for retired modules. Retired modules must not return through a stale import or copy-paste.
 
-**Connects to:** [integracad/__init__.py](files/integracad/__init__.py.md), [integracad_server/__init__.py](files/integracad_server/__init__.py.md)
+**Connects to:** [integracad/__init__.py](files/integracad/__init__.py.md), [integracad_server/__init__.py](files/integracad_server/__init__.py.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [workflow.toml](files/workflow.toml.md)
 
 **Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 

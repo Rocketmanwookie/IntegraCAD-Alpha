@@ -20,6 +20,7 @@ Incoming imports and literal references from other scanned files:
 - [docs/TOOLBAR_WORKFLOW.md](docs/TOOLBAR_WORKFLOW.md.md) — literal reference on line 7.
 - [docs/WORKFLOW_ALIGNMENT.md](docs/WORKFLOW_ALIGNMENT.md.md) — literal reference on line 3.
 - [scripts/explain_repository.py](scripts/explain_repository.py.md) — literal reference on line 38.
+- [tests/test_retired_modules.py](tests/test_retired_modules.py.md) — literal reference on line 11.
 
 ## Line-by-line walkthrough
 
