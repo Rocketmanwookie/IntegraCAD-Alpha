@@ -33,6 +33,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 Incoming imports and literal references from other scanned files:
 
 - [README.md](../README.md.md) — literal reference on line 16.
+- [docs/RESTART_HANDOFF.md](RESTART_HANDOFF.md.md) — literal reference on line 37.
 - [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 80.
 
 ## Document sections
