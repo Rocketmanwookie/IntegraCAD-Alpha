@@ -1,5 +1,6 @@
 """Pure-Python pagination & overflow regressions for TechDraw multi-page schedules (#8 / R34)."""
 import unittest
+import uuid
 from freecad.IntegraCADAlpha.drawings import validate_schedule_pagination
 
 
@@ -47,6 +48,34 @@ class TechDrawOverflowPaginationTests(unittest.TestCase):
         combined = ''.join(line for chunk in report['chunks'] for line in chunk)
         for token in expected_tokens:
             self.assertIn(token, combined)
+
+
+    def test_full_uuids_in_wire_and_form_columns_are_printed_intact_across_sheets(self):
+        def ident(n):
+            return str(uuid.UUID(int=n))
+
+        records = [_rec('p1', 'CI_Project', ul508a_enabled=True)]
+        expected = []
+        for idx in range(1, 21):
+            start, end = ident(1000 + idx), ident(2000 + idx)
+            records.append(_rec(f'part-{idx}', 'CI_Device', f'Endpoint {idx:02d}', part_number=f'PN-{idx:03d}'))
+            records.append(_rec(f'wire-{idx}', 'CI_Wire', f'W{idx:03d}', from_id=start, to_id=end,
+                                color='BK', size='14', size_unit='AWG', connection_type='power'))
+            expected += [start, end]
+        for idx in range(1, 16):
+            request, record = ident(3000 + idx), ident(4000 + idx)
+            records.append(_rec(f'form-{idx}', 'CI_FormSubmission', f'Form {idx:02d}',
+                                request_id=request, record_id=record, workflow_status='approved',
+                                source_reviewer='Source Reviewer', local_reviewer='Local Reviewer'))
+            expected += [request, record]
+
+        report = validate_schedule_pagination(records)
+        self.assertGreaterEqual(report['sheet_count'], 5)
+        self.assertTrue(report['within_width_bound'])
+        self.assertTrue(report['within_sheet_bound'])
+        combined = '\n'.join(line for chunk in report['chunks'] for line in chunk)
+        missing = [token for token in expected if token not in combined]
+        self.assertEqual(missing, [], 'UUIDs missing or split in the paginated schedule')
 
 
 if __name__ == '__main__':
