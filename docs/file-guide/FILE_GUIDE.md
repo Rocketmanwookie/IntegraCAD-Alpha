@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **245 project files**, **236 text files**, and **24,456 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **250 project files**, **238 text files**, and **24,567 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -117,7 +117,7 @@ Describes the intended ten-stage workflow, inputs, outputs, forms, and tree layo
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/WORKFLOW_ALIGNMENT.md](files/docs/WORKFLOW_ALIGNMENT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
 
-## docs (116 files)
+## docs (121 files)
 
 ### docs/AGENT_ROSTER.md
 
@@ -1069,6 +1069,46 @@ Python definitions and executable statements described in the symbol list and li
 
 **Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
+### docs/evidence/2026-12-09-techdraw-overflow/sheet-01-of-16.png
+
+[Source](../evidence/2026-12-09-techdraw-overflow/sheet-01-of-16.png) · [Explanation and every line](files/docs/evidence/2026-12-09-techdraw-overflow/sheet-01-of-16.png.md)
+
+Saved visual evidence: sheet 01 of 16. It documents a captured rendering, rather than a live test result.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/2026-12-09-techdraw-overflow/sheet-10-of-16.png
+
+[Source](../evidence/2026-12-09-techdraw-overflow/sheet-10-of-16.png) · [Explanation and every line](files/docs/evidence/2026-12-09-techdraw-overflow/sheet-10-of-16.png.md)
+
+Saved visual evidence: sheet 10 of 16. It documents a captured rendering, rather than a live test result.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/2026-12-09-techdraw-overflow/sheet-16-of-16.png
+
+[Source](../evidence/2026-12-09-techdraw-overflow/sheet-16-of-16.png) · [Explanation and every line](files/docs/evidence/2026-12-09-techdraw-overflow/sheet-16-of-16.png.md)
+
+Saved visual evidence: sheet 16 of 16. It documents a captured rendering, rather than a live test result.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/2026-12-09-techdraw-overflow-r34.md
+
+[Source](../evidence/2026-12-09-techdraw-overflow-r34.md) · [Explanation and every line](files/docs/evidence/2026-12-09-techdraw-overflow-r34.md.md)
+
+Historical activity or verification record: TechDraw multi-page overflow acceptance (issue #8 / R34). The companion lists its sections and direct file references.
+
+**Connects to:** [docs/evidence/integracad_techdraw_overflow.json](files/docs/evidence/integracad_techdraw_overflow.json.md), [tests/freecad/integracad_techdraw_overflow.FCMacro](files/tests/freecad/integracad_techdraw_overflow.FCMacro.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
 ### docs/evidence/integracad_acceptance.json
 
 [Source](../evidence/integracad_acceptance.json) · [Explanation and every line](files/docs/evidence/integracad_acceptance.json.md)
@@ -1198,6 +1238,16 @@ Saved machine-readable acceptance evidence for preferences native. Recorded resu
 **Connects to:** No direct scanned reference found.
 
 **Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/integracad_techdraw_overflow.json
+
+[Source](../evidence/integracad_techdraw_overflow.json) · [Explanation and every line](files/docs/evidence/integracad_techdraw_overflow.json.md)
+
+Saved machine-readable acceptance evidence for techdraw overflow. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/evidence/2026-12-09-techdraw-overflow-r34.md](files/docs/evidence/2026-12-09-techdraw-overflow-r34.md.md), [tests/freecad/integracad_techdraw_overflow.FCMacro](files/tests/freecad/integracad_techdraw_overflow.FCMacro.md)
 
 ### docs/evidence/native-techdraw-reference.png
 
@@ -2137,12 +2187,12 @@ Native FreeCAD acceptance macro: End-to-end FreeCAD 1.1.4 verification for WP1 (
 Native FreeCAD acceptance macro: Isolated FreeCAD 1.1.4 TechDraw multi-page table overflow acceptance macro (#8 / R34).
 
 Stress-tests TechDraw pagination with 55+ BOM/I/O/Terminal/UL-508A rows, long
-manufacturer article numbers, and full UUIDs; verifies Sheet N of M pagination,
+manufacturer article numbers, and wire/form rows carrying full UUIDs; verifies Sheet N of M pagination,
 zero dropped rows, valid SVG XML, and non-empty exported PDFs. Run inside the documented FreeCAD environment; it may create documents and evidence files.
 
-**Connects to:** [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [integracad/project.py](files/integracad/project.py.md)
+**Connects to:** [docs/evidence/integracad_techdraw_overflow.json](files/docs/evidence/integracad_techdraw_overflow.json.md), [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [integracad/project.py](files/integracad/project.py.md)
 
-**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+**Referenced by:** [docs/evidence/2026-12-09-techdraw-overflow-r34.md](files/docs/evidence/2026-12-09-techdraw-overflow-r34.md.md)
 
 ### tests/test_acceptance_package.py
 
