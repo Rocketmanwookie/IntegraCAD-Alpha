@@ -18,7 +18,7 @@ Incoming imports and literal references from other scanned files:
 
 - [README.md](../README.md.md) — literal reference on line 11.
 - [docs/DECISION_HISTORY.md](DECISION_HISTORY.md.md) — literal reference on line 3.
-- [docs/QUICK_START.md](QUICK_START.md.md) — literal reference on line 38.
+- [docs/QUICK_START.md](QUICK_START.md.md) — literal reference on line 40.
 - [docs/STATUS.md](STATUS.md.md) — literal reference on line 54.
 - [docs/TOOLBAR_WORKFLOW.md](TOOLBAR_WORKFLOW.md.md) — literal reference on line 189.
 - [docs/WORKFLOW_ALIGNMENT.md](WORKFLOW_ALIGNMENT.md.md) — literal reference on line 27.

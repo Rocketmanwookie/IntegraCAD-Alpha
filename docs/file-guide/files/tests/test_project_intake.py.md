@@ -6,7 +6,7 @@
 
 Automated regression tests for project intake. Project discovery contract without a FreeCAD process.
 
-Source SHA-256: `1e73cdd92424482dc2804861104b56055f87f4540e9112b56d78038547d81580`. Size: 5,961 bytes.
+Source SHA-256: `1126c43839d6e16ab36888291ba4f9be37e3a5ccf5a6430a9c6048d345c05e86`. Size: 5,988 bytes.
 
 ## What it connects to
 
@@ -15,6 +15,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 - [freecad/IntegraCADAlpha/__init__.py](../freecad/IntegraCADAlpha/__init__.py.md) — import on line 91; literal reference on line 91.
 - [freecad/IntegraCADAlpha/commands.py](../freecad/IntegraCADAlpha/commands.py.md) — import on line 91.
 - [freecad/IntegraCADAlpha/project_intake_dialog.py](../freecad/IntegraCADAlpha/project_intake_dialog.py.md) — import on line 4; import on line 92; literal reference on line 4.
+- [scripts/run_qt_tests.py](../scripts/run_qt_tests.py.md) — literal reference on line 90.
 
 Incoming imports and literal references from other scanned files:
 
@@ -134,7 +135,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L87"></a>87 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;try:</code> | Starts a protected block; the following except/else/finally clauses control error handling and cleanup. |
 | <a id="L88"></a>88 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;from&#160;PySide6&#160;import&#160;QtCore,&#160;QtWidgets</code> | Imports QtCore, QtWidgets from PySide6. |
 | <a id="L89"></a>89 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;except&#160;ImportError:</code> | Handles ImportError raised by the protected block. |
-| <a id="L90"></a>90 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.skipTest(&#x27;PySide6&#160;is&#160;unavailable&#160;outside&#160;FreeCAD&#x27;)</code> | Calls self.skipTest with &#x27;PySide6 is unavailable outside FreeCAD&#x27;; its implementation determines the effects. |
+| <a id="L90"></a>90 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.skipTest(&#x27;PySide6&#160;is&#160;unavailable;&#160;run&#160;scripts/run_qt_tests.py&#160;under&#160;FreeCAD&#x27;)</code> | Calls self.skipTest with &#x27;PySide6 is unavailable; run scripts/run_qt_tests.py under FreeCAD&#x27;; its implementation determines the effects. |
 | <a id="L91"></a>91 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;from&#160;freecad.IntegraCADAlpha&#160;import&#160;commands</code> | Imports commands from freecad.IntegraCADAlpha. |
 | <a id="L92"></a>92 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;from&#160;freecad.IntegraCADAlpha.project_intake_dialog&#160;import&#160;edit_project</code> | Imports edit_project from freecad.IntegraCADAlpha.project_intake_dialog. |
 | <a id="L93"></a>93 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;app&#160;=&#160;QtWidgets.QApplication.instance()&#160;or&#160;QtWidgets.QApplication([])</code> | Assigns (the result of QtWidgets.QApplication.instance()) or (the result of QtWidgets.QApplication(an empty list)) to app. |

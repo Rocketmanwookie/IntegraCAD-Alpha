@@ -7,6 +7,7 @@ import types
 import unittest
 from contextlib import contextmanager
 from pathlib import Path
+import warnings
 from unittest.mock import patch
 
 from freecad.IntegraCADAlpha import actual_io_dialog, commands
@@ -16,6 +17,10 @@ try:
     from PySide6 import QtCore, QtWidgets
 except ImportError:
     QtCore = QtWidgets = None
+    warnings.warn(
+        'PySide6 is unavailable: the Actual I/O dialog tests are SKIPPED, so this run '
+        'does not cover the dialog. Run them with scripts/run_qt_tests.py under FreeCAD '
+        '(see docs/QUICK_START.md).', stacklevel=1)
 
 
 class ActualIODraftTests(unittest.TestCase):
@@ -57,7 +62,7 @@ class ActualIODraftTests(unittest.TestCase):
         self.assertEqual(record['properties']['intake'], {})
 
 
-@unittest.skipIf(QtWidgets is None, 'PySide6 is unavailable')
+@unittest.skipIf(QtWidgets is None, 'PySide6 is unavailable; run scripts/run_qt_tests.py under FreeCAD')
 class ManagerTests(unittest.TestCase):
     def test_switching_io_type_does_not_offer_incompatible_interface(self):
         app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])

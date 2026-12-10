@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **236 project files**, **232 text files**, and **24,055 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **238 project files**, **234 text files**, and **24,113 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -53,7 +53,7 @@ Tells Git which local caches, databases, CAD documents, credentials, and build o
 
 Routes coding assistants to the project issue-tracker, triage-label, and domain-document rules.
 
-**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md), [docs/agents/triage-labels.md](files/docs/agents/triage-labels.md.md)
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md), [docs/agents/triage-labels.md](files/docs/agents/triage-labels.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md)
 
 **Referenced by:** [logs/2026-11-23.md](files/logs/2026-11-23.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
@@ -225,9 +225,9 @@ Project document: FreeCAD 1.1.4 I/O intake test drive. The companion lists its s
 
 Project document: IntegraCAD Alpha — working development build. The companion lists its sections and direct file references.
 
-**Connects to:** [docs/INFEED_SIZING_RULE.md](files/docs/INFEED_SIZING_RULE.md.md), [docs/IO_INTAKE_TEST_DRIVE.md](files/docs/IO_INTAKE_TEST_DRIVE.md.md), [docs/REQUIREMENTS_ACCEPTANCE.md](files/docs/REQUIREMENTS_ACCEPTANCE.md.md), [package.xml](files/package.xml.md), [scripts/install_workbench.py](files/scripts/install_workbench.py.md)
+**Connects to:** [docs/INFEED_SIZING_RULE.md](files/docs/INFEED_SIZING_RULE.md.md), [docs/IO_INTAKE_TEST_DRIVE.md](files/docs/IO_INTAKE_TEST_DRIVE.md.md), [docs/REQUIREMENTS_ACCEPTANCE.md](files/docs/REQUIREMENTS_ACCEPTANCE.md.md), [package.xml](files/package.xml.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/install_workbench.py](files/scripts/install_workbench.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md)
 
-**Referenced by:** [docs/STATUS.md](files/docs/STATUS.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md)
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md)
 
 ### docs/REFERENCE_REGISTER.md
 
@@ -1241,7 +1241,7 @@ IntegraCAD Alpha FreeCAD adapter. This is a package entry point, not a standalon
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [pyproject.toml](files/pyproject.toml.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [tests/freecad/integracad_gui_global_library.FCMacro](files/tests/freecad/integracad_gui_global_library.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
+**Referenced by:** [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [pyproject.toml](files/pyproject.toml.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md), [tests/freecad/integracad_gui_global_library.FCMacro](files/tests/freecad/integracad_gui_global_library.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
 
 ### freecad/IntegraCADAlpha/actual_io_dialog.py
 
@@ -1889,7 +1889,7 @@ Historical activity or verification record: Activity log — 2026-11-23. The com
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md)
 
-## scripts (4 files)
+## scripts (6 files)
 
 ### scripts/explain_repository.py
 
@@ -1899,7 +1899,17 @@ Builds this file inventory and per-line companion pages by inspecting syntax, im
 
 **Connects to:** [.gitignore](files/.gitignore.md), [AGENTS.md](files/AGENTS.md.md), [GLOSSARY.md](files/GLOSSARY.md.md), [LICENSE](files/LICENSE.md), [README.md](files/README.md.md), [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [examples/terminal-metadata.json](files/examples/terminal-metadata.json.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [integracad/bundle.py](files/integracad/bundle.py.md), [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/infeed_proposal.py](files/integracad/infeed_proposal.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad/library.py](files/integracad/library.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/parts.py](files/integracad/parts.py.md), [integracad/portable.py](files/integracad/portable.py.md), [integracad/project.py](files/integracad/project.py.md), [integracad/standards.py](files/integracad/standards.py.md), [integracad/terminals.py](files/integracad/terminals.py.md), [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [integracad_server/app.py](files/integracad_server/app.py.md), [integracad_server/index.html](files/integracad_server/index.html.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [scripts/install_workbench.py](files/scripts/install_workbench.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/templates/file_mindmap.html](files/scripts/templates/file_mindmap.html.md), [workflow.toml](files/workflow.toml.md)
 
-**Referenced by:** [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md)
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md)
+
+### scripts/hooks/pre-commit
+
+[Source](../../scripts/hooks/pre-commit) · [Explanation and every line](files/scripts/hooks/pre-commit.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
 ### scripts/install_workbench.py
 
@@ -1920,6 +1930,25 @@ Builds a source add-on ZIP from a clean committed checkout and records its commi
 **Connects to:** [LICENSE](files/LICENSE.md), [docs/STATUS.md](files/docs/STATUS.md.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [integracad/project.py](files/integracad/project.py.md), [package.xml](files/package.xml.md)
 
 **Referenced by:** [docs/evidence/2026-11-06-source-package-audit.md](files/docs/evidence/2026-11-06-source-package-audit.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md)
+
+### scripts/run_qt_tests.py
+
+[Source](../../scripts/run_qt_tests.py) · [Explanation and every line](files/scripts/run_qt_tests.py.md)
+
+Run the PySide6-dependent tests inside FreeCAD's Python, where PySide6 exists.
+
+The plain suite skips these tests on a system Python without PySide6. Run from
+the repository root:
+
+    QT_QPA_PLATFORM=offscreen freecadcmd -c "exec(open('scripts/run_qt_tests.py').read())"
+
+Exits non-zero on any failure, or if a PySide6 test is still skipped (which
+would mean this run proved nothing). Qt runs offscreen, so this is not a
+visible-window acceptance run.
+
+**Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md)
+
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
 
 ### scripts/templates/file_mindmap.html
 
@@ -2061,7 +2090,7 @@ Automated regression tests for acceptance package. Tests for Acceptance Document
 
 Automated regression tests for actual io workflow. Regression coverage for Actual I/O drafts and their persisted labels.
 
-**Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad/project.py](files/integracad/project.py.md)
+**Connects to:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad/project.py](files/integracad/project.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md)
 
 **Referenced by:** [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
 
@@ -2331,7 +2360,7 @@ Automated regression tests for project. Persistence contract tests exercise SQLi
 
 Automated regression tests for project intake. Project discovery contract without a FreeCAD process.
 
-**Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md)
+**Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md)
 
 **Referenced by:** [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
 
@@ -2353,7 +2382,7 @@ Automated regression tests for retired modules. Retired modules must not return 
 
 **Connects to:** [integracad/__init__.py](files/integracad/__init__.py.md), [integracad_server/__init__.py](files/integracad_server/__init__.py.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [workflow.toml](files/workflow.toml.md)
 
-**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md)
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md)
 
 ### tests/test_service.py
 
