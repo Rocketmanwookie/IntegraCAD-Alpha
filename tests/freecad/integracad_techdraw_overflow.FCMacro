@@ -1,7 +1,7 @@
 """Isolated FreeCAD 1.1.4 TechDraw multi-page table overflow acceptance macro (#8 / R34).
 
 Stress-tests TechDraw pagination with 55+ BOM/I/O/Terminal/UL-508A rows, long
-manufacturer article numbers, and full UUIDs; verifies Sheet N of M pagination,
+manufacturer article numbers, and wire/form rows carrying full UUIDs; verifies Sheet N of M pagination,
 zero dropped rows, valid SVG XML, and non-empty exported PDFs.
 """
 import json
@@ -9,6 +9,7 @@ import os
 import sys
 import tempfile
 import traceback
+import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -46,6 +47,7 @@ try:
     attach(doc, db)
 
     long_articles = []
+    long_uuids = []
     with transaction(doc, 'Seed 55-row overflow fixture'):
         proj = db.create('CI_Project', 'Overflow Stress Panel', {
             'ul508a_enabled': True, 'electrical_profile': 'US NFPA79',
@@ -77,6 +79,19 @@ try:
                 'ul_standard': 'UL 1059', 'source': {'document': 'UL Product iQ', 'locator': 'XCFR2.E60425'},
             })
 
+        # Wire endpoints and form-review links print full UUIDs in their schedule columns.
+        for idx in range(1, 13):
+            start, end = str(uuid.uuid4()), str(uuid.uuid4())
+            long_uuids += [start, end]
+            db.create('CI_Wire', f'W{idx:03d}', {'from_id': start, 'to_id': end, 'color': 'BK', 'size': '14',
+                                                 'size_unit': 'AWG', 'connection_type': 'power'})
+        for idx in range(1, 9):
+            request, record = str(uuid.uuid4()), str(uuid.uuid4())
+            long_uuids += [request, record]
+            db.create('CI_FormSubmission', f'Form {idx:02d}', {
+                'request_id': request, 'record_id': record, 'workflow_status': 'approved',
+                'source_reviewer': 'Source Reviewer', 'local_reviewer': 'Local Reviewer'})
+
     doc.recompute()
     records = db.list()
     pagination = validate_schedule_pagination(records)
@@ -88,6 +103,8 @@ try:
     result['within_sheet_bound'] = pagination['within_sheet_bound']
     joined_schedule = '\n'.join(line for chunk in pagination['chunks'] for line in chunk)
     result['all_25_long_articles_present'] = all(art in joined_schedule for art in long_articles)
+    result['all_wire_and_form_uuids_present_intact'] = all(token in joined_schedule for token in long_uuids)
+    result['uuid_count'] = len(long_uuids)
 
     out_dir = temp / 'techdraw_out'
     print('[TD-OVERFLOW] calling create_drawings...', flush=True)
@@ -118,7 +135,7 @@ try:
     result['all_sheet_n_of_m_headers_present'] = sheet_labels_ok
 
     checks = [v for k, v in result.items() if isinstance(v, bool)]
-    result['ok'] = all(checks) and len(checks) >= 7
+    result['ok'] = all(checks) and len(checks) >= 8
 except Exception:
     result['error'] = traceback.format_exc()
     result['ok'] = False
