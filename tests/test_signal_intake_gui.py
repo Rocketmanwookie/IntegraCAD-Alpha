@@ -5,7 +5,7 @@ from freecad.IntegraCADAlpha.commands import signal_manager_rows
 
 
 class SignalManagerRowsTests(unittest.TestCase):
-    def test_guided_channels_are_individual_rows_with_one_owner(self):
+    def test_guided_io_points_are_individual_rows_with_one_owner(self):
         record = {
             'id': 'assembly-1', 'kind': 'CI_Signal', 'label': 'Conveyor',
             'properties': {'intake': {
@@ -34,7 +34,7 @@ class SignalManagerRowsTests(unittest.TestCase):
         legacy = {'id': 'legacy', 'label': 'Old sensor', 'properties': {
             'plc_label': 'I0.0', 'signal_class': 'DI', 'interface': 'PNP'}}
         rows = signal_manager_rows([draft, legacy])
-        self.assertEqual(rows[0][1][2], 'No channels entered')
+        self.assertEqual(rows[0][1][2], 'No I/O Points entered')
         self.assertEqual(rows[0][1][7], 'draft')
         self.assertEqual(rows[1][1][2:7], ['Old sensor', 'I0.0', 'DI', 'PNP', 'legacy'])
 

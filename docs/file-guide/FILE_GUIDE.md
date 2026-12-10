@@ -1,0 +1,2456 @@
+# Every-file guide to IntegraCAD Alpha
+
+This snapshot covers **238 project files**, **234 text files**, and **24,113 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+
+[Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
+
+## How the application fits together
+
+FreeCAD discovers `package.xml` and the namespaced `init_gui.py`. The workbench registers toolbars whose commands open dialogs and call domain services. `ProjectStore` owns SQLite identities, ownership and electrical connections. The lifecycle adapter synchronizes those records with native CAD objects. Engineering services read record snapshots and explicit catalogs/rules; export and TechDraw adapters turn those results into review documents. The optional WSGI service has its own accounts/submissions store and browser UI. Tests exercise domain and adapter behavior; native `.FCMacro` files exercise installed FreeCAD.
+
+```mermaid
+flowchart TD
+  Metadata[package.xml and init_gui.py] --> Workbench[Workbench toolbars]
+  Workbench --> Commands[commands.py and dialogs]
+  Commands --> Domain[intake / Configurator / engineering]
+  Commands --> Store[ProjectStore / SQLite]
+  Commands --> CAD[lifecycle / objects / integrations]
+  CAD <--> Store
+  Domain --> Reports[exports / TechDraw]
+  Store --> Reports
+  Browser[Optional browser UI] --> Service[Optional WSGI service]
+  Service --> Accounts[Service accounts and submissions SQLite]
+```
+
+## Suggested reading order
+
+1. `README.md` and `GLOSSARY.md`: purpose and domain vocabulary.
+2. `integracad/project.py`: persistent records and stable identities.
+3. `integracad/intake.py`, `controlled_loads.py`, `configurator.py`, and `engineering.py`: data and decisions.
+4. `freecad/IntegraCADAlpha/workbench.py`, `commands.py`, and the dialogs: user actions.
+5. `lifecycle.py`, `objects.py`, and `integrations.py`: native CAD and persistence.
+6. `exports.py`, `drawings.py`, and relevant tests: outputs and demonstrated behavior.
+
+## What a connection means
+
+Connections below are statically found Python imports and exact file/module references with source line evidence, plus the inspected toolbar icon-name rule. They include optional and test imports. They are not a runtime call graph. Dynamic command names, shared database record kinds, paths assembled from fragments, FreeCAD callbacks, external callers and external documentation can connect files without an edge here. A file with no incoming edge is a review candidate, never automatic evidence that it can be removed.
+
+## Repository root (8 files)
+
+### .gitignore
+
+[Source](../../.gitignore) · [Explanation and every line](files/.gitignore.md)
+
+Tells Git which local caches, databases, CAD documents, credentials, and build outputs to leave out of source control.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+### AGENTS.md
+
+[Source](../../AGENTS.md) · [Explanation and every line](files/AGENTS.md.md)
+
+Routes coding assistants to the project issue-tracker, triage-label, and domain-document rules.
+
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md), [docs/agents/triage-labels.md](files/docs/agents/triage-labels.md.md)
+
+**Referenced by:** [logs/2026-11-23.md](files/logs/2026-11-23.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+### GLOSSARY.md
+
+[Source](../../GLOSSARY.md) · [Explanation and every line](files/GLOSSARY.md.md)
+
+Defines the project vocabulary, including Actual I/O, Physical Channels, Network Data Points, and Controlled Loads.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+### LICENSE
+
+[Source](../../LICENSE) · [Explanation and every line](files/LICENSE.md)
+
+Records the MIT permissions and conditions for this project; external manufacturer assets retain their own terms.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [package.xml](files/package.xml.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md)
+
+### README.md
+
+[Source](../../README.md) · [Explanation and every line](files/README.md.md)
+
+Introduces the workbench, its development status, review boundary, and starting documents.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/REQUIREMENTS_ACCEPTANCE.md](files/docs/REQUIREMENTS_ACCEPTANCE.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [docs/superpowers/specs/2026-11-06-integracad-alpha.md](files/docs/superpowers/specs/2026-11-06-integracad-alpha.md.md)
+
+**Referenced by:** [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+### package.xml
+
+[Source](../../package.xml) · [Explanation and every line](files/package.xml.md)
+
+Tells FreeCAD Addon Manager the package identity, workbench class, namespaced source directory, icons, and add-on dependencies.
+
+**Connects to:** [LICENSE](files/LICENSE.md), [freecad/IntegraCADAlpha/resources/icons/integracad.svg](files/freecad/IntegraCADAlpha/resources/icons/integracad.svg.md)
+
+**Referenced by:** [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/evidence/2026-11-06-final-package-qa.md](files/docs/evidence/2026-11-06-final-package-qa.md.md), [docs/evidence/2026-11-06-source-package-audit.md](files/docs/evidence/2026-11-06-source-package-audit.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+
+### pyproject.toml
+
+[Source](../../pyproject.toml) · [Explanation and every line](files/pyproject.toml.md)
+
+Configures Python packaging, Python-version requirements, package discovery, and included HTML/SVG resources.
+
+**Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [integracad/__init__.py](files/integracad/__init__.py.md), [integracad_server/__init__.py](files/integracad_server/__init__.py.md)
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+
+### workflow.toml
+
+[Source](../../workflow.toml) · [Explanation and every line](files/workflow.toml.md)
+
+Describes the intended ten-stage workflow, inputs, outputs, forms, and tree layout. It is a declarative design document; no TOML reader is assumed to execute these stages.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/WORKFLOW_ALIGNMENT.md](files/docs/WORKFLOW_ALIGNMENT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+
+## docs (109 files)
+
+### docs/AGENT_ROSTER.md
+
+[Source](../AGENT_ROSTER.md) · [Explanation and every line](files/docs/AGENT_ROSTER.md.md)
+
+Project document: Agent roster and delegation. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/ICON_DESIGN.md](files/docs/ICON_DESIGN.md.md), [docs/agents/digital_design/ROLE.md](files/docs/agents/digital_design/ROLE.md.md)
+
+**Referenced by:** [README.md](files/README.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md), [docs/agent_inventory/agents/roles/backend_guy.md](files/docs/agent_inventory/agents/roles/backend_guy.md.md), [docs/agent_inventory/agents/roles/cad_asset_importer.md](files/docs/agent_inventory/agents/roles/cad_asset_importer.md.md), [docs/agent_inventory/agents/roles/cad_asset_scout.md](files/docs/agent_inventory/agents/roles/cad_asset_scout.md.md), [docs/agent_inventory/agents/roles/circuit_protection_sme.md](files/docs/agent_inventory/agents/roles/circuit_protection_sme.md.md), [docs/agent_inventory/agents/roles/competitor_format_adapter_sme.md](files/docs/agent_inventory/agents/roles/competitor_format_adapter_sme.md.md), [docs/agent_inventory/agents/roles/conductor_sizing_code_sme.md](files/docs/agent_inventory/agents/roles/conductor_sizing_code_sme.md.md), [docs/agent_inventory/agents/roles/controls_engineer_guy.md](files/docs/agent_inventory/agents/roles/controls_engineer_guy.md.md), [docs/agent_inventory/agents/roles/digital_design.md](files/docs/agent_inventory/agents/roles/digital_design.md.md), [docs/agent_inventory/agents/roles/docu_nerd.md](files/docs/agent_inventory/agents/roles/docu_nerd.md.md), [docs/agent_inventory/agents/roles/freecad_api_sme.md](files/docs/agent_inventory/agents/roles/freecad_api_sme.md.md), [docs/agent_inventory/agents/roles/freecad_guy.md](files/docs/agent_inventory/agents/roles/freecad_guy.md.md), [docs/agent_inventory/agents/roles/gui_expert.md](files/docs/agent_inventory/agents/roles/gui_expert.md.md), [docs/agent_inventory/agents/roles/historian.md](files/docs/agent_inventory/agents/roles/historian.md.md), [docs/agent_inventory/agents/roles/iec_electrical_standards_sme.md](files/docs/agent_inventory/agents/roles/iec_electrical_standards_sme.md.md), [docs/agent_inventory/agents/roles/integration_scout.md](files/docs/agent_inventory/agents/roles/integration_scout.md.md), [docs/agent_inventory/agents/roles/manual_guy.md](files/docs/agent_inventory/agents/roles/manual_guy.md.md), [docs/agent_inventory/agents/roles/motor_sizing_sme.md](files/docs/agent_inventory/agents/roles/motor_sizing_sme.md.md), [docs/agent_inventory/agents/roles/nfpa_jic_standards_sme.md](files/docs/agent_inventory/agents/roles/nfpa_jic_standards_sme.md.md), [docs/agent_inventory/agents/roles/panel_builder.md](files/docs/agent_inventory/agents/roles/panel_builder.md.md), [docs/agent_inventory/agents/roles/python_guy.md](files/docs/agent_inventory/agents/roles/python_guy.md.md), [docs/agent_inventory/agents/roles/qa_guy.md](files/docs/agent_inventory/agents/roles/qa_guy.md.md), [docs/agent_inventory/agents/roles/readme_guy.md](files/docs/agent_inventory/agents/roles/readme_guy.md.md), [docs/agent_inventory/agents/roles/schema_guy.md](files/docs/agent_inventory/agents/roles/schema_guy.md.md), [docs/agent_inventory/agents/roles/siemens_s7_1200_sme.md](files/docs/agent_inventory/agents/roles/siemens_s7_1200_sme.md.md), [docs/agent_inventory/agents/roles/standards_adapter_sme.md](files/docs/agent_inventory/agents/roles/standards_adapter_sme.md.md), [docs/agent_inventory/agents/roles/tony_cad.md](files/docs/agent_inventory/agents/roles/tony_cad.md.md), [docs/agent_inventory/agents/roles/vendor_catalog_sme.md](files/docs/agent_inventory/agents/roles/vendor_catalog_sme.md.md), [docs/agent_inventory/agents/roles/web_interface_guy.md](files/docs/agent_inventory/agents/roles/web_interface_guy.md.md)
+
+### docs/BACKLOG.md
+
+[Source](../BACKLOG.md) · [Explanation and every line](files/docs/BACKLOG.md.md)
+
+Records the owner’s broader priorities and deferred projects; it is planning context rather than executable IntegraCAD behavior.
+
+**Connects to:** [package.xml](files/package.xml.md)
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+### docs/CONTROLS_REVIEW_2026-11-06.md
+
+[Source](../CONTROLS_REVIEW_2026-11-06.md) · [Explanation and every line](files/docs/CONTROLS_REVIEW_2026-11-06.md.md)
+
+Project document: Controls engineering review — 2026-11-06. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/STATUS.md](files/docs/STATUS.md.md)
+
+### docs/ControlPanelStandard.md
+
+[Source](../ControlPanelStandard.md) · [Explanation and every line](files/docs/ControlPanelStandard.md.md)
+
+Project document: Control Panel Standard (`ControlPanelStandard.md`). The companion lists its sections and direct file references.
+
+**Connects to:** [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md)
+
+**Referenced by:** [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/adr/0003-s7-1200-configurator-controlled-loads-and-industry-leader-catalog.md](files/docs/adr/0003-s7-1200-configurator-controlled-loads-and-industry-leader-catalog.md.md), [docs/agent_inventory/REMAINING_ITEMS.md](files/docs/agent_inventory/REMAINING_ITEMS.md.md)
+
+### docs/DECISION_HISTORY.md
+
+[Source](../DECISION_HISTORY.md) · [Explanation and every line](files/docs/DECISION_HISTORY.md.md)
+
+Project document: IntegraCAD Alpha decision history. The companion lists its sections and direct file references.
+
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/ControlPanelStandard.md](files/docs/ControlPanelStandard.md.md), [docs/REQUIREMENTS_ACCEPTANCE.md](files/docs/REQUIREMENTS_ACCEPTANCE.md.md), [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md), [integracad/intake.py](files/integracad/intake.py.md), [tests/test_intake.py](files/tests/test_intake.py.md)
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md)
+
+### docs/FILE_CLEANUP_AUDIT.md
+
+[Source](../FILE_CLEANUP_AUDIT.md) · [Explanation and every line](files/docs/FILE_CLEANUP_AUDIT.md.md)
+
+Records evidence-backed cleanup candidates, retained historical material, and checks required before any deletion.
+
+**Connects to:** [.gitignore](files/.gitignore.md), [LICENSE](files/LICENSE.md), [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/ICON_DESIGN.md](files/docs/ICON_DESIGN.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agent_inventory/REMAINING_ITEMS.md](files/docs/agent_inventory/REMAINING_ITEMS.md.md), [freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg](files/freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg.md), [integracad_server/index.html](files/integracad_server/index.html.md), [logs/2026-11-23.md](files/logs/2026-11-23.md.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [scripts/templates/file_mindmap.html](files/scripts/templates/file_mindmap.html.md), [tests/freecad/integracad_drawings_debug.FCMacro](files/tests/freecad/integracad_drawings_debug.FCMacro.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md), [tests/test_signal_intake_gui.py](files/tests/test_signal_intake_gui.py.md), [workflow.toml](files/workflow.toml.md)
+
+**Referenced by:** [README.md](files/README.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+### docs/ICON_DESIGN.md
+
+[Source](../ICON_DESIGN.md) · [Explanation and every line](files/docs/ICON_DESIGN.md.md)
+
+Project document: IntegraCAD Alpha icon family. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/evidence/place-terminal-sizes.png](files/docs/evidence/place-terminal-sizes.png.md), [docs/evidence/toolbar-icons-dark.png](files/docs/evidence/toolbar-icons-dark.png.md), [docs/evidence/toolbar-icons-light.png](files/docs/evidence/toolbar-icons-light.png.md)
+
+**Referenced by:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/WORKBENCH_GUIDE_REVIEW.md](files/docs/WORKBENCH_GUIDE_REVIEW.md.md)
+
+### docs/INDEPENDENT_REVIEW_2026-11-06.md
+
+[Source](../INDEPENDENT_REVIEW_2026-11-06.md) · [Explanation and every line](files/docs/INDEPENDENT_REVIEW_2026-11-06.md.md)
+
+Project document: Independent implementation review — 2026-11-06. The companion lists its sections and direct file references.
+
+**Connects to:** [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/INFEED_SIZING_RULE.md
+
+[Source](../INFEED_SIZING_RULE.md) · [Explanation and every line](files/docs/INFEED_SIZING_RULE.md.md)
+
+Project document: Sourced infeed conductor proposal. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md)
+
+### docs/IO_INTAKE_TEST_DRIVE.md
+
+[Source](../IO_INTAKE_TEST_DRIVE.md) · [Explanation and every line](files/docs/IO_INTAKE_TEST_DRIVE.md.md)
+
+Project document: FreeCAD 1.1.4 I/O intake test drive. The companion lists its sections and direct file references.
+
+**Connects to:** [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [scripts/install_workbench.py](files/scripts/install_workbench.py.md)
+
+**Referenced by:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md)
+
+### docs/QUICK_START.md
+
+[Source](../QUICK_START.md) · [Explanation and every line](files/docs/QUICK_START.md.md)
+
+Project document: IntegraCAD Alpha — working development build. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/INFEED_SIZING_RULE.md](files/docs/INFEED_SIZING_RULE.md.md), [docs/IO_INTAKE_TEST_DRIVE.md](files/docs/IO_INTAKE_TEST_DRIVE.md.md), [docs/REQUIREMENTS_ACCEPTANCE.md](files/docs/REQUIREMENTS_ACCEPTANCE.md.md), [package.xml](files/package.xml.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/install_workbench.py](files/scripts/install_workbench.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md)
+
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md)
+
+### docs/REFERENCE_REGISTER.md
+
+[Source](../REFERENCE_REGISTER.md) · [Explanation and every line](files/docs/REFERENCE_REGISTER.md.md)
+
+Project document: Controls context register. The companion lists its sections and direct file references.
+
+**Connects to:** [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/REQUIREMENTS_ACCEPTANCE.md
+
+[Source](../REQUIREMENTS_ACCEPTANCE.md) · [Explanation and every line](files/docs/REQUIREMENTS_ACCEPTANCE.md.md)
+
+Project document: Requirements and acceptance evidence. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/evidence/integracad_hardware_terminal.json](files/docs/evidence/integracad_hardware_terminal.json.md)
+
+**Referenced by:** [README.md](files/README.md.md), [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/WORKFLOW_ALIGNMENT.md](files/docs/WORKFLOW_ALIGNMENT.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [docs/superpowers/specs/2026-11-06-integracad-alpha.md](files/docs/superpowers/specs/2026-11-06-integracad-alpha.md.md)
+
+### docs/STANDARDS_GUARDRAILS_AND_GAPS.md
+
+[Source](../STANDARDS_GUARDRAILS_AND_GAPS.md) · [Explanation and every line](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md)
+
+Project document: Standards Guardrails, Controlled Load Model & Knowledge-Gap Register. The companion lists its sections and direct file references.
+
+**Connects to:** [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/infeed_proposal.py](files/integracad/infeed_proposal.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/parts.py](files/integracad/parts.py.md)
+
+**Referenced by:** [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agent_inventory/REMAINING_ITEMS.md](files/docs/agent_inventory/REMAINING_ITEMS.md.md)
+
+### docs/STATUS.md
+
+[Source](../STATUS.md) · [Explanation and every line](files/docs/STATUS.md.md)
+
+Project document: Project status. The companion lists its sections and direct file references.
+
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/CONTROLS_REVIEW_2026-11-06.md](files/docs/CONTROLS_REVIEW_2026-11-06.md.md), [docs/ControlPanelStandard.md](files/docs/ControlPanelStandard.md.md), [docs/ICON_DESIGN.md](files/docs/ICON_DESIGN.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/REQUIREMENTS_ACCEPTANCE.md](files/docs/REQUIREMENTS_ACCEPTANCE.md.md), [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [docs/evidence/2026-11-06-native-global-portable-qa.md](files/docs/evidence/2026-11-06-native-global-portable-qa.md.md), [docs/evidence/2026-11-06-pm-roadmap-consolidation.md](files/docs/evidence/2026-11-06-pm-roadmap-consolidation.md.md), [docs/evidence/2026-11-06-source-package-audit.md](files/docs/evidence/2026-11-06-source-package-audit.md.md), [docs/evidence/integracad_hardware_terminal.json](files/docs/evidence/integracad_hardware_terminal.json.md), [docs/evidence/integracad_icons.json](files/docs/evidence/integracad_icons.json.md), [docs/evidence/integracad_import_formats.json](files/docs/evidence/integracad_import_formats.json.md), [docs/evidence/integracad_persistence_e2e.json](files/docs/evidence/integracad_persistence_e2e.json.md), [integracad/terminals.py](files/integracad/terminals.py.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_import_formats.FCMacro](files/tests/freecad/integracad_import_formats.FCMacro.md)
+
+**Referenced by:** [README.md](files/README.md.md), [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/agent_inventory/REMAINING_ITEMS.md](files/docs/agent_inventory/REMAINING_ITEMS.md.md), [docs/evidence/2026-11-06-pm-roadmap-consolidation.md](files/docs/evidence/2026-11-06-pm-roadmap-consolidation.md.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md)
+
+### docs/TOOLBAR_WORKFLOW.md
+
+[Source](../TOOLBAR_WORKFLOW.md) · [Explanation and every line](files/docs/TOOLBAR_WORKFLOW.md.md)
+
+Project document: IntegraCAD Alpha toolbar and workflow guide. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/INFEED_SIZING_RULE.md](files/docs/INFEED_SIZING_RULE.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/REQUIREMENTS_ACCEPTANCE.md](files/docs/REQUIREMENTS_ACCEPTANCE.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/evidence/integracad_hardware_terminal.json](files/docs/evidence/integracad_hardware_terminal.json.md), [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [freecad/IntegraCADAlpha/resources/icons/bom.svg](files/freecad/IntegraCADAlpha/resources/icons/bom.svg.md), [freecad/IntegraCADAlpha/resources/icons/calculations.svg](files/freecad/IntegraCADAlpha/resources/icons/calculations.svg.md), [freecad/IntegraCADAlpha/resources/icons/circuit.svg](files/freecad/IntegraCADAlpha/resources/icons/circuit.svg.md), [freecad/IntegraCADAlpha/resources/icons/documents.svg](files/freecad/IntegraCADAlpha/resources/icons/documents.svg.md), [freecad/IntegraCADAlpha/resources/icons/edit.svg](files/freecad/IntegraCADAlpha/resources/icons/edit.svg.md), [freecad/IntegraCADAlpha/resources/icons/fasteners.svg](files/freecad/IntegraCADAlpha/resources/icons/fasteners.svg.md), [freecad/IntegraCADAlpha/resources/icons/forms.svg](files/freecad/IntegraCADAlpha/resources/icons/forms.svg.md), [freecad/IntegraCADAlpha/resources/icons/global_library.svg](files/freecad/IntegraCADAlpha/resources/icons/global_library.svg.md), [freecad/IntegraCADAlpha/resources/icons/hardware.svg](files/freecad/IntegraCADAlpha/resources/icons/hardware.svg.md), [freecad/IntegraCADAlpha/resources/icons/import.svg](files/freecad/IntegraCADAlpha/resources/icons/import.svg.md), [freecad/IntegraCADAlpha/resources/icons/ladder.svg](files/freecad/IntegraCADAlpha/resources/icons/ladder.svg.md), [freecad/IntegraCADAlpha/resources/icons/library.svg](files/freecad/IntegraCADAlpha/resources/icons/library.svg.md), [freecad/IntegraCADAlpha/resources/icons/manager.svg](files/freecad/IntegraCADAlpha/resources/icons/manager.svg.md), [freecad/IntegraCADAlpha/resources/icons/open.svg](files/freecad/IntegraCADAlpha/resources/icons/open.svg.md), [freecad/IntegraCADAlpha/resources/icons/panel.svg](files/freecad/IntegraCADAlpha/resources/icons/panel.svg.md), [freecad/IntegraCADAlpha/resources/icons/place_terminal.svg](files/freecad/IntegraCADAlpha/resources/icons/place_terminal.svg.md), [freecad/IntegraCADAlpha/resources/icons/preferences.svg](files/freecad/IntegraCADAlpha/resources/icons/preferences.svg.md), [freecad/IntegraCADAlpha/resources/icons/project.svg](files/freecad/IntegraCADAlpha/resources/icons/project.svg.md), [freecad/IntegraCADAlpha/resources/icons/remount.svg](files/freecad/IntegraCADAlpha/resources/icons/remount.svg.md), [freecad/IntegraCADAlpha/resources/icons/safety.svg](files/freecad/IntegraCADAlpha/resources/icons/safety.svg.md), [freecad/IntegraCADAlpha/resources/icons/signal.svg](files/freecad/IntegraCADAlpha/resources/icons/signal.svg.md), [freecad/IntegraCADAlpha/resources/icons/terminal.svg](files/freecad/IntegraCADAlpha/resources/icons/terminal.svg.md), [freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg](files/freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg.md), [freecad/IntegraCADAlpha/resources/icons/trace.svg](files/freecad/IntegraCADAlpha/resources/icons/trace.svg.md), [freecad/IntegraCADAlpha/resources/icons/wiring.svg](files/freecad/IntegraCADAlpha/resources/icons/wiring.svg.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [workflow.toml](files/workflow.toml.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/WORKBENCH_GUIDE_REVIEW.md
+
+[Source](../WORKBENCH_GUIDE_REVIEW.md) · [Explanation and every line](files/docs/WORKBENCH_GUIDE_REVIEW.md.md)
+
+Project document: Workbench guide and template review. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/ICON_DESIGN.md](files/docs/ICON_DESIGN.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/WORKFLOW_ALIGNMENT.md
+
+[Source](../WORKFLOW_ALIGNMENT.md) · [Explanation and every line](files/docs/WORKFLOW_ALIGNMENT.md.md)
+
+Project document: Workflow alignment. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/REQUIREMENTS_ACCEPTANCE.md](files/docs/REQUIREMENTS_ACCEPTANCE.md.md), [workflow.toml](files/workflow.toml.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/WORKFLOW_HANDS_ON_TEST.md
+
+[Source](../WORKFLOW_HANDS_ON_TEST.md) · [Explanation and every line](files/docs/WORKFLOW_HANDS_ON_TEST.md.md)
+
+Project document: Workflow hands-on test. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/adr/0001-acceptance-documentation-not-certification.md
+
+[Source](../adr/0001-acceptance-documentation-not-certification.md) · [Explanation and every line](files/docs/adr/0001-acceptance-documentation-not-certification.md.md)
+
+Architecture decision record: Acceptance documentation, not software certification. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/adr/0002-ul508a-universal-part-listing-and-standards-guardrails.md
+
+[Source](../adr/0002-ul508a-universal-part-listing-and-standards-guardrails.md) · [Explanation and every line](files/docs/adr/0002-ul508a-universal-part-listing-and-standards-guardrails.md.md)
+
+Architecture decision record: UL 508A universal part listing gate and standards profile guardrails. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/adr/0003-s7-1200-configurator-controlled-loads-and-industry-leader-catalog.md
+
+[Source](../adr/0003-s7-1200-configurator-controlled-loads-and-industry-leader-catalog.md) · [Explanation and every line](files/docs/adr/0003-s7-1200-configurator-controlled-loads-and-industry-leader-catalog.md.md)
+
+Architecture decision record: Siemens S7-1200 Configurator, Controlled Loads, and industry-leader panel catalog. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/ControlPanelStandard.md](files/docs/ControlPanelStandard.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/agent_inventory/AGENTS_ON_FILE.json
+
+[Source](../agent_inventory/AGENTS_ON_FILE.json) · [Explanation and every line](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+Structured project data for AGENTS ON FILE; keys and values are explained in the line walkthrough.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md)
+
+**Referenced by:** [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/agent_inventory/AGENT_DATA_SCHEMA.md](files/docs/agent_inventory/AGENT_DATA_SCHEMA.md.md), [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md), [docs/agent_inventory/README.md](files/docs/agent_inventory/README.md.md), [docs/agent_inventory/agents/roles/backend_guy.md](files/docs/agent_inventory/agents/roles/backend_guy.md.md), [docs/agent_inventory/agents/roles/cad_asset_importer.md](files/docs/agent_inventory/agents/roles/cad_asset_importer.md.md), [docs/agent_inventory/agents/roles/cad_asset_scout.md](files/docs/agent_inventory/agents/roles/cad_asset_scout.md.md), [docs/agent_inventory/agents/roles/circuit_protection_sme.md](files/docs/agent_inventory/agents/roles/circuit_protection_sme.md.md), [docs/agent_inventory/agents/roles/competitor_format_adapter_sme.md](files/docs/agent_inventory/agents/roles/competitor_format_adapter_sme.md.md), [docs/agent_inventory/agents/roles/conductor_sizing_code_sme.md](files/docs/agent_inventory/agents/roles/conductor_sizing_code_sme.md.md), [docs/agent_inventory/agents/roles/controls_engineer_guy.md](files/docs/agent_inventory/agents/roles/controls_engineer_guy.md.md), [docs/agent_inventory/agents/roles/digital_design.md](files/docs/agent_inventory/agents/roles/digital_design.md.md), [docs/agent_inventory/agents/roles/docu_nerd.md](files/docs/agent_inventory/agents/roles/docu_nerd.md.md), [docs/agent_inventory/agents/roles/freecad_api_sme.md](files/docs/agent_inventory/agents/roles/freecad_api_sme.md.md), [docs/agent_inventory/agents/roles/freecad_guy.md](files/docs/agent_inventory/agents/roles/freecad_guy.md.md), [docs/agent_inventory/agents/roles/gui_expert.md](files/docs/agent_inventory/agents/roles/gui_expert.md.md), [docs/agent_inventory/agents/roles/historian.md](files/docs/agent_inventory/agents/roles/historian.md.md), [docs/agent_inventory/agents/roles/iec_electrical_standards_sme.md](files/docs/agent_inventory/agents/roles/iec_electrical_standards_sme.md.md), [docs/agent_inventory/agents/roles/integration_scout.md](files/docs/agent_inventory/agents/roles/integration_scout.md.md), [docs/agent_inventory/agents/roles/manual_guy.md](files/docs/agent_inventory/agents/roles/manual_guy.md.md), [docs/agent_inventory/agents/roles/motor_sizing_sme.md](files/docs/agent_inventory/agents/roles/motor_sizing_sme.md.md), [docs/agent_inventory/agents/roles/nfpa_jic_standards_sme.md](files/docs/agent_inventory/agents/roles/nfpa_jic_standards_sme.md.md), [docs/agent_inventory/agents/roles/panel_builder.md](files/docs/agent_inventory/agents/roles/panel_builder.md.md), [docs/agent_inventory/agents/roles/python_guy.md](files/docs/agent_inventory/agents/roles/python_guy.md.md), [docs/agent_inventory/agents/roles/qa_guy.md](files/docs/agent_inventory/agents/roles/qa_guy.md.md), [docs/agent_inventory/agents/roles/readme_guy.md](files/docs/agent_inventory/agents/roles/readme_guy.md.md), [docs/agent_inventory/agents/roles/schema_guy.md](files/docs/agent_inventory/agents/roles/schema_guy.md.md), [docs/agent_inventory/agents/roles/siemens_s7_1200_sme.md](files/docs/agent_inventory/agents/roles/siemens_s7_1200_sme.md.md), [docs/agent_inventory/agents/roles/standards_adapter_sme.md](files/docs/agent_inventory/agents/roles/standards_adapter_sme.md.md), [docs/agent_inventory/agents/roles/tony_cad.md](files/docs/agent_inventory/agents/roles/tony_cad.md.md), [docs/agent_inventory/agents/roles/vendor_catalog_sme.md](files/docs/agent_inventory/agents/roles/vendor_catalog_sme.md.md), [docs/agent_inventory/agents/roles/web_interface_guy.md](files/docs/agent_inventory/agents/roles/web_interface_guy.md.md)
+
+### docs/agent_inventory/AGENTS_ON_FILE.schema.json
+
+[Source](../agent_inventory/AGENTS_ON_FILE.schema.json) · [Explanation and every line](files/docs/agent_inventory/AGENTS_ON_FILE.schema.json.md)
+
+JSON Schema describing the permitted structure and required fields of the agent inventory.
+
+**Connects to:** [integracad/__init__.py](files/integracad/__init__.py.md)
+
+**Referenced by:** [docs/agent_inventory/README.md](files/docs/agent_inventory/README.md.md)
+
+### docs/agent_inventory/AGENT_DATA_SCHEMA.md
+
+[Source](../agent_inventory/AGENT_DATA_SCHEMA.md) · [Explanation and every line](files/docs/agent_inventory/AGENT_DATA_SCHEMA.md.md)
+
+Project document: Agent inventory data schema. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/README.md](files/docs/agent_inventory/README.md.md)
+
+### docs/agent_inventory/AGENT_PROFILES_INDEX.md
+
+[Source](../agent_inventory/AGENT_PROFILES_INDEX.md) · [Explanation and every line](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+Project document: Agent profile index. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md), [docs/agent_inventory/agents/roles/backend_guy.md](files/docs/agent_inventory/agents/roles/backend_guy.md.md), [docs/agent_inventory/agents/roles/cad_asset_importer.md](files/docs/agent_inventory/agents/roles/cad_asset_importer.md.md), [docs/agent_inventory/agents/roles/cad_asset_scout.md](files/docs/agent_inventory/agents/roles/cad_asset_scout.md.md), [docs/agent_inventory/agents/roles/circuit_protection_sme.md](files/docs/agent_inventory/agents/roles/circuit_protection_sme.md.md), [docs/agent_inventory/agents/roles/competitor_format_adapter_sme.md](files/docs/agent_inventory/agents/roles/competitor_format_adapter_sme.md.md), [docs/agent_inventory/agents/roles/conductor_sizing_code_sme.md](files/docs/agent_inventory/agents/roles/conductor_sizing_code_sme.md.md), [docs/agent_inventory/agents/roles/controls_engineer_guy.md](files/docs/agent_inventory/agents/roles/controls_engineer_guy.md.md), [docs/agent_inventory/agents/roles/digital_design.md](files/docs/agent_inventory/agents/roles/digital_design.md.md), [docs/agent_inventory/agents/roles/docu_nerd.md](files/docs/agent_inventory/agents/roles/docu_nerd.md.md), [docs/agent_inventory/agents/roles/freecad_api_sme.md](files/docs/agent_inventory/agents/roles/freecad_api_sme.md.md), [docs/agent_inventory/agents/roles/freecad_guy.md](files/docs/agent_inventory/agents/roles/freecad_guy.md.md), [docs/agent_inventory/agents/roles/gui_expert.md](files/docs/agent_inventory/agents/roles/gui_expert.md.md), [docs/agent_inventory/agents/roles/historian.md](files/docs/agent_inventory/agents/roles/historian.md.md), [docs/agent_inventory/agents/roles/iec_electrical_standards_sme.md](files/docs/agent_inventory/agents/roles/iec_electrical_standards_sme.md.md), [docs/agent_inventory/agents/roles/integration_scout.md](files/docs/agent_inventory/agents/roles/integration_scout.md.md), [docs/agent_inventory/agents/roles/manual_guy.md](files/docs/agent_inventory/agents/roles/manual_guy.md.md), [docs/agent_inventory/agents/roles/motor_sizing_sme.md](files/docs/agent_inventory/agents/roles/motor_sizing_sme.md.md), [docs/agent_inventory/agents/roles/nfpa_jic_standards_sme.md](files/docs/agent_inventory/agents/roles/nfpa_jic_standards_sme.md.md), [docs/agent_inventory/agents/roles/panel_builder.md](files/docs/agent_inventory/agents/roles/panel_builder.md.md), [docs/agent_inventory/agents/roles/python_guy.md](files/docs/agent_inventory/agents/roles/python_guy.md.md), [docs/agent_inventory/agents/roles/qa_guy.md](files/docs/agent_inventory/agents/roles/qa_guy.md.md), [docs/agent_inventory/agents/roles/readme_guy.md](files/docs/agent_inventory/agents/roles/readme_guy.md.md), [docs/agent_inventory/agents/roles/schema_guy.md](files/docs/agent_inventory/agents/roles/schema_guy.md.md), [docs/agent_inventory/agents/roles/siemens_s7_1200_sme.md](files/docs/agent_inventory/agents/roles/siemens_s7_1200_sme.md.md), [docs/agent_inventory/agents/roles/standards_adapter_sme.md](files/docs/agent_inventory/agents/roles/standards_adapter_sme.md.md), [docs/agent_inventory/agents/roles/tony_cad.md](files/docs/agent_inventory/agents/roles/tony_cad.md.md), [docs/agent_inventory/agents/roles/vendor_catalog_sme.md](files/docs/agent_inventory/agents/roles/vendor_catalog_sme.md.md), [docs/agent_inventory/agents/roles/web_interface_guy.md](files/docs/agent_inventory/agents/roles/web_interface_guy.md.md), [docs/agent_inventory/agents/runtime/backend_builder.md](files/docs/agent_inventory/agents/runtime/backend_builder.md.md), [docs/agent_inventory/agents/runtime/circuit_protection_sme.md](files/docs/agent_inventory/agents/runtime/circuit_protection_sme.md.md), [docs/agent_inventory/agents/runtime/controls_engineer.md](files/docs/agent_inventory/agents/runtime/controls_engineer.md.md), [docs/agent_inventory/agents/runtime/controls_intake_review.md](files/docs/agent_inventory/agents/runtime/controls_intake_review.md.md), [docs/agent_inventory/agents/runtime/digital_design.md](files/docs/agent_inventory/agents/runtime/digital_design.md.md), [docs/agent_inventory/agents/runtime/documentation.md](files/docs/agent_inventory/agents/runtime/documentation.md.md), [docs/agent_inventory/agents/runtime/gui_builder.md](files/docs/agent_inventory/agents/runtime/gui_builder.md.md), [docs/agent_inventory/agents/runtime/gui_expert.md](files/docs/agent_inventory/agents/runtime/gui_expert.md.md), [docs/agent_inventory/agents/runtime/gui_intake_review.md](files/docs/agent_inventory/agents/runtime/gui_intake_review.md.md), [docs/agent_inventory/agents/runtime/historian.md](files/docs/agent_inventory/agents/runtime/historian.md.md), [docs/agent_inventory/agents/runtime/iec_sme.md](files/docs/agent_inventory/agents/runtime/iec_sme.md.md), [docs/agent_inventory/agents/runtime/intake_qa.md](files/docs/agent_inventory/agents/runtime/intake_qa.md.md), [docs/agent_inventory/agents/runtime/intake_revision_qa.md](files/docs/agent_inventory/agents/runtime/intake_revision_qa.md.md), [docs/agent_inventory/agents/runtime/integration_scout.md](files/docs/agent_inventory/agents/runtime/integration_scout.md.md), [docs/agent_inventory/agents/runtime/motor_sizing_sme.md](files/docs/agent_inventory/agents/runtime/motor_sizing_sme.md.md), [docs/agent_inventory/agents/runtime/nfpa_sme.md](files/docs/agent_inventory/agents/runtime/nfpa_sme.md.md), [docs/agent_inventory/agents/runtime/project_form.md](files/docs/agent_inventory/agents/runtime/project_form.md.md), [docs/agent_inventory/agents/runtime/project_manager.md](files/docs/agent_inventory/agents/runtime/project_manager.md.md), [docs/agent_inventory/agents/runtime/root.md](files/docs/agent_inventory/agents/runtime/root.md.md), [docs/agent_inventory/agents/runtime/siemens_sme.md](files/docs/agent_inventory/agents/runtime/siemens_sme.md.md), [docs/agent_inventory/agents/runtime/signal_form.md](files/docs/agent_inventory/agents/runtime/signal_form.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/agent_inventory/README.md
+
+[Source](../agent_inventory/README.md) · [Explanation and every line](files/docs/agent_inventory/README.md.md)
+
+Project document: IntegraCAD Alpha agent inventory and remaining work. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md), [docs/agent_inventory/AGENTS_ON_FILE.schema.json](files/docs/agent_inventory/AGENTS_ON_FILE.schema.json.md), [docs/agent_inventory/AGENT_DATA_SCHEMA.md](files/docs/agent_inventory/AGENT_DATA_SCHEMA.md.md), [docs/agent_inventory/REMAINING_ITEMS.md](files/docs/agent_inventory/REMAINING_ITEMS.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/agent_inventory/REMAINING_ITEMS.md
+
+[Source](../agent_inventory/REMAINING_ITEMS.md) · [Explanation and every line](files/docs/agent_inventory/REMAINING_ITEMS.md.md)
+
+Project document: Remaining IntegraCAD Alpha items. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/ControlPanelStandard.md](files/docs/ControlPanelStandard.md.md), [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/evidence/integracad_icons.json](files/docs/evidence/integracad_icons.json.md), [docs/evidence/integracad_import_formats.json](files/docs/evidence/integracad_import_formats.json.md), [docs/evidence/integracad_persistence_e2e.json](files/docs/evidence/integracad_persistence_e2e.json.md)
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/agent_inventory/README.md](files/docs/agent_inventory/README.md.md)
+
+### docs/agent_inventory/agents/roles/backend_guy.md
+
+[Source](../agent_inventory/agents/roles/backend_guy.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/backend_guy.md.md)
+
+Standing responsibility profile for backend guy; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/cad_asset_importer.md
+
+[Source](../agent_inventory/agents/roles/cad_asset_importer.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/cad_asset_importer.md.md)
+
+Standing responsibility profile for cad asset importer; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/cad_asset_scout.md
+
+[Source](../agent_inventory/agents/roles/cad_asset_scout.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/cad_asset_scout.md.md)
+
+Standing responsibility profile for cad asset scout; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/circuit_protection_sme.md
+
+[Source](../agent_inventory/agents/roles/circuit_protection_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/circuit_protection_sme.md.md)
+
+Standing responsibility profile for circuit protection sme; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/competitor_format_adapter_sme.md
+
+[Source](../agent_inventory/agents/roles/competitor_format_adapter_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/competitor_format_adapter_sme.md.md)
+
+Standing responsibility profile for competitor format adapter sme; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/conductor_sizing_code_sme.md
+
+[Source](../agent_inventory/agents/roles/conductor_sizing_code_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/conductor_sizing_code_sme.md.md)
+
+Standing responsibility profile for conductor sizing code sme; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/controls_engineer_guy.md
+
+[Source](../agent_inventory/agents/roles/controls_engineer_guy.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/controls_engineer_guy.md.md)
+
+Standing responsibility profile for controls engineer guy; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/digital_design.md
+
+[Source](../agent_inventory/agents/roles/digital_design.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/digital_design.md.md)
+
+Standing responsibility profile for digital design; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/docu_nerd.md
+
+[Source](../agent_inventory/agents/roles/docu_nerd.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/docu_nerd.md.md)
+
+Standing responsibility profile for docu nerd; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/freecad_api_sme.md
+
+[Source](../agent_inventory/agents/roles/freecad_api_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/freecad_api_sme.md.md)
+
+Standing responsibility profile for freecad api sme; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/freecad_guy.md
+
+[Source](../agent_inventory/agents/roles/freecad_guy.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/freecad_guy.md.md)
+
+Standing responsibility profile for freecad guy; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/gui_expert.md
+
+[Source](../agent_inventory/agents/roles/gui_expert.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/gui_expert.md.md)
+
+Standing responsibility profile for gui expert; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/historian.md
+
+[Source](../agent_inventory/agents/roles/historian.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/historian.md.md)
+
+Standing responsibility profile for historian; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/iec_electrical_standards_sme.md
+
+[Source](../agent_inventory/agents/roles/iec_electrical_standards_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/iec_electrical_standards_sme.md.md)
+
+Standing responsibility profile for iec electrical standards sme; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/integration_scout.md
+
+[Source](../agent_inventory/agents/roles/integration_scout.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/integration_scout.md.md)
+
+Standing responsibility profile for integration scout; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/manual_guy.md
+
+[Source](../agent_inventory/agents/roles/manual_guy.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/manual_guy.md.md)
+
+Standing responsibility profile for manual guy; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/motor_sizing_sme.md
+
+[Source](../agent_inventory/agents/roles/motor_sizing_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/motor_sizing_sme.md.md)
+
+Standing responsibility profile for motor sizing sme; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/nfpa_jic_standards_sme.md
+
+[Source](../agent_inventory/agents/roles/nfpa_jic_standards_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/nfpa_jic_standards_sme.md.md)
+
+Standing responsibility profile for nfpa jic standards sme; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/panel_builder.md
+
+[Source](../agent_inventory/agents/roles/panel_builder.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/panel_builder.md.md)
+
+Standing responsibility profile for panel builder; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/python_guy.md
+
+[Source](../agent_inventory/agents/roles/python_guy.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/python_guy.md.md)
+
+Standing responsibility profile for python guy; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/qa_guy.md
+
+[Source](../agent_inventory/agents/roles/qa_guy.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/qa_guy.md.md)
+
+Standing responsibility profile for qa guy; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/readme_guy.md
+
+[Source](../agent_inventory/agents/roles/readme_guy.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/readme_guy.md.md)
+
+Standing responsibility profile for readme guy; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/schema_guy.md
+
+[Source](../agent_inventory/agents/roles/schema_guy.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/schema_guy.md.md)
+
+Standing responsibility profile for schema guy; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/siemens_s7_1200_sme.md
+
+[Source](../agent_inventory/agents/roles/siemens_s7_1200_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/siemens_s7_1200_sme.md.md)
+
+Standing responsibility profile for siemens s7 1200 sme; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/standards_adapter_sme.md
+
+[Source](../agent_inventory/agents/roles/standards_adapter_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/standards_adapter_sme.md.md)
+
+Standing responsibility profile for standards adapter sme; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/tony_cad.md
+
+[Source](../agent_inventory/agents/roles/tony_cad.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/tony_cad.md.md)
+
+Standing responsibility profile for tony cad; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/vendor_catalog_sme.md
+
+[Source](../agent_inventory/agents/roles/vendor_catalog_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/vendor_catalog_sme.md.md)
+
+Standing responsibility profile for vendor catalog sme; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/roles/web_interface_guy.md
+
+[Source](../agent_inventory/agents/roles/web_interface_guy.md) · [Explanation and every line](files/docs/agent_inventory/agents/roles/web_interface_guy.md.md)
+
+Standing responsibility profile for web interface guy; documents a role, not proof of an active agent.
+
+**Connects to:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md), [docs/agent_inventory/AGENTS_ON_FILE.json](files/docs/agent_inventory/AGENTS_ON_FILE.json.md)
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/backend_builder.md
+
+[Source](../agent_inventory/agents/runtime/backend_builder.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/backend_builder.md.md)
+
+Historical collaboration-thread profile for backend builder; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/circuit_protection_sme.md
+
+[Source](../agent_inventory/agents/runtime/circuit_protection_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/circuit_protection_sme.md.md)
+
+Historical collaboration-thread profile for circuit protection sme; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/controls_engineer.md
+
+[Source](../agent_inventory/agents/runtime/controls_engineer.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/controls_engineer.md.md)
+
+Historical collaboration-thread profile for controls engineer; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/controls_intake_review.md
+
+[Source](../agent_inventory/agents/runtime/controls_intake_review.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/controls_intake_review.md.md)
+
+Historical collaboration-thread profile for controls intake review; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/digital_design.md
+
+[Source](../agent_inventory/agents/runtime/digital_design.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/digital_design.md.md)
+
+Historical collaboration-thread profile for digital design; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/documentation.md
+
+[Source](../agent_inventory/agents/runtime/documentation.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/documentation.md.md)
+
+Historical collaboration-thread profile for documentation; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/gui_builder.md
+
+[Source](../agent_inventory/agents/runtime/gui_builder.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/gui_builder.md.md)
+
+Historical collaboration-thread profile for gui builder; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/gui_expert.md
+
+[Source](../agent_inventory/agents/runtime/gui_expert.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/gui_expert.md.md)
+
+Historical collaboration-thread profile for gui expert; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/gui_intake_review.md
+
+[Source](../agent_inventory/agents/runtime/gui_intake_review.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/gui_intake_review.md.md)
+
+Historical collaboration-thread profile for gui intake review; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/historian.md
+
+[Source](../agent_inventory/agents/runtime/historian.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/historian.md.md)
+
+Historical collaboration-thread profile for historian; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/iec_sme.md
+
+[Source](../agent_inventory/agents/runtime/iec_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/iec_sme.md.md)
+
+Historical collaboration-thread profile for iec sme; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/infeed_docs.md
+
+[Source](../agent_inventory/agents/runtime/infeed_docs.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/infeed_docs.md.md)
+
+Historical collaboration-thread profile for infeed docs; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/agent_inventory/agents/runtime/intake_qa.md
+
+[Source](../agent_inventory/agents/runtime/intake_qa.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/intake_qa.md.md)
+
+Historical collaboration-thread profile for intake qa; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/intake_revision_qa.md
+
+[Source](../agent_inventory/agents/runtime/intake_revision_qa.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/intake_revision_qa.md.md)
+
+Historical collaboration-thread profile for intake revision qa; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/integration_scout.md
+
+[Source](../agent_inventory/agents/runtime/integration_scout.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/integration_scout.md.md)
+
+Historical collaboration-thread profile for integration scout; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/motor_sizing_sme.md
+
+[Source](../agent_inventory/agents/runtime/motor_sizing_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/motor_sizing_sme.md.md)
+
+Historical collaboration-thread profile for motor sizing sme; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/nfpa_sme.md
+
+[Source](../agent_inventory/agents/runtime/nfpa_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/nfpa_sme.md.md)
+
+Historical collaboration-thread profile for nfpa sme; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/project_form.md
+
+[Source](../agent_inventory/agents/runtime/project_form.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/project_form.md.md)
+
+Historical collaboration-thread profile for project form; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/project_manager.md
+
+[Source](../agent_inventory/agents/runtime/project_manager.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/project_manager.md.md)
+
+Historical collaboration-thread profile for project manager; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/root.md
+
+[Source](../agent_inventory/agents/runtime/root.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/root.md.md)
+
+Historical collaboration-thread profile for root; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/siemens_sme.md
+
+[Source](../agent_inventory/agents/runtime/siemens_sme.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/siemens_sme.md.md)
+
+Historical collaboration-thread profile for siemens sme; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agent_inventory/agents/runtime/signal_form.md
+
+[Source](../agent_inventory/agents/runtime/signal_form.md) · [Explanation and every line](files/docs/agent_inventory/agents/runtime/signal_form.md.md)
+
+Historical collaboration-thread profile for signal form; records a dated report, not current running-agent state.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/agent_inventory/AGENT_PROFILES_INDEX.md](files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md)
+
+### docs/agents/digital_design/ROLE.md
+
+[Source](../agents/digital_design/ROLE.md) · [Explanation and every line](files/docs/agents/digital_design/ROLE.md.md)
+
+Agent workflow instructions: Digital Design agent. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/AGENT_ROSTER.md](files/docs/AGENT_ROSTER.md.md)
+
+### docs/agents/domain.md
+
+[Source](../agents/domain.md) · [Explanation and every line](files/docs/agents/domain.md.md)
+
+Agent workflow instructions: Domain docs. The companion lists its sections and direct file references.
+
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md)
+
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md)
+
+### docs/agents/issue-tracker.md
+
+[Source](../agents/issue-tracker.md) · [Explanation and every line](files/docs/agents/issue-tracker.md.md)
+
+Agent workflow instructions: Issue tracker: GitHub. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md)
+
+### docs/agents/triage-labels.md
+
+[Source](../agents/triage-labels.md) · [Explanation and every line](files/docs/agents/triage-labels.md.md)
+
+Agent workflow instructions: Triage labels. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md)
+
+### docs/evidence/2026-11-06-final-package-qa.md
+
+[Source](../evidence/2026-11-06-final-package-qa.md) · [Explanation and every line](files/docs/evidence/2026-11-06-final-package-qa.md.md)
+
+Historical activity or verification record: Independent package QA — 2026-11-06. The companion lists its sections and direct file references.
+
+**Connects to:** [package.xml](files/package.xml.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/2026-11-06-hardware-terminal-integration-qa.md
+
+[Source](../evidence/2026-11-06-hardware-terminal-integration-qa.md) · [Explanation and every line](files/docs/evidence/2026-11-06-hardware-terminal-integration-qa.md.md)
+
+Historical activity or verification record: Hardware browser and terminal integration QA — 2026-11-06. The companion lists its sections and direct file references.
+
+**Connects to:** [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/2026-11-06-native-global-portable-qa.md
+
+[Source](../evidence/2026-11-06-native-global-portable-qa.md) · [Explanation and every line](files/docs/evidence/2026-11-06-native-global-portable-qa.md.md)
+
+Historical activity or verification record: Current native / global-library / portable QA — 2026-11-06. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/evidence/integracad_addons_portable.json](files/docs/evidence/integracad_addons_portable.json.md), [docs/evidence/integracad_drawings.json](files/docs/evidence/integracad_drawings.json.md), [docs/evidence/integracad_gui_database_reopen.json](files/docs/evidence/integracad_gui_database_reopen.json.md), [docs/evidence/integracad_gui_global_library.json](files/docs/evidence/integracad_gui_global_library.json.md), [docs/evidence/integracad_lifecycle_extended.json](files/docs/evidence/integracad_lifecycle_extended.json.md), [docs/evidence/native-techdraw-reference.png](files/docs/evidence/native-techdraw-reference.png.md)
+
+**Referenced by:** [docs/STATUS.md](files/docs/STATUS.md.md)
+
+### docs/evidence/2026-11-06-pm-roadmap-consolidation.md
+
+[Source](../evidence/2026-11-06-pm-roadmap-consolidation.md) · [Explanation and every line](files/docs/evidence/2026-11-06-pm-roadmap-consolidation.md.md)
+
+Historical activity or verification record: PM roadmap and requirement evidence consolidation. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/STATUS.md](files/docs/STATUS.md.md), [integracad/portable.py](files/integracad/portable.py.md)
+
+**Referenced by:** [docs/STATUS.md](files/docs/STATUS.md.md)
+
+### docs/evidence/2026-11-06-source-package-audit.md
+
+[Source](../evidence/2026-11-06-source-package-audit.md) · [Explanation and every line](files/docs/evidence/2026-11-06-source-package-audit.md.md)
+
+Historical activity or verification record: Focused source-package and import audit — 2026-11-06. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/evidence/integracad_import_formats.json](files/docs/evidence/integracad_import_formats.json.md), [package.xml](files/package.xml.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md)
+
+**Referenced by:** [docs/STATUS.md](files/docs/STATUS.md.md)
+
+### docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md
+
+[Source](../evidence/2026-12-09-actual-io-after-intake-editor-retirement.md) · [Explanation and every line](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
+
+Historical activity or verification record: Actual I/O verification after retiring the legacy intake editor. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/evidence/integracad_gui_intake_edge_cases.json](files/docs/evidence/integracad_gui_intake_edge_cases.json.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md), [tests/test_signal_intake_gui.py](files/tests/test_signal_intake_gui.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/integracad_acceptance.json
+
+[Source](../evidence/integracad_acceptance.json) · [Explanation and every line](files/docs/evidence/integracad_acceptance.json.md)
+
+Saved machine-readable acceptance evidence for acceptance. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/integracad_addons_portable.json
+
+[Source](../evidence/integracad_addons_portable.json) · [Explanation and every line](files/docs/evidence/integracad_addons_portable.json.md)
+
+Saved machine-readable acceptance evidence for addons portable. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/evidence/2026-11-06-native-global-portable-qa.md](files/docs/evidence/2026-11-06-native-global-portable-qa.md.md)
+
+### docs/evidence/integracad_drawings.json
+
+[Source](../evidence/integracad_drawings.json) · [Explanation and every line](files/docs/evidence/integracad_drawings.json.md)
+
+Saved machine-readable acceptance evidence for drawings. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/evidence/2026-11-06-native-global-portable-qa.md](files/docs/evidence/2026-11-06-native-global-portable-qa.md.md)
+
+### docs/evidence/integracad_gui_database_reopen.json
+
+[Source](../evidence/integracad_gui_database_reopen.json) · [Explanation and every line](files/docs/evidence/integracad_gui_database_reopen.json.md)
+
+Saved machine-readable acceptance evidence for gui database reopen. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/evidence/2026-11-06-native-global-portable-qa.md](files/docs/evidence/2026-11-06-native-global-portable-qa.md.md)
+
+### docs/evidence/integracad_gui_global_library.json
+
+[Source](../evidence/integracad_gui_global_library.json) · [Explanation and every line](files/docs/evidence/integracad_gui_global_library.json.md)
+
+Saved machine-readable acceptance evidence for gui global library. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/evidence/2026-11-06-native-global-portable-qa.md](files/docs/evidence/2026-11-06-native-global-portable-qa.md.md)
+
+### docs/evidence/integracad_gui_intake_edge_cases.json
+
+[Source](../evidence/integracad_gui_intake_edge_cases.json) · [Explanation and every line](files/docs/evidence/integracad_gui_intake_edge_cases.json.md)
+
+Saved machine-readable acceptance evidence for gui intake edge cases. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md)
+
+### docs/evidence/integracad_gui_panel_suggestions.json
+
+[Source](../evidence/integracad_gui_panel_suggestions.json) · [Explanation and every line](files/docs/evidence/integracad_gui_panel_suggestions.json.md)
+
+Saved machine-readable acceptance evidence for gui panel suggestions. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/integracad_hardware_terminal.json
+
+[Source](../evidence/integracad_hardware_terminal.json) · [Explanation and every line](files/docs/evidence/integracad_hardware_terminal.json.md)
+
+Saved machine-readable acceptance evidence for hardware terminal. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/REQUIREMENTS_ACCEPTANCE.md](files/docs/REQUIREMENTS_ACCEPTANCE.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md)
+
+### docs/evidence/integracad_icons.json
+
+[Source](../evidence/integracad_icons.json) · [Explanation and every line](files/docs/evidence/integracad_icons.json.md)
+
+Saved machine-readable acceptance evidence for icons. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agent_inventory/REMAINING_ITEMS.md](files/docs/agent_inventory/REMAINING_ITEMS.md.md)
+
+### docs/evidence/integracad_import_formats.json
+
+[Source](../evidence/integracad_import_formats.json) · [Explanation and every line](files/docs/evidence/integracad_import_formats.json.md)
+
+Saved machine-readable acceptance evidence for import formats. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agent_inventory/REMAINING_ITEMS.md](files/docs/agent_inventory/REMAINING_ITEMS.md.md), [docs/evidence/2026-11-06-source-package-audit.md](files/docs/evidence/2026-11-06-source-package-audit.md.md)
+
+### docs/evidence/integracad_lifecycle_extended.json
+
+[Source](../evidence/integracad_lifecycle_extended.json) · [Explanation and every line](files/docs/evidence/integracad_lifecycle_extended.json.md)
+
+Saved machine-readable acceptance evidence for lifecycle extended. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/evidence/2026-11-06-native-global-portable-qa.md](files/docs/evidence/2026-11-06-native-global-portable-qa.md.md)
+
+### docs/evidence/integracad_persistence_e2e.json
+
+[Source](../evidence/integracad_persistence_e2e.json) · [Explanation and every line](files/docs/evidence/integracad_persistence_e2e.json.md)
+
+Saved machine-readable acceptance evidence for persistence e2e. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agent_inventory/REMAINING_ITEMS.md](files/docs/agent_inventory/REMAINING_ITEMS.md.md)
+
+### docs/evidence/integracad_preferences_native.json
+
+[Source](../evidence/integracad_preferences_native.json) · [Explanation and every line](files/docs/evidence/integracad_preferences_native.json.md)
+
+Saved machine-readable acceptance evidence for preferences native. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/native-techdraw-reference.png
+
+[Source](../evidence/native-techdraw-reference.png) · [Explanation and every line](files/docs/evidence/native-techdraw-reference.png.md)
+
+Saved visual evidence: native techdraw reference. It documents a captured rendering, rather than a live test result.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/evidence/2026-11-06-native-global-portable-qa.md](files/docs/evidence/2026-11-06-native-global-portable-qa.md.md)
+
+### docs/evidence/place-terminal-sizes.png
+
+[Source](../evidence/place-terminal-sizes.png) · [Explanation and every line](files/docs/evidence/place-terminal-sizes.png.md)
+
+Saved visual evidence: place terminal sizes. It documents a captured rendering, rather than a live test result.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/ICON_DESIGN.md](files/docs/ICON_DESIGN.md.md)
+
+### docs/evidence/toolbar-icons-dark.png
+
+[Source](../evidence/toolbar-icons-dark.png) · [Explanation and every line](files/docs/evidence/toolbar-icons-dark.png.md)
+
+Saved visual evidence: toolbar icons dark. It documents a captured rendering, rather than a live test result.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/ICON_DESIGN.md](files/docs/ICON_DESIGN.md.md)
+
+### docs/evidence/toolbar-icons-light.png
+
+[Source](../evidence/toolbar-icons-light.png) · [Explanation and every line](files/docs/evidence/toolbar-icons-light.png.md)
+
+Saved visual evidence: toolbar icons light. It documents a captured rendering, rather than a live test result.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/ICON_DESIGN.md](files/docs/ICON_DESIGN.md.md)
+
+### docs/superpowers/plans/2026-11-06-integracad-alpha.md
+
+[Source](../superpowers/plans/2026-11-06-integracad-alpha.md) · [Explanation and every line](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md)
+
+Implementation plan: IntegraCAD Alpha Implementation Plan. The companion lists its sections and direct file references.
+
+**Connects to:** [README.md](files/README.md.md), [docs/REQUIREMENTS_ACCEPTANCE.md](files/docs/REQUIREMENTS_ACCEPTANCE.md.md), [docs/superpowers/specs/2026-11-06-integracad-alpha.md](files/docs/superpowers/specs/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [integracad/__init__.py](files/integracad/__init__.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/portable.py](files/integracad/portable.py.md), [integracad/project.py](files/integracad/project.py.md), [package.xml](files/package.xml.md), [tests/test_cad_contract.py](files/tests/test_cad_contract.py.md), [tests/test_engineering.py](files/tests/test_engineering.py.md), [tests/test_exports.py](files/tests/test_exports.py.md), [tests/test_project.py](files/tests/test_project.py.md), [tests/test_service.py](files/tests/test_service.py.md)
+
+**Referenced by:** [README.md](files/README.md.md)
+
+### docs/superpowers/plans/2026-12-05-configurator-workflow.md
+
+[Source](../superpowers/plans/2026-12-05-configurator-workflow.md) · [Explanation and every line](files/docs/superpowers/plans/2026-12-05-configurator-workflow.md.md)
+
+Implementation plan: Configurator Workflow Implementation Plan. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/superpowers/specs/2026-12-05-configurator-workflow-design.md](files/docs/superpowers/specs/2026-12-05-configurator-workflow-design.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/superpowers/specs/2026-11-06-integracad-alpha.md
+
+[Source](../superpowers/specs/2026-11-06-integracad-alpha.md) · [Explanation and every line](files/docs/superpowers/specs/2026-11-06-integracad-alpha.md.md)
+
+Product/design specification: IntegraCAD Alpha product specification. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/REQUIREMENTS_ACCEPTANCE.md](files/docs/REQUIREMENTS_ACCEPTANCE.md.md), [integracad/portable.py](files/integracad/portable.py.md)
+
+**Referenced by:** [README.md](files/README.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md)
+
+### docs/superpowers/specs/2026-12-05-configurator-workflow-design.md
+
+[Source](../superpowers/specs/2026-12-05-configurator-workflow-design.md) · [Explanation and every line](files/docs/superpowers/specs/2026-12-05-configurator-workflow-design.md.md)
+
+Product/design specification: Connect the hardware workflow to the Configurator. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/superpowers/plans/2026-12-05-configurator-workflow.md](files/docs/superpowers/plans/2026-12-05-configurator-workflow.md.md)
+
+## examples (2 files)
+
+### examples/siemens-g2-catalog.json
+
+[Source](../../examples/siemens-g2-catalog.json) · [Explanation and every line](files/examples/siemens-g2-catalog.json.md)
+
+Supplies example Siemens G2 CPU/module catalog data and compatibility/source metadata used by catalog and Configurator checks.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/IO_INTAKE_TEST_DRIVE.md](files/docs/IO_INTAKE_TEST_DRIVE.md.md), [docs/REFERENCE_REGISTER.md](files/docs/REFERENCE_REGISTER.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_catalog.py](files/tests/test_catalog.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md)
+
+### examples/terminal-metadata.json
+
+[Source](../../examples/terminal-metadata.json) · [Explanation and every line](files/examples/terminal-metadata.json.md)
+
+Shows the terminal metadata interchange shape, including explicit pin positions, directions, and provenance.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+## freecad (44 files)
+
+### freecad/IntegraCADAlpha/__init__.py
+
+[Source](../../freecad/IntegraCADAlpha/__init__.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/__init__.py.md)
+
+IntegraCAD Alpha FreeCAD adapter. This is a package entry point, not a standalone application.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [pyproject.toml](files/pyproject.toml.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md), [tests/freecad/integracad_gui_global_library.FCMacro](files/tests/freecad/integracad_gui_global_library.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
+
+### freecad/IntegraCADAlpha/actual_io_dialog.py
+
+[Source](../../freecad/IntegraCADAlpha/actual_io_dialog.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md)
+
+Provides the current Actual I/O editor and an editable draft model, including Physical Channel and Network Data Point field changes.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/intake.py](files/integracad/intake.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md)
+
+### freecad/IntegraCADAlpha/collaboration.py
+
+[Source](../../freecad/IntegraCADAlpha/collaboration.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/collaboration.py.md)
+
+Provides native portable request/review dialogs and prepares local email attachment drafts.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [integracad/__init__.py](files/integracad/__init__.py.md), [integracad/bundle.py](files/integracad/bundle.py.md), [integracad/portable.py](files/integracad/portable.py.md)
+
+**Referenced by:** [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+### freecad/IntegraCADAlpha/commands.py
+
+[Source](../../freecad/IntegraCADAlpha/commands.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/commands.py.md)
+
+Implements toolbar/menu actions and connects native dialogs, ProjectStore transactions, CAD placement, engineering calculations, and exports.
+
+**Connects to:** [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/resources/icons/calculations.svg](files/freecad/IntegraCADAlpha/resources/icons/calculations.svg.md), [freecad/IntegraCADAlpha/resources/icons/circuit.svg](files/freecad/IntegraCADAlpha/resources/icons/circuit.svg.md), [freecad/IntegraCADAlpha/resources/icons/documents.svg](files/freecad/IntegraCADAlpha/resources/icons/documents.svg.md), [freecad/IntegraCADAlpha/resources/icons/edit.svg](files/freecad/IntegraCADAlpha/resources/icons/edit.svg.md), [freecad/IntegraCADAlpha/resources/icons/fasteners.svg](files/freecad/IntegraCADAlpha/resources/icons/fasteners.svg.md), [freecad/IntegraCADAlpha/resources/icons/forms.svg](files/freecad/IntegraCADAlpha/resources/icons/forms.svg.md), [freecad/IntegraCADAlpha/resources/icons/global_library.svg](files/freecad/IntegraCADAlpha/resources/icons/global_library.svg.md), [freecad/IntegraCADAlpha/resources/icons/integracad.svg](files/freecad/IntegraCADAlpha/resources/icons/integracad.svg.md), [freecad/IntegraCADAlpha/resources/icons/ladder.svg](files/freecad/IntegraCADAlpha/resources/icons/ladder.svg.md), [freecad/IntegraCADAlpha/resources/icons/library.svg](files/freecad/IntegraCADAlpha/resources/icons/library.svg.md), [freecad/IntegraCADAlpha/resources/icons/manager.svg](files/freecad/IntegraCADAlpha/resources/icons/manager.svg.md), [freecad/IntegraCADAlpha/resources/icons/open.svg](files/freecad/IntegraCADAlpha/resources/icons/open.svg.md), [freecad/IntegraCADAlpha/resources/icons/panel.svg](files/freecad/IntegraCADAlpha/resources/icons/panel.svg.md), [freecad/IntegraCADAlpha/resources/icons/place_terminal.svg](files/freecad/IntegraCADAlpha/resources/icons/place_terminal.svg.md), [freecad/IntegraCADAlpha/resources/icons/preferences.svg](files/freecad/IntegraCADAlpha/resources/icons/preferences.svg.md), [freecad/IntegraCADAlpha/resources/icons/project.svg](files/freecad/IntegraCADAlpha/resources/icons/project.svg.md), [freecad/IntegraCADAlpha/resources/icons/remount.svg](files/freecad/IntegraCADAlpha/resources/icons/remount.svg.md), [freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg](files/freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg.md), [freecad/IntegraCADAlpha/resources/icons/trace.svg](files/freecad/IntegraCADAlpha/resources/icons/trace.svg.md), [freecad/IntegraCADAlpha/resources/icons/wiring.svg](files/freecad/IntegraCADAlpha/resources/icons/wiring.svg.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [integracad/__init__.py](files/integracad/__init__.py.md), [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/infeed_proposal.py](files/integracad/infeed_proposal.py.md), [integracad/library.py](files/integracad/library.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/project.py](files/integracad/project.py.md), [integracad/terminals.py](files/integracad/terminals.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_global_library.FCMacro](files/tests/freecad/integracad_gui_global_library.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_icons.FCMacro](files/tests/freecad/integracad_icons.FCMacro.md), [tests/freecad/integracad_import_formats.FCMacro](files/tests/freecad/integracad_import_formats.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_cad_contract.py](files/tests/test_cad_contract.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md), [tests/test_hardware_browser.py](files/tests/test_hardware_browser.py.md), [tests/test_intake.py](files/tests/test_intake.py.md), [tests/test_lifecycle_persistence.py](files/tests/test_lifecycle_persistence.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md), [tests/test_signal_intake_gui.py](files/tests/test_signal_intake_gui.py.md)
+
+### freecad/IntegraCADAlpha/contract.py
+
+[Source](../../freecad/IntegraCADAlpha/contract.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/contract.py.md)
+
+Validates data crossing into CAD, creates a physical conductor and its graph edge together, and exposes canonical report snapshots.
+
+**Connects to:** [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad/portable.py](files/integracad/portable.py.md)
+
+**Referenced by:** [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_addons_portable.FCMacro](files/tests/freecad/integracad_addons_portable.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_cad_contract.py](files/tests/test_cad_contract.py.md), [tests/test_exports.py](files/tests/test_exports.py.md)
+
+### freecad/IntegraCADAlpha/drawings.py
+
+[Source](../../freecad/IntegraCADAlpha/drawings.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/drawings.py.md)
+
+Creates native TechDraw sheets with geometry, editable dimensions, and paginated schedules.
+
+**Connects to:** [integracad/exports.py](files/integracad/exports.py.md), [integracad/standards.py](files/integracad/standards.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_drawings_debug.FCMacro](files/tests/freecad/integracad_drawings_debug.FCMacro.md), [tests/freecad/integracad_techdraw_overflow.FCMacro](files/tests/freecad/integracad_techdraw_overflow.FCMacro.md), [tests/test_acceptance_package.py](files/tests/test_acceptance_package.py.md), [tests/test_exports.py](files/tests/test_exports.py.md), [tests/test_techdraw_overflow.py](files/tests/test_techdraw_overflow.py.md), [tests/test_ul508a_gate.py](files/tests/test_ul508a_gate.py.md)
+
+### freecad/IntegraCADAlpha/hardware_browser.py
+
+[Source](../../freecad/IntegraCADAlpha/hardware_browser.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/hardware_browser.py.md)
+
+Reads a catalog, filters products by category/search, and returns an explicit native Qt product selection.
+
+**Connects to:** [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_gui_edge_cases.py](files/tests/test_gui_edge_cases.py.md), [tests/test_hardware_browser.py](files/tests/test_hardware_browser.py.md)
+
+### freecad/IntegraCADAlpha/init_gui.py
+
+[Source](../../freecad/IntegraCADAlpha/init_gui.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/init_gui.py.md)
+
+Registers the namespaced workbench with FreeCAD while keeping GUI imports out of the pure Python domain.
+
+**Connects to:** [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md)
+
+**Referenced by:** [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [tests/freecad/integracad_icons.FCMacro](files/tests/freecad/integracad_icons.FCMacro.md), [tests/test_packaging.py](files/tests/test_packaging.py.md)
+
+### freecad/IntegraCADAlpha/integrations.py
+
+[Source](../../freecad/IntegraCADAlpha/integrations.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/integrations.py.md)
+
+Adapts installed Cables, Fasteners, and Bill of Materials workbenches to route wires, create fasteners, and export native BOMs.
+
+**Connects to:** [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [integracad/parts.py](files/integracad/parts.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_addons_portable.FCMacro](files/tests/freecad/integracad_addons_portable.FCMacro.md), [tests/test_bom_reconciliation.py](files/tests/test_bom_reconciliation.py.md), [tests/test_integrations.py](files/tests/test_integrations.py.md)
+
+### freecad/IntegraCADAlpha/lifecycle.py
+
+[Source](../../freecad/IntegraCADAlpha/lifecycle.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/lifecycle.py.md)
+
+Keeps FreeCAD documents, embedded snapshots, and SQLite project stores synchronized across edits, save/reopen, undo/redo, and reconciliation.
+
+**Connects to:** [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [integracad/portable.py](files/integracad/portable.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_addons_portable.FCMacro](files/tests/freecad/integracad_addons_portable.FCMacro.md), [tests/freecad/integracad_drawings_debug.FCMacro](files/tests/freecad/integracad_drawings_debug.FCMacro.md), [tests/freecad/integracad_gui_global_library.FCMacro](files/tests/freecad/integracad_gui_global_library.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_import_formats.FCMacro](files/tests/freecad/integracad_import_formats.FCMacro.md), [tests/freecad/integracad_lifecycle_extended.FCMacro](files/tests/freecad/integracad_lifecycle_extended.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/freecad/integracad_techdraw_overflow.FCMacro](files/tests/freecad/integracad_techdraw_overflow.FCMacro.md), [tests/test_lifecycle.py](files/tests/test_lifecycle.py.md), [tests/test_lifecycle_persistence.py](files/tests/test_lifecycle_persistence.py.md)
+
+### freecad/IntegraCADAlpha/machine_placement_dialog.py
+
+[Source](../../freecad/IntegraCADAlpha/machine_placement_dialog.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md)
+
+Collects optional machine drawing, placement, and wire-length estimate facts.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/engineering.py](files/integracad/engineering.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+### freecad/IntegraCADAlpha/managed_load_dialog.py
+
+[Source](../../freecad/IntegraCADAlpha/managed_load_dialog.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md)
+
+Collects Stage 3 Controlled Load and Motor Plate facts separately from controller I/O.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md)
+
+### freecad/IntegraCADAlpha/objects.py
+
+[Source](../../freecad/IntegraCADAlpha/objects.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/objects.py.md)
+
+Binds persistent record IDs and ownership to native FreeCAD objects, proxies, terminal markers, and envelope geometry.
+
+**Connects to:** [freecad/IntegraCADAlpha/resources/icons/integracad.svg](files/freecad/IntegraCADAlpha/resources/icons/integracad.svg.md)
+
+**Referenced by:** [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_addons_portable.FCMacro](files/tests/freecad/integracad_addons_portable.FCMacro.md), [tests/freecad/integracad_drawings_debug.FCMacro](files/tests/freecad/integracad_drawings_debug.FCMacro.md), [tests/freecad/integracad_gui_global_library.FCMacro](files/tests/freecad/integracad_gui_global_library.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_import_formats.FCMacro](files/tests/freecad/integracad_import_formats.FCMacro.md), [tests/freecad/integracad_lifecycle_extended.FCMacro](files/tests/freecad/integracad_lifecycle_extended.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/freecad/integracad_techdraw_overflow.FCMacro](files/tests/freecad/integracad_techdraw_overflow.FCMacro.md), [tests/test_lifecycle.py](files/tests/test_lifecycle.py.md)
+
+### freecad/IntegraCADAlpha/preferences.py
+
+[Source](../../freecad/IntegraCADAlpha/preferences.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/preferences.py.md)
+
+Registers native preferences, reads explicitly sourced wire-rule profiles, and applies selected rules to physical wires.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_preferences.py](files/tests/test_preferences.py.md)
+
+### freecad/IntegraCADAlpha/project_intake_dialog.py
+
+[Source](../../freecad/IntegraCADAlpha/project_intake_dialog.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md)
+
+Collects project, supply, standards-edition, and owner-request facts without inventing unknown values.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/infeed_proposal.py](files/integracad/infeed_proposal.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/bom.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/bom.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/bom.svg.md)
+
+Vector artwork for the bom icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md)
+
+### freecad/IntegraCADAlpha/resources/icons/calculations.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/calculations.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/calculations.svg.md)
+
+Vector artwork for the calculations icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/circuit.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/circuit.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/circuit.svg.md)
+
+Vector artwork for the circuit icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/documents.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/documents.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/documents.svg.md)
+
+Vector artwork for the documents icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/edit.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/edit.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/edit.svg.md)
+
+Vector artwork for the edit icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/fasteners.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/fasteners.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/fasteners.svg.md)
+
+Vector artwork for the fasteners icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/forms.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/forms.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/forms.svg.md)
+
+Vector artwork for the forms icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/global_library.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/global_library.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/global_library.svg.md)
+
+Vector artwork for the global library icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/hardware.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/hardware.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/hardware.svg.md)
+
+Vector artwork for the hardware icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md)
+
+### freecad/IntegraCADAlpha/resources/icons/import.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/import.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/import.svg.md)
+
+Vector artwork for the import icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md)
+
+### freecad/IntegraCADAlpha/resources/icons/integracad.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/integracad.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/integracad.svg.md)
+
+Vector artwork for the integracad icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [package.xml](files/package.xml.md)
+
+### freecad/IntegraCADAlpha/resources/icons/ladder.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/ladder.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/ladder.svg.md)
+
+Vector artwork for the ladder icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/library.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/library.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/library.svg.md)
+
+Vector artwork for the library icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/manager.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/manager.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/manager.svg.md)
+
+Vector artwork for the manager icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/open.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/open.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/open.svg.md)
+
+Vector artwork for the open icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/panel.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/panel.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/panel.svg.md)
+
+Vector artwork for the panel icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/place_terminal.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/place_terminal.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/place_terminal.svg.md)
+
+Vector artwork for the place terminal icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg.md)
+
+Vector artwork for the preferences-integracadalpha icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md)
+
+### freecad/IntegraCADAlpha/resources/icons/preferences.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/preferences.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/preferences.svg.md)
+
+Vector artwork for the preferences icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/project.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/project.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/project.svg.md)
+
+Vector artwork for the project icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/remount.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/remount.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/remount.svg.md)
+
+Vector artwork for the remount icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/safety.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/safety.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/safety.svg.md)
+
+Vector artwork for the safety icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md)
+
+### freecad/IntegraCADAlpha/resources/icons/signal.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/signal.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/signal.svg.md)
+
+Vector artwork for the signal icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md)
+
+### freecad/IntegraCADAlpha/resources/icons/terminal.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/terminal.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/terminal.svg.md)
+
+Vector artwork for the terminal icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md)
+
+### freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg.md)
+
+Vector artwork for the terminal metadata icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/trace.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/trace.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/trace.svg.md)
+
+Vector artwork for the trace icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/resources/icons/wiring.svg
+
+[Source](../../freecad/IntegraCADAlpha/resources/icons/wiring.svg) · [Explanation and every line](files/freecad/IntegraCADAlpha/resources/icons/wiring.svg.md)
+
+Vector artwork for the wiring icon. FreeCAD/Qt or documentation renders its SVG shapes; it contains no Python behavior.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+### freecad/IntegraCADAlpha/terminal_placement.py
+
+[Source](../../freecad/IntegraCADAlpha/terminal_placement.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/terminal_placement.py.md)
+
+Maps selected part terminals from metadata or manual entry and preserves stable terminal identities during remapping.
+
+**Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_gui_edge_cases.py](files/tests/test_gui_edge_cases.py.md), [tests/test_terminal_placement.py](files/tests/test_terminal_placement.py.md)
+
+### freecad/IntegraCADAlpha/workbench.py
+
+[Source](../../freecad/IntegraCADAlpha/workbench.py) · [Explanation and every line](files/freecad/IntegraCADAlpha/workbench.py.md)
+
+Declares the ordered Workflow and Designer toolbars/menus and initializes command registration.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/resources/icons/integracad.svg](files/freecad/IntegraCADAlpha/resources/icons/integracad.svg.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md)
+
+## integracad (16 files)
+
+### integracad/__init__.py
+
+[Source](../../integracad/__init__.py) · [Explanation and every line](files/integracad/__init__.py.md)
+
+Pure Python IntegraCAD domain services; no FreeCAD dependency. This is a package entry point, not a standalone application.
+
+**Connects to:** [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** [docs/agent_inventory/AGENTS_ON_FILE.schema.json](files/docs/agent_inventory/AGENTS_ON_FILE.schema.json.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/portable.py](files/integracad/portable.py.md), [pyproject.toml](files/pyproject.toml.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+
+### integracad/bundle.py
+
+[Source](../../integracad/bundle.py) · [Explanation and every line](files/integracad/bundle.py.md)
+
+Exports portable project ZIP archives using a consistent database backup and validates imports before creating a new project directory.
+
+**Connects to:** [integracad/portable.py](files/integracad/portable.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_addons_portable.FCMacro](files/tests/freecad/integracad_addons_portable.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_bundle.py](files/tests/test_bundle.py.md), [tests/test_calculations_persistence.py](files/tests/test_calculations_persistence.py.md)
+
+### integracad/calculations.py
+
+[Source](../../integracad/calculations.py) · [Explanation and every line](files/integracad/calculations.py.md)
+
+Persists versioned calculation records, fingerprints their governing inputs, detects stale results, and guards local review dispositions.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [integracad/exports.py](files/integracad/exports.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_acceptance_package.py](files/tests/test_acceptance_package.py.md), [tests/test_calculations_persistence.py](files/tests/test_calculations_persistence.py.md)
+
+### integracad/configurator.py
+
+[Source](../../integracad/configurator.py) · [Explanation and every line](files/integracad/configurator.py.md)
+
+Coordinates I/O demand, Controlled Loads, Siemens hardware generation filtering, and panel subsystem proposals into one Configurator result.
+
+**Connects to:** [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/parts.py](files/integracad/parts.py.md), [integracad/standards.py](files/integracad/standards.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_configurator.py](files/tests/test_configurator.py.md)
+
+### integracad/controlled_loads.py
+
+[Source](../../integracad/controlled_loads.py) · [Explanation and every line](files/integracad/controlled_loads.py.md)
+
+Normalizes legacy and canonical Controlled Load records, validates Motor Plate data, and derives required branch and panel roles.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_controlled_loads.py](files/tests/test_controlled_loads.py.md)
+
+### integracad/engineering.py
+
+[Source](../../integracad/engineering.py) · [Explanation and every line](files/integracad/engineering.py.md)
+
+Calculates source-governed hardware, wiring, load, layout, safety-documentation, branch, SCCR, and thermal proposals from records and explicit rule data.
+
+**Connects to:** [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/intake.py](files/integracad/intake.py.md)
+
+**Referenced by:** [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_acceptance_package.py](files/tests/test_acceptance_package.py.md), [tests/test_cad_contract.py](files/tests/test_cad_contract.py.md), [tests/test_calculations_persistence.py](files/tests/test_calculations_persistence.py.md), [tests/test_catalog.py](files/tests/test_catalog.py.md), [tests/test_configurator.py](files/tests/test_configurator.py.md), [tests/test_controlled_loads.py](files/tests/test_controlled_loads.py.md), [tests/test_engineering.py](files/tests/test_engineering.py.md), [tests/test_intake.py](files/tests/test_intake.py.md), [tests/test_layout_axes.py](files/tests/test_layout_axes.py.md), [tests/test_machine_placement.py](files/tests/test_machine_placement.py.md), [tests/test_managed_loads.py](files/tests/test_managed_loads.py.md), [tests/test_preferences.py](files/tests/test_preferences.py.md)
+
+### integracad/exports.py
+
+[Source](../../integracad/exports.py) · [Explanation and every line](files/integracad/exports.py.md)
+
+Builds CSV schedules, framed SVG drawings, and review packages from record snapshots and calculation/standards findings.
+
+**Connects to:** [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/parts.py](files/integracad/parts.py.md), [integracad/standards.py](files/integracad/standards.py.md)
+
+**Referenced by:** [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_acceptance_package.py](files/tests/test_acceptance_package.py.md), [tests/test_bom_reconciliation.py](files/tests/test_bom_reconciliation.py.md), [tests/test_calculations_persistence.py](files/tests/test_calculations_persistence.py.md), [tests/test_controlled_loads.py](files/tests/test_controlled_loads.py.md), [tests/test_exports.py](files/tests/test_exports.py.md), [tests/test_intake.py](files/tests/test_intake.py.md), [tests/test_standards_guardrails.py](files/tests/test_standards_guardrails.py.md), [tests/test_ul508a_gate.py](files/tests/test_ul508a_gate.py.md)
+
+### integracad/infeed_proposal.py
+
+[Source](../../integracad/infeed_proposal.py) · [Explanation and every line](files/integracad/infeed_proposal.py.md)
+
+Reads sourced infeed rules and proposes a preliminary conductor candidate or reports exactly which facts and rules are missing.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_infeed_proposal.py](files/tests/test_infeed_proposal.py.md)
+
+### integracad/intake.py
+
+[Source](../../integracad/intake.py) · [Explanation and every line](files/integracad/intake.py.md)
+
+Builds and validates I/O intake records and translates declared Physical Channels into hardware requirements while keeping Network Data Points separate.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_intake.py](files/tests/test_intake.py.md)
+
+### integracad/library.py
+
+[Source](../../integracad/library.py) · [Explanation and every line](files/integracad/library.py.md)
+
+Publishes and imports shared part prototypes, geometry, and terminal metadata while creating independent project identities.
+
+**Connects to:** [integracad/project.py](files/integracad/project.py.md), [integracad/terminals.py](files/integracad/terminals.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_library.py](files/tests/test_library.py.md), [tests/test_terminals_persistence.py](files/tests/test_terminals_persistence.py.md)
+
+### integracad/panel_configurator.py
+
+[Source](../../integracad/panel_configurator.py) · [Explanation and every line](files/integracad/panel_configurator.py.md)
+
+Matches sourced catalog items to explicit panel accessory and subsystem requirements and reports unresolved roles.
+
+**Connects to:** [integracad/engineering.py](files/integracad/engineering.py.md)
+
+**Referenced by:** [docs/ControlPanelStandard.md](files/docs/ControlPanelStandard.md.md), [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_configurator.py](files/tests/test_configurator.py.md), [tests/test_panel_configurator.py](files/tests/test_panel_configurator.py.md)
+
+### integracad/parts.py
+
+[Source](../../integracad/parts.py) · [Explanation and every line](files/integracad/parts.py.md)
+
+Defines the common physical-parts filter used to avoid duplicate or nonphysical entries in native and exported bills of materials.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/standards.py](files/integracad/standards.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_calculations_persistence.py](files/tests/test_calculations_persistence.py.md)
+
+### integracad/portable.py
+
+[Source](../../integracad/portable.py) · [Explanation and every line](files/integracad/portable.py.md)
+
+Manages offline drafts, immutable requests, local reviews, and manually transferred responses tied to project identity.
+
+**Connects to:** [integracad/__init__.py](files/integracad/__init__.py.md)
+
+**Referenced by:** [docs/evidence/2026-11-06-pm-roadmap-consolidation.md](files/docs/evidence/2026-11-06-pm-roadmap-consolidation.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [docs/superpowers/specs/2026-11-06-integracad-alpha.md](files/docs/superpowers/specs/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [integracad/bundle.py](files/integracad/bundle.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_bundle.py](files/tests/test_bundle.py.md), [tests/test_exports.py](files/tests/test_exports.py.md), [tests/test_portable.py](files/tests/test_portable.py.md)
+
+### integracad/project.py
+
+[Source](../../integracad/project.py) · [Explanation and every line](files/integracad/project.py.md)
+
+Stores project objects, ownership, connections, audit history, and portable exchange state in SQLite. ProjectStore provides transactional changes and stable object IDs.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/INDEPENDENT_REVIEW_2026-11-06.md](files/docs/INDEPENDENT_REVIEW_2026-11-06.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [integracad/__init__.py](files/integracad/__init__.py.md), [integracad/library.py](files/integracad/library.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [tests/freecad/integracad_addons_portable.FCMacro](files/tests/freecad/integracad_addons_portable.FCMacro.md), [tests/freecad/integracad_drawings_debug.FCMacro](files/tests/freecad/integracad_drawings_debug.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_import_formats.FCMacro](files/tests/freecad/integracad_import_formats.FCMacro.md), [tests/freecad/integracad_lifecycle_extended.FCMacro](files/tests/freecad/integracad_lifecycle_extended.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/freecad/integracad_techdraw_overflow.FCMacro](files/tests/freecad/integracad_techdraw_overflow.FCMacro.md), [tests/test_acceptance_package.py](files/tests/test_acceptance_package.py.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_bundle.py](files/tests/test_bundle.py.md), [tests/test_cad_contract.py](files/tests/test_cad_contract.py.md), [tests/test_calculations_persistence.py](files/tests/test_calculations_persistence.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md), [tests/test_exports.py](files/tests/test_exports.py.md), [tests/test_gui_edge_cases.py](files/tests/test_gui_edge_cases.py.md), [tests/test_library.py](files/tests/test_library.py.md), [tests/test_lifecycle.py](files/tests/test_lifecycle.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md), [tests/test_portable.py](files/tests/test_portable.py.md), [tests/test_preferences.py](files/tests/test_preferences.py.md), [tests/test_project.py](files/tests/test_project.py.md), [tests/test_terminal_placement.py](files/tests/test_terminal_placement.py.md), [tests/test_terminals_persistence.py](files/tests/test_terminals_persistence.py.md)
+
+### integracad/standards.py
+
+[Source](../../integracad/standards.py) · [Explanation and every line](files/integracad/standards.py.md)
+
+Evaluates structured UL 508A, profile-isolation, safety-architecture, and hazardous-location guardrails from supplied evidence; it does not certify designs.
+
+**Connects to:** [integracad/parts.py](files/integracad/parts.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/exports.py](files/integracad/exports.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_standards_guardrails.py](files/tests/test_standards_guardrails.py.md), [tests/test_ul508a_gate.py](files/tests/test_ul508a_gate.py.md)
+
+### integracad/terminals.py
+
+[Source](../../integracad/terminals.py) · [Explanation and every line](files/integracad/terminals.py.md)
+
+Reads and validates terminal sidecars and Siemens EPLAN XML/EDZ data, hashes terminal maps, and constructs pitch-based terminal positions.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/STATUS.md](files/docs/STATUS.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/library.py](files/integracad/library.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_terminals_persistence.py](files/tests/test_terminals_persistence.py.md)
+
+## integracad_server (4 files)
+
+### integracad_server/__init__.py
+
+[Source](../../integracad_server/__init__.py) · [Explanation and every line](files/integracad_server/__init__.py.md)
+
+Hosted authenticated form submission and designer review service. This is a package entry point, not a standalone application.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [pyproject.toml](files/pyproject.toml.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+
+### integracad_server/__main__.py
+
+[Source](../../integracad_server/__main__.py) · [Explanation and every line](files/integracad_server/__main__.py.md)
+
+Exposes operator commands for the optional service, including account administration and consistent database backup.
+
+**Connects to:** [integracad_server/app.py](files/integracad_server/app.py.md)
+
+**Referenced by:** [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_service.py](files/tests/test_service.py.md)
+
+### integracad_server/app.py
+
+[Source](../../integracad_server/app.py) · [Explanation and every line](files/integracad_server/app.py.md)
+
+Implements the optional authenticated WSGI service, SQLite accounts/submissions, organization boundaries, review audit history, and trusted-proxy boundary.
+
+**Connects to:** [integracad_server/index.html](files/integracad_server/index.html.md)
+
+**Referenced by:** [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_service.py](files/tests/test_service.py.md)
+
+### integracad_server/index.html
+
+[Source](../../integracad_server/index.html) · [Explanation and every line](files/integracad_server/index.html.md)
+
+Provides the optional service browser UI for sign-in, private drafts, submission, designer review, and history through /api endpoints.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [integracad_server/app.py](files/integracad_server/app.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+## logs (1 files)
+
+### logs/2026-11-23.md
+
+[Source](../../logs/2026-11-23.md) · [Explanation and every line](files/logs/2026-11-23.md.md)
+
+Historical activity or verification record: Activity log — 2026-11-23. The companion lists its sections and direct file references.
+
+**Connects to:** [AGENTS.md](files/AGENTS.md.md)
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md)
+
+## scripts (6 files)
+
+### scripts/explain_repository.py
+
+[Source](../../scripts/explain_repository.py) · [Explanation and every line](files/scripts/explain_repository.py.md)
+
+Builds this file inventory and per-line companion pages by inspecting syntax, imports, literal paths, and source hashes without executing the workbench.
+
+**Connects to:** [.gitignore](files/.gitignore.md), [AGENTS.md](files/AGENTS.md.md), [GLOSSARY.md](files/GLOSSARY.md.md), [LICENSE](files/LICENSE.md), [README.md](files/README.md.md), [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [examples/terminal-metadata.json](files/examples/terminal-metadata.json.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [integracad/bundle.py](files/integracad/bundle.py.md), [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/infeed_proposal.py](files/integracad/infeed_proposal.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad/library.py](files/integracad/library.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/parts.py](files/integracad/parts.py.md), [integracad/portable.py](files/integracad/portable.py.md), [integracad/project.py](files/integracad/project.py.md), [integracad/standards.py](files/integracad/standards.py.md), [integracad/terminals.py](files/integracad/terminals.py.md), [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [integracad_server/app.py](files/integracad_server/app.py.md), [integracad_server/index.html](files/integracad_server/index.html.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [scripts/install_workbench.py](files/scripts/install_workbench.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/templates/file_mindmap.html](files/scripts/templates/file_mindmap.html.md), [workflow.toml](files/workflow.toml.md)
+
+**Referenced by:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md)
+
+### scripts/hooks/pre-commit
+
+[Source](../../scripts/hooks/pre-commit) · [Explanation and every line](files/scripts/hooks/pre-commit.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### scripts/install_workbench.py
+
+[Source](../../scripts/install_workbench.py) · [Explanation and every line](files/scripts/install_workbench.py.md)
+
+Installs a symlink from a chosen FreeCAD Mod directory to this checkout, refusing to overwrite another installation.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/IO_INTAKE_TEST_DRIVE.md](files/docs/IO_INTAKE_TEST_DRIVE.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+### scripts/package_workbench.py
+
+[Source](../../scripts/package_workbench.py) · [Explanation and every line](files/scripts/package_workbench.py.md)
+
+Builds a source add-on ZIP from a clean committed checkout and records its commit; refuses dirty source and runtime/private assets.
+
+**Connects to:** [LICENSE](files/LICENSE.md), [docs/STATUS.md](files/docs/STATUS.md.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [integracad/project.py](files/integracad/project.py.md), [package.xml](files/package.xml.md)
+
+**Referenced by:** [docs/evidence/2026-11-06-source-package-audit.md](files/docs/evidence/2026-11-06-source-package-audit.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md)
+
+### scripts/run_qt_tests.py
+
+[Source](../../scripts/run_qt_tests.py) · [Explanation and every line](files/scripts/run_qt_tests.py.md)
+
+Run the PySide6-dependent tests inside FreeCAD's Python, where PySide6 exists.
+
+The plain suite skips these tests on a system Python without PySide6. Run from
+the repository root:
+
+    QT_QPA_PLATFORM=offscreen freecadcmd -c "exec(open('scripts/run_qt_tests.py').read())"
+
+Exits non-zero on any failure, or if any of these tests is skipped (which
+would mean this run proved nothing). Qt runs offscreen, so this is not a
+visible-window acceptance run.
+
+**Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md)
+
+**Referenced by:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
+
+### scripts/templates/file_mindmap.html
+
+[Source](../../scripts/templates/file_mindmap.html) · [Explanation and every line](files/scripts/templates/file_mindmap.html.md)
+
+Defines the standalone interactive mind-map page; the guide generator fills its file-data placeholder to produce docs/file-guide/MINDMAP.html.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+## tests (48 files)
+
+### tests/freecad/integracad_addons_portable.FCMacro
+
+[Source](../../tests/freecad/integracad_addons_portable.FCMacro) · [Explanation and every line](files/tests/freecad/integracad_addons_portable.FCMacro.md)
+
+Native FreeCAD acceptance macro: addons portable Run inside the documented FreeCAD environment; it may create documents and evidence files.
+
+**Connects to:** [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [integracad/bundle.py](files/integracad/bundle.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/freecad/integracad_drawings_debug.FCMacro
+
+[Source](../../tests/freecad/integracad_drawings_debug.FCMacro) · [Explanation and every line](files/tests/freecad/integracad_drawings_debug.FCMacro.md)
+
+Native FreeCAD acceptance macro: drawings debug Run inside the documented FreeCAD environment; it may create documents and evidence files.
+
+**Connects to:** [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md)
+
+### tests/freecad/integracad_gui_global_library.FCMacro
+
+[Source](../../tests/freecad/integracad_gui_global_library.FCMacro) · [Explanation and every line](files/tests/freecad/integracad_gui_global_library.FCMacro.md)
+
+Native FreeCAD acceptance macro: gui global library Run inside the documented FreeCAD environment; it may create documents and evidence files.
+
+**Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/freecad/integracad_gui_intake_edge_cases.FCMacro
+
+[Source](../../tests/freecad/integracad_gui_intake_edge_cases.FCMacro) · [Explanation and every line](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md)
+
+Native FreeCAD acceptance macro: Isolated FreeCAD 1.1.4 GUI acceptance for guided intake, Controlled Loads, Configurator & R43/R44 edge cases (#9).
+
+Run with: INTEGRACAD_QA_ISOLATED=1 INTEGRACAD_QA_CLOSE=1 FreeCAD <macro> Run inside the documented FreeCAD environment; it may create documents and evidence files.
+
+**Connects to:** [docs/evidence/integracad_gui_intake_edge_cases.json](files/docs/evidence/integracad_gui_intake_edge_cases.json.md), [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
+
+### tests/freecad/integracad_hardware_terminal.FCMacro
+
+[Source](../../tests/freecad/integracad_hardware_terminal.FCMacro) · [Explanation and every line](files/tests/freecad/integracad_hardware_terminal.FCMacro.md)
+
+Native FreeCAD acceptance macro: Synthetic hardware-browser/terminal acceptance in an isolated FreeCAD process.
+
+Launch with separate FreeCAD user/system parameter files and set
+INTEGRACAD_QA_ISOLATED=1. This macro refuses pre-existing documents. Optional:
+INTEGRACAD_QA_REPORT=/absolute/report.json, INTEGRACAD_QA_TEMP_ROOT=/scratch,
+INTEGRACAD_QA_CLOSE=1 to close the dedicated test process after completion.
+No real manufacturer model, terminal map or production catalog is used. Run inside the documented FreeCAD environment; it may create documents and evidence files.
+
+**Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** [docs/STATUS.md](files/docs/STATUS.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/evidence/2026-11-06-hardware-terminal-integration-qa.md](files/docs/evidence/2026-11-06-hardware-terminal-integration-qa.md.md)
+
+### tests/freecad/integracad_icons.FCMacro
+
+[Source](../../tests/freecad/integracad_icons.FCMacro) · [Explanation and every line](files/tests/freecad/integracad_icons.FCMacro.md)
+
+Native FreeCAD acceptance macro: icons Run inside the documented FreeCAD environment; it may create documents and evidence files.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/freecad/integracad_import_formats.FCMacro
+
+[Source](../../tests/freecad/integracad_import_formats.FCMacro) · [Explanation and every line](files/tests/freecad/integracad_import_formats.FCMacro.md)
+
+Native FreeCAD acceptance macro: Native STEP, IGES, IGS, FCStd import and corrupt/empty IGES rollback verification (R10). Run inside the documented FreeCAD environment; it may create documents and evidence files.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** [docs/STATUS.md](files/docs/STATUS.md.md)
+
+### tests/freecad/integracad_lifecycle_extended.FCMacro
+
+[Source](../../tests/freecad/integracad_lifecycle_extended.FCMacro) · [Explanation and every line](files/tests/freecad/integracad_lifecycle_extended.FCMacro.md)
+
+Native FreeCAD acceptance macro: lifecycle extended Run inside the documented FreeCAD environment; it may create documents and evidence files.
+
+**Connects to:** [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/freecad/integracad_persistence_e2e.FCMacro
+
+[Source](../../tests/freecad/integracad_persistence_e2e.FCMacro) · [Explanation and every line](files/tests/freecad/integracad_persistence_e2e.FCMacro.md)
+
+Native FreeCAD acceptance macro: End-to-end FreeCAD 1.1.4 verification for WP1 (EPLAN/manual terminals), WP2 (CI_Calculation), and WP3 (reopen/reconcile/bundle). Run inside the documented FreeCAD environment; it may create documents and evidence files.
+
+**Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [integracad/bundle.py](files/integracad/bundle.py.md), [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/library.py](files/integracad/library.py.md), [integracad/project.py](files/integracad/project.py.md), [integracad/terminals.py](files/integracad/terminals.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/freecad/integracad_techdraw_overflow.FCMacro
+
+[Source](../../tests/freecad/integracad_techdraw_overflow.FCMacro) · [Explanation and every line](files/tests/freecad/integracad_techdraw_overflow.FCMacro.md)
+
+Native FreeCAD acceptance macro: Isolated FreeCAD 1.1.4 TechDraw multi-page table overflow acceptance macro (#8 / R34).
+
+Stress-tests TechDraw pagination with 55+ BOM/I/O/Terminal/UL-508A rows, long
+manufacturer article numbers, and full UUIDs; verifies Sheet N of M pagination,
+zero dropped rows, valid SVG XML, and non-empty exported PDFs. Run inside the documented FreeCAD environment; it may create documents and evidence files.
+
+**Connects to:** [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_acceptance_package.py
+
+[Source](../../tests/test_acceptance_package.py) · [Explanation and every line](files/tests/test_acceptance_package.py.md)
+
+Automated regression tests for acceptance package. Tests for Acceptance Documentation Package disclaimers and blocker banners (#7).
+
+**Connects to:** [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_actual_io_workflow.py
+
+[Source](../../tests/test_actual_io_workflow.py) · [Explanation and every line](files/tests/test_actual_io_workflow.py.md)
+
+Automated regression tests for actual io workflow. Regression coverage for Actual I/O drafts and their persisted labels.
+
+**Connects to:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad/project.py](files/integracad/project.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md)
+
+**Referenced by:** [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
+
+### tests/test_bom_reconciliation.py
+
+[Source](../../tests/test_bom_reconciliation.py) · [Explanation and every line](files/tests/test_bom_reconciliation.py.md)
+
+Automated regression tests for bom reconciliation. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [integracad/exports.py](files/integracad/exports.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_bundle.py
+
+[Source](../../tests/test_bundle.py) · [Explanation and every line](files/tests/test_bundle.py.md)
+
+Automated regression tests for bundle. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [integracad/bundle.py](files/integracad/bundle.py.md), [integracad/portable.py](files/integracad/portable.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_cad_contract.py
+
+[Source](../../tests/test_cad_contract.py) · [Explanation and every line](files/tests/test_cad_contract.py.md)
+
+Automated regression tests for cad contract. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md)
+
+### tests/test_calculations_persistence.py
+
+[Source](../../tests/test_calculations_persistence.py) · [Explanation and every line](files/tests/test_calculations_persistence.py.md)
+
+Automated regression tests for calculations persistence. Tests for Gate 3 versioned CI_Calculation persistence, staleness, SCCR preconditions, exports, and bundles.
+
+**Connects to:** [integracad/bundle.py](files/integracad/bundle.py.md), [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/parts.py](files/integracad/parts.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_catalog.py
+
+[Source](../../tests/test_catalog.py) · [Explanation and every line](files/tests/test_catalog.py.md)
+
+Automated regression tests for catalog. The shipped catalog must exercise real sourced expansion constraints.
+
+**Connects to:** [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [integracad/engineering.py](files/integracad/engineering.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_configurator.py
+
+[Source](../../tests/test_configurator.py) · [Explanation and every line](files/tests/test_configurator.py.md)
+
+Automated regression tests for configurator. Tests for Siemens S7-1200 Configurator covering Actual I/O, Controlled Loads, and 13 panel subsystems (#6).
+
+**Connects to:** [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_configurator_workflow.py
+
+[Source](../../tests/test_configurator_workflow.py) · [Explanation and every line](files/tests/test_configurator_workflow.py.md)
+
+Automated regression tests for configurator workflow. Hardware workflow behavior with real calculations and isolated GUI interaction.
+
+**Connects to:** [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_controlled_loads.py
+
+[Source](../../tests/test_controlled_loads.py) · [Explanation and every line](files/tests/test_controlled_loads.py.md)
+
+Automated regression tests for controlled loads. Tests for Controlled Loads, Motor Plate schema, legacy migration, and branch mapping (#5).
+
+**Connects to:** [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_engineering.py
+
+[Source](../../tests/test_engineering.py) · [Explanation and every line](files/tests/test_engineering.py.md)
+
+Automated regression tests for engineering. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [integracad/engineering.py](files/integracad/engineering.py.md)
+
+**Referenced by:** [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md)
+
+### tests/test_exports.py
+
+[Source](../../tests/test_exports.py) · [Explanation and every line](files/tests/test_exports.py.md)
+
+Automated regression tests for exports. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/portable.py](files/integracad/portable.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md)
+
+### tests/test_gui_edge_cases.py
+
+[Source](../../tests/test_gui_edge_cases.py) · [Explanation and every line](files/tests/test_gui_edge_cases.py.md)
+
+Automated regression tests for gui edge cases. Pure-Python / isolated PySide regressions for R43/R44 edge cases (#9).
+
+**Connects to:** [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_hardware_browser.py
+
+[Source](../../tests/test_hardware_browser.py) · [Explanation and every line](files/tests/test_hardware_browser.py.md)
+
+Automated regression tests for hardware browser. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_infeed_proposal.py
+
+[Source](../../tests/test_infeed_proposal.py) · [Explanation and every line](files/tests/test_infeed_proposal.py.md)
+
+Automated regression tests for infeed proposal. Engineering guard tests for preliminary breaker-to-panel sizing.
+
+**Connects to:** [integracad/infeed_proposal.py](files/integracad/infeed_proposal.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_intake.py
+
+[Source](../../tests/test_intake.py) · [Explanation and every line](files/tests/test_intake.py.md)
+
+Automated regression tests for intake. Behavioral coverage for guided intake and the hardware handoff.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/intake.py](files/integracad/intake.py.md)
+
+**Referenced by:** [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md)
+
+### tests/test_integrations.py
+
+[Source](../../tests/test_integrations.py) · [Explanation and every line](files/tests/test_integrations.py.md)
+
+Automated regression tests for integrations. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_layout_axes.py
+
+[Source](../../tests/test_layout_axes.py) · [Explanation and every line](files/tests/test_layout_axes.py.md)
+
+Automated regression tests for layout axes. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [integracad/engineering.py](files/integracad/engineering.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_library.py
+
+[Source](../../tests/test_library.py) · [Explanation and every line](files/tests/test_library.py.md)
+
+Automated regression tests for library. A shared library must move real assets without sharing live project IDs.
+
+**Connects to:** [integracad/library.py](files/integracad/library.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_lifecycle.py
+
+[Source](../../tests/test_lifecycle.py) · [Explanation and every line](files/tests/test_lifecycle.py.md)
+
+Automated regression tests for lifecycle. Design records without CAD geometry must survive CAD synchronization.
+
+**Connects to:** [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_lifecycle_persistence.py
+
+[Source](../../tests/test_lifecycle_persistence.py) · [Explanation and every line](files/tests/test_lifecycle_persistence.py.md)
+
+Automated regression tests for lifecycle persistence. Tests for P0 lifecycle persistence hardening, snapshot_diff, non-destructive routes, and unbounded STEP guards.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_machine_placement.py
+
+[Source](../../tests/test_machine_placement.py) · [Explanation and every line](files/tests/test_machine_placement.py.md)
+
+Automated regression tests for machine placement. Stage 8 machine-placement and wire-length planning contract.
+
+**Connects to:** [integracad/engineering.py](files/integracad/engineering.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_managed_loads.py
+
+[Source](../../tests/test_managed_loads.py) · [Explanation and every line](files/tests/test_managed_loads.py.md)
+
+Automated regression tests for managed loads. Stage 3 managed-load contract.
+
+**Connects to:** [integracad/engineering.py](files/integracad/engineering.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_packaging.py
+
+[Source](../../tests/test_packaging.py) · [Explanation and every line](files/tests/test_packaging.py.md)
+
+Automated regression tests for packaging. Source archives must never label uncommitted bytes with a committed SHA.
+
+**Connects to:** [LICENSE](files/LICENSE.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [integracad/project.py](files/integracad/project.py.md), [package.xml](files/package.xml.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_panel_configurator.py
+
+[Source](../../tests/test_panel_configurator.py) · [Explanation and every line](files/tests/test_panel_configurator.py.md)
+
+Automated regression tests for panel configurator. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_portable.py
+
+[Source](../../tests/test_portable.py) · [Explanation and every line](files/tests/test_portable.py.md)
+
+Automated regression tests for portable. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [integracad/portable.py](files/integracad/portable.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_preferences.py
+
+[Source](../../tests/test_preferences.py) · [Explanation and every line](files/tests/test_preferences.py.md)
+
+Automated regression tests for preferences. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_project.py
+
+[Source](../../tests/test_project.py) · [Explanation and every line](files/tests/test_project.py.md)
+
+Automated regression tests for project. Persistence contract tests exercise SQLite across independent instances.
+
+**Connects to:** [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md)
+
+### tests/test_project_intake.py
+
+[Source](../../tests/test_project_intake.py) · [Explanation and every line](files/tests/test_project_intake.py.md)
+
+Automated regression tests for project intake. Project discovery contract without a FreeCAD process.
+
+**Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md)
+
+**Referenced by:** [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
+
+### tests/test_repository_guide.py
+
+[Source](../../tests/test_repository_guide.py) · [Explanation and every line](files/tests/test_repository_guide.py.md)
+
+Automated regression tests for repository guide. Protect line coverage, reference accuracy, and reproducible guide output.
+
+**Connects to:** [integracad/__init__.py](files/integracad/__init__.py.md), [integracad_server/__init__.py](files/integracad_server/__init__.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_retired_modules.py
+
+[Source](../../tests/test_retired_modules.py) · [Explanation and every line](files/tests/test_retired_modules.py.md)
+
+Automated regression tests for retired modules. Retired modules must not return through a stale import or copy-paste.
+
+**Connects to:** [integracad/__init__.py](files/integracad/__init__.py.md), [integracad_server/__init__.py](files/integracad_server/__init__.py.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [workflow.toml](files/workflow.toml.md)
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md)
+
+### tests/test_service.py
+
+[Source](../../tests/test_service.py) · [Explanation and every line](files/tests/test_service.py.md)
+
+Automated regression tests for service. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [integracad_server/app.py](files/integracad_server/app.py.md)
+
+**Referenced by:** [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md)
+
+### tests/test_signal_intake_gui.py
+
+[Source](../../tests/test_signal_intake_gui.py) · [Explanation and every line](files/tests/test_signal_intake_gui.py.md)
+
+Automated regression tests for signal intake gui. Pure adapter checks for the guided Signal/I-O manager.
+
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
+
+### tests/test_standards_guardrails.py
+
+[Source](../../tests/test_standards_guardrails.py) · [Explanation and every line](files/tests/test_standards_guardrails.py.md)
+
+Automated regression tests for standards guardrails. Tests for Standards Profile Guardrails: NFPA 79, UL 508A, IEC isolation, Cat 3, and HazLoc (#4).
+
+**Connects to:** [integracad/exports.py](files/integracad/exports.py.md), [integracad/standards.py](files/integracad/standards.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_techdraw_overflow.py
+
+[Source](../../tests/test_techdraw_overflow.py) · [Explanation and every line](files/tests/test_techdraw_overflow.py.md)
+
+Automated regression tests for techdraw overflow. Pure-Python pagination & overflow regressions for TechDraw multi-page schedules (#8 / R34).
+
+**Connects to:** [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_terminal_placement.py
+
+[Source](../../tests/test_terminal_placement.py) · [Explanation and every line](files/tests/test_terminal_placement.py.md)
+
+Automated regression tests for terminal placement. The test methods below specify the individual success and failure cases.
+
+**Connects to:** [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [integracad/project.py](files/integracad/project.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_terminals_persistence.py
+
+[Source](../../tests/test_terminals_persistence.py) · [Explanation and every line](files/tests/test_terminals_persistence.py.md)
+
+Automated regression tests for terminals persistence. Tests for Siemens EPLAN XML/EDZ parsing, hash-bound terminal sidecars, pitch arrays, and GlobalLibrary terminal updates.
+
+**Connects to:** [integracad/library.py](files/integracad/library.py.md), [integracad/project.py](files/integracad/project.py.md), [integracad/terminals.py](files/integracad/terminals.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_ul508a_gate.py
+
+[Source](../../tests/test_ul508a_gate.py) · [Explanation and every line](files/tests/test_ul508a_gate.py.md)
+
+Automated regression tests for ul508a gate. Tests for UL 508A Listing Gate across parts DB, CSV, SVG, review JSON, and TechDraw tables (#3).
+
+**Connects to:** [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/standards.py](files/integracad/standards.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
