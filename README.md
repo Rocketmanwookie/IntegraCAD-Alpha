@@ -11,6 +11,9 @@ Development is in progress. This repository must not be described as production-
 - [Requirements and acceptance](docs/REQUIREMENTS_ACCEPTANCE.md)
 - [Agent responsibilities](docs/AGENT_ROSTER.md)
 - [Project status](docs/STATUS.md)
+- [Every-file guide and line-by-line code explanations](docs/file-guide/FILE_GUIDE.md)
+- [Interactive file mind map](docs/file-guide/MINDMAP.html)
+- [Unnecessary-file audit](docs/FILE_CLEANUP_AUDIT.md)
 
 The approved primary validation runtime is the installed FreeCAD 1.1.4 AppImage. Compatibility with other requested versions must be demonstrated separately. Installation and service-operation instructions will be added against the delivered executable interfaces rather than guessed from the plan.
 
