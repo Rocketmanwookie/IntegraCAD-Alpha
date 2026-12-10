@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **235 project files**, **231 text files**, and **24,009 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **236 project files**, **232 text files**, and **24,055 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -117,7 +117,7 @@ Describes the intended ten-stage workflow, inputs, outputs, forms, and tree layo
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/WORKFLOW_ALIGNMENT.md](files/docs/WORKFLOW_ALIGNMENT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
 
-## docs (108 files)
+## docs (109 files)
 
 ### docs/AGENT_ROSTER.md
 
@@ -989,6 +989,16 @@ Historical activity or verification record: Focused source-package and import au
 
 **Referenced by:** [docs/STATUS.md](files/docs/STATUS.md.md)
 
+### docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md
+
+[Source](../evidence/2026-12-09-actual-io-after-intake-editor-retirement.md) · [Explanation and every line](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
+
+Historical activity or verification record: Actual I/O verification after retiring the legacy intake editor. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/evidence/integracad_gui_intake_edge_cases.json](files/docs/evidence/integracad_gui_intake_edge_cases.json.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md), [tests/test_signal_intake_gui.py](files/tests/test_signal_intake_gui.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
 ### docs/evidence/integracad_acceptance.json
 
 [Source](../evidence/integracad_acceptance.json) · [Explanation and every line](files/docs/evidence/integracad_acceptance.json.md)
@@ -1047,7 +1057,7 @@ Saved machine-readable acceptance evidence for gui intake edge cases. Recorded r
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md)
+**Referenced by:** [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md)
 
 ### docs/evidence/integracad_gui_panel_suggestions.json
 
@@ -1963,7 +1973,7 @@ Run with: INTEGRACAD_QA_ISOLATED=1 INTEGRACAD_QA_CLOSE=1 FreeCAD <macro> Run ins
 
 **Connects to:** [docs/evidence/integracad_gui_intake_edge_cases.json](files/docs/evidence/integracad_gui_intake_edge_cases.json.md), [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/project.py](files/integracad/project.py.md)
 
-**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+**Referenced by:** [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
 
 ### tests/freecad/integracad_hardware_terminal.FCMacro
 
@@ -2053,7 +2063,7 @@ Automated regression tests for actual io workflow. Regression coverage for Actua
 
 **Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad/project.py](files/integracad/project.py.md)
 
-**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+**Referenced by:** [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
 
 ### tests/test_bom_reconciliation.py
 
@@ -2323,7 +2333,7 @@ Automated regression tests for project intake. Project discovery contract withou
 
 **Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md)
 
-**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+**Referenced by:** [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
 
 ### tests/test_repository_guide.py
 
@@ -2363,7 +2373,7 @@ Automated regression tests for signal intake gui. Pure adapter checks for the gu
 
 **Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
 
-**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md)
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
 
 ### tests/test_standards_guardrails.py
 
