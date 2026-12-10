@@ -1,0 +1,49 @@
+{
+  "runtime": "FreeCAD 1.1.4 R45040 (Git)",
+  "scenarios": {
+    "A_create": {
+      "saved": true,
+      "signals": [
+        "Start"
+      ],
+      "scope_confirmed": true,
+      "notes": {
+        "dialog_title": "Actual I/O definition",
+        "visible": true
+      }
+    },
+    "B_edit": {
+      "saved": true,
+      "signals": [
+        "Start edited"
+      ],
+      "id_preserved": true,
+      "input_unmodified": true,
+      "notes": {
+        "dialog_title": "Actual I/O definition",
+        "visible": true
+      }
+    },
+    "C_cancel": {
+      "returned_none": true,
+      "input_unmodified": true,
+      "notes": {
+        "dialog_title": "Actual I/O definition",
+        "visible": true
+      }
+    },
+    "D_legacy": {
+      "saved": true,
+      "input_unmodified": true,
+      "legacy_function_kept": true,
+      "legacy_extra_provenance_kept": true,
+      "review_status_kept": true,
+      "custom_row_data_kept": true,
+      "validation_warnings": [],
+      "notes": {
+        "dialog_title": "Actual I/O definition",
+        "visible": true
+      }
+    }
+  }
+}
