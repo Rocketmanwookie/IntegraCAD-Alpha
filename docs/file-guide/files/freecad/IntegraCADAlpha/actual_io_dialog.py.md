@@ -17,6 +17,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 
 Incoming imports and literal references from other scanned files:
 
+- [docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py](../../docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py.md) — import on line 12.
 - [freecad/IntegraCADAlpha/commands.py](commands.py.md) — import on line 396; import on line 798; import on line 998.
 - [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 55.
 - [tests/test_actual_io_workflow.py](../../tests/test_actual_io_workflow.py.md) — import on line 12.
