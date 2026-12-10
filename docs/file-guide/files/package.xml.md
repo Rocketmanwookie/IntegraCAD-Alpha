@@ -26,6 +26,7 @@ Incoming imports and literal references from other scanned files:
 - [scripts/explain_repository.py](scripts/explain_repository.py.md) — literal reference on line 36.
 - [scripts/package_workbench.py](scripts/package_workbench.py.md) — literal reference on line 20.
 - [tests/test_packaging.py](tests/test_packaging.py.md) — literal reference on line 18.
+- [tests/test_retired_modules.py](tests/test_retired_modules.py.md) — literal reference on line 11.
 
 ## Line-by-line walkthrough
 

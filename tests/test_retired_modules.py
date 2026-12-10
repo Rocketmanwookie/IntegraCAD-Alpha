@@ -8,17 +8,18 @@ ROOT = Path(__file__).resolve().parents[1]
 RETIRED = ['signal_intake' + '_dialog']
 SOURCE_ROOTS = ('freecad', 'integracad', 'integracad_server', 'scripts', 'tests')
 SOURCE_SUFFIXES = {'.py', '.FCMacro'}
+PACKAGING_FILES = {'package.xml', 'pyproject.toml', 'workflow.toml'}
 
 
 def source_files():
-    """Git-visible application, test and script sources; docs are historical."""
+    """Git-visible sources and packaging manifests; docs are historical."""
     raw = subprocess.check_output(
         ['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'], cwd=ROOT
     ).decode()
     for name in filter(None, raw.split('\0')):
         path = Path(name)
-        if (path.parts[0] in SOURCE_ROOTS and path.suffix in SOURCE_SUFFIXES
-                and (ROOT / path).is_file()):
+        in_source = path.parts[0] in SOURCE_ROOTS and path.suffix in SOURCE_SUFFIXES
+        if (in_source or str(path) in PACKAGING_FILES) and (ROOT / path).is_file():
             yield path
 
 
