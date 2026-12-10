@@ -18,7 +18,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 
 Incoming imports and literal references from other scanned files:
 
-- [docs/FILE_CLEANUP_AUDIT.md](docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 133.
+- [docs/FILE_CLEANUP_AUDIT.md](docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 135.
 - [scripts/explain_repository.py](scripts/explain_repository.py.md) — literal reference on line 37.
 - [tests/test_retired_modules.py](tests/test_retired_modules.py.md) — literal reference on line 11.
 

@@ -16,7 +16,7 @@ No direct reference found within the scanned source set. This does not prove the
 
 Incoming imports and literal references from other scanned files:
 
-- [docs/FILE_CLEANUP_AUDIT.md](docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 152.
+- [docs/FILE_CLEANUP_AUDIT.md](docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 154.
 - [docs/TOOLBAR_WORKFLOW.md](docs/TOOLBAR_WORKFLOW.md.md) — literal reference on line 7.
 - [docs/WORKFLOW_ALIGNMENT.md](docs/WORKFLOW_ALIGNMENT.md.md) — literal reference on line 3.
 - [scripts/explain_repository.py](scripts/explain_repository.py.md) — literal reference on line 38.

@@ -16,7 +16,7 @@ No direct reference found within the scanned source set. This does not prove the
 
 Incoming imports and literal references from other scanned files:
 
-- [docs/FILE_CLEANUP_AUDIT.md](../docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 132.
+- [docs/FILE_CLEANUP_AUDIT.md](../docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 134.
 - [integracad_server/app.py](app.py.md) — literal reference on line 136.
 - [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 72.
 
