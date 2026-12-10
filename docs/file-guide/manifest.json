@@ -233,6 +233,25 @@
       ]
     },
     {
+      "source": "docs/RESTART_HANDOFF.md",
+      "companion": "docs/file-guide/files/docs/RESTART_HANDOFF.md.md",
+      "sha256": "094aea9bad2e3581d7b6610677bffe66000a3cd202e9653f962a553ea14c6d1b",
+      "bytes": 7014,
+      "lines": 136,
+      "python": false,
+      "outgoing": [
+        "AGENTS.md",
+        "GLOSSARY.md",
+        "docs/BACKLOG.md",
+        "docs/FILE_CLEANUP_AUDIT.md",
+        "docs/agent_inventory/REMAINING_ITEMS.md",
+        "logs/2026-11-23.md",
+        "scripts/explain_repository.py",
+        "scripts/templates/file_mindmap.html",
+        "tests/test_repository_guide.py"
+      ]
+    },
+    {
       "source": "docs/STANDARDS_GUARDRAILS_AND_GAPS.md",
       "companion": "docs/file-guide/files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md",
       "sha256": "a79144dafb3f557ead4a1cfad0e1a30f7342537b83b8714c5b23e6750dd86935",

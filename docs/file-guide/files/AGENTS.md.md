@@ -20,6 +20,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 
 Incoming imports and literal references from other scanned files:
 
+- [docs/RESTART_HANDOFF.md](docs/RESTART_HANDOFF.md.md) — literal reference on line 126.
 - [logs/2026-11-23.md](logs/2026-11-23.md.md) — literal reference on line 3.
 - [scripts/explain_repository.py](scripts/explain_repository.py.md) — literal reference on line 32.
 

@@ -22,6 +22,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 Incoming imports and literal references from other scanned files:
 
 - [docs/FILE_CLEANUP_AUDIT.md](../FILE_CLEANUP_AUDIT.md.md) — literal reference on line 90.
+- [docs/RESTART_HANDOFF.md](../RESTART_HANDOFF.md.md) — literal reference on line 91.
 - [docs/agent_inventory/README.md](README.md.md) — literal reference on line 15.
 
 ## Document sections

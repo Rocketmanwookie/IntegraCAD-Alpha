@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **250 project files**, **238 text files**, and **24,567 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **251 project files**, **239 text files**, and **24,703 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -55,7 +55,7 @@ Routes coding assistants to the project issue-tracker, triage-label, and domain-
 
 **Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md), [docs/agents/triage-labels.md](files/docs/agents/triage-labels.md.md)
 
-**Referenced by:** [logs/2026-11-23.md](files/logs/2026-11-23.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+**Referenced by:** [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [logs/2026-11-23.md](files/logs/2026-11-23.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
 ### GLOSSARY.md
 
@@ -65,7 +65,7 @@ Defines the project vocabulary, including Actual I/O, Physical Channels, Network
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
 ### LICENSE
 
@@ -117,7 +117,7 @@ Describes the intended ten-stage workflow, inputs, outputs, forms, and tree layo
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/WORKFLOW_ALIGNMENT.md](files/docs/WORKFLOW_ALIGNMENT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
 
-## docs (121 files)
+## docs (122 files)
 
 ### docs/AGENT_ROSTER.md
 
@@ -137,7 +137,7 @@ Records the owner’s broader priorities and deferred projects; it is planning c
 
 **Connects to:** [package.xml](files/package.xml.md)
 
-**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
 ### docs/CONTROLS_REVIEW_2026-11-06.md
 
@@ -177,7 +177,7 @@ Records evidence-backed cleanup candidates, retained historical material, and ch
 
 **Connects to:** [.gitignore](files/.gitignore.md), [LICENSE](files/LICENSE.md), [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/ICON_DESIGN.md](files/docs/ICON_DESIGN.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agent_inventory/REMAINING_ITEMS.md](files/docs/agent_inventory/REMAINING_ITEMS.md.md), [freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg](files/freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg.md), [integracad_server/index.html](files/integracad_server/index.html.md), [logs/2026-11-23.md](files/logs/2026-11-23.md.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [scripts/templates/file_mindmap.html](files/scripts/templates/file_mindmap.html.md), [tests/freecad/integracad_drawings_debug.FCMacro](files/tests/freecad/integracad_drawings_debug.FCMacro.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md), [tests/test_signal_intake_gui.py](files/tests/test_signal_intake_gui.py.md), [workflow.toml](files/workflow.toml.md)
 
-**Referenced by:** [README.md](files/README.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+**Referenced by:** [README.md](files/README.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
 ### docs/ICON_DESIGN.md
 
@@ -248,6 +248,16 @@ Project document: Requirements and acceptance evidence. The companion lists its 
 **Connects to:** [docs/evidence/integracad_hardware_terminal.json](files/docs/evidence/integracad_hardware_terminal.json.md)
 
 **Referenced by:** [README.md](files/README.md.md), [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/WORKFLOW_ALIGNMENT.md](files/docs/WORKFLOW_ALIGNMENT.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [docs/superpowers/specs/2026-11-06-integracad-alpha.md](files/docs/superpowers/specs/2026-11-06-integracad-alpha.md.md)
+
+### docs/RESTART_HANDOFF.md
+
+[Source](../RESTART_HANDOFF.md) · [Explanation and every line](files/docs/RESTART_HANDOFF.md.md)
+
+Project document: Restart handoff — 2026-12-10. The companion lists its sections and direct file references.
+
+**Connects to:** [AGENTS.md](files/AGENTS.md.md), [GLOSSARY.md](files/GLOSSARY.md.md), [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/agent_inventory/REMAINING_ITEMS.md](files/docs/agent_inventory/REMAINING_ITEMS.md.md), [logs/2026-11-23.md](files/logs/2026-11-23.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/templates/file_mindmap.html](files/scripts/templates/file_mindmap.html.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
 ### docs/STANDARDS_GUARDRAILS_AND_GAPS.md
 
@@ -397,7 +407,7 @@ Project document: Remaining IntegraCAD Alpha items. The companion lists its sect
 
 **Connects to:** [docs/ControlPanelStandard.md](files/docs/ControlPanelStandard.md.md), [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/evidence/integracad_icons.json](files/docs/evidence/integracad_icons.json.md), [docs/evidence/integracad_import_formats.json](files/docs/evidence/integracad_import_formats.json.md), [docs/evidence/integracad_persistence_e2e.json](files/docs/evidence/integracad_persistence_e2e.json.md)
 
-**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/agent_inventory/README.md](files/docs/agent_inventory/README.md.md)
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [docs/agent_inventory/README.md](files/docs/agent_inventory/README.md.md)
 
 ### docs/agent_inventory/agents/roles/backend_guy.md
 
@@ -2007,7 +2017,7 @@ Historical activity or verification record: Activity log — 2026-11-23. The com
 
 **Connects to:** [AGENTS.md](files/AGENTS.md.md)
 
-**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md)
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md)
 
 ## scripts (6 files)
 
@@ -2019,7 +2029,7 @@ Builds this file inventory and per-line companion pages by inspecting syntax, im
 
 **Connects to:** [.gitignore](files/.gitignore.md), [AGENTS.md](files/AGENTS.md.md), [GLOSSARY.md](files/GLOSSARY.md.md), [LICENSE](files/LICENSE.md), [README.md](files/README.md.md), [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [examples/terminal-metadata.json](files/examples/terminal-metadata.json.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [integracad/bundle.py](files/integracad/bundle.py.md), [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/infeed_proposal.py](files/integracad/infeed_proposal.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad/library.py](files/integracad/library.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/parts.py](files/integracad/parts.py.md), [integracad/portable.py](files/integracad/portable.py.md), [integracad/project.py](files/integracad/project.py.md), [integracad/standards.py](files/integracad/standards.py.md), [integracad/terminals.py](files/integracad/terminals.py.md), [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [integracad_server/app.py](files/integracad_server/app.py.md), [integracad_server/index.html](files/integracad_server/index.html.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [scripts/install_workbench.py](files/scripts/install_workbench.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/templates/file_mindmap.html](files/scripts/templates/file_mindmap.html.md), [workflow.toml](files/workflow.toml.md)
 
-**Referenced by:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md)
+**Referenced by:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md)
 
 ### scripts/hooks/pre-commit
 
@@ -2078,7 +2088,7 @@ Defines the standalone interactive mind-map page; the guide generator fills its 
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
 ## tests (48 files)
 
@@ -2492,7 +2502,7 @@ Automated regression tests for repository guide. Protect line coverage, referenc
 
 **Connects to:** [integracad/__init__.py](files/integracad/__init__.py.md), [integracad_server/__init__.py](files/integracad_server/__init__.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
-**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+**Referenced by:** [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md)
 
 ### tests/test_retired_modules.py
 
