@@ -23,7 +23,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 
 Incoming imports and literal references from other scanned files:
 
-- [docs/FILE_CLEANUP_AUDIT.md](FILE_CLEANUP_AUDIT.md.md) — literal reference on line 18.
+- [docs/FILE_CLEANUP_AUDIT.md](FILE_CLEANUP_AUDIT.md.md) — literal reference on line 20.
 
 ## Document sections
 

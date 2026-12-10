@@ -22,7 +22,7 @@ Incoming imports and literal references from other scanned files:
 
 - [docs/DECISION_HISTORY.md](DECISION_HISTORY.md.md) — literal reference on line 59.
 - [docs/STATUS.md](STATUS.md.md) — literal reference on line 3.
-- [docs/agent_inventory/REMAINING_ITEMS.md](agent_inventory/REMAINING_ITEMS.md.md) — literal reference on line 26.
+- [docs/agent_inventory/REMAINING_ITEMS.md](agent_inventory/REMAINING_ITEMS.md.md) — literal reference on line 28.
 
 ## Document sections
 

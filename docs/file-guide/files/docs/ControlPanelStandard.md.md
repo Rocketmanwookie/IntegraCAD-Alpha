@@ -19,7 +19,7 @@ Incoming imports and literal references from other scanned files:
 - [docs/DECISION_HISTORY.md](DECISION_HISTORY.md.md) — literal reference on line 59.
 - [docs/STATUS.md](STATUS.md.md) — literal reference on line 3.
 - [docs/adr/0003-s7-1200-configurator-controlled-loads-and-industry-leader-catalog.md](adr/0003-s7-1200-configurator-controlled-loads-and-industry-leader-catalog.md.md) — literal reference on line 5.
-- [docs/agent_inventory/REMAINING_ITEMS.md](agent_inventory/REMAINING_ITEMS.md.md) — literal reference on line 25.
+- [docs/agent_inventory/REMAINING_ITEMS.md](agent_inventory/REMAINING_ITEMS.md.md) — literal reference on line 27.
 
 ## Document sections
 

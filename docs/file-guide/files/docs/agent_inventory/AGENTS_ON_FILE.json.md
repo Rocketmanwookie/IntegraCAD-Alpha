@@ -18,7 +18,8 @@ Incoming imports and literal references from other scanned files:
 
 - [docs/DECISION_HISTORY.md](../DECISION_HISTORY.md.md) — literal reference on line 66.
 - [docs/agent_inventory/AGENT_DATA_SCHEMA.md](AGENT_DATA_SCHEMA.md.md) — literal reference on line 3.
-- [docs/agent_inventory/README.md](README.md.md) — literal reference on line 11.
+- [docs/agent_inventory/AGENT_PROFILES_INDEX.md](AGENT_PROFILES_INDEX.md.md) — literal reference on line 3.
+- [docs/agent_inventory/README.md](README.md.md) — literal reference on line 6.
 - [docs/agent_inventory/agents/roles/backend_guy.md](agents/roles/backend_guy.md.md) — literal reference on line 19.
 - [docs/agent_inventory/agents/roles/cad_asset_importer.md](agents/roles/cad_asset_importer.md.md) — literal reference on line 19.
 - [docs/agent_inventory/agents/roles/cad_asset_scout.md](agents/roles/cad_asset_scout.md.md) — literal reference on line 19.

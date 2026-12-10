@@ -6,13 +6,13 @@
 
 Project document: IntegraCAD Alpha agent inventory and remaining work. The companion lists its sections and direct file references.
 
-Source SHA-256: `d364e9352320e37fdaf9b1f69762d8a00496f8737bc10b2db9b1dd5fa4af71c8`. Size: 1,148 bytes.
+Source SHA-256: `835fbc30cd5849f620209025c4726f1ee602d4cef8fe08f17895b3ffe0825eed`. Size: 1,309 bytes.
 
 ## What it connects to
 
 Outgoing imports and literal file/module references (all branches, including test-only and lazy imports):
 
-- [docs/agent_inventory/AGENTS_ON_FILE.json](AGENTS_ON_FILE.json.md) — literal reference on line 11.
+- [docs/agent_inventory/AGENTS_ON_FILE.json](AGENTS_ON_FILE.json.md) — literal reference on line 6.
 - [docs/agent_inventory/AGENTS_ON_FILE.schema.json](AGENTS_ON_FILE.schema.json.md) — literal reference on line 12.
 - [docs/agent_inventory/AGENT_DATA_SCHEMA.md](AGENT_DATA_SCHEMA.md.md) — literal reference on line 12.
 - [docs/agent_inventory/REMAINING_ITEMS.md](REMAINING_ITEMS.md.md) — literal reference on line 15.
@@ -36,7 +36,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L3"></a>3 | <code>Generated&#160;**2026-11-07**&#160;from&#160;the&#160;Alpha&#160;project&#160;roster&#160;and&#160;the&#160;latest&#160;collaboration&#160;reports.</code> | Prose recording the explanation or constraint shown here; links and code-formatted names refer to the described materials. |
 | <a id="L4"></a>4 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
 | <a id="L5"></a>5 | <code>-&#160;**28&#160;standing&#160;roles**&#160;are&#160;listed&#160;from&#160;the&#160;Alpha&#160;roster,&#160;including&#160;the&#160;owner-added&#160;Digital&#160;Design&#160;role.</code> | Records the listed instruction, fact, or reference; this is documentation rather than executable code. |
-| <a id="L6"></a>6 | <code>-&#160;**21&#160;runtime&#160;instances**&#160;distinguish&#160;actual&#160;collaboration&#160;threads&#160;from&#160;standing&#160;roles.</code> | Records the listed instruction, fact, or reference; this is documentation rather than executable code. |
+| <a id="L6"></a>6 | <code>-&#160;**21&#160;registered&#160;runtime&#160;instances**&#160;distinguish&#160;actual&#160;collaboration&#160;threads&#160;from&#160;standing&#160;roles.&#160;`agents/runtime/`&#160;holds&#160;22&#160;profile&#160;files:&#160;`infeed_docs`&#160;is&#160;kept&#160;as&#160;a&#160;profile&#160;but&#160;is&#160;not&#160;yet&#160;registered&#160;in&#160;`AGENTS_ON_FILE.json`&#160;or&#160;the&#160;profile&#160;index.</code> | Records the listed instruction, fact, or reference; this is documentation rather than executable code. |
 | <a id="L7"></a>7 | <code>-&#160;The&#160;latest&#160;user&#160;workflow&#160;sequence&#160;is&#160;included&#160;in&#160;the&#160;JSON&#160;and&#160;below.</code> | Records the listed instruction, fact, or reference; this is documentation rather than executable code. |
 | <a id="L8"></a>8 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
 | <a id="L9"></a>9 | <code>Files:</code> | Prose recording the explanation or constraint shown here; links and code-formatted names refer to the described materials. |
