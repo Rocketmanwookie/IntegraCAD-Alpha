@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **238 project files**, **234 text files**, and **24,271 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **245 project files**, **236 text files**, and **24,456 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -117,7 +117,7 @@ Describes the intended ten-stage workflow, inputs, outputs, forms, and tree layo
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/WORKFLOW_ALIGNMENT.md](files/docs/WORKFLOW_ALIGNMENT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
 
-## docs (109 files)
+## docs (116 files)
 
 ### docs/AGENT_ROSTER.md
 
@@ -999,6 +999,76 @@ Historical activity or verification record: Actual I/O verification after retiri
 
 **Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
+### docs/evidence/2026-12-09-actual-io-visible-window/A_create_2_filled.png
+
+[Source](../evidence/2026-12-09-actual-io-visible-window/A_create_2_filled.png) · [Explanation and every line](files/docs/evidence/2026-12-09-actual-io-visible-window/A_create_2_filled.png.md)
+
+Saved visual evidence: A_create_2_filled. It documents a captured rendering, rather than a live test result.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/2026-12-09-actual-io-visible-window/B_edit_2_renamed.png
+
+[Source](../evidence/2026-12-09-actual-io-visible-window/B_edit_2_renamed.png) · [Explanation and every line](files/docs/evidence/2026-12-09-actual-io-visible-window/B_edit_2_renamed.png.md)
+
+Saved visual evidence: B_edit_2_renamed. It documents a captured rendering, rather than a live test result.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/2026-12-09-actual-io-visible-window/C_cancel_2_edited.png
+
+[Source](../evidence/2026-12-09-actual-io-visible-window/C_cancel_2_edited.png) · [Explanation and every line](files/docs/evidence/2026-12-09-actual-io-visible-window/C_cancel_2_edited.png.md)
+
+Saved visual evidence: C_cancel_2_edited. It documents a captured rendering, rather than a live test result.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/2026-12-09-actual-io-visible-window/D_legacy_2_loaded.png
+
+[Source](../evidence/2026-12-09-actual-io-visible-window/D_legacy_2_loaded.png) · [Explanation and every line](files/docs/evidence/2026-12-09-actual-io-visible-window/D_legacy_2_loaded.png.md)
+
+Saved visual evidence: D_legacy_2_loaded. It documents a captured rendering, rather than a live test result.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/2026-12-09-actual-io-visible-window/D_legacy_3_renamed.png
+
+[Source](../evidence/2026-12-09-actual-io-visible-window/D_legacy_3_renamed.png) · [Explanation and every line](files/docs/evidence/2026-12-09-actual-io-visible-window/D_legacy_3_renamed.png.md)
+
+Saved visual evidence: D_legacy_3_renamed. It documents a captured rendering, rather than a live test result.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/evidence/2026-12-09-actual-io-visible-window/results.json
+
+[Source](../evidence/2026-12-09-actual-io-visible-window/results.json) · [Explanation and every line](files/docs/evidence/2026-12-09-actual-io-visible-window/results.json.md)
+
+Saved machine-readable acceptance evidence for results. Recorded results apply to their captured run, not automatically to this checkout.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py](files/docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py.md)
+
+### docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py
+
+[Source](../evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py) · [Explanation and every line](files/docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py.md)
+
+Python definitions and executable statements described in the symbol list and line walkthrough below.
+
+**Connects to:** [docs/evidence/2026-12-09-actual-io-visible-window/results.json](files/docs/evidence/2026-12-09-actual-io-visible-window/results.json.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
 ### docs/evidence/integracad_acceptance.json
 
 [Source](../evidence/integracad_acceptance.json) · [Explanation and every line](files/docs/evidence/integracad_acceptance.json.md)
@@ -1241,7 +1311,7 @@ IntegraCAD Alpha FreeCAD adapter. This is a package entry point, not a standalon
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [pyproject.toml](files/pyproject.toml.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md), [tests/freecad/integracad_gui_global_library.FCMacro](files/tests/freecad/integracad_gui_global_library.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
+**Referenced by:** [docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py](files/docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [pyproject.toml](files/pyproject.toml.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md), [tests/freecad/integracad_gui_global_library.FCMacro](files/tests/freecad/integracad_gui_global_library.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
 
 ### freecad/IntegraCADAlpha/actual_io_dialog.py
 
@@ -1251,7 +1321,7 @@ Provides the current Actual I/O editor and an editable draft model, including Ph
 
 **Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/intake.py](files/integracad/intake.py.md)
 
-**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md)
+**Referenced by:** [docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py](files/docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md)
 
 ### freecad/IntegraCADAlpha/collaboration.py
 
