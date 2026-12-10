@@ -1139,9 +1139,9 @@
     {
       "source": "docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md",
       "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md",
-      "sha256": "49dfc908e0ebe064d01865c43910844f2e9155337e0fe05053fc6c59fc7097c7",
-      "bytes": 2170,
-      "lines": 46,
+      "sha256": "a46522e8d2bb3658b1ae40990ff794523a3bb45bf2b443f91d763c17cef6314f",
+      "bytes": 3870,
+      "lines": 72,
       "python": false,
       "outgoing": [
         "docs/evidence/integracad_gui_intake_edge_cases.json",
@@ -1149,6 +1149,73 @@
         "tests/test_actual_io_workflow.py",
         "tests/test_project_intake.py",
         "tests/test_signal_intake_gui.py"
+      ]
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/A_create_2_filled.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/A_create_2_filled.png.md",
+      "sha256": "e64a82fde768f71d12b86e1557c46cbfd7cc465c316bd2f109867c0de6c84584",
+      "bytes": 86290,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/B_edit_2_renamed.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/B_edit_2_renamed.png.md",
+      "sha256": "f0daeebf7eff0cb3f55cb9fea8ca74be0a4ab78dd02185dda3236cb70d672e57",
+      "bytes": 88670,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/C_cancel_2_edited.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/C_cancel_2_edited.png.md",
+      "sha256": "27b518d99a458639ea618ddcf642cab779cb635bef6d658782720c9114132dcf",
+      "bytes": 91247,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/D_legacy_2_loaded.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/D_legacy_2_loaded.png.md",
+      "sha256": "e64a82fde768f71d12b86e1557c46cbfd7cc465c316bd2f109867c0de6c84584",
+      "bytes": 86290,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/D_legacy_3_renamed.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/D_legacy_3_renamed.png.md",
+      "sha256": "501298073fdb35ad2012ce5556bb3a1de2bd6ca56ebc279dbe7807dc7d0ff61c",
+      "bytes": 85553,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/results.json",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/results.json.md",
+      "sha256": "9f033edf11658101a542f23f2b428d8f8eaeba938a5777bcf96dafe450aad1c2",
+      "bytes": 1081,
+      "lines": 49,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py.md",
+      "sha256": "cccf795856d6e279afc1cd2c2d717c8dd95f8e360e4c9ef6526eda36ba9b3d2d",
+      "bytes": 5719,
+      "lines": 110,
+      "python": true,
+      "outgoing": [
+        "docs/evidence/2026-12-09-actual-io-visible-window/results.json",
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/actual_io_dialog.py"
       ]
     },
     {
