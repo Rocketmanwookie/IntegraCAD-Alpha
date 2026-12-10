@@ -87,7 +87,7 @@ class ProjectIntakeTests(unittest.TestCase):
         try:
             from PySide6 import QtCore, QtWidgets
         except ImportError:
-            self.skipTest('PySide6 is unavailable outside FreeCAD')
+            self.skipTest('PySide6 is unavailable; run scripts/run_qt_tests.py under FreeCAD')
         from freecad.IntegraCADAlpha import commands
         from freecad.IntegraCADAlpha.project_intake_dialog import edit_project
         app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])

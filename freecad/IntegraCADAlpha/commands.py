@@ -733,7 +733,7 @@ def show_result(title, data):
 
 
 def signal_manager_rows(records):
-    """Flatten guided intake channels for the dock without losing owner IDs."""
+    """Flatten guided I/O Points for the dock without losing owner IDs."""
     rows = []
     for record in records:
         intake = record.get('properties', {}).get('intake')
@@ -750,11 +750,11 @@ def signal_manager_rows(records):
         if not signals:
             rows.append((record, [function.get('name') or record['label'],
                                   (intake.get('device') or {}).get('name', ''),
-                                  'No channels entered', '', '', '', '', 'draft']))
+                                  'No I/O Points entered', '', '', '', '', 'draft']))
         for signal in signals:
             rows.append((record, [function.get('name') or record['label'],
                                   signal.get('device_ref') or (intake.get('device') or {}).get('name', ''),
-                                  signal.get('name') or 'Unnamed channel / data item',
+                                  signal.get('name') or 'Unnamed I/O Point',
                                   signal.get('plc_label', ''), signal.get('signal_class', ''), signal.get('interface', ''),
                                   signal.get('transport', ''), signal.get('review_status', '')]))
     return rows
@@ -776,7 +776,7 @@ def manager():
     table = W.QTableWidget()
     rows = []
     table.setColumnCount(8)
-    table.setHorizontalHeaderLabels(['Function', 'Device', 'Channel / data item',
+    table.setHorizontalHeaderLabels(['Function', 'Device', 'I/O Point',
                                      'PLC label', 'Class', 'Interface', 'Transport', 'Review'])
     table.setEditTriggers(W.QAbstractItemView.NoEditTriggers)
     table.setSelectionBehavior(W.QAbstractItemView.SelectRows)
