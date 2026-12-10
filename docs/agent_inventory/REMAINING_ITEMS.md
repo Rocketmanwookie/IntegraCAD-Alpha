@@ -1,5 +1,7 @@
 # Remaining IntegraCAD Alpha items
 
+> **Dated snapshot, not current status.** This file records the inventory generated 2026-11-07 and is kept for provenance. Its gate tables and counts are not updated. Current project status is in [`../STATUS.md`](../STATUS.md); current tasks are in [GitHub Issues](https://github.com/Rocketmanwookie/IntegraCAD-Alpha/issues).
+
 ## Corrected user workflow
 
 1. Project Intake / Project Information Discovery
