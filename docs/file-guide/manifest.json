@@ -1219,6 +1219,45 @@
       ]
     },
     {
+      "source": "docs/evidence/2026-12-09-techdraw-overflow/sheet-01-of-16.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-techdraw-overflow/sheet-01-of-16.png.md",
+      "sha256": "74a1ee44ba4ea56100a8794eec7c3fb87c0eefb190865a74b22f3b801ab96baa",
+      "bytes": 56711,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-techdraw-overflow/sheet-10-of-16.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-techdraw-overflow/sheet-10-of-16.png.md",
+      "sha256": "945c4bb55b91025ae4b95de9924711c62070ceebbd824e0c1a360ec40372839e",
+      "bytes": 48734,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-techdraw-overflow/sheet-16-of-16.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-techdraw-overflow/sheet-16-of-16.png.md",
+      "sha256": "26a2518a1dbfc050633ba3993297a0b536fd72cf51c06ea40e9532503a334fe4",
+      "bytes": 40418,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-techdraw-overflow-r34.md",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-techdraw-overflow-r34.md.md",
+      "sha256": "9ca9446209711e91944b8837abb3665a83a61ffb0788a19ae8e9683ca17320b2",
+      "bytes": 2478,
+      "lines": 48,
+      "python": false,
+      "outgoing": [
+        "docs/evidence/integracad_techdraw_overflow.json",
+        "tests/freecad/integracad_techdraw_overflow.FCMacro"
+      ]
+    },
+    {
       "source": "docs/evidence/integracad_acceptance.json",
       "companion": "docs/file-guide/files/docs/evidence/integracad_acceptance.json.md",
       "sha256": "f9fae166cda3e1af82b99e8d87c4a2c89a0ac8062d85913df441a1da1d44c8db",
@@ -1332,6 +1371,15 @@
       "sha256": "2e8544a37eaab381f77e914452db26740e7d668cfaa93fab857d605b26682665",
       "bytes": 42676,
       "lines": 1776,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_techdraw_overflow.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_techdraw_overflow.json.md",
+      "sha256": "af07e354f1e0b07c5cd51aad1400b5639ae8efa628c33bbe6272f4b187df215d",
+      "bytes": 471,
+      "lines": 17,
       "python": false,
       "outgoing": []
     },
@@ -2457,11 +2505,12 @@
     {
       "source": "tests/freecad/integracad_techdraw_overflow.FCMacro",
       "companion": "docs/file-guide/files/tests/freecad/integracad_techdraw_overflow.FCMacro.md",
-      "sha256": "c1114f5a6e6d4541153586f820acaaeb71f6a2c0bfe23cfb5ac5babbd44f05e2",
-      "bytes": 6106,
-      "lines": 133,
+      "sha256": "307d612aec1c4d35825d618e438824c7bf57c52dd3d8fccbdfb4ceb17a996e6c",
+      "bytes": 7137,
+      "lines": 150,
       "python": true,
       "outgoing": [
+        "docs/evidence/integracad_techdraw_overflow.json",
         "freecad/IntegraCADAlpha/drawings.py",
         "freecad/IntegraCADAlpha/lifecycle.py",
         "freecad/IntegraCADAlpha/objects.py",
@@ -2907,9 +2956,9 @@
     {
       "source": "tests/test_techdraw_overflow.py",
       "companion": "docs/file-guide/files/tests/test_techdraw_overflow.py.md",
-      "sha256": "5288875b0ccf0f48d4f93690b10de02e2433caf4984347864245c41bca2fffd5",
-      "bytes": 2551,
-      "lines": 53,
+      "sha256": "6c5bbe451cc0544bbd5c2a1358ee0e235a989caaf146e02456a78197f236e373",
+      "bytes": 4144,
+      "lines": 82,
       "python": true,
       "outgoing": [
         "freecad/IntegraCADAlpha/drawings.py"
