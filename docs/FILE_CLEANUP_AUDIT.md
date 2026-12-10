@@ -8,7 +8,7 @@ not by themselves establish redundancy.
 
 ## Retired: native intake editor
 
-> **Retired 2026-12-09** in commit `af71d6e` (issue #20), with the owner's approval. The module and its generated guide page were removed, and `tests/test_retired_modules.py` guards against it returning. The text below is the original audit finding and describes the file as it was; it no longer exists.
+> **Retired 2026-12-09** in commit `af71d6e` (issue #20), with the owner's approval (recorded in a comment on issue #20). **Outcome: removed.** The module and its generated guide page were removed, and `tests/test_retired_modules.py` guards against it returning. The text below is the original audit finding and describes the file as it was; it no longer exists.
 
 **File:** `freecad/IntegraCADAlpha/signal_intake_dialog.py` (removed)
 — 26,105 bytes at inspection.
@@ -21,7 +21,7 @@ sources found no import or reference to `signal_intake_dialog`. The historical
 `tests/test_signal_intake_gui.py` tests `commands.signal_manager_rows`, not
 this old dialog, despite its similar name.
 
-**Recommendation:** a strong candidate for removal in a separately reviewed
+**Recommendation (superseded; the file was removed as above):** a strong candidate for removal in a separately reviewed
 cleanup. First confirm there are no external macros or users importing it,
 retain old-record migration support in `actual_io_dialog.py` and `intake.py`,
 then run the Python suite and native Actual I/O create/edit/cancel/legacy-data
@@ -92,7 +92,9 @@ provenance. Do not treat the role profiles as duplicates of runtime profiles.
   ticket snapshots. They have different historical contexts and are not exact
   duplicates. GitHub Issues is the project’s current task tracker. Reconcile
   stale statements and choose one home for current status rather than deleting
-  evidence or assuming dated counts are current.
+  evidence or assuming dated counts are current. *Update 2026-12-09:* the
+  remaining-items file is now labelled a dated snapshot that links to
+  `docs/STATUS.md` and GitHub Issues; its stale tables were left as provenance.
 - [`logs/2026-11-23.md`](../logs/2026-11-23.md) is a 567-byte historical activity
   entry. Current activity belongs in `/home/egrantjr/Work/logs/`; retain the old
   record unless it is deliberately consolidated with provenance.
@@ -121,7 +123,7 @@ moved. An unconventional folder is not automatically a broken installation.
 | --- | --- | --- |
 | `docs/BACKLOG.md` | Most sections concern other businesses, training, job search, home-lab hardware, and future projects rather than this application. | Candidate for workspace-level owner planning documents, preserving its original path and provenance if migrated. Keep the IntegraCAD-specific future handoff decision linked from this project. |
 | `logs/2026-11-23.md` | Historical repo-local log; current workspace rules designate `/home/egrantjr/Work/logs/YYYY-MM-DD.md` as the activity log of record. | Candidate for consolidation into the matching workspace log, preserving its timestamp, original path, and nonduplicate content. Do not overwrite an existing day’s log. |
-| `docs/agent_inventory/REMAINING_ITEMS.md` | Contains current-looking workflow/gate tables inside a dated agent-inventory snapshot, overlapping `docs/STATUS.md` and GitHub Issues. | Keep the dated snapshot; put current status in `docs/STATUS.md` and current tasks in GitHub Issues. Label/link the snapshot clearly in a later reconciliation. |
+| `docs/agent_inventory/REMAINING_ITEMS.md` | Contains current-looking workflow/gate tables inside a dated agent-inventory snapshot, overlapping `docs/STATUS.md` and GitHub Issues. | Keep the dated snapshot; put current status in `docs/STATUS.md` and current tasks in GitHub Issues. Labelled and linked as a dated snapshot on 2026-12-09. |
 | `tests/freecad/integracad_drawings_debug.FCMacro` | A manually run diagnostics macro sits beside pass/fail native acceptance macros. | Its folder is reasonable, but a documented diagnostics subsection or `tests/freecad/diagnostics/` would clarify the distinction. Moving it requires updating `ROOT = Path(__file__).resolve().parents[2]`, because that calculation depends on directory depth. |
 
 The following placements are deliberate and should remain:
@@ -170,4 +172,7 @@ and checked packaging inclusion and ignored-file inventory. Generated
 explanation pages and generator responsibility strings were excluded from
 dead-reference searches, because describing a file is not evidence that the
 application uses it. No native GUI acceptance or external-user import audit
-was performed for these cleanup candidates.
+was performed for these cleanup candidates at inspection. Later, on 2026-12-09,
+an external-consumer search was run before the legacy editor was removed (no
+references found outside this repository); native GUI acceptance remains
+tracked in issue #22.

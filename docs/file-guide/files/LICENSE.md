@@ -16,7 +16,7 @@ No direct reference found within the scanned source set. This does not prove the
 
 Incoming imports and literal references from other scanned files:
 
-- [docs/FILE_CLEANUP_AUDIT.md](docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 156.
+- [docs/FILE_CLEANUP_AUDIT.md](docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 158.
 - [package.xml](package.xml.md) — literal reference on line 7.
 - [scripts/explain_repository.py](scripts/explain_repository.py.md) — literal reference on line 34.
 - [scripts/package_workbench.py](scripts/package_workbench.py.md) — literal reference on line 20.
