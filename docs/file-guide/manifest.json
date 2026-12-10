@@ -14,15 +14,18 @@
     {
       "source": "AGENTS.md",
       "companion": "docs/file-guide/files/AGENTS.md.md",
-      "sha256": "d03b4c8a5df606b7b119d2770c0a3b4828d7b5cb70db548f1e37ab0c8a0adb13",
-      "bytes": 546,
-      "lines": 13,
+      "sha256": "a0a76bd5a7c85e34d57b7be667001278f5de3b3f382de5035a28ceea12ba392f",
+      "bytes": 849,
+      "lines": 17,
       "python": false,
       "outgoing": [
         "GLOSSARY.md",
+        "docs/QUICK_START.md",
         "docs/agents/domain.md",
         "docs/agents/issue-tracker.md",
-        "docs/agents/triage-labels.md"
+        "docs/agents/triage-labels.md",
+        "scripts/explain_repository.py",
+        "scripts/run_qt_tests.py"
       ]
     },
     {
@@ -195,16 +198,18 @@
     {
       "source": "docs/QUICK_START.md",
       "companion": "docs/file-guide/files/docs/QUICK_START.md.md",
-      "sha256": "0a2d50ad2275658bf7d368490ace42c2e5ac756feb2294799eac0bd8fc686c13",
-      "bytes": 7855,
-      "lines": 40,
+      "sha256": "6143f730ef4e8b76a3318167a74eb1e5827693fff1890b6637b029e7c9219744",
+      "bytes": 8589,
+      "lines": 42,
       "python": false,
       "outgoing": [
         "docs/INFEED_SIZING_RULE.md",
         "docs/IO_INTAKE_TEST_DRIVE.md",
         "docs/REQUIREMENTS_ACCEPTANCE.md",
         "package.xml",
-        "scripts/install_workbench.py"
+        "scripts/explain_repository.py",
+        "scripts/install_workbench.py",
+        "scripts/run_qt_tests.py"
       ]
     },
     {
@@ -2181,6 +2186,18 @@
       ]
     },
     {
+      "source": "scripts/hooks/pre-commit",
+      "companion": "docs/file-guide/files/scripts/hooks/pre-commit.md",
+      "sha256": "e1937445784f12c4fbab790da1a2e699376111847ffcc97e3558f0036e7f3303",
+      "bytes": 544,
+      "lines": 11,
+      "python": false,
+      "outgoing": [
+        "scripts/explain_repository.py",
+        "tests/test_retired_modules.py"
+      ]
+    },
+    {
       "source": "scripts/install_workbench.py",
       "companion": "docs/file-guide/files/scripts/install_workbench.py.md",
       "sha256": "ed816e3a200a4f7751ff02b287368f450bcdd447cea964da1ce67356890495d4",
@@ -2203,6 +2220,17 @@
         "freecad/IntegraCADAlpha/init_gui.py",
         "integracad/project.py",
         "package.xml"
+      ]
+    },
+    {
+      "source": "scripts/run_qt_tests.py",
+      "companion": "docs/file-guide/files/scripts/run_qt_tests.py.md",
+      "sha256": "a88b2d8e938736be02f86f6ec136039cf819dff54a70bdc2cdc7cc79909d5099",
+      "bytes": 1664,
+      "lines": 36,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/__init__.py"
       ]
     },
     {
@@ -2393,16 +2421,18 @@
     {
       "source": "tests/test_actual_io_workflow.py",
       "companion": "docs/file-guide/files/tests/test_actual_io_workflow.py.md",
-      "sha256": "0c4647169893d43f0f2340516489b1cb6a08bfe3fda3df3ab535d92b88e17a57",
-      "bytes": 26581,
-      "lines": 481,
+      "sha256": "b3539aa163c204fe1d6d06cf507eb0a630ae4538abde0aeddfd8587e59ff34be",
+      "bytes": 26889,
+      "lines": 486,
       "python": true,
       "outgoing": [
+        "docs/QUICK_START.md",
         "freecad/IntegraCADAlpha/__init__.py",
         "freecad/IntegraCADAlpha/actual_io_dialog.py",
         "freecad/IntegraCADAlpha/commands.py",
         "integracad/intake.py",
-        "integracad/project.py"
+        "integracad/project.py",
+        "scripts/run_qt_tests.py"
       ]
     },
     {
@@ -2735,14 +2765,15 @@
     {
       "source": "tests/test_project_intake.py",
       "companion": "docs/file-guide/files/tests/test_project_intake.py.md",
-      "sha256": "1e73cdd92424482dc2804861104b56055f87f4540e9112b56d78038547d81580",
-      "bytes": 5961,
+      "sha256": "1126c43839d6e16ab36888291ba4f9be37e3a5ccf5a6430a9c6048d345c05e86",
+      "bytes": 5988,
       "lines": 122,
       "python": true,
       "outgoing": [
         "freecad/IntegraCADAlpha/__init__.py",
         "freecad/IntegraCADAlpha/commands.py",
-        "freecad/IntegraCADAlpha/project_intake_dialog.py"
+        "freecad/IntegraCADAlpha/project_intake_dialog.py",
+        "scripts/run_qt_tests.py"
       ]
     },
     {

@@ -21,6 +21,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 Incoming imports and literal references from other scanned files:
 
 - [docs/FILE_CLEANUP_AUDIT.md](../docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 11.
+- [scripts/hooks/pre-commit](../scripts/hooks/pre-commit.md) — literal reference on line 11.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):
 

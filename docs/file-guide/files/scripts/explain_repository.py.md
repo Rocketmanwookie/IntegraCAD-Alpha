@@ -64,6 +64,9 @@ Outgoing imports and literal file/module references (all branches, including tes
 
 Incoming imports and literal references from other scanned files:
 
+- [AGENTS.md](../AGENTS.md.md) — literal reference on line 17.
+- [docs/QUICK_START.md](../docs/QUICK_START.md.md) — literal reference on line 40.
+- [scripts/hooks/pre-commit](hooks/pre-commit.md) — literal reference on line 7.
 - [tests/test_repository_guide.py](../tests/test_repository_guide.py.md) — import on line 8.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):
