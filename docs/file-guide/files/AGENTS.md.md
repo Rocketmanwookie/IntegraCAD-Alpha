@@ -6,7 +6,7 @@
 
 Routes coding assistants to the project issue-tracker, triage-label, and domain-document rules.
 
-Source SHA-256: `a0a76bd5a7c85e34d57b7be667001278f5de3b3f382de5035a28ceea12ba392f`. Size: 849 bytes.
+Source SHA-256: `a85c3aa6e028f6dc5c9a6d5783b9977dfb59a568155b9aa8fa3d139dca6f52c0`. Size: 729 bytes.
 
 ## What it connects to
 
@@ -17,8 +17,6 @@ Outgoing imports and literal file/module references (all branches, including tes
 - [docs/agents/domain.md](docs/agents/domain.md.md) — literal reference on line 13.
 - [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md.md) — literal reference on line 5.
 - [docs/agents/triage-labels.md](docs/agents/triage-labels.md.md) — literal reference on line 9.
-- [scripts/explain_repository.py](scripts/explain_repository.py.md) — literal reference on line 17.
-- [scripts/run_qt_tests.py](scripts/run_qt_tests.py.md) — literal reference on line 17.
 
 Incoming imports and literal references from other scanned files:
 
@@ -55,4 +53,4 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L14"></a>14 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
 | <a id="L15"></a>15 | <code>##&#160;Verification</code> | Starts the section “Verification”. |
 | <a id="L16"></a>16 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
-| <a id="L17"></a>17 | <code>The&#160;plain&#160;unittest&#160;suite&#160;skips&#160;the&#160;Actual&#160;I/O&#160;dialog&#160;tests&#160;without&#160;PySide6;&#160;run&#160;`scripts/run_qt_tests.py`&#160;under&#160;FreeCAD&#160;as&#160;described&#160;in&#160;`docs/QUICK_START.md`&#160;before&#160;claiming&#160;they&#160;pass.&#160;Regenerate&#160;the&#160;file&#160;guide&#160;with&#160;`python&#160;scripts/explain_repository.py`&#160;after&#160;changing&#160;tracked&#160;files.</code> | Prose recording the explanation or constraint shown here; links and code-formatted names refer to the described materials. |
+| <a id="L17"></a>17 | <code>The&#160;plain&#160;unittest&#160;suite&#160;skips&#160;the&#160;Actual&#160;I/O&#160;dialog&#160;tests&#160;without&#160;PySide6;&#160;see&#160;`docs/QUICK_START.md`&#160;(Verification)&#160;for&#160;the&#160;FreeCAD&#160;runner&#160;and&#160;the&#160;file-guide&#160;hook.</code> | Prose recording the explanation or constraint shown here; links and code-formatted names refer to the described materials. |

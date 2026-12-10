@@ -14,4 +14,4 @@ Use the single-context `GLOSSARY.md` + `docs/adr/` layout. For shared engineerin
 
 ## Verification
 
-The plain unittest suite skips the Actual I/O dialog tests without PySide6; run `scripts/run_qt_tests.py` under FreeCAD as described in `docs/QUICK_START.md` before claiming they pass. Regenerate the file guide with `python scripts/explain_repository.py` after changing tracked files.
+The plain unittest suite skips the Actual I/O dialog tests without PySide6; see `docs/QUICK_START.md` (Verification) for the FreeCAD runner and the file-guide hook.
