@@ -24,7 +24,7 @@ Incoming imports and literal references from other scanned files:
 
 - [docs/superpowers/plans/2026-11-06-integracad-alpha.md](../../docs/superpowers/plans/2026-11-06-integracad-alpha.md.md) — literal reference on line 41.
 - [freecad/IntegraCADAlpha/commands.py](commands.py.md) — import on line 823.
-- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 68.
+- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 67.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):
 

@@ -18,6 +18,7 @@ Incoming imports and literal references from other scanned files:
 
 - [pyproject.toml](../pyproject.toml.md) — literal reference on line 19.
 - [tests/test_repository_guide.py](../tests/test_repository_guide.py.md) — literal reference on line 67.
+- [tests/test_retired_modules.py](../tests/test_retired_modules.py.md) — literal reference on line 9.
 
 ## Line-by-line walkthrough
 

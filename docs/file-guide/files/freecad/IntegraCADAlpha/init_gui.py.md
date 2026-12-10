@@ -16,7 +16,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 
 Incoming imports and literal references from other scanned files:
 
-- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 69.
+- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 68.
 - [scripts/package_workbench.py](../../scripts/package_workbench.py.md) — literal reference on line 20.
 - [tests/freecad/integracad_icons.FCMacro](../../tests/freecad/integracad_icons.FCMacro.md) — literal reference on line 12.
 - [tests/test_packaging.py](../../tests/test_packaging.py.md) — literal reference on line 18.

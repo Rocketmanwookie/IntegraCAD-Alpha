@@ -17,7 +17,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 Incoming imports and literal references from other scanned files:
 
 - [integracad_server/__main__.py](__main__.py.md) — import on line 9.
-- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 71.
+- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 70.
 - [tests/test_service.py](../tests/test_service.py.md) — import on line 155; import on line 7; literal reference on line 7.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):

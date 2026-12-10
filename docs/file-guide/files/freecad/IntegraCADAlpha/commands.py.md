@@ -65,7 +65,6 @@ Incoming imports and literal references from other scanned files:
 - [freecad/IntegraCADAlpha/managed_load_dialog.py](managed_load_dialog.py.md) — import on line 13.
 - [freecad/IntegraCADAlpha/preferences.py](preferences.py.md) — import on line 43; import on line 84.
 - [freecad/IntegraCADAlpha/project_intake_dialog.py](project_intake_dialog.py.md) — import on line 181.
-- [freecad/IntegraCADAlpha/signal_intake_dialog.py](signal_intake_dialog.py.md) — import on line 13.
 - [freecad/IntegraCADAlpha/terminal_placement.py](terminal_placement.py.md) — import on line 120.
 - [freecad/IntegraCADAlpha/workbench.py](workbench.py.md) — import on line 11.
 - [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 54.

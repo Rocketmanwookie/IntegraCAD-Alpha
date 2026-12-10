@@ -23,7 +23,7 @@ Incoming imports and literal references from other scanned files:
 - [freecad/IntegraCADAlpha/integrations.py](integrations.py.md) — import on line 114; import on line 53; import on line 84.
 - [freecad/IntegraCADAlpha/terminal_placement.py](terminal_placement.py.md) — import on line 122.
 - [freecad/IntegraCADAlpha/workbench.py](workbench.py.md) — import on line 15.
-- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 63.
+- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 62.
 - [tests/freecad/integracad_addons_portable.FCMacro](../../tests/freecad/integracad_addons_portable.FCMacro.md) — import on line 12; literal reference on line 12.
 - [tests/freecad/integracad_drawings_debug.FCMacro](../../tests/freecad/integracad_drawings_debug.FCMacro.md) — import on line 13; literal reference on line 13.
 - [tests/freecad/integracad_gui_global_library.FCMacro](../../tests/freecad/integracad_gui_global_library.FCMacro.md) — import on line 14; literal reference on line 14.

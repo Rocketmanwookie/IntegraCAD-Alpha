@@ -19,7 +19,7 @@ Incoming imports and literal references from other scanned files:
 - [AGENTS.md](AGENTS.md.md) — literal reference on line 13.
 - [docs/DECISION_HISTORY.md](docs/DECISION_HISTORY.md.md) — literal reference on line 59.
 - [docs/STATUS.md](docs/STATUS.md.md) — literal reference on line 13.
-- [docs/agents/domain.md](docs/agents/domain.md.md) — literal reference on line 5.
+- [docs/agents/domain.md](docs/agents/domain.md.md) — literal reference on line 7.
 - [scripts/explain_repository.py](scripts/explain_repository.py.md) — literal reference on line 33.
 
 ## Document sections

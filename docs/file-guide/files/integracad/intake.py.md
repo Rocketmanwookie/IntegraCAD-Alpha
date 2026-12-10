@@ -19,7 +19,6 @@ Incoming imports and literal references from other scanned files:
 - [docs/DECISION_HISTORY.md](../docs/DECISION_HISTORY.md.md) — literal reference on line 54.
 - [freecad/IntegraCADAlpha/actual_io_dialog.py](../freecad/IntegraCADAlpha/actual_io_dialog.py.md) — import on line 109; import on line 56; literal reference on line 56.
 - [freecad/IntegraCADAlpha/contract.py](../freecad/IntegraCADAlpha/contract.py.md) — import on line 44; literal reference on line 44.
-- [freecad/IntegraCADAlpha/signal_intake_dialog.py](../freecad/IntegraCADAlpha/signal_intake_dialog.py.md) — import on line 12; literal reference on line 12.
 - [integracad/engineering.py](engineering.py.md) — import on line 188; literal reference on line 188.
 - [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 40.
 - [tests/test_actual_io_workflow.py](../tests/test_actual_io_workflow.py.md) — import on line 110; import on line 147; import on line 308; literal reference on line 110.

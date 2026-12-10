@@ -18,7 +18,7 @@ Incoming imports and literal references from other scanned files:
 
 - [freecad/IntegraCADAlpha/commands.py](commands.py.md) — import on line 1188; import on line 707.
 - [freecad/IntegraCADAlpha/workbench.py](workbench.py.md) — import on line 13.
-- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 67.
+- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 66.
 - [tests/test_preferences.py](../../tests/test_preferences.py.md) — import on line 21; import on line 3; literal reference on line 3.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):

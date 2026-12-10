@@ -23,6 +23,7 @@ Incoming imports and literal references from other scanned files:
 - [integracad/portable.py](portable.py.md) — literal reference on line 432.
 - [pyproject.toml](../pyproject.toml.md) — literal reference on line 13.
 - [tests/test_repository_guide.py](../tests/test_repository_guide.py.md) — literal reference on line 66.
+- [tests/test_retired_modules.py](../tests/test_retired_modules.py.md) — literal reference on line 9.
 
 ## Line-by-line walkthrough
 
