@@ -14,8 +14,8 @@
     {
       "source": "AGENTS.md",
       "companion": "docs/file-guide/files/AGENTS.md.md",
-      "sha256": "a0a76bd5a7c85e34d57b7be667001278f5de3b3f382de5035a28ceea12ba392f",
-      "bytes": 849,
+      "sha256": "a85c3aa6e028f6dc5c9a6d5783b9977dfb59a568155b9aa8fa3d139dca6f52c0",
+      "bytes": 729,
       "lines": 17,
       "python": false,
       "outgoing": [
@@ -23,9 +23,7 @@
         "docs/QUICK_START.md",
         "docs/agents/domain.md",
         "docs/agents/issue-tracker.md",
-        "docs/agents/triage-labels.md",
-        "scripts/explain_repository.py",
-        "scripts/run_qt_tests.py"
+        "docs/agents/triage-labels.md"
       ]
     },
     {
@@ -198,9 +196,9 @@
     {
       "source": "docs/QUICK_START.md",
       "companion": "docs/file-guide/files/docs/QUICK_START.md.md",
-      "sha256": "6143f730ef4e8b76a3318167a74eb1e5827693fff1890b6637b029e7c9219744",
-      "bytes": 8589,
-      "lines": 42,
+      "sha256": "3f91fee563013ac2002a2f382cb9e24556655957d0b1f0f5bf0afbe96eb796f9",
+      "bytes": 8658,
+      "lines": 44,
       "python": false,
       "outgoing": [
         "docs/INFEED_SIZING_RULE.md",
@@ -2188,8 +2186,8 @@
     {
       "source": "scripts/hooks/pre-commit",
       "companion": "docs/file-guide/files/scripts/hooks/pre-commit.md",
-      "sha256": "e1937445784f12c4fbab790da1a2e699376111847ffcc97e3558f0036e7f3303",
-      "bytes": 544,
+      "sha256": "d0dce6981f8aa5dea537d93db0f0f389b8865429824edbb79b732beae87ff889",
+      "bytes": 608,
       "lines": 11,
       "python": false,
       "outgoing": [
@@ -2225,8 +2223,8 @@
     {
       "source": "scripts/run_qt_tests.py",
       "companion": "docs/file-guide/files/scripts/run_qt_tests.py.md",
-      "sha256": "a88b2d8e938736be02f86f6ec136039cf819dff54a70bdc2cdc7cc79909d5099",
-      "bytes": 1664,
+      "sha256": "d87d71a9dbbc8ec8d1e19e247fafa9bf09dbf1f566bb5cb43dbfd09500caf543",
+      "bytes": 1638,
       "lines": 36,
       "python": true,
       "outgoing": [
@@ -2421,9 +2419,9 @@
     {
       "source": "tests/test_actual_io_workflow.py",
       "companion": "docs/file-guide/files/tests/test_actual_io_workflow.py.md",
-      "sha256": "b3539aa163c204fe1d6d06cf507eb0a630ae4538abde0aeddfd8587e59ff34be",
-      "bytes": 26889,
-      "lines": 486,
+      "sha256": "6a8397c2c017706f45062cd587170f2e1ab5df23c9131b8ffc199165441bb92f",
+      "bytes": 26887,
+      "lines": 484,
       "python": true,
       "outgoing": [
         "docs/QUICK_START.md",

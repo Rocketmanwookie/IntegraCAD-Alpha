@@ -53,7 +53,7 @@ Tells Git which local caches, databases, CAD documents, credentials, and build o
 
 Routes coding assistants to the project issue-tracker, triage-label, and domain-document rules.
 
-**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md), [docs/agents/triage-labels.md](files/docs/agents/triage-labels.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md)
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md), [docs/agents/triage-labels.md](files/docs/agents/triage-labels.md.md)
 
 **Referenced by:** [logs/2026-11-23.md](files/logs/2026-11-23.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
@@ -1899,7 +1899,7 @@ Builds this file inventory and per-line companion pages by inspecting syntax, im
 
 **Connects to:** [.gitignore](files/.gitignore.md), [AGENTS.md](files/AGENTS.md.md), [GLOSSARY.md](files/GLOSSARY.md.md), [LICENSE](files/LICENSE.md), [README.md](files/README.md.md), [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [examples/terminal-metadata.json](files/examples/terminal-metadata.json.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [integracad/bundle.py](files/integracad/bundle.py.md), [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/infeed_proposal.py](files/integracad/infeed_proposal.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad/library.py](files/integracad/library.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/parts.py](files/integracad/parts.py.md), [integracad/portable.py](files/integracad/portable.py.md), [integracad/project.py](files/integracad/project.py.md), [integracad/standards.py](files/integracad/standards.py.md), [integracad/terminals.py](files/integracad/terminals.py.md), [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [integracad_server/app.py](files/integracad_server/app.py.md), [integracad_server/index.html](files/integracad_server/index.html.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [scripts/install_workbench.py](files/scripts/install_workbench.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/templates/file_mindmap.html](files/scripts/templates/file_mindmap.html.md), [workflow.toml](files/workflow.toml.md)
 
-**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md)
+**Referenced by:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md)
 
 ### scripts/hooks/pre-commit
 
@@ -1942,13 +1942,13 @@ the repository root:
 
     QT_QPA_PLATFORM=offscreen freecadcmd -c "exec(open('scripts/run_qt_tests.py').read())"
 
-Exits non-zero on any failure, or if a PySide6 test is still skipped (which
+Exits non-zero on any failure, or if any of these tests is skipped (which
 would mean this run proved nothing). Qt runs offscreen, so this is not a
 visible-window acceptance run.
 
 **Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md)
 
-**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
+**Referenced by:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
 
 ### scripts/templates/file_mindmap.html
 

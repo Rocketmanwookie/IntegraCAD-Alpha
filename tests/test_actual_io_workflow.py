@@ -7,7 +7,6 @@ import types
 import unittest
 from contextlib import contextmanager
 from pathlib import Path
-import warnings
 from unittest.mock import patch
 
 from freecad.IntegraCADAlpha import actual_io_dialog, commands
@@ -17,10 +16,9 @@ try:
     from PySide6 import QtCore, QtWidgets
 except ImportError:
     QtCore = QtWidgets = None
-    warnings.warn(
-        'PySide6 is unavailable: the Actual I/O dialog tests are SKIPPED, so this run '
-        'does not cover the dialog. Run them with scripts/run_qt_tests.py under FreeCAD '
-        '(see docs/QUICK_START.md).', stacklevel=1)
+    print('NOTICE: PySide6 is unavailable, so the Actual I/O and project-intake dialog tests '
+          'are SKIPPED and this run does not cover them. Run them with '
+          'scripts/run_qt_tests.py under FreeCAD (see docs/QUICK_START.md).', file=sys.stderr)
 
 
 class ActualIODraftTests(unittest.TestCase):
