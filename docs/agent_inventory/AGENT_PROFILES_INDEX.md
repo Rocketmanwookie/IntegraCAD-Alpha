@@ -1,6 +1,6 @@
 # Agent profile index
 
-The inventory contains **28 standing roles** and **21 runtime-thread profiles**. A roster role is not proof of a separately staffed agent.
+The inventory contains **28 standing roles** and **21 registered runtime-thread profiles**. `agents/runtime/` holds 22 profile files; `infeed_docs` is kept but not yet registered here or in `AGENTS_ON_FILE.json`. A roster role is not proof of a separately staffed agent.
 
 ## Standing roles
 
