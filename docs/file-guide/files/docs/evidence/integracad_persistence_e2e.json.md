@@ -17,7 +17,7 @@ No direct reference found within the scanned source set. This does not prove the
 Incoming imports and literal references from other scanned files:
 
 - [docs/STATUS.md](../STATUS.md.md) — literal reference on line 43.
-- [docs/agent_inventory/REMAINING_ITEMS.md](../agent_inventory/REMAINING_ITEMS.md.md) — literal reference on line 23.
+- [docs/agent_inventory/REMAINING_ITEMS.md](../agent_inventory/REMAINING_ITEMS.md.md) — literal reference on line 25.
 
 ## Line-by-line walkthrough
 

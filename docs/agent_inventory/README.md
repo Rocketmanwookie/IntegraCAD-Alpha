@@ -3,7 +3,7 @@
 Generated **2026-11-07** from the Alpha project roster and the latest collaboration reports.
 
 - **28 standing roles** are listed from the Alpha roster, including the owner-added Digital Design role.
-- **21 runtime instances** distinguish actual collaboration threads from standing roles.
+- **21 registered runtime instances** distinguish actual collaboration threads from standing roles. `agents/runtime/` holds 22 profile files: `infeed_docs` is kept as a profile but is not yet registered in `AGENTS_ON_FILE.json` or the profile index.
 - The latest user workflow sequence is included in the JSON and below.
 
 Files:

@@ -6,9 +6,11 @@ were deleted. The original 231 tracked files contain **no byte-identical
 duplicates**, checked by SHA-256. Similar purposes and similar filenames do
 not by themselves establish redundancy.
 
-## Best candidate: retired native intake editor
+## Retired: native intake editor
 
-**File:** [`freecad/IntegraCADAlpha/signal_intake_dialog.py`](../freecad/IntegraCADAlpha/signal_intake_dialog.py)
+> **Retired 2026-12-09** in commit `af71d6e` (issue #20), with the owner's approval. The module and its generated guide page were removed, and `tests/test_retired_modules.py` guards against it returning. The text below is the original audit finding and describes the file as it was; it no longer exists.
+
+**File:** `freecad/IntegraCADAlpha/signal_intake_dialog.py` (removed)
 — 26,105 bytes at inspection.
 
 This implements the old function/device/signal editor. The current command
@@ -69,9 +71,10 @@ preferences icon and the workbench brand icon as well.
 These are distinct runtime-thread snapshots and standing role descriptions,
 not running agents or executable application modules. They are linked from
 `AGENT_PROFILES_INDEX.md` and related to `AGENTS_ON_FILE.json` and its schema.
-The inventory README says 21 runtime instances, whereas 22 profile files exist;
-that is documentation drift to reconcile, not evidence that an arbitrary
-profile is disposable.
+The inventory README said 21 runtime instances, whereas 22 profile files exist.
+That drift was reconciled on 2026-12-09: 21 profiles are registered, and
+`infeed_docs` is a kept but unregistered profile. It is not evidence that an
+arbitrary profile is disposable.
 
 **Recommendation:** retain. If navigation is too crowded, a later change can
 label/archive dated runtime snapshots while updating links and retaining

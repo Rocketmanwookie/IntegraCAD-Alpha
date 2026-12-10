@@ -18,7 +18,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 Incoming imports and literal references from other scanned files:
 
 - [docs/BACKLOG.md](docs/BACKLOG.md.md) — literal reference on line 44.
-- [docs/FILE_CLEANUP_AUDIT.md](docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 127.
+- [docs/FILE_CLEANUP_AUDIT.md](docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 130.
 - [docs/QUICK_START.md](docs/QUICK_START.md.md) — literal reference on line 3.
 - [docs/evidence/2026-11-06-final-package-qa.md](docs/evidence/2026-11-06-final-package-qa.md.md) — literal reference on line 11.
 - [docs/evidence/2026-11-06-source-package-audit.md](docs/evidence/2026-11-06-source-package-audit.md.md) — literal reference on line 20.

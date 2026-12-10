@@ -34,8 +34,9 @@ Incoming imports and literal references from other scanned files:
 
 - [README.md](../README.md.md) — literal reference on line 13.
 - [docs/DECISION_HISTORY.md](DECISION_HISTORY.md.md) — literal reference on line 3.
-- [docs/FILE_CLEANUP_AUDIT.md](FILE_CLEANUP_AUDIT.md.md) — literal reference on line 86.
+- [docs/FILE_CLEANUP_AUDIT.md](FILE_CLEANUP_AUDIT.md.md) — literal reference on line 89.
 - [docs/TOOLBAR_WORKFLOW.md](TOOLBAR_WORKFLOW.md.md) — literal reference on line 189.
+- [docs/agent_inventory/REMAINING_ITEMS.md](agent_inventory/REMAINING_ITEMS.md.md) — literal reference on line 3.
 - [docs/evidence/2026-11-06-pm-roadmap-consolidation.md](evidence/2026-11-06-pm-roadmap-consolidation.md.md) — literal reference on line 3.
 - [scripts/package_workbench.py](../scripts/package_workbench.py.md) — literal reference on line 34.
 

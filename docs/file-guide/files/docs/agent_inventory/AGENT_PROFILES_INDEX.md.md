@@ -6,12 +6,13 @@
 
 Project document: Agent profile index. The companion lists its sections and direct file references.
 
-Source SHA-256: `8ef8553a33eacb0208bc24a7b43a1f65a30c67493d9e580b4d0245c2733926e0`. Size: 3,954 bytes.
+Source SHA-256: `52e54c686707f6aeccf6c6e7757bcabe8581c25752e716ef4da84ad0b8e2fd5f`. Size: 4,086 bytes.
 
 ## What it connects to
 
 Outgoing imports and literal file/module references (all branches, including test-only and lazy imports):
 
+- [docs/agent_inventory/AGENTS_ON_FILE.json](AGENTS_ON_FILE.json.md) — literal reference on line 3.
 - [docs/agent_inventory/agents/roles/backend_guy.md](agents/roles/backend_guy.md.md) — literal reference on line 12.
 - [docs/agent_inventory/agents/roles/cad_asset_importer.md](agents/roles/cad_asset_importer.md.md) — literal reference on line 15.
 - [docs/agent_inventory/agents/roles/cad_asset_scout.md](agents/roles/cad_asset_scout.md.md) — literal reference on line 9.
@@ -80,7 +81,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | ---: | --- | --- |
 | <a id="L1"></a>1 | <code>#&#160;Agent&#160;profile&#160;index</code> | Starts the section “Agent profile index”. |
 | <a id="L2"></a>2 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
-| <a id="L3"></a>3 | <code>The&#160;inventory&#160;contains&#160;**28&#160;standing&#160;roles**&#160;and&#160;**21&#160;runtime-thread&#160;profiles**.&#160;A&#160;roster&#160;role&#160;is&#160;not&#160;proof&#160;of&#160;a&#160;separately&#160;staffed&#160;agent.</code> | Prose recording the explanation or constraint shown here; links and code-formatted names refer to the described materials. |
+| <a id="L3"></a>3 | <code>The&#160;inventory&#160;contains&#160;**28&#160;standing&#160;roles**&#160;and&#160;**21&#160;registered&#160;runtime-thread&#160;profiles**.&#160;`agents/runtime/`&#160;holds&#160;22&#160;profile&#160;files;&#160;`infeed_docs`&#160;is&#160;kept&#160;but&#160;not&#160;yet&#160;registered&#160;here&#160;or&#160;in&#160;`AGENTS_ON_FILE.json`.&#160;A&#160;roster&#160;role&#160;is&#160;not&#160;proof&#160;of&#160;a&#160;separately&#160;staffed&#160;agent.</code> | Prose recording the explanation or constraint shown here; links and code-formatted names refer to the described materials. |
 | <a id="L4"></a>4 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
 | <a id="L5"></a>5 | <code>##&#160;Standing&#160;roles</code> | Starts the section “Standing roles”. |
 | <a id="L6"></a>6 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |

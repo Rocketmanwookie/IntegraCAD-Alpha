@@ -19,7 +19,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 Incoming imports and literal references from other scanned files:
 
 - [docs/AGENT_ROSTER.md](AGENT_ROSTER.md.md) — literal reference on line 56.
-- [docs/FILE_CLEANUP_AUDIT.md](FILE_CLEANUP_AUDIT.md.md) — literal reference on line 50.
+- [docs/FILE_CLEANUP_AUDIT.md](FILE_CLEANUP_AUDIT.md.md) — literal reference on line 52.
 - [docs/STATUS.md](STATUS.md.md) — literal reference on line 29.
 - [docs/WORKBENCH_GUIDE_REVIEW.md](WORKBENCH_GUIDE_REVIEW.md.md) — literal reference on line 49.
 

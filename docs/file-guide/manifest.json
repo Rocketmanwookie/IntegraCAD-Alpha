@@ -123,9 +123,9 @@
     {
       "source": "docs/FILE_CLEANUP_AUDIT.md",
       "companion": "docs/file-guide/files/docs/FILE_CLEANUP_AUDIT.md.md",
-      "sha256": "5d874b4f778aa5bb38687ff36d7b0766df800985146c6f730423117bc19a4fc0",
-      "bytes": 10916,
-      "lines": 170,
+      "sha256": "5713a9e9c66421dfb3ec46fd8c1aa81edfa4b5756698e66d82d048cc5d6f67cf",
+      "bytes": 11249,
+      "lines": 173,
       "python": false,
       "outgoing": [
         ".gitignore",
@@ -142,6 +142,7 @@
         "pyproject.toml",
         "scripts/templates/file_mindmap.html",
         "tests/freecad/integracad_drawings_debug.FCMacro",
+        "tests/test_retired_modules.py",
         "tests/test_signal_intake_gui.py",
         "workflow.toml"
       ]
@@ -410,11 +411,12 @@
     {
       "source": "docs/agent_inventory/AGENT_PROFILES_INDEX.md",
       "companion": "docs/file-guide/files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md",
-      "sha256": "8ef8553a33eacb0208bc24a7b43a1f65a30c67493d9e580b4d0245c2733926e0",
-      "bytes": 3954,
+      "sha256": "52e54c686707f6aeccf6c6e7757bcabe8581c25752e716ef4da84ad0b8e2fd5f",
+      "bytes": 4086,
       "lines": 59,
       "python": false,
       "outgoing": [
+        "docs/agent_inventory/AGENTS_ON_FILE.json",
         "docs/agent_inventory/agents/roles/backend_guy.md",
         "docs/agent_inventory/agents/roles/cad_asset_importer.md",
         "docs/agent_inventory/agents/roles/cad_asset_scout.md",
@@ -469,8 +471,8 @@
     {
       "source": "docs/agent_inventory/README.md",
       "companion": "docs/file-guide/files/docs/agent_inventory/README.md.md",
-      "sha256": "d364e9352320e37fdaf9b1f69762d8a00496f8737bc10b2db9b1dd5fa4af71c8",
-      "bytes": 1148,
+      "sha256": "835fbc30cd5849f620209025c4726f1ee602d4cef8fe08f17895b3ffe0825eed",
+      "bytes": 1309,
       "lines": 19,
       "python": false,
       "outgoing": [
@@ -483,13 +485,14 @@
     {
       "source": "docs/agent_inventory/REMAINING_ITEMS.md",
       "companion": "docs/file-guide/files/docs/agent_inventory/REMAINING_ITEMS.md.md",
-      "sha256": "08404678699cab8981fb53279aba61f733c6444f938fb2af4ed62d07c2b1deef",
-      "bytes": 4281,
-      "lines": 37,
+      "sha256": "c811e7abd0ec682d84dfde61ce8381164bce42a0cc9dd1b49369e071ebbf7e8a",
+      "bytes": 4608,
+      "lines": 39,
       "python": false,
       "outgoing": [
         "docs/ControlPanelStandard.md",
         "docs/STANDARDS_GUARDRAILS_AND_GAPS.md",
+        "docs/STATUS.md",
         "docs/evidence/integracad_icons.json",
         "docs/evidence/integracad_import_formats.json",
         "docs/evidence/integracad_persistence_e2e.json"
