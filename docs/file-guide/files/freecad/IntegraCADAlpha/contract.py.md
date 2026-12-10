@@ -22,7 +22,7 @@ Incoming imports and literal references from other scanned files:
 - [freecad/IntegraCADAlpha/collaboration.py](collaboration.py.md) — import on line 34.
 - [freecad/IntegraCADAlpha/commands.py](commands.py.md) — import on line 1029; import on line 145; import on line 252; import on line 409; import on line 438; import on line 451; import on line 455; import on line 484; import on line 633; import on line 658; import on line 703.
 - [freecad/IntegraCADAlpha/terminal_placement.py](terminal_placement.py.md) — import on line 2.
-- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 62.
+- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 61.
 - [tests/freecad/integracad_addons_portable.FCMacro](../../tests/freecad/integracad_addons_portable.FCMacro.md) — import on line 14; literal reference on line 14.
 - [tests/freecad/integracad_hardware_terminal.FCMacro](../../tests/freecad/integracad_hardware_terminal.FCMacro.md) — import on line 40; literal reference on line 40.
 - [tests/freecad/integracad_persistence_e2e.FCMacro](../../tests/freecad/integracad_persistence_e2e.FCMacro.md) — import on line 29; literal reference on line 29.

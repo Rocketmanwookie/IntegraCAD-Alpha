@@ -20,7 +20,7 @@ Incoming imports and literal references from other scanned files:
 - [docs/REFERENCE_REGISTER.md](../docs/REFERENCE_REGISTER.md.md) — literal reference on line 46.
 - [docs/TOOLBAR_WORKFLOW.md](../docs/TOOLBAR_WORKFLOW.md.md) — literal reference on line 50.
 - [freecad/IntegraCADAlpha/hardware_browser.py](../freecad/IntegraCADAlpha/hardware_browser.py.md) — literal reference on line 78.
-- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 78.
+- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 77.
 - [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](../tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md) — literal reference on line 118.
 - [tests/test_catalog.py](../tests/test_catalog.py.md) — literal reference on line 10.
 - [tests/test_configurator_workflow.py](../tests/test_configurator_workflow.py.md) — literal reference on line 18.

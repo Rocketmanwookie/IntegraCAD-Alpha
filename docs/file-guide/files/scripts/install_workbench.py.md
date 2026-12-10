@@ -18,7 +18,7 @@ Incoming imports and literal references from other scanned files:
 
 - [docs/IO_INTAKE_TEST_DRIVE.md](../docs/IO_INTAKE_TEST_DRIVE.md.md) — literal reference on line 7.
 - [docs/QUICK_START.md](../docs/QUICK_START.md.md) — literal reference on line 7.
-- [scripts/explain_repository.py](explain_repository.py.md) — literal reference on line 74.
+- [scripts/explain_repository.py](explain_repository.py.md) — literal reference on line 73.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):
 

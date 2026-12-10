@@ -20,7 +20,7 @@ Incoming imports and literal references from other scanned files:
 
 - [freecad/IntegraCADAlpha/commands.py](commands.py.md) — import on line 1204; import on line 1213; import on line 463.
 - [freecad/IntegraCADAlpha/lifecycle.py](lifecycle.py.md) — import on line 199; import on line 274.
-- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 65.
+- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 64.
 - [tests/freecad/integracad_addons_portable.FCMacro](../../tests/freecad/integracad_addons_portable.FCMacro.md) — import on line 15; literal reference on line 15.
 - [tests/test_bom_reconciliation.py](../../tests/test_bom_reconciliation.py.md) — import on line 3; literal reference on line 3.
 - [tests/test_integrations.py](../../tests/test_integrations.py.md) — import on line 2; literal reference on line 2.

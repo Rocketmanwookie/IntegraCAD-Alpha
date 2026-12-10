@@ -53,7 +53,6 @@ PURPOSES = {
     'integracad/terminals.py': 'Reads and validates terminal sidecars and Siemens EPLAN XML/EDZ data, hashes terminal maps, and constructs pitch-based terminal positions.',
     'freecad/IntegraCADAlpha/commands.py': 'Implements toolbar/menu actions and connects native dialogs, ProjectStore transactions, CAD placement, engineering calculations, and exports.',
     'freecad/IntegraCADAlpha/actual_io_dialog.py': 'Provides the current Actual I/O editor and an editable draft model, including Physical Channel and Network Data Point field changes.',
-    'freecad/IntegraCADAlpha/signal_intake_dialog.py': 'Implements the older function/device/signal editor. Its retained code is distinct from the current direct Actual I/O dialog; see the cleanup audit before removing it.',
     'freecad/IntegraCADAlpha/project_intake_dialog.py': 'Collects project, supply, standards-edition, and owner-request facts without inventing unknown values.',
     'freecad/IntegraCADAlpha/managed_load_dialog.py': 'Collects Stage 3 Controlled Load and Motor Plate facts separately from controller I/O.',
     'freecad/IntegraCADAlpha/machine_placement_dialog.py': 'Collects optional machine drawing, placement, and wire-length estimate facts.',

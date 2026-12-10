@@ -18,7 +18,6 @@ Outgoing imports and literal file/module references (all branches, including tes
 - [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](STANDARDS_GUARDRAILS_AND_GAPS.md.md) — literal reference on line 59.
 - [docs/STATUS.md](STATUS.md.md) — literal reference on line 3.
 - [docs/agent_inventory/AGENTS_ON_FILE.json](agent_inventory/AGENTS_ON_FILE.json.md) — literal reference on line 66.
-- [freecad/IntegraCADAlpha/signal_intake_dialog.py](../freecad/IntegraCADAlpha/signal_intake_dialog.py.md) — literal reference on line 54.
 - [integracad/intake.py](../integracad/intake.py.md) — literal reference on line 54.
 - [tests/test_intake.py](../tests/test_intake.py.md) — literal reference on line 54.
 

@@ -21,7 +21,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 Incoming imports and literal references from other scanned files:
 
 - [freecad/IntegraCADAlpha/commands.py](commands.py.md) — import on line 1008; import on line 224; import on line 323; import on line 559.
-- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 61.
+- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 60.
 - [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](../../tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md) — import on line 43; literal reference on line 43.
 - [tests/freecad/integracad_persistence_e2e.FCMacro](../../tests/freecad/integracad_persistence_e2e.FCMacro.md) — import on line 35; literal reference on line 35.
 - [tests/test_gui_edge_cases.py](../../tests/test_gui_edge_cases.py.md) — import on line 9; literal reference on line 9.

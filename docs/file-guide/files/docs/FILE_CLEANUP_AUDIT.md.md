@@ -20,7 +20,6 @@ Outgoing imports and literal file/module references (all branches, including tes
 - [docs/STATUS.md](STATUS.md.md) — literal reference on line 86.
 - [docs/agent_inventory/REMAINING_ITEMS.md](agent_inventory/REMAINING_ITEMS.md.md) — literal reference on line 87.
 - [freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg](../freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg.md) — literal reference on line 48.
-- [freecad/IntegraCADAlpha/signal_intake_dialog.py](../freecad/IntegraCADAlpha/signal_intake_dialog.py.md) — literal reference on line 11.
 - [integracad_server/index.html](../integracad_server/index.html.md) — literal reference on line 129.
 - [logs/2026-11-23.md](../logs/2026-11-23.md.md) — literal reference on line 93.
 - [package.xml](../package.xml.md) — literal reference on line 127.
@@ -33,7 +32,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 Incoming imports and literal references from other scanned files:
 
 - [README.md](../README.md.md) — literal reference on line 16.
-- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 81.
+- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 80.
 
 ## Document sections
 

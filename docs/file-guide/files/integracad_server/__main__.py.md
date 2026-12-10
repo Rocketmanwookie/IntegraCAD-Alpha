@@ -16,7 +16,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 
 Incoming imports and literal references from other scanned files:
 
-- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 72.
+- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 71.
 - [tests/test_service.py](../tests/test_service.py.md) — import on line 164; literal reference on line 164.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):

@@ -22,7 +22,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 Incoming imports and literal references from other scanned files:
 
 - [docs/evidence/2026-11-06-source-package-audit.md](../docs/evidence/2026-11-06-source-package-audit.md.md) — literal reference on line 9.
-- [scripts/explain_repository.py](explain_repository.py.md) — literal reference on line 75.
+- [scripts/explain_repository.py](explain_repository.py.md) — literal reference on line 74.
 - [tests/test_packaging.py](../tests/test_packaging.py.md) — literal reference on line 11.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):

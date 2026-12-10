@@ -116,7 +116,6 @@
         "docs/STANDARDS_GUARDRAILS_AND_GAPS.md",
         "docs/STATUS.md",
         "docs/agent_inventory/AGENTS_ON_FILE.json",
-        "freecad/IntegraCADAlpha/signal_intake_dialog.py",
         "integracad/intake.py",
         "tests/test_intake.py"
       ]
@@ -137,7 +136,6 @@
         "docs/STATUS.md",
         "docs/agent_inventory/REMAINING_ITEMS.md",
         "freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg",
-        "freecad/IntegraCADAlpha/signal_intake_dialog.py",
         "integracad_server/index.html",
         "logs/2026-11-23.md",
         "package.xml",
@@ -1043,9 +1041,9 @@
     {
       "source": "docs/agents/domain.md",
       "companion": "docs/file-guide/files/docs/agents/domain.md.md",
-      "sha256": "b5793838ff3358f316e119ef6f974f130697a6711dcdde0442b1312f770aad55",
-      "bytes": 773,
-      "lines": 13,
+      "sha256": "19714fb18f0fa798307e3c091d133ebd267c7e11b1bf288f2a022bc4a49d23fc",
+      "bytes": 2109,
+      "lines": 38,
       "python": false,
       "outgoing": [
         "GLOSSARY.md"
@@ -1054,9 +1052,9 @@
     {
       "source": "docs/agents/issue-tracker.md",
       "companion": "docs/file-guide/files/docs/agents/issue-tracker.md.md",
-      "sha256": "d8395a5d90dca448c3de72b010225d4748c21adbec9d05b7eb33edb08bb33def",
-      "bytes": 2703,
-      "lines": 28,
+      "sha256": "3b6232e6a69ea936996fc1addb305228de2e0cbb50d61e61f8bbc07d7dbc4e7a",
+      "bytes": 4889,
+      "lines": 43,
       "python": false,
       "outgoing": []
     },
@@ -1829,18 +1827,6 @@
       "outgoing": []
     },
     {
-      "source": "freecad/IntegraCADAlpha/signal_intake_dialog.py",
-      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/signal_intake_dialog.py.md",
-      "sha256": "d618f3ddb69c336469908848f2c5e2441aaafc2a2bd347f1ad78d60517f2f73c",
-      "bytes": 26105,
-      "lines": 493,
-      "python": true,
-      "outgoing": [
-        "freecad/IntegraCADAlpha/commands.py",
-        "integracad/intake.py"
-      ]
-    },
-    {
       "source": "freecad/IntegraCADAlpha/terminal_placement.py",
       "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/terminal_placement.py.md",
       "sha256": "492bc75b0e46c877c399507509e44ec6ba3dbf7b1bfcea47a1327d86d5d1fe82",
@@ -2120,9 +2106,9 @@
     {
       "source": "scripts/explain_repository.py",
       "companion": "docs/file-guide/files/scripts/explain_repository.py.md",
-      "sha256": "28eca8d8c2fd01653e5cacb18ebbd3ccf19ea4593fe02b3252319ed4da81dfac",
-      "bytes": 59846,
-      "lines": 866,
+      "sha256": "9cb9a300b0b1866a3f93e4b84fdbd69d7f22d575a76ed9f6406ae0d3e833caf1",
+      "bytes": 59621,
+      "lines": 865,
       "python": true,
       "outgoing": [
         ".gitignore",
@@ -2148,7 +2134,6 @@
         "freecad/IntegraCADAlpha/objects.py",
         "freecad/IntegraCADAlpha/preferences.py",
         "freecad/IntegraCADAlpha/project_intake_dialog.py",
-        "freecad/IntegraCADAlpha/signal_intake_dialog.py",
         "freecad/IntegraCADAlpha/terminal_placement.py",
         "freecad/IntegraCADAlpha/workbench.py",
         "integracad/bundle.py",
@@ -2753,6 +2738,18 @@
         "integracad/__init__.py",
         "integracad_server/__init__.py",
         "scripts/explain_repository.py"
+      ]
+    },
+    {
+      "source": "tests/test_retired_modules.py",
+      "companion": "docs/file-guide/files/tests/test_retired_modules.py.md",
+      "sha256": "3eaabbb4e4ddf02c3f2b59e1d5fddcbb1ed8ee813b7073354d39fc63ce0566b2",
+      "bytes": 1523,
+      "lines": 38,
+      "python": true,
+      "outgoing": [
+        "integracad/__init__.py",
+        "integracad_server/__init__.py"
       ]
     },
     {
