@@ -64,10 +64,18 @@ class ActualIODraft:
         """Change only fields the user edited, preserving unrepresented data."""
         row = self.payload['signals'][index]
         if values.io_type == 'Network':
-            changes = {'signal_class': 'unknown', 'direction': 'none', 'transport': 'network'}
-            changes.update(_identity_changes(values, previous))
+            changes = {'transport': 'network'}
             if values.io_type != previous.io_type:
-                changes.update(station_id=None, device_type='', device_ref='')
+                # A point becoming a Network Data Point claims no physical class or device type,
+                # but keeps its device reference so switching back does not lose that identity.
+                changes.update(signal_class='unknown', direction='none', station_id=None, device_type='')
+                if row.get('device_type'):
+                    changes['prior_device_type'] = row['device_type']
+            else:
+                # An existing network point keeps its stored classification; fill gaps with unknown defaults.
+                changes.update(signal_class=row.get('signal_class') or 'unknown',
+                               direction=row.get('direction') or 'none')
+            changes.update(_identity_changes(values, previous))
             network = deepcopy(row.get('network') or {})
             if values.network_protocol != previous.network_protocol:
                 network['protocol'] = values.network_protocol or None
@@ -95,7 +103,12 @@ class ActualIODraft:
                            station_id=values.station_id or None)
         if previous.io_type == 'Network' and values.io_type != previous.io_type:
             changes.update(transport='local', station_id=None)
+            prior = row.get('prior_device_type')
+            if not row.get('device_type') and 'device_type' not in changes:
+                changes['device_type'] = prior or values.device_type
         self.update(index, changes)
+        if previous.io_type == 'Network' and values.io_type != previous.io_type:
+            row.pop('prior_device_type', None)  # the stash is single-use; do not leave it stale
 
     def add(self, row):
         self.payload['signals'].append(row)

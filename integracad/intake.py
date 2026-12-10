@@ -198,6 +198,11 @@ def _capability_key(signal: dict[str, Any]) -> str:
     return f'{cls}:{interface}'
 
 
+def _text(value):
+    """Return stripped text, treating None as blank (str(None) would read as 'None')."""
+    return '' if value is None else str(value).strip()
+
+
 def _validate_actual_io_intake(payload: dict[str, Any]) -> dict[str, Any]:
     """Validate direct channel entry without a separate function/device record."""
     issues: list[str] = []
@@ -223,9 +228,9 @@ def _validate_actual_io_intake(payload: dict[str, Any]) -> dict[str, Any]:
         transport = str(signal.get('transport', 'local')).lower()
         if transport == 'network':
             network = signal.get('network') or {}
-            if not isinstance(network, dict) or not str(network.get('protocol', '')).strip():
+            if not isinstance(network, dict) or not _text(network.get('protocol')):
                 issues.append(f'{prefix}: network protocol required')
-            if not isinstance(network, dict) or not str(network.get('interface', '')).strip():
+            if not isinstance(network, dict) or not _text(network.get('interface')):
                 issues.append(f'{prefix}: network interface required')
             continue
         device_type = str(signal.get('device_type', '')).strip()
@@ -379,8 +384,11 @@ def validate_intake(payload: dict[str, Any]) -> dict[str, Any]:
         if direction not in {'input', 'output', 'bidirectional', 'none'}:
             issues.append(f'{prefix}: specify direction relative to controller')
         if transport == 'network':
-            if not str((signal.get('network') or {}).get('protocol', '')).strip():
+            network = signal.get('network') or {}
+            if not _text(network.get('protocol')):
                 issues.append(f'{prefix}: network protocol or device interface required')
+            elif not _text(network.get('interface')):
+                issues.append(f'{prefix}: network interface required')
             if cls in _PHYSICAL_CLASSES:
                 issues.append(f'{prefix}: network data must not claim a physical channel class')
             continue
