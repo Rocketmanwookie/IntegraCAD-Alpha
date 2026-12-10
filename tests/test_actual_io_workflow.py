@@ -22,6 +22,51 @@ except ImportError:
 
 
 class ActualIODraftTests(unittest.TestCase):
+    @staticmethod
+    def _fields(**changes):
+        base = dict(name='Status', device_type='VFD status/control', io_type='Network', interface='Select',
+                    wire_count=0, other_io_type='', station_id='', network_protocol='PROFINET',
+                    network_interface='Status word')
+        base.update(changes)
+        return actual_io_dialog._EditorFields(**base)
+
+    def test_saving_an_unchanged_network_data_point_keeps_its_class_and_direction(self):
+        for direction in ('input', 'output', 'bidirectional', 'none'):
+            with self.subTest(direction=direction):
+                row = {'id': 'n1', 'name': 'Status', 'device_type': 'VFD status/control',
+                       'signal_class': 'unknown', 'direction': direction, 'transport': 'network',
+                       'interface': 'unknown', 'network': {'protocol': 'PROFINET', 'interface': 'Status word'}}
+                draft = actual_io_dialog.ActualIODraft({'schema_version': 2, 'signals': [row]})
+                fields = self._fields()
+                draft.apply_fields(0, fields, fields)
+                saved = draft.payload['signals'][0]
+                self.assertEqual((saved['signal_class'], saved['direction']), ('unknown', direction))
+
+    def test_network_data_point_without_stored_classification_uses_unknown_defaults(self):
+        row = {'id': 'n1', 'name': 'Status', 'transport': 'network',
+               'network': {'protocol': 'PROFINET', 'interface': 'Status word'}}
+        draft = actual_io_dialog.ActualIODraft({'schema_version': 2, 'signals': [row]})
+        fields = self._fields()
+        draft.apply_fields(0, fields, fields)
+        saved = draft.payload['signals'][0]
+        self.assertEqual((saved['signal_class'], saved['direction']), ('unknown', 'none'))
+
+    def test_switching_to_network_and_back_keeps_the_device_identity(self):
+        row = {'id': 'p1', 'name': 'Start', 'device_type': 'Pushbutton', 'device_ref': 'Pushbutton-7',
+               'signal_class': 'DI', 'direction': 'input', 'transport': 'local', 'interface': 'dry_contact'}
+        draft = actual_io_dialog.ActualIODraft({'schema_version': 2, 'signals': [row]})
+        physical = self._fields(name='Start', device_type='Pushbutton', io_type='DI', interface='Dry contact',
+                                network_protocol='', network_interface='')
+        network = physical._replace(io_type='Network', network_protocol='PROFINET', network_interface='Status word')
+        draft.apply_fields(0, network, physical)
+        saved = draft.payload['signals'][0]
+        self.assertEqual((saved['device_type'], saved['device_ref'], saved['transport']),
+                         ('', 'Pushbutton-7', 'network'))
+        draft.apply_fields(0, physical, network)
+        saved = draft.payload['signals'][0]
+        self.assertEqual((saved['device_type'], saved['device_ref'], saved['transport']),
+                         ('Pushbutton', 'Pushbutton-7', 'local'))
+
     def test_channel_edits_and_removal_are_isolated_from_the_original(self):
         original = {'schema_version': 2, 'signals': [
             {'id': 'one', 'name': 'Start', 'signal_class': 'DI'},
@@ -62,6 +107,71 @@ class ActualIODraftTests(unittest.TestCase):
 
 @unittest.skipIf(QtWidgets is None, 'PySide6 is unavailable; run scripts/run_qt_tests.py under FreeCAD')
 class ManagerTests(unittest.TestCase):
+    def test_point_switched_to_network_data_point_and_back_through_the_dialog_keeps_its_device(self):
+        app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+        existing = {'schema_version': 2, 'io_scope_confirmed': True, 'signals': [
+            {'id': 'p1', 'name': 'Start', 'device_type': 'Pushbutton', 'device_ref': 'Pushbutton-7',
+             'signal_class': 'DI', 'direction': 'input', 'transport': 'local', 'interface': 'dry_contact',
+             'network': {}, 'measurement': {}, 'supply': {}}]}
+
+        def edit(payload, change):
+            def interact():
+                dialog = app.activeModalWidget()
+                dialog.findChild(QtWidgets.QListWidget).setCurrentRow(0)
+                form = dialog.findChild(QtWidgets.QGroupBox).layout()
+                change([form.itemAt(i, QtWidgets.QFormLayout.FieldRole).widget() for i in range(9)])
+                dialog.findChild(QtWidgets.QDialogButtonBox).button(QtWidgets.QDialogButtonBox.Save).click()
+                if dialog.isVisible():
+                    dialog.reject()
+            with patch.object(commands, 'qt', return_value=(QtWidgets, QtCore)), \
+                 patch.object(QtWidgets.QMessageBox, 'warning'):
+                QtCore.QTimer.singleShot(0, interact)
+                return actual_io_dialog.edit_intake(copy.deepcopy(payload))
+
+        def to_network(f):
+            f[2].setCurrentText('Network')
+            f[7].setText('PROFINET')
+            f[8].setText('Status word')
+
+        def to_physical(f):
+            f[2].setCurrentText('DI')
+            f[3].setCurrentText('Dry contact')
+
+        as_network = edit(existing, to_network)
+        self.assertIsNotNone(as_network)
+        self.assertEqual(as_network['signals'][0]['device_ref'], 'Pushbutton-7')
+        back = edit(as_network, to_physical)
+        self.assertIsNotNone(back)
+        row = back['signals'][0]
+        self.assertEqual((row['device_type'], row['device_ref'], row['transport']),
+                         ('Pushbutton', 'Pushbutton-7', 'local'))
+        self.assertNotIn('prior_device_type', row)
+        from integracad.intake import validate_intake
+        self.assertEqual(validate_intake(as_network)['status'], 'ready_for_hardware')
+        self.assertEqual(validate_intake(back)['status'], 'ready_for_hardware')
+
+    def test_opening_and_saving_an_unchanged_network_data_point_through_the_dialog_keeps_its_direction(self):
+        app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+        existing = {'schema_version': 2, 'io_scope_confirmed': True, 'signals': [
+            {'id': 'n1', 'name': 'Status', 'device_type': 'VFD status/control', 'signal_class': 'unknown',
+             'direction': 'input', 'transport': 'network', 'interface': 'unknown',
+             'network': {'protocol': 'PROFINET', 'interface': 'Status word'}}]}
+
+        def interact():
+            dialog = app.activeModalWidget()
+            dialog.findChild(QtWidgets.QListWidget).setCurrentRow(0)
+            dialog.findChild(QtWidgets.QDialogButtonBox).button(QtWidgets.QDialogButtonBox.Save).click()
+            if dialog.isVisible():
+                dialog.reject()
+
+        with patch.object(commands, 'qt', return_value=(QtWidgets, QtCore)), \
+             patch.object(QtWidgets.QMessageBox, 'warning'):
+            QtCore.QTimer.singleShot(0, interact)
+            result = actual_io_dialog.edit_intake(copy.deepcopy(existing))
+        self.assertIsNotNone(result)
+        self.assertEqual((result['signals'][0]['signal_class'], result['signals'][0]['direction']),
+                         ('unknown', 'input'))
+
     def test_switching_io_type_does_not_offer_incompatible_interface(self):
         app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
         observed = []

@@ -16,6 +16,7 @@ No direct reference found within the scanned source set. This does not prove the
 
 Incoming imports and literal references from other scanned files:
 
+- [docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py](../../docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py.md) — import on line 12; literal reference on line 12.
 - [freecad/IntegraCADAlpha/terminal_placement.py](terminal_placement.py.md) — import on line 120.
 - [pyproject.toml](../../pyproject.toml.md) — literal reference on line 13.
 - [scripts/package_workbench.py](../../scripts/package_workbench.py.md) — literal reference on line 20.
