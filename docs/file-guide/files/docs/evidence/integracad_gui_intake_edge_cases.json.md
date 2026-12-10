@@ -16,6 +16,7 @@ No direct reference found within the scanned source set. This does not prove the
 
 Incoming imports and literal references from other scanned files:
 
+- [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](2026-12-09-actual-io-after-intake-editor-retirement.md.md) — literal reference on line 23.
 - [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](../../tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md) — literal reference on line 28.
 
 ## Line-by-line walkthrough

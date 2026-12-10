@@ -31,7 +31,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 
 Incoming imports and literal references from other scanned files:
 
-No direct reference found within the scanned source set. This does not prove the file is unused.
+- [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](../../docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md) — literal reference on line 20.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):
 
