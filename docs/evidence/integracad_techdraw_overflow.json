@@ -1,0 +1,17 @@
+{
+  "runtime": "FreeCAD 1.1.4 (R45040)",
+  "sheet_count": 16,
+  "total_schedule_lines": 219,
+  "multi_page_ge_3": true,
+  "within_width_bound": true,
+  "within_sheet_bound": true,
+  "all_25_long_articles_present": true,
+  "all_wire_and_form_uuids_present_intact": true,
+  "uuid_count": 40,
+  "exported_pages": 16,
+  "exported_matches_sheet_count": true,
+  "all_svgs_parse_xml": true,
+  "all_pdfs_nonempty": true,
+  "all_sheet_n_of_m_headers_present": true,
+  "ok": true
+}
