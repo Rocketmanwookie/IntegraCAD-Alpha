@@ -16,7 +16,7 @@ No direct reference found within the scanned source set. This does not prove the
 
 Incoming imports and literal references from other scanned files:
 
-- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 78.
+- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 81.
 
 ## Line-by-line walkthrough
 
