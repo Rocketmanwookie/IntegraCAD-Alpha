@@ -29,9 +29,9 @@
     {
       "source": "GLOSSARY.md",
       "companion": "docs/file-guide/files/GLOSSARY.md.md",
-      "sha256": "19ea758216b85bace657fbfab47eb04b6074f3edf824e35ad5bf22a86521c533",
-      "bytes": 5318,
-      "lines": 77,
+      "sha256": "f3e053bb380055c1d3f23a2c7cd596580f208f9c5362c2863b3afb464277dd3e",
+      "bytes": 5706,
+      "lines": 81,
       "python": false,
       "outgoing": []
     },
