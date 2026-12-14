@@ -19,7 +19,7 @@ Incoming imports and literal references from other scanned files:
 - [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](../docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md) — literal reference on line 24.
 - [freecad/IntegraCADAlpha/commands.py](../freecad/IntegraCADAlpha/commands.py.md) — import on line 1096; import on line 581; literal reference on line 581.
 - [freecad/IntegraCADAlpha/project_intake_dialog.py](../freecad/IntegraCADAlpha/project_intake_dialog.py.md) — import on line 456; literal reference on line 456.
-- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 47.
+- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 48.
 - [tests/test_infeed_proposal.py](../tests/test_infeed_proposal.py.md) — import on line 7; literal reference on line 7.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):
