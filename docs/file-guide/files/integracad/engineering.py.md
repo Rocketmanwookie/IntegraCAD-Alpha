@@ -23,7 +23,7 @@ Incoming imports and literal references from other scanned files:
 - [freecad/IntegraCADAlpha/machine_placement_dialog.py](../freecad/IntegraCADAlpha/machine_placement_dialog.py.md) — import on line 6; literal reference on line 6.
 - [integracad/configurator.py](configurator.py.md) — import on line 13.
 - [integracad/exports.py](exports.py.md) — import on line 14.
-- [integracad/panel_configurator.py](panel_configurator.py.md) — import on line 254.
+- [integracad/panel_configurator.py](panel_configurator.py.md) — import on line 294.
 - [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 41.
 - [tests/freecad/integracad_persistence_e2e.FCMacro](../tests/freecad/integracad_persistence_e2e.FCMacro.md) — import on line 25; literal reference on line 25.
 - [tests/test_acceptance_package.py](../tests/test_acceptance_package.py.md) — import on line 8; literal reference on line 8.
@@ -38,6 +38,7 @@ Incoming imports and literal references from other scanned files:
 - [tests/test_machine_placement.py](../tests/test_machine_placement.py.md) — import on line 4; literal reference on line 4.
 - [tests/test_managed_loads.py](../tests/test_managed_loads.py.md) — import on line 4; literal reference on line 4.
 - [tests/test_preferences.py](../tests/test_preferences.py.md) — import on line 20; literal reference on line 20.
+- [tests/test_sourced_catalog.py](../tests/test_sourced_catalog.py.md) — import on line 26; literal reference on line 26.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):
 
