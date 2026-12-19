@@ -23,6 +23,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 Incoming imports and literal references from other scanned files:
 
 - [AGENTS.md](../AGENTS.md.md) — literal reference on line 17.
+- [CLAUDE.md](../CLAUDE.md.md) — literal reference on line 17.
 - [docs/STATUS.md](STATUS.md.md) — literal reference on line 46.
 - [docs/TOOLBAR_WORKFLOW.md](TOOLBAR_WORKFLOW.md.md) — literal reference on line 189.
 - [tests/test_actual_io_workflow.py](../tests/test_actual_io_workflow.py.md) — literal reference on line 21.

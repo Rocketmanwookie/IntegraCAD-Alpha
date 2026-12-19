@@ -17,6 +17,7 @@ No direct reference found within the scanned source set. This does not prove the
 Incoming imports and literal references from other scanned files:
 
 - [AGENTS.md](AGENTS.md.md) — literal reference on line 13.
+- [CLAUDE.md](CLAUDE.md.md) — literal reference on line 13.
 - [docs/DECISION_HISTORY.md](docs/DECISION_HISTORY.md.md) — literal reference on line 59.
 - [docs/RESTART_HANDOFF.md](docs/RESTART_HANDOFF.md.md) — literal reference on line 128.
 - [docs/STATUS.md](docs/STATUS.md.md) — literal reference on line 13.
