@@ -6,7 +6,7 @@
 
 Structured project data for pilot stack safety 3sk; keys and values are explained in the line walkthrough.
 
-Source SHA-256: `f35482fd01615696db4bb205d2ab7784200fe842fb7c26c809b526cf56bd54cf`. Size: 8,656 bytes.
+Source SHA-256: `9426a1f131fa9579161127fafbdfc787395cfe064eaab2fde88222ebe56a0801`. Size: 8,724 bytes.
 
 ## What it connects to
 
@@ -26,7 +26,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | ---: | --- | --- |
 | <a id="L1"></a>1 | <code>{</code> | Starts a JSON object (named fields). |
 | <a id="L2"></a>2 | <code>&#160;&#160;&quot;slice&quot;:&#160;&quot;pilot_stack_safety_3sk&quot;,</code> | Defines the slice field under item with the literal value shown here. |
-| <a id="L3"></a>3 | <code>&#160;&#160;&quot;description&quot;:&#160;&quot;SIRIUS&#160;ACT&#160;pilot&#160;devices,&#160;8WD4&#160;stack&#160;light&#160;element,&#160;and&#160;3SK2&#160;standalone&#160;safety&#160;relay&#160;base&#160;unit&#160;from&#160;local&#160;Siemens&#160;data&#160;sheets.&#160;Ratings&#160;are&#160;as&#160;printed;&#160;UL&#160;file&#160;numbers,&#160;CCN,&#160;SCCR&#160;and&#160;HazLoc&#160;are&#160;not&#160;printed&#160;and&#160;are&#160;null&#160;or&#160;Unverified.&#160;ISO&#160;13849-1&#160;PFHd&#160;is&#160;not&#160;printed&#160;for&#160;the&#160;3SK2&#160;base&#160;unit&#160;and&#160;is&#160;null.&#160;Contact&#160;modules&#160;and&#160;holders&#160;are&#160;not&#160;registered&#160;because&#160;no&#160;canonical&#160;role&#160;applies.&#160;Not&#160;an&#160;engineer-approved&#160;parts&#160;list.&quot;,</code> | Defines the description field under item with the literal value shown here. |
+| <a id="L3"></a>3 | <code>&#160;&#160;&quot;description&quot;:&#160;&quot;SIRIUS&#160;ACT&#160;pilot&#160;devices,&#160;8WD4&#160;stack&#160;light&#160;element,&#160;and&#160;3SK2&#160;standalone&#160;safety&#160;relay&#160;base&#160;unit&#160;from&#160;local&#160;Siemens&#160;data&#160;sheets.&#160;Ratings&#160;are&#160;as&#160;printed;&#160;UL&#160;file&#160;numbers,&#160;CCN,&#160;SCCR&#160;and&#160;HazLoc&#160;are&#160;not&#160;printed&#160;and&#160;are&#160;null&#160;or&#160;Unverified.&#160;ISO&#160;13849-1&#160;PFHd&#160;is&#160;not&#160;printed&#160;for&#160;the&#160;3SK2&#160;base&#160;unit&#160;and&#160;is&#160;null;&#160;the&#160;IEC&#160;61508&#160;PFHD&#160;(1E-8&#160;1/h)&#160;is&#160;printed&#160;and&#160;quoted&#160;in&#160;the&#160;locator.&#160;Contact&#160;modules&#160;and&#160;holders&#160;are&#160;not&#160;registered&#160;because&#160;no&#160;canonical&#160;role&#160;applies.&#160;Not&#160;an&#160;engineer-approved&#160;parts&#160;list.&quot;,</code> | Defines the description field under item with the literal value shown here. |
 | <a id="L4"></a>4 | <code>&#160;&#160;&quot;products&quot;:&#160;[</code> | Defines the products field under item: starts a list of values/records. |
 | <a id="L5"></a>5 | <code>&#160;&#160;&#160;&#160;{</code> | Starts a JSON object (named fields). |
 | <a id="L6"></a>6 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;id&quot;:&#160;&quot;3SU1000-1HB20-0AA0&quot;,</code> | Defines the id field under item.products.item with the literal value shown here. |
