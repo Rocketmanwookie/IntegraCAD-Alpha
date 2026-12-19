@@ -25,7 +25,7 @@ Incoming imports and literal references from other scanned files:
 - [docs/superpowers/plans/2026-11-06-integracad-alpha.md](docs/superpowers/plans/2026-11-06-integracad-alpha.md.md) — literal reference on line 40.
 - [scripts/explain_repository.py](scripts/explain_repository.py.md) — literal reference on line 36.
 - [scripts/package_workbench.py](scripts/package_workbench.py.md) — literal reference on line 20.
-- [tests/test_packaging.py](tests/test_packaging.py.md) — literal reference on line 18.
+- [tests/test_packaging.py](tests/test_packaging.py.md) — literal reference on line 21.
 - [tests/test_retired_modules.py](tests/test_retired_modules.py.md) — literal reference on line 11.
 
 ## Line-by-line walkthrough

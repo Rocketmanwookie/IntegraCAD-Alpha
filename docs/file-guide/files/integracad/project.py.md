@@ -42,7 +42,7 @@ Incoming imports and literal references from other scanned files:
 - [tests/test_gui_edge_cases.py](../tests/test_gui_edge_cases.py.md) — import on line 7; literal reference on line 7.
 - [tests/test_library.py](../tests/test_library.py.md) — import on line 6; literal reference on line 6.
 - [tests/test_lifecycle.py](../tests/test_lifecycle.py.md) — import on line 8; literal reference on line 8.
-- [tests/test_packaging.py](../tests/test_packaging.py.md) — literal reference on line 18.
+- [tests/test_packaging.py](../tests/test_packaging.py.md) — literal reference on line 21.
 - [tests/test_portable.py](../tests/test_portable.py.md) — import on line 8; literal reference on line 8.
 - [tests/test_preferences.py](../tests/test_preferences.py.md) — import on line 19; literal reference on line 19.
 - [tests/test_project.py](../tests/test_project.py.md) — import on line 6; literal reference on line 6.

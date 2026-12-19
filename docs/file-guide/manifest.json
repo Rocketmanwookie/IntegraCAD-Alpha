@@ -85,6 +85,15 @@
       ]
     },
     {
+      "source": "catalogs/controlled_loads_protection_32.json",
+      "companion": "docs/file-guide/files/catalogs/controlled_loads_protection_32.json.md",
+      "sha256": "9902de9dfb848525a7061b083eaf3835f6b67811d0b36ab4318809ed087466cd",
+      "bytes": 10089,
+      "lines": 226,
+      "python": false,
+      "outgoing": []
+    },
+    {
       "source": "catalogs/enclosure_mounting.json",
       "companion": "docs/file-guide/files/catalogs/enclosure_mounting.json.md",
       "sha256": "5c2bda2ce30250e853aa1353f29d6da228905102d23311d8502cca100fad2f42",
@@ -105,11 +114,12 @@
     {
       "source": "catalogs/index.json",
       "companion": "docs/file-guide/files/catalogs/index.json.md",
-      "sha256": "cc733c4898c510ad1c2d260d2d329ae652114b44a54c9319874a0d12831aa8ff",
-      "bytes": 2229,
-      "lines": 82,
+      "sha256": "b5d4996b265e411eca1c3335b4e9d40cdeb8f8b5b0abd5ec5167fcd0b1bb3a13",
+      "bytes": 2272,
+      "lines": 83,
       "python": false,
       "outgoing": [
+        "catalogs/controlled_loads_protection_32.json",
         "catalogs/enclosure_mounting.json",
         "catalogs/hmi_network.json",
         "catalogs/pilot_stack_safety_3sk.json",
@@ -2835,6 +2845,33 @@
       ]
     },
     {
+      "source": "scripts/hooks/post-checkout",
+      "companion": "docs/file-guide/files/scripts/hooks/post-checkout.md",
+      "sha256": "8d606e58cce98604696a4abcf3ae1ebde6f9f31ac72bb0d44e2444cc39f26030",
+      "bytes": 360,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "scripts/hooks/post-commit",
+      "companion": "docs/file-guide/files/scripts/hooks/post-commit.md",
+      "sha256": "f3eb4d1f62924c09d481a0563a84b158c66eb2feb3431cfdb3e6760aab4d661d",
+      "bytes": 356,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "scripts/hooks/post-merge",
+      "companion": "docs/file-guide/files/scripts/hooks/post-merge.md",
+      "sha256": "cecb594e8fa65831654fc95e96db9f1249e09c52810c6fbb2b428280aac22158",
+      "bytes": 354,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
       "source": "scripts/hooks/pre-commit",
       "companion": "docs/file-guide/files/scripts/hooks/pre-commit.md",
       "sha256": "8ff85fdab8452cbb2fbef7f9aa9d610c2e1153b5b01c0d4e3588f6aeb20f1feb",
@@ -3182,15 +3219,29 @@
     {
       "source": "tests/test_catalog_integration_34.py",
       "companion": "docs/file-guide/files/tests/test_catalog_integration_34.py.md",
-      "sha256": "2a2b8bc91aaf0b941530f58a085efd505ebebfb7b7451f7157159a5d2c979d86",
-      "bytes": 12633,
-      "lines": 257,
+      "sha256": "37be0aeb4d781444dc9c22b87b5cc1f6fac83cb4f5631ba3b3a82f5e95da5bce",
+      "bytes": 13153,
+      "lines": 262,
       "python": true,
       "outgoing": [
         "freecad/IntegraCADAlpha/hardware_browser.py",
         "integracad/catalog.py",
         "integracad/configurator.py",
         "integracad/engineering.py",
+        "integracad/panel_configurator.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "tests/test_catalog_issue32.py",
+      "companion": "docs/file-guide/files/tests/test_catalog_issue32.py.md",
+      "sha256": "75599a1980c01f894b7c1fc48a219ef283e730d92e810b5bafa9d0f57e118e2d",
+      "bytes": 8389,
+      "lines": 187,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
         "integracad/panel_configurator.py",
         "integracad/standards.py"
       ]
@@ -3212,8 +3263,8 @@
     {
       "source": "tests/test_catalog_siemens_local.py",
       "companion": "docs/file-guide/files/tests/test_catalog_siemens_local.py.md",
-      "sha256": "efe14b6420b2ed0430d515e03a3a549500558f4ead81f440268458219bdf3213",
-      "bytes": 16184,
+      "sha256": "106bbd490bb358922981e9b1b454f2546e04125cf3c1e0577435c45f1e1c4a10",
+      "bytes": 16285,
       "lines": 367,
       "python": true,
       "outgoing": [
@@ -3450,9 +3501,9 @@
     {
       "source": "tests/test_packaging.py",
       "companion": "docs/file-guide/files/tests/test_packaging.py.md",
-      "sha256": "c709a8d095910e483728d9006f9523e49f00f6bbe5444271f6b3de34fe0d65de",
-      "bytes": 3655,
-      "lines": 61,
+      "sha256": "71da2c59e64faea38ebb18e65ed85c55d7f52c582ae445a0b74ee698952ef6b3",
+      "bytes": 3939,
+      "lines": 64,
       "python": true,
       "outgoing": [
         "LICENSE",
@@ -3578,8 +3629,8 @@
     {
       "source": "tests/test_sourced_catalog.py",
       "companion": "docs/file-guide/files/tests/test_sourced_catalog.py.md",
-      "sha256": "66d1fbb9c55176c7e62da53dbb4e6986368b58f899a9dbe5ce6027586354f992",
-      "bytes": 23537,
+      "sha256": "72deff6f3526741187858c141e4be3d5dbb05da911519ab0ee9ba1ff59abc9b0",
+      "bytes": 23638,
       "lines": 486,
       "python": true,
       "outgoing": [

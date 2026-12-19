@@ -9,6 +9,9 @@ import unittest
 from zipfile import ZipFile
 
 SCRIPT=Path(__file__).resolve().parents[1]/'scripts/package_workbench.py'
+# Git hooks export GIT_DIR / GIT_INDEX_FILE / GIT_WORK_TREE; inherited, they point the fixture
+# repos at the outer repository. Strip them so each fixture is isolated.
+CLEAN_ENV={k:v for k,v in __import__('os').environ.items() if not k.startswith('GIT_')}
 
 class SourcePackageTests(unittest.TestCase):
     def setUp(self):
@@ -23,9 +26,9 @@ class SourcePackageTests(unittest.TestCase):
         self.archive=self.base/'workbench.zip'
     def tearDown(self):self.temp.cleanup()
     def run_git(self,*args):
-        return subprocess.check_output(['git','-C',str(self.repo),*args],text=True)
+        return subprocess.check_output(['git','-C',str(self.repo),*args],text=True,env=CLEAN_ENV)
     def package(self):
-        return subprocess.run([sys.executable,str(self.repo/'scripts/package_workbench.py'),str(self.archive)],capture_output=True,text=True)
+        return subprocess.run([sys.executable,str(self.repo/'scripts/package_workbench.py'),str(self.archive)],capture_output=True,text=True,env=CLEAN_ENV)
     def test_clean_archive_matches_its_recorded_commit(self):
         result=self.package();self.assertEqual(result.returncode,0,result.stderr)
         with ZipFile(self.archive) as archive:
