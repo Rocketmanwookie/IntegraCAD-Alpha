@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **258 project files**, **246 text files**, and **28,338 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **261 project files**, **249 text files**, and **28,381 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -35,7 +35,7 @@ flowchart TD
 
 Connections below are statically found Python imports and exact file/module references with source line evidence, plus the inspected toolbar icon-name rule. They include optional and test imports. They are not a runtime call graph. Dynamic command names, shared database record kinds, paths assembled from fragments, FreeCAD callbacks, external callers and external documentation can connect files without an edge here. A file with no incoming edge is a review candidate, never automatic evidence that it can be removed.
 
-## Repository root (8 files)
+## Repository root (9 files)
 
 ### .gitignore
 
@@ -57,6 +57,16 @@ Routes coding assistants to the project issue-tracker, triage-label, and domain-
 
 **Referenced by:** [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [logs/2026-11-23.md](files/logs/2026-11-23.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
+### CLAUDE.md
+
+[Source](../../CLAUDE.md) · [Explanation and every line](files/CLAUDE.md.md)
+
+Project document: Agent skills. The companion lists its sections and direct file references.
+
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md), [docs/agents/triage-labels.md](files/docs/agents/triage-labels.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
 ### GLOSSARY.md
 
 [Source](../../GLOSSARY.md) · [Explanation and every line](files/GLOSSARY.md.md)
@@ -65,7 +75,7 @@ Defines the project vocabulary, including Actual I/O, Physical Channels, Network
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md), [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
 ### LICENSE
 
@@ -159,7 +169,7 @@ Stores verified Siemens S7-1200 G2 CPU and local signal-module metadata with str
 
 **Referenced by:** [catalogs/index.json](files/catalogs/index.json.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
-## docs (122 files)
+## docs (124 files)
 
 ### docs/AGENT_ROSTER.md
 
@@ -269,7 +279,7 @@ Project document: IntegraCAD Alpha — working development build. The companion 
 
 **Connects to:** [docs/INFEED_SIZING_RULE.md](files/docs/INFEED_SIZING_RULE.md.md), [docs/IO_INTAKE_TEST_DRIVE.md](files/docs/IO_INTAKE_TEST_DRIVE.md.md), [docs/REQUIREMENTS_ACCEPTANCE.md](files/docs/REQUIREMENTS_ACCEPTANCE.md.md), [package.xml](files/package.xml.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/install_workbench.py](files/scripts/install_workbench.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md)
 
-**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md)
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md)
 
 ### docs/REFERENCE_REGISTER.md
 
@@ -356,6 +366,16 @@ Project document: Workflow alignment. The companion lists its sections and direc
 [Source](../WORKFLOW_HANDS_ON_TEST.md) · [Explanation and every line](files/docs/WORKFLOW_HANDS_ON_TEST.md.md)
 
 Project document: Workflow hands-on test. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/adr/0000-template.md
+
+[Source](../adr/0000-template.md) · [Explanation and every line](files/docs/adr/0000-template.md.md)
+
+Architecture decision record: ADR-NNNN: <Short Decision Title>. The companion lists its sections and direct file references.
 
 **Connects to:** No direct scanned reference found.
 
@@ -969,7 +989,7 @@ Agent workflow instructions: Domain docs. The companion lists its sections and d
 
 **Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md)
 
-**Referenced by:** [AGENTS.md](files/AGENTS.md.md)
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md)
 
 ### docs/agents/issue-tracker.md
 
@@ -979,7 +999,7 @@ Agent workflow instructions: Issue tracker: GitHub. The companion lists its sect
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [AGENTS.md](files/AGENTS.md.md)
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md), [docs/plans/README.md](files/docs/plans/README.md.md)
 
 ### docs/agents/triage-labels.md
 
@@ -989,7 +1009,7 @@ Agent workflow instructions: Triage labels. The companion lists its sections and
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [AGENTS.md](files/AGENTS.md.md)
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md)
 
 ### docs/evidence/2026-11-06-final-package-qa.md
 
@@ -1340,6 +1360,16 @@ Saved visual evidence: toolbar icons light. It documents a captured rendering, r
 **Connects to:** No direct scanned reference found.
 
 **Referenced by:** [docs/ICON_DESIGN.md](files/docs/ICON_DESIGN.md.md)
+
+### docs/plans/README.md
+
+[Source](../plans/README.md) · [Explanation and every line](files/docs/plans/README.md.md)
+
+Implementation plan: Plans & Design Specs. The companion lists its sections and direct file references.
+
+**Connects to:** [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
 ### docs/superpowers/plans/2026-11-06-integracad-alpha.md
 
