@@ -2755,6 +2755,22 @@
       ]
     },
     {
+      "source": "tests/test_catalog_integration_34.py",
+      "companion": "docs/file-guide/files/tests/test_catalog_integration_34.py.md",
+      "sha256": "2a2b8bc91aaf0b941530f58a085efd505ebebfb7b7451f7157159a5d2c979d86",
+      "bytes": 12633,
+      "lines": 257,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
+        "integracad/configurator.py",
+        "integracad/engineering.py",
+        "integracad/panel_configurator.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
       "source": "tests/test_catalog_issue33.py",
       "companion": "docs/file-guide/files/tests/test_catalog_issue33.py.md",
       "sha256": "23fed1cbae1e149b70634163d875f786f624f061b3f8810ef8ff2783a1b59ab5",
