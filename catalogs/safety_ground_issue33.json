@@ -1,6 +1,6 @@
 {
   "slice": "safety_ground_issue33",
-  "description": "Issue #33 remainder: force-guided-style safety contactor (Siemens 3TF6833-8DB4 vacuum contactor with mirror NC contact), Type 4 safety light curtain as a safety_device (Pilz PSEN op4F-s-14-015/1, article 630740), and a copper PE ground bar (nVent HOFFMAN PE Busbar NS750). All values come from manufacturer product pages checked 2026-12-19; no local PDF exists for these articles. UL file/CCN, SCCR, HazLoc and PFHd are not printed on the cited pages and remain Unverified or null. Guard interlock devices are not registered (no manufacturer-cited article selected yet). Not an engineer-approved parts list.",
+  "description": "Issue #33 remainder: force-guided-style safety contactor (Siemens 3TF6833-8DB4 vacuum contactor with mirror NC contact), Type 4 safety light curtain as a safety_device (Pilz PSEN op4F-s-14-015/1, article 630740), and a copper PE ground bar (nVent HOFFMAN PE Busbar NS750). All values come from manufacturer product pages checked 2026-12-19; no local PDF exists for these articles. UL file/CCN, SCCR, HazLoc and PFHd are not printed on the cited pages and remain Unverified or null. Guard interlock devices: Schmersal AZM300Z-I2-ST-AS-T (article 103011892) added as safety_device with printed PL e / holding force only; UL and PFHd remain unresolved. Not an engineer-approved parts list.",
   "products": [
     {
       "id": "3TF6833-8DB4",
@@ -66,6 +66,41 @@
         "protected_field_height": {"value": 150, "unit": "mm"},
         "supply_voltage": {"value": 24, "unit": "V"},
         "iso_13849_performance_level": "PL e",
+        "pfhd_iso13849": null
+      }
+    },
+    {
+      "id": "103011892",
+      "article_number": "103011892",
+      "manufacturer": "Schmersal",
+      "label": "AZM300Z-I2-ST-AS-T solenoid interlock with guard locking monitoring, individual RFID coding, power to unlock, AS-i safety interface, holding force 1150 N",
+      "kind": "safety_device",
+      "roles": ["safety_device"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": "Schmersal product page 103011892 lists cULus among certificates; no UL file number, CCN or listing number is printed on the cited page.",
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Schmersal product page AZM300Z-I2-ST-AS-T, item number 103011892 (manufacturer)",
+        "url": "https://products.schmersal.com/en_GB/azm300z-i2-st-as-t-103011892.html",
+        "revision": "Schmersal online product page, generated 19/12/2026 per page footer",
+        "locator": "Ordering code: article number 103011892; Safety classification - Interlocking function: Performance Level up to e, Category 4, PFH 1.34 x 10^-9 /h, SIL 3; Mechanical data: holding force FZh 1,150 N; General data: guard locking monitored, power to unlock; Electrical data - AS Interface: rated operating voltage 26.5 ... 31.6 VDC.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "function": ["guard interlock with guard locking, solenoid interlock monitored (power to unlock)"],
+        "safe_state": null,
+        "holding_force_fzh": {"value": 1150, "unit": "N"},
+        "iso_13849_performance_level": "PL e",
+        "iso_13849_category": "Category 4",
+        "pfh_value": {"value": 1.34e-9, "unit": "1/h"},
+        "rated_operating_voltage": "26.5 ... 31.6 VDC (AS-i)",
         "pfhd_iso13849": null
       }
     },

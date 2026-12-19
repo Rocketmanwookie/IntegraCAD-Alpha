@@ -55,7 +55,7 @@ class SourcedCatalogLoaderTests(unittest.TestCase):
                 '6ES7232-4HF50-0XB0',
             ],
         )
-        self.assertEqual(len(articles), 67)
+        self.assertEqual(len(articles), 68)
         self.assertEqual(len(set(articles)), len(articles))
 
     def test_load_catalog_reads_untouched_legacy_single_file_catalog(self):
@@ -469,7 +469,7 @@ class HardwareBrowserCatalogSeamTests(unittest.TestCase):
     def test_hardware_browser_reads_default_manifest_and_legacy_sample_losslessly(self):
         default_cat = read_catalog(default_hardware_catalog_path())
         items = catalog_items(default_cat)
-        self.assertEqual(len(items), 67)
+        self.assertEqual(len(items), 68)
         self.assertEqual(categories(items), ['Backplate', 'Circuit breaker', 'Contactor', 'CPU', 'Dc circuit protector', 'Dc ups', 'Din accessory', 'Din rail', 'Disconnect', 'Door interface port', 'Enclosure', 'Ground bar', 'Ground terminal', 'HMI', 'Indicator', 'Interlock', 'Motor starter', 'Network switch', 'Overload relay', 'Power supply', 'Pushbutton', 'Safety contactor', 'Safety controller', 'Safety device', 'Signal module', 'Stack light', 'Surge protective device', 'Terminal strip', 'Thermal ac hx', 'Vfd', 'Wire duct'])
         cpu_matches = filter_items(items, 'CPU', '1214C DC/DC/DC')
         self.assertEqual([i['article_number'] for i in cpu_matches], ['6ES7214-1AH50-0XB0'])

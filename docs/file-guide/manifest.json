@@ -179,9 +179,9 @@
     {
       "source": "catalogs/safety_ground_issue33.json",
       "companion": "docs/file-guide/files/catalogs/safety_ground_issue33.json.md",
-      "sha256": "cf67d0aac66c5c0a2a85e54681c1f8796772452848a967434e84f9d416e29a80",
-      "bytes": 5735,
-      "lines": 104,
+      "sha256": "036db235615a2e8b77f9ae7ba2aed99ec7c63331b5c309ca0ffad1732d4b5efa",
+      "bytes": 7787,
+      "lines": 139,
       "python": false,
       "outgoing": []
     },
@@ -3302,9 +3302,9 @@
     {
       "source": "tests/test_catalog_issue33_safety.py",
       "companion": "docs/file-guide/files/tests/test_catalog_issue33_safety.py.md",
-      "sha256": "00c566ea781f4cd85d43a850bddaf0dded4c6c4192278c8357901d440581f0ef",
-      "bytes": 7271,
-      "lines": 148,
+      "sha256": "a807a9d3d66e48a76594a8c8d3c59c7737a7b75140eec0bb02d9b2a451585af8",
+      "bytes": 9371,
+      "lines": 182,
       "python": true,
       "outgoing": [
         "freecad/IntegraCADAlpha/hardware_browser.py",
@@ -3329,7 +3329,7 @@
     {
       "source": "tests/test_catalog_siemens_local.py",
       "companion": "docs/file-guide/files/tests/test_catalog_siemens_local.py.md",
-      "sha256": "8921c2dacb3bc2fd9271944945c889c38fa8291d5d7963d5621a1726289e224c",
+      "sha256": "59426c9f13feec3f6cc0b794279c75ba19dc643e6cb5ec5ff5e9779b5f75d2b4",
       "bytes": 16439,
       "lines": 367,
       "python": true,
@@ -3708,7 +3708,7 @@
     {
       "source": "tests/test_sourced_catalog.py",
       "companion": "docs/file-guide/files/tests/test_sourced_catalog.py.md",
-      "sha256": "424aa6d6f06eee82d8f27278aa160997b3b27ec990297010ff5abd4e71d75b99",
+      "sha256": "92c62d001eca62ac6c1c4e72af7fba29f0a7e8f8f32bbc0d746ae0956c5510ea",
       "bytes": 23792,
       "lines": 486,
       "python": true,

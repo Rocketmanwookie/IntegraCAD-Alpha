@@ -18,8 +18,9 @@ from integracad.standards import UL508A_BLOCKED, evaluate_ul508a_listing_gate
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ROLES = ('safety_contactor', 'safety_device', 'ground_bar')
-SLICE_ARTICLES = {'3TF6833-8DB4', '630740', 'NS750'}
+SLICE_ARTICLES = {'3TF6833-8DB4', '630740', 'NS750', '103011892'}
 ESTOP_ARTICLE = '3SU1000-1HB20-0AA0'
+GUARD_ARTICLE = '103011892'
 
 
 def _catalog():
@@ -81,6 +82,28 @@ class Issue33SafetySliceValidatorTests(unittest.TestCase):
         errors = validate_catalog(broken, repo_seed=True)
         self.assertTrue(any("force_guided_mirror_nc" in e for e in errors), errors)
 
+    def test_guard_interlock_is_cited_safety_device_with_printed_data_only(self):
+        guard = _product(GUARD_ARTICLE)
+        self.assertEqual(guard['manufacturer'], 'Schmersal')
+        self.assertEqual(guard['roles'], ['safety_device'])
+        self.assertEqual(guard['source']['checked_date'], '2026-12-19')
+        self.assertTrue(guard['source']['url'].startswith('https://products.schmersal.com/'))
+        self.assertEqual(guard['properties']['holding_force_fzh'], {'value': 1150, 'unit': 'N'})
+        self.assertEqual(guard['properties']['iso_13849_performance_level'], 'PL e')
+        self.assertIsNone(guard['properties']['pfhd_iso13849'])
+        self.assertEqual(guard['ul_status'], 'Unverified')
+        self.assertIsNone(guard['ul_ccn'])
+        self.assertEqual(guard['hazloc_rating'], 'Unverified')
+        self.assertFalse(guard['coa_reviewed'])
+        self.assertEqual(guard['review_status'], 'needs_review')
+
+    def test_guard_interlock_missing_safety_fact_is_rejected(self):
+        broken = copy.deepcopy(_catalog())
+        product = next(p for p in broken['products'] if p['article_number'] == GUARD_ARTICLE)
+        del product['properties']['safe_state']
+        errors = validate_catalog(broken, repo_seed=True)
+        self.assertTrue(any("'safe_state'" in e for e in errors), errors)
+
     def test_estop_device_role_is_added_to_existing_pushbutton_entry(self):
         estop = _product(ESTOP_ARTICLE)
         self.assertIn('pushbutton', estop['roles'])
@@ -117,6 +140,14 @@ class Issue33SafetyRecommendationTests(unittest.TestCase):
         )]})
         self.assertEqual({c['article_number'] for c in curtain['proposals'][0]['candidates']}, {'630740'})
 
+    def test_guard_interlock_recommendation_selects_schmersal_guard_locking_device(self):
+        result = recommend_system([], _catalog(), {'items': [_req(
+            'safety_device',
+            function={'op': 'contains', 'value': ['guard interlock with guard locking, solenoid interlock monitored (power to unlock)']},
+            safe_state={'op': 'eq', 'value': None},
+        )]})
+        self.assertEqual({c['article_number'] for c in result['proposals'][0]['candidates']}, {GUARD_ARTICLE})
+
     def test_ground_bar_recommendation_matches_material_and_positions(self):
         result = recommend_system([], _catalog(), {'items': [_req(
             'ground_bar',
@@ -142,6 +173,9 @@ class Issue33SafetyGateAndBrowserTests(unittest.TestCase):
         hits = filter_items(items, 'Ground bar', 'NS750')
         self.assertEqual([i['article_number'] for i in hits], ['NS750'])
         self.assertEqual(hits[0]['product']['manufacturer'], 'nVent HOFFMAN')
+        guard_hits = filter_items(items, 'Safety device', GUARD_ARTICLE)
+        self.assertEqual([i['article_number'] for i in guard_hits], [GUARD_ARTICLE])
+        self.assertEqual(guard_hits[0]['product']['manufacturer'], 'Schmersal')
 
 
 if __name__ == '__main__':
