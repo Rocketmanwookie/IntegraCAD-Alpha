@@ -1,0 +1,3727 @@
+{
+  "format": 1,
+  "scope": "Git-visible project files excluding docs/file-guide",
+  "files": [
+    {
+      "source": ".gitattributes",
+      "companion": "docs/file-guide/files/.gitattributes.md",
+      "sha256": "7c23119022a0f39020216542cbe90c7f89b4d1f178a8acf8d6cdab97dbd78574",
+      "bytes": 48,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".gitignore",
+      "companion": "docs/file-guide/files/.gitignore.md",
+      "sha256": "42d5f3eb9bcead1a5d86db26cc188a884d25eddf17c1655ce3bd94403c9170e8",
+      "bytes": 125,
+      "lines": 14,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "AGENTS.md",
+      "companion": "docs/file-guide/files/AGENTS.md.md",
+      "sha256": "a85c3aa6e028f6dc5c9a6d5783b9977dfb59a568155b9aa8fa3d139dca6f52c0",
+      "bytes": 729,
+      "lines": 17,
+      "python": false,
+      "outgoing": [
+        "GLOSSARY.md",
+        "docs/QUICK_START.md",
+        "docs/agents/domain.md",
+        "docs/agents/issue-tracker.md",
+        "docs/agents/triage-labels.md"
+      ]
+    },
+    {
+      "source": "CLAUDE.md",
+      "companion": "docs/file-guide/files/CLAUDE.md.md",
+      "sha256": "a85c3aa6e028f6dc5c9a6d5783b9977dfb59a568155b9aa8fa3d139dca6f52c0",
+      "bytes": 729,
+      "lines": 17,
+      "python": false,
+      "outgoing": [
+        "GLOSSARY.md",
+        "docs/QUICK_START.md",
+        "docs/agents/domain.md",
+        "docs/agents/issue-tracker.md",
+        "docs/agents/triage-labels.md"
+      ]
+    },
+    {
+      "source": "GLOSSARY.md",
+      "companion": "docs/file-guide/files/GLOSSARY.md.md",
+      "sha256": "f3e053bb380055c1d3f23a2c7cd596580f208f9c5362c2863b3afb464277dd3e",
+      "bytes": 5706,
+      "lines": 81,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "LICENSE",
+      "companion": "docs/file-guide/files/LICENSE.md",
+      "sha256": "6aea5f06280a432f24bbc103f9d5f421e8bf7a9fa693ae96bd66fa3fe63df731",
+      "bytes": 1070,
+      "lines": 21,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "README.md",
+      "companion": "docs/file-guide/files/README.md.md",
+      "sha256": "2d90e7ef1b9466f589e20e809ea03543d07050f39e23e44c779b6690f55f1e54",
+      "bytes": 1650,
+      "lines": 20,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/FILE_CLEANUP_AUDIT.md",
+        "docs/REQUIREMENTS_ACCEPTANCE.md",
+        "docs/STATUS.md",
+        "docs/superpowers/plans/2026-11-06-integracad-alpha.md",
+        "docs/superpowers/specs/2026-11-06-integracad-alpha.md"
+      ]
+    },
+    {
+      "source": "catalogs/controlled_loads_protection_32.json",
+      "companion": "docs/file-guide/files/catalogs/controlled_loads_protection_32.json.md",
+      "sha256": "9902de9dfb848525a7061b083eaf3835f6b67811d0b36ab4318809ed087466cd",
+      "bytes": 10089,
+      "lines": 226,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "catalogs/enclosure_mounting.json",
+      "companion": "docs/file-guide/files/catalogs/enclosure_mounting.json.md",
+      "sha256": "5c2bda2ce30250e853aa1353f29d6da228905102d23311d8502cca100fad2f42",
+      "bytes": 7521,
+      "lines": 178,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "catalogs/hmi_network.json",
+      "companion": "docs/file-guide/files/catalogs/hmi_network.json.md",
+      "sha256": "91b7034f93f1733ea78b2e908efef65008f5fc72eb79c8d86e790cebd07ff1a7",
+      "bytes": 15031,
+      "lines": 500,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "catalogs/index.json",
+      "companion": "docs/file-guide/files/catalogs/index.json.md",
+      "sha256": "b5d4996b265e411eca1c3335b4e9d40cdeb8f8b5b0abd5ec5167fcd0b1bb3a13",
+      "bytes": 2272,
+      "lines": 83,
+      "python": false,
+      "outgoing": [
+        "catalogs/controlled_loads_protection_32.json",
+        "catalogs/enclosure_mounting.json",
+        "catalogs/hmi_network.json",
+        "catalogs/pilot_stack_safety_3sk.json",
+        "catalogs/power_supply.json",
+        "catalogs/s7_1200_g2.json",
+        "catalogs/terminal_grounding_spd.json"
+      ]
+    },
+    {
+      "source": "catalogs/pilot_stack_safety_3sk.json",
+      "companion": "docs/file-guide/files/catalogs/pilot_stack_safety_3sk.json.md",
+      "sha256": "9426a1f131fa9579161127fafbdfc787395cfe064eaab2fde88222ebe56a0801",
+      "bytes": 8724,
+      "lines": 224,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "catalogs/power_supply.json",
+      "companion": "docs/file-guide/files/catalogs/power_supply.json.md",
+      "sha256": "490c7abe7fe3ff0e2dd7f17fdd455928e50a01d97b509db333164630bae660a6",
+      "bytes": 14562,
+      "lines": 440,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "catalogs/s7_1200_g2.json",
+      "companion": "docs/file-guide/files/catalogs/s7_1200_g2.json.md",
+      "sha256": "5878ff3e197f694b7dd8f224af7837bbc3076e627544d053e19f5f52aa25005d",
+      "bytes": 37318,
+      "lines": 1193,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "catalogs/terminal_grounding_spd.json",
+      "companion": "docs/file-guide/files/catalogs/terminal_grounding_spd.json.md",
+      "sha256": "75b9c57dfe368d5123069a6c30ce131272ae31e190577d36411ea1248dd9d831",
+      "bytes": 7045,
+      "lines": 136,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/AGENT_ROSTER.md",
+      "companion": "docs/file-guide/files/docs/AGENT_ROSTER.md.md",
+      "sha256": "80e64a0796f496d1a466559d0cac594402fd13e496e82b32504ddb7ea7360ab8",
+      "bytes": 5422,
+      "lines": 56,
+      "python": false,
+      "outgoing": [
+        "docs/ICON_DESIGN.md",
+        "docs/agents/digital_design/ROLE.md"
+      ]
+    },
+    {
+      "source": "docs/BACKLOG.md",
+      "companion": "docs/file-guide/files/docs/BACKLOG.md.md",
+      "sha256": "ea6f1f2506f369ce4fc164921302caf913a5c469acab3c7452ef62aa9a276edd",
+      "bytes": 3586,
+      "lines": 72,
+      "python": false,
+      "outgoing": [
+        "package.xml"
+      ]
+    },
+    {
+      "source": "docs/CONTROLS_REVIEW_2026-11-06.md",
+      "companion": "docs/file-guide/files/docs/CONTROLS_REVIEW_2026-11-06.md.md",
+      "sha256": "77b8bc5860705cf85aa9b8065078230ea448cb71d92e40fd6d9415b76d309e5c",
+      "bytes": 7001,
+      "lines": 100,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/ControlPanelStandard.md",
+      "companion": "docs/file-guide/files/docs/ControlPanelStandard.md.md",
+      "sha256": "e42fb0831d415dda193003104f129a9bf113f0fb6e30cfa3c85bc69c76383873",
+      "bytes": 29552,
+      "lines": 147,
+      "python": false,
+      "outgoing": [
+        "integracad/panel_configurator.py"
+      ]
+    },
+    {
+      "source": "docs/DECISION_HISTORY.md",
+      "companion": "docs/file-guide/files/docs/DECISION_HISTORY.md.md",
+      "sha256": "8ad7e694c6f5c2e1e466ac3ffa9e8b61ac152ee9494d68c19d7c8ecb91482d6e",
+      "bytes": 8942,
+      "lines": 66,
+      "python": false,
+      "outgoing": [
+        "GLOSSARY.md",
+        "docs/ControlPanelStandard.md",
+        "docs/REQUIREMENTS_ACCEPTANCE.md",
+        "docs/STANDARDS_GUARDRAILS_AND_GAPS.md",
+        "docs/STATUS.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json",
+        "integracad/intake.py",
+        "tests/test_intake.py"
+      ]
+    },
+    {
+      "source": "docs/FILE_CLEANUP_AUDIT.md",
+      "companion": "docs/file-guide/files/docs/FILE_CLEANUP_AUDIT.md.md",
+      "sha256": "110bae9f7906b5d9b989a64a86a00c34b13ba58453168de51c9f33f4eb91f78a",
+      "bytes": 11731,
+      "lines": 178,
+      "python": false,
+      "outgoing": [
+        ".gitignore",
+        "LICENSE",
+        "docs/BACKLOG.md",
+        "docs/DECISION_HISTORY.md",
+        "docs/ICON_DESIGN.md",
+        "docs/STATUS.md",
+        "docs/agent_inventory/REMAINING_ITEMS.md",
+        "freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg",
+        "integracad_server/index.html",
+        "logs/2026-11-23.md",
+        "package.xml",
+        "pyproject.toml",
+        "scripts/templates/file_mindmap.html",
+        "tests/freecad/integracad_drawings_debug.FCMacro",
+        "tests/test_retired_modules.py",
+        "tests/test_signal_intake_gui.py",
+        "workflow.toml"
+      ]
+    },
+    {
+      "source": "docs/ICON_DESIGN.md",
+      "companion": "docs/file-guide/files/docs/ICON_DESIGN.md.md",
+      "sha256": "7310f7b9c02454ef875bbafef8c9ba0c3a5edd9694b8e0aec30d410ab78637c4",
+      "bytes": 5827,
+      "lines": 112,
+      "python": false,
+      "outgoing": [
+        "docs/evidence/place-terminal-sizes.png",
+        "docs/evidence/toolbar-icons-dark.png",
+        "docs/evidence/toolbar-icons-light.png"
+      ]
+    },
+    {
+      "source": "docs/INDEPENDENT_REVIEW_2026-11-06.md",
+      "companion": "docs/file-guide/files/docs/INDEPENDENT_REVIEW_2026-11-06.md.md",
+      "sha256": "80f8d4a46549f11cc086eb08e691b48d9d558d783ab0f3911ea6e9e5edd0bc8b",
+      "bytes": 7665,
+      "lines": 58,
+      "python": false,
+      "outgoing": [
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "docs/INFEED_SIZING_RULE.md",
+      "companion": "docs/file-guide/files/docs/INFEED_SIZING_RULE.md.md",
+      "sha256": "cafa9dedef7598492da561a4b095465301fddf96c4d8a483890ce40c59c7f3ec",
+      "bytes": 3900,
+      "lines": 47,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/IO_INTAKE_TEST_DRIVE.md",
+      "companion": "docs/file-guide/files/docs/IO_INTAKE_TEST_DRIVE.md.md",
+      "sha256": "eb5727bff087f28e0ddefa17755e1e1395892f2c5785de2a68cc25cb044e4812",
+      "bytes": 8407,
+      "lines": 47,
+      "python": false,
+      "outgoing": [
+        "examples/siemens-g2-catalog.json",
+        "scripts/install_workbench.py"
+      ]
+    },
+    {
+      "source": "docs/QUICK_START.md",
+      "companion": "docs/file-guide/files/docs/QUICK_START.md.md",
+      "sha256": "3f91fee563013ac2002a2f382cb9e24556655957d0b1f0f5bf0afbe96eb796f9",
+      "bytes": 8658,
+      "lines": 44,
+      "python": false,
+      "outgoing": [
+        "docs/INFEED_SIZING_RULE.md",
+        "docs/IO_INTAKE_TEST_DRIVE.md",
+        "docs/REQUIREMENTS_ACCEPTANCE.md",
+        "package.xml",
+        "scripts/explain_repository.py",
+        "scripts/install_workbench.py",
+        "scripts/run_qt_tests.py"
+      ]
+    },
+    {
+      "source": "docs/REFERENCE_REGISTER.md",
+      "companion": "docs/file-guide/files/docs/REFERENCE_REGISTER.md.md",
+      "sha256": "efb5fe4852e96e2d5e5cc23e9abf3f5a0cae7371483e1921abdbbe8cd4e51ed8",
+      "bytes": 5970,
+      "lines": 56,
+      "python": false,
+      "outgoing": [
+        "examples/siemens-g2-catalog.json"
+      ]
+    },
+    {
+      "source": "docs/REQUIREMENTS_ACCEPTANCE.md",
+      "companion": "docs/file-guide/files/docs/REQUIREMENTS_ACCEPTANCE.md.md",
+      "sha256": "23d947351adfa6a9b6eaf470b0f180dc5a0e44d3fe0d5f2007a81e8ab6c23abd",
+      "bytes": 17548,
+      "lines": 83,
+      "python": false,
+      "outgoing": [
+        "docs/evidence/integracad_hardware_terminal.json"
+      ]
+    },
+    {
+      "source": "docs/RESTART_HANDOFF.md",
+      "companion": "docs/file-guide/files/docs/RESTART_HANDOFF.md.md",
+      "sha256": "094aea9bad2e3581d7b6610677bffe66000a3cd202e9653f962a553ea14c6d1b",
+      "bytes": 7014,
+      "lines": 136,
+      "python": false,
+      "outgoing": [
+        "AGENTS.md",
+        "GLOSSARY.md",
+        "docs/BACKLOG.md",
+        "docs/FILE_CLEANUP_AUDIT.md",
+        "docs/agent_inventory/REMAINING_ITEMS.md",
+        "logs/2026-11-23.md",
+        "scripts/explain_repository.py",
+        "scripts/templates/file_mindmap.html",
+        "tests/test_repository_guide.py"
+      ]
+    },
+    {
+      "source": "docs/STANDARDS_GUARDRAILS_AND_GAPS.md",
+      "companion": "docs/file-guide/files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md",
+      "sha256": "a79144dafb3f557ead4a1cfad0e1a30f7342537b83b8714c5b23e6750dd86935",
+      "bytes": 13510,
+      "lines": 89,
+      "python": false,
+      "outgoing": [
+        "integracad/engineering.py",
+        "integracad/exports.py",
+        "integracad/infeed_proposal.py",
+        "integracad/panel_configurator.py",
+        "integracad/parts.py"
+      ]
+    },
+    {
+      "source": "docs/STATUS.md",
+      "companion": "docs/file-guide/files/docs/STATUS.md.md",
+      "sha256": "19b51762adcbbf0e6ea7655670857e9d284dbf55e936426095940b699a451589",
+      "bytes": 13926,
+      "lines": 56,
+      "python": false,
+      "outgoing": [
+        "GLOSSARY.md",
+        "docs/CONTROLS_REVIEW_2026-11-06.md",
+        "docs/ControlPanelStandard.md",
+        "docs/ICON_DESIGN.md",
+        "docs/QUICK_START.md",
+        "docs/REQUIREMENTS_ACCEPTANCE.md",
+        "docs/STANDARDS_GUARDRAILS_AND_GAPS.md",
+        "docs/evidence/2026-11-06-native-global-portable-qa.md",
+        "docs/evidence/2026-11-06-pm-roadmap-consolidation.md",
+        "docs/evidence/2026-11-06-source-package-audit.md",
+        "docs/evidence/integracad_hardware_terminal.json",
+        "docs/evidence/integracad_icons.json",
+        "docs/evidence/integracad_import_formats.json",
+        "docs/evidence/integracad_persistence_e2e.json",
+        "integracad/terminals.py",
+        "tests/freecad/integracad_hardware_terminal.FCMacro",
+        "tests/freecad/integracad_import_formats.FCMacro"
+      ]
+    },
+    {
+      "source": "docs/TOOLBAR_WORKFLOW.md",
+      "companion": "docs/file-guide/files/docs/TOOLBAR_WORKFLOW.md.md",
+      "sha256": "826de4d1ed65cb0d23c70faa1a61827dafa18cab23ad11749bb6a3877f118078",
+      "bytes": 29198,
+      "lines": 189,
+      "python": false,
+      "outgoing": [
+        "docs/INFEED_SIZING_RULE.md",
+        "docs/QUICK_START.md",
+        "docs/REQUIREMENTS_ACCEPTANCE.md",
+        "docs/STATUS.md",
+        "docs/evidence/integracad_hardware_terminal.json",
+        "examples/siemens-g2-catalog.json",
+        "freecad/IntegraCADAlpha/resources/icons/bom.svg",
+        "freecad/IntegraCADAlpha/resources/icons/calculations.svg",
+        "freecad/IntegraCADAlpha/resources/icons/circuit.svg",
+        "freecad/IntegraCADAlpha/resources/icons/documents.svg",
+        "freecad/IntegraCADAlpha/resources/icons/edit.svg",
+        "freecad/IntegraCADAlpha/resources/icons/fasteners.svg",
+        "freecad/IntegraCADAlpha/resources/icons/forms.svg",
+        "freecad/IntegraCADAlpha/resources/icons/global_library.svg",
+        "freecad/IntegraCADAlpha/resources/icons/hardware.svg",
+        "freecad/IntegraCADAlpha/resources/icons/import.svg",
+        "freecad/IntegraCADAlpha/resources/icons/ladder.svg",
+        "freecad/IntegraCADAlpha/resources/icons/library.svg",
+        "freecad/IntegraCADAlpha/resources/icons/manager.svg",
+        "freecad/IntegraCADAlpha/resources/icons/open.svg",
+        "freecad/IntegraCADAlpha/resources/icons/panel.svg",
+        "freecad/IntegraCADAlpha/resources/icons/place_terminal.svg",
+        "freecad/IntegraCADAlpha/resources/icons/preferences.svg",
+        "freecad/IntegraCADAlpha/resources/icons/project.svg",
+        "freecad/IntegraCADAlpha/resources/icons/remount.svg",
+        "freecad/IntegraCADAlpha/resources/icons/safety.svg",
+        "freecad/IntegraCADAlpha/resources/icons/signal.svg",
+        "freecad/IntegraCADAlpha/resources/icons/terminal.svg",
+        "freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg",
+        "freecad/IntegraCADAlpha/resources/icons/trace.svg",
+        "freecad/IntegraCADAlpha/resources/icons/wiring.svg",
+        "tests/freecad/integracad_hardware_terminal.FCMacro",
+        "workflow.toml"
+      ]
+    },
+    {
+      "source": "docs/WORKBENCH_GUIDE_REVIEW.md",
+      "companion": "docs/file-guide/files/docs/WORKBENCH_GUIDE_REVIEW.md.md",
+      "sha256": "94a00d9da3266d8e642430c8a13000d930e331b656844d29ea4b2bfbedd58167",
+      "bytes": 2483,
+      "lines": 49,
+      "python": false,
+      "outgoing": [
+        "docs/ICON_DESIGN.md"
+      ]
+    },
+    {
+      "source": "docs/WORKFLOW_ALIGNMENT.md",
+      "companion": "docs/file-guide/files/docs/WORKFLOW_ALIGNMENT.md.md",
+      "sha256": "4c32cbd28ed7188cb862f3b505794d7824e252d9bc65d4ca6a0da97806c946f8",
+      "bytes": 1570,
+      "lines": 27,
+      "python": false,
+      "outgoing": [
+        "docs/REQUIREMENTS_ACCEPTANCE.md",
+        "workflow.toml"
+      ]
+    },
+    {
+      "source": "docs/WORKFLOW_HANDS_ON_TEST.md",
+      "companion": "docs/file-guide/files/docs/WORKFLOW_HANDS_ON_TEST.md.md",
+      "sha256": "d9e5aeac7f6124136f38b0e57599e9e219e67eba2a0a35a98a44327cd3abe7d7",
+      "bytes": 1887,
+      "lines": 15,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/adr/0000-template.md",
+      "companion": "docs/file-guide/files/docs/adr/0000-template.md.md",
+      "sha256": "2aa69cf4edf4ad71800baa3bf2dcba81c73f6a7dd958158c83ac1bdac453e4c1",
+      "bytes": 607,
+      "lines": 18,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/adr/0001-acceptance-documentation-not-certification.md",
+      "companion": "docs/file-guide/files/docs/adr/0001-acceptance-documentation-not-certification.md.md",
+      "sha256": "60245b0191d1d8ebcf6bdab7a9810d2f772ad1f13482792bfd5eec442f8a9e86",
+      "bytes": 601,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/adr/0002-ul508a-universal-part-listing-and-standards-guardrails.md",
+      "companion": "docs/file-guide/files/docs/adr/0002-ul508a-universal-part-listing-and-standards-guardrails.md.md",
+      "sha256": "ce293319758a7eac10a261b902b0fca544b1b04bb564a45db1b7735564db2654",
+      "bytes": 1202,
+      "lines": 10,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/adr/0003-s7-1200-configurator-controlled-loads-and-industry-leader-catalog.md",
+      "companion": "docs/file-guide/files/docs/adr/0003-s7-1200-configurator-controlled-loads-and-industry-leader-catalog.md.md",
+      "sha256": "fbfc2d6efa29aa5e967b0face9ae7e2b778b9e58e6ffe9c9541b088543d5a364",
+      "bytes": 1238,
+      "lines": 10,
+      "python": false,
+      "outgoing": [
+        "docs/ControlPanelStandard.md"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/AGENTS_ON_FILE.json",
+      "companion": "docs/file-guide/files/docs/agent_inventory/AGENTS_ON_FILE.json.md",
+      "sha256": "83c719c1643d714a229d0296ced7de59609e30c85389796667fad2a9909cd1f6",
+      "bytes": 38754,
+      "lines": 679,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/AGENTS_ON_FILE.schema.json",
+      "companion": "docs/file-guide/files/docs/agent_inventory/AGENTS_ON_FILE.schema.json.md",
+      "sha256": "3aa4c6ed9dcb0a70992637883cf33a0632f92457a12e2bf738858aa7455f8b62",
+      "bytes": 4323,
+      "lines": 215,
+      "python": false,
+      "outgoing": [
+        "integracad/__init__.py"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/AGENT_DATA_SCHEMA.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/AGENT_DATA_SCHEMA.md.md",
+      "sha256": "4e283faf81a94bf6af14c7296f2a8dba64d4d47aaed5257e7a1e59fb3f056634",
+      "bytes": 3080,
+      "lines": 48,
+      "python": false,
+      "outgoing": [
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/AGENT_PROFILES_INDEX.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/AGENT_PROFILES_INDEX.md.md",
+      "sha256": "52e54c686707f6aeccf6c6e7757bcabe8581c25752e716ef4da84ad0b8e2fd5f",
+      "bytes": 4086,
+      "lines": 59,
+      "python": false,
+      "outgoing": [
+        "docs/agent_inventory/AGENTS_ON_FILE.json",
+        "docs/agent_inventory/agents/roles/backend_guy.md",
+        "docs/agent_inventory/agents/roles/cad_asset_importer.md",
+        "docs/agent_inventory/agents/roles/cad_asset_scout.md",
+        "docs/agent_inventory/agents/roles/circuit_protection_sme.md",
+        "docs/agent_inventory/agents/roles/competitor_format_adapter_sme.md",
+        "docs/agent_inventory/agents/roles/conductor_sizing_code_sme.md",
+        "docs/agent_inventory/agents/roles/controls_engineer_guy.md",
+        "docs/agent_inventory/agents/roles/digital_design.md",
+        "docs/agent_inventory/agents/roles/docu_nerd.md",
+        "docs/agent_inventory/agents/roles/freecad_api_sme.md",
+        "docs/agent_inventory/agents/roles/freecad_guy.md",
+        "docs/agent_inventory/agents/roles/gui_expert.md",
+        "docs/agent_inventory/agents/roles/historian.md",
+        "docs/agent_inventory/agents/roles/iec_electrical_standards_sme.md",
+        "docs/agent_inventory/agents/roles/integration_scout.md",
+        "docs/agent_inventory/agents/roles/manual_guy.md",
+        "docs/agent_inventory/agents/roles/motor_sizing_sme.md",
+        "docs/agent_inventory/agents/roles/nfpa_jic_standards_sme.md",
+        "docs/agent_inventory/agents/roles/panel_builder.md",
+        "docs/agent_inventory/agents/roles/python_guy.md",
+        "docs/agent_inventory/agents/roles/qa_guy.md",
+        "docs/agent_inventory/agents/roles/readme_guy.md",
+        "docs/agent_inventory/agents/roles/schema_guy.md",
+        "docs/agent_inventory/agents/roles/siemens_s7_1200_sme.md",
+        "docs/agent_inventory/agents/roles/standards_adapter_sme.md",
+        "docs/agent_inventory/agents/roles/tony_cad.md",
+        "docs/agent_inventory/agents/roles/vendor_catalog_sme.md",
+        "docs/agent_inventory/agents/roles/web_interface_guy.md",
+        "docs/agent_inventory/agents/runtime/backend_builder.md",
+        "docs/agent_inventory/agents/runtime/circuit_protection_sme.md",
+        "docs/agent_inventory/agents/runtime/controls_engineer.md",
+        "docs/agent_inventory/agents/runtime/controls_intake_review.md",
+        "docs/agent_inventory/agents/runtime/digital_design.md",
+        "docs/agent_inventory/agents/runtime/documentation.md",
+        "docs/agent_inventory/agents/runtime/gui_builder.md",
+        "docs/agent_inventory/agents/runtime/gui_expert.md",
+        "docs/agent_inventory/agents/runtime/gui_intake_review.md",
+        "docs/agent_inventory/agents/runtime/historian.md",
+        "docs/agent_inventory/agents/runtime/iec_sme.md",
+        "docs/agent_inventory/agents/runtime/intake_qa.md",
+        "docs/agent_inventory/agents/runtime/intake_revision_qa.md",
+        "docs/agent_inventory/agents/runtime/integration_scout.md",
+        "docs/agent_inventory/agents/runtime/motor_sizing_sme.md",
+        "docs/agent_inventory/agents/runtime/nfpa_sme.md",
+        "docs/agent_inventory/agents/runtime/project_form.md",
+        "docs/agent_inventory/agents/runtime/project_manager.md",
+        "docs/agent_inventory/agents/runtime/root.md",
+        "docs/agent_inventory/agents/runtime/siemens_sme.md",
+        "docs/agent_inventory/agents/runtime/signal_form.md"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/README.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/README.md.md",
+      "sha256": "835fbc30cd5849f620209025c4726f1ee602d4cef8fe08f17895b3ffe0825eed",
+      "bytes": 1309,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/agent_inventory/AGENTS_ON_FILE.json",
+        "docs/agent_inventory/AGENTS_ON_FILE.schema.json",
+        "docs/agent_inventory/AGENT_DATA_SCHEMA.md",
+        "docs/agent_inventory/REMAINING_ITEMS.md"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/REMAINING_ITEMS.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/REMAINING_ITEMS.md.md",
+      "sha256": "c811e7abd0ec682d84dfde61ce8381164bce42a0cc9dd1b49369e071ebbf7e8a",
+      "bytes": 4608,
+      "lines": 39,
+      "python": false,
+      "outgoing": [
+        "docs/ControlPanelStandard.md",
+        "docs/STANDARDS_GUARDRAILS_AND_GAPS.md",
+        "docs/STATUS.md",
+        "docs/evidence/integracad_icons.json",
+        "docs/evidence/integracad_import_formats.json",
+        "docs/evidence/integracad_persistence_e2e.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/backend_guy.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/backend_guy.md.md",
+      "sha256": "523099e37cd8da6982d92bc435f511b2ad7f5e5c334ee6ada79f92f439074c7e",
+      "bytes": 713,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/cad_asset_importer.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/cad_asset_importer.md.md",
+      "sha256": "5bd1a43d6e70755ced60fccc9ae071fb740033c70b79a213c4b279ae8e85f336",
+      "bytes": 750,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/cad_asset_scout.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/cad_asset_scout.md.md",
+      "sha256": "d886d5182f00dee90bead86cebfa1667585d588c9876a38f9fecf381c5d8df88",
+      "bytes": 793,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/circuit_protection_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/circuit_protection_sme.md.md",
+      "sha256": "1aa2d7edf9c732e15e2e18e0f231fc2b5677c057effa06d21ac0304b59035f24",
+      "bytes": 776,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/competitor_format_adapter_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/competitor_format_adapter_sme.md.md",
+      "sha256": "11b3ddd5b416c7bb0d29773d7887f5356acabdb841a9152c2addd60116c43d99",
+      "bytes": 810,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/conductor_sizing_code_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/conductor_sizing_code_sme.md.md",
+      "sha256": "523cdf589b748cd805809675e50ebbc756e002ec1d62b54fd0189d8cb2830963",
+      "bytes": 804,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/controls_engineer_guy.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/controls_engineer_guy.md.md",
+      "sha256": "06840ca929044eb2b1c6c65e4de5825e9bfbc8284ff1be63aa6763a49dc49526",
+      "bytes": 823,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/digital_design.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/digital_design.md.md",
+      "sha256": "66c1d178a4f79b52646401ac0611686e14a910e355e4b870cff264ff8f9a67ec",
+      "bytes": 804,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/docu_nerd.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/docu_nerd.md.md",
+      "sha256": "9ecdb2d32a1cef5828c3fb53a5ff8897076965b5fd8e6e785dbafef4e3d206fc",
+      "bytes": 698,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/freecad_api_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/freecad_api_sme.md.md",
+      "sha256": "6f27d6ed147f0326a5701667879ad7a2abf23174c1bbda536d70be0e2f8d72e9",
+      "bytes": 743,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/freecad_guy.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/freecad_guy.md.md",
+      "sha256": "0a3a37285f3d14e9030d8128df8f21115451ad58c638d065d894635de6090d18",
+      "bytes": 753,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/gui_expert.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/gui_expert.md.md",
+      "sha256": "5575145e8862d2fc3518e002aa0e0da6561dc106b47f7a80a1061a0a67dd11ff",
+      "bytes": 709,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/historian.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/historian.md.md",
+      "sha256": "9d5f30aa9528ab80a6f311eb97e906d73c543c567d98da6e0830f27d7741879d",
+      "bytes": 706,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/iec_electrical_standards_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/iec_electrical_standards_sme.md.md",
+      "sha256": "654d3d0efd8538ef1177fd603516961be91bebc7b5ac3f97878d62aa939367ac",
+      "bytes": 779,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/integration_scout.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/integration_scout.md.md",
+      "sha256": "65adf589fb04e1e110fe2f6bf74dcac0bda038cce26c586c0c84f3a1d0a54cf7",
+      "bytes": 765,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/manual_guy.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/manual_guy.md.md",
+      "sha256": "14fd2f7d2f59a18777c69ddfcccc5de7eb77e43f514464429fa4a60809756ce4",
+      "bytes": 718,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/motor_sizing_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/motor_sizing_sme.md.md",
+      "sha256": "6475bdaf56e227e8ee65e8312e0a2008a39f83751483b66152cf60e606905d88",
+      "bytes": 784,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/nfpa_jic_standards_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/nfpa_jic_standards_sme.md.md",
+      "sha256": "1352130fff128e3a71d13737318dcf3184332a58c6750737a9d8760bb72db85e",
+      "bytes": 728,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/panel_builder.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/panel_builder.md.md",
+      "sha256": "bb7b68a2f5c34222d6252df7c194aa64e57b81657a56652cf4c55a4679f57df9",
+      "bytes": 735,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/python_guy.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/python_guy.md.md",
+      "sha256": "31d7357dcb60a94e62a8de4c1b5a6e77463c2c19ee602af6e1a45509c93696e9",
+      "bytes": 753,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/qa_guy.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/qa_guy.md.md",
+      "sha256": "b63bd460c2a9e7c5524e8edb3e4afc3d46730c9bc407c9de310992558195e3a8",
+      "bytes": 732,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/readme_guy.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/readme_guy.md.md",
+      "sha256": "5746cfd66c2fe2c8043390f649137bfc964ae1e42e5bbf276d27b4ff2aa360e5",
+      "bytes": 717,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/schema_guy.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/schema_guy.md.md",
+      "sha256": "76f9d46c1fe02763a4ca4d2d7bfef047d4a74c49d73c4958b772de66bb962b61",
+      "bytes": 710,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/siemens_s7_1200_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/siemens_s7_1200_sme.md.md",
+      "sha256": "d663f206a27e78aee2860e5a65b963f0567de22c109d85d98d8b1e075953bce4",
+      "bytes": 757,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/standards_adapter_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/standards_adapter_sme.md.md",
+      "sha256": "f13b944d4bc585c4e09bc599f87cb8379cb20c1b515393726a3738f2758b00dc",
+      "bytes": 766,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/tony_cad.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/tony_cad.md.md",
+      "sha256": "0f4beb29bbfecd086a3fd5b64550f45478dcc6494d113036bdd29bd6507cdcd1",
+      "bytes": 831,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/vendor_catalog_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/vendor_catalog_sme.md.md",
+      "sha256": "5d4f613a9783dc8658e96f493dad8e462600b9fe58923e4249c47deec31e05c1",
+      "bytes": 762,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/roles/web_interface_guy.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/roles/web_interface_guy.md.md",
+      "sha256": "26df09e24ce32aac07f2b0568fa39329bfd86d24f8a38a21c4ddb49f9eb174dd",
+      "bytes": 783,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "docs/AGENT_ROSTER.md",
+        "docs/agent_inventory/AGENTS_ON_FILE.json"
+      ]
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/backend_builder.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/backend_builder.md.md",
+      "sha256": "624b99d6caf7d947ba56629e88af657f0f0eb504022b163cf85e765bab15ec37",
+      "bytes": 761,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/circuit_protection_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/circuit_protection_sme.md.md",
+      "sha256": "a2899759c5e944431486412f34916d7ef6a9b91a77cef82958da68651e6ce6cd",
+      "bytes": 548,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/controls_engineer.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/controls_engineer.md.md",
+      "sha256": "21a6268e117b5064162f9da4d10a900b4f6644cfc64b0effbaed759ec91a4398",
+      "bytes": 733,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/controls_intake_review.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/controls_intake_review.md.md",
+      "sha256": "5c73217e1e369301784790027346a5a0ae373bd6bce66ab8ae3fc1f1de0b4531",
+      "bytes": 720,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/digital_design.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/digital_design.md.md",
+      "sha256": "5ef2bdcf6c45fc5370cd5c88e02dfe0cb78e4c0422975b3abad1675151c9b738",
+      "bytes": 551,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/documentation.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/documentation.md.md",
+      "sha256": "5831bb396212742b6f8abd2a7b6845e49103524ffa1a945ef6d16a1b4ffd8356",
+      "bytes": 555,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/gui_builder.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/gui_builder.md.md",
+      "sha256": "0e6d2533e92340db7c576fece585873266c33f8e0cdaaa4b71a76bc9461d0c17",
+      "bytes": 642,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/gui_expert.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/gui_expert.md.md",
+      "sha256": "a2e1075dcf8169bb53e81e2851bf21a6b9343ee5f28b2d6c47f49f44e3aeb26c",
+      "bytes": 522,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/gui_intake_review.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/gui_intake_review.md.md",
+      "sha256": "da36557456cba66d951aabe4cb3794dd9a84f20f7ddfe2570e781e8e53a71d1c",
+      "bytes": 595,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/historian.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/historian.md.md",
+      "sha256": "ded6b23c8667aecc0c3970a7ff4778ae4ad7a1ac3a693f4726fd323c3510c0f4",
+      "bytes": 480,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/iec_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/iec_sme.md.md",
+      "sha256": "a0d0f83e2a0a9da12c1946fcbf1f92e3b824b7d41d2dfa655ce1ea7bfadbb6ce",
+      "bytes": 584,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/infeed_docs.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/infeed_docs.md.md",
+      "sha256": "a7bf9e38411e1953afa85809a9b5f6a6f06de03c915830b34047d09fd4cefa3b",
+      "bytes": 695,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/intake_qa.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/intake_qa.md.md",
+      "sha256": "3bba880b05d6465a2cce070433f04a130bed4fdea8356af2255fc197b3708ba5",
+      "bytes": 706,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/intake_revision_qa.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/intake_revision_qa.md.md",
+      "sha256": "caffe2319a1d778350fa9012da587a60c4ce7be2ab7e94cfd4423250cb3a82f8",
+      "bytes": 754,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/integration_scout.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/integration_scout.md.md",
+      "sha256": "a38cc1e6faa5633489ca945bebc1e550531fc10524b07fcbcc2b44be36db46f3",
+      "bytes": 640,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/motor_sizing_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/motor_sizing_sme.md.md",
+      "sha256": "80c8433c976039df08fd929af06ac61f369fc242521c674625a3accfc2d6b84a",
+      "bytes": 513,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/nfpa_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/nfpa_sme.md.md",
+      "sha256": "877cfdbf40c45fb19094a1c32ad255ba84bbef57246a53661e88c5a35ab31e16",
+      "bytes": 527,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/project_form.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/project_form.md.md",
+      "sha256": "104d24b46a45442330763a74a1a6ae94f7408215c4e7aa08d857b2168b3f42bf",
+      "bytes": 788,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/project_manager.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/project_manager.md.md",
+      "sha256": "04d3fc1a2de963ad38154f34f4fb3d2f3bd76a9de6e2ceaddce2fd41ebe2d10a",
+      "bytes": 618,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/root.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/root.md.md",
+      "sha256": "247f1cf3e4cd59427c199fd20f9d74cd38a937a873e85a8930b7760cf5bbc6ac",
+      "bytes": 470,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/siemens_sme.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/siemens_sme.md.md",
+      "sha256": "a1faf1e3df7c02fbaf55b6bfc82543c47bfae99dc000b1d573086d6943bafe45",
+      "bytes": 528,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agent_inventory/agents/runtime/signal_form.md",
+      "companion": "docs/file-guide/files/docs/agent_inventory/agents/runtime/signal_form.md.md",
+      "sha256": "27c1479ecbacb6adab6b0d6b5e337a755412a84bb5fd382b8d6be3f5faf47f46",
+      "bytes": 757,
+      "lines": 16,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agents/digital_design/ROLE.md",
+      "companion": "docs/file-guide/files/docs/agents/digital_design/ROLE.md.md",
+      "sha256": "44c177404dbad8b7c058c2b79fddf8f177fe3e22f81625fe669af5c857285168",
+      "bytes": 1671,
+      "lines": 35,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agents/domain.md",
+      "companion": "docs/file-guide/files/docs/agents/domain.md.md",
+      "sha256": "19714fb18f0fa798307e3c091d133ebd267c7e11b1bf288f2a022bc4a49d23fc",
+      "bytes": 2109,
+      "lines": 38,
+      "python": false,
+      "outgoing": [
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "source": "docs/agents/issue-tracker.md",
+      "companion": "docs/file-guide/files/docs/agents/issue-tracker.md.md",
+      "sha256": "3b6232e6a69ea936996fc1addb305228de2e0cbb50d61e61f8bbc07d7dbc4e7a",
+      "bytes": 4889,
+      "lines": 43,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/agents/triage-labels.md",
+      "companion": "docs/file-guide/files/docs/agents/triage-labels.md.md",
+      "sha256": "00f9bd9cba7207a99433cd135c7d986c45c879d9ac9e70392ef261eb48b248f0",
+      "bytes": 550,
+      "lines": 13,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/3SK21121AA10_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/3SK21121AA10_datasheet_en.pdf.md",
+      "sha256": "03bcdfddc0626e66f74daa4c37509ae5cd9ccb165942956154b0028284e1ab9a",
+      "bytes": 364675,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/3SU10001HB200AA0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/3SU10001HB200AA0_datasheet_en.pdf.md",
+      "sha256": "f9c5c0f896ffbdee520656efc9ae9d3131fb5f713debb3cd72a906d895e70b54",
+      "bytes": 360794,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/3SU11026AA501AA0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/3SU11026AA501AA0_datasheet_en.pdf.md",
+      "sha256": "b7ee9c60a1c1ef9663a93a36cd1aa009faf045d78faa3671b7d4bdc4594d429d",
+      "bytes": 373351,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/3SU11066AA201AA0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/3SU11066AA201AA0_datasheet_en.pdf.md",
+      "sha256": "182b5ad1621f871385f802ddabbeab90bd12a507b59a0761fbe2d81712fe5751",
+      "bytes": 371582,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6AV21232DB030AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6AV21232DB030AX0_datasheet_en.pdf.md",
+      "sha256": "1cc154db987eda65cf065d8919ca378694ede5b250e11a56176f7ef882a2b261",
+      "bytes": 341027,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6AV21232JB030AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6AV21232JB030AX0_datasheet_en.pdf.md",
+      "sha256": "cbc235167633fc8ce354c2872da9dad517f572e58ac14c6a8ea7d92268624c5c",
+      "bytes": 325882,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6AV21233GB320AW0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6AV21233GB320AW0_datasheet_en.pdf.md",
+      "sha256": "4f20a455923b0dd6c3145b20bb479fcd272ab04f9e74f6ef5444734b7a372a25",
+      "bytes": 343889,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6AV21233KB320AW0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6AV21233KB320AW0_datasheet_en.pdf.md",
+      "sha256": "097899432cc4696ec13f78b1fac2cb5667292d5261c0c646c233b044d6dc3eb9",
+      "bytes": 374612,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP33334SB003AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP33334SB003AX0_datasheet_en.pdf.md",
+      "sha256": "1757ddffffd67253ea48b3796db61dbf2c05e19927fa4cd43e1546e1c1c95845",
+      "bytes": 308551,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP33334SC003AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP33334SC003AX0_datasheet_en.pdf.md",
+      "sha256": "c23a85a21d1a98771a671f07a1d564e81e4399949a6060fd1cad123063b020a1",
+      "bytes": 327189,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP33337SB000AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP33337SB000AX0_datasheet_en.pdf.md",
+      "sha256": "074f71b7d26ea3942b33f1945c8e090dbd28de2ee5e211ec59c8fcf176be237c",
+      "bytes": 320698,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP33367SB003AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP33367SB003AX0_datasheet_en.pdf.md",
+      "sha256": "e3c3ab148dc421755f2520a5e849a64d4e0f20547ee56ff9f68226b5137a4cf0",
+      "bytes": 328324,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP33378SB000AY0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP33378SB000AY0_datasheet_en.pdf.md",
+      "sha256": "91949f70dcc81e6368491095529986a4a5fd7a448c13e2d5fe20f8cb857d198c",
+      "bytes": 326646,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP33378SC000AY0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP33378SC000AY0_datasheet_en.pdf.md",
+      "sha256": "db796d80b8f085e9115c7cce8f61a2ddf57a056424f4417e35c8b304c0c353cf",
+      "bytes": 322566,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP34337SC000AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP34337SC000AX0_datasheet_en.pdf.md",
+      "sha256": "469719734b17e28ec9c9bb539aa3eb7d0e2072f234ef9ab50f8b77a7d15206c6",
+      "bytes": 299753,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP34347SB003AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP34347SB003AX0_datasheet_en.pdf.md",
+      "sha256": "281af505c7d9e8531ed8a9f8eed15bf0783b25c86c4ccc0faf1a07b6d252ffd6",
+      "bytes": 324080,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72121AG500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72121AG500XB0_datasheet_en.pdf.md",
+      "sha256": "8e792ea841d1fce821e6e694ce1fb1d44e063d61aac1d3cd77ae6a51a7292e83",
+      "bytes": 363252,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72121BG500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72121BG500XB0_datasheet_en.pdf.md",
+      "sha256": "7125cfc068d699df2aabeb11468586ee497b5c3d9dea3ca6909d9e2a1afd36af",
+      "bytes": 425572,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72121HG500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72121HG500XB0_datasheet_en.pdf.md",
+      "sha256": "cdc7332bff4377f801ec7e1a9d050cb37650799d0e27729c67e97c183be957b4",
+      "bytes": 361342,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72141AF500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72141AF500XB0_datasheet_en.pdf.md",
+      "sha256": "5e5ec0c8d8a0f2eb972b38e9edcc8eeaf634d4f45e43435abbad2f6e93ec3931",
+      "bytes": 364611,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72141HF500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72141HF500XB0_datasheet_en.pdf.md",
+      "sha256": "608f33376d21363238ade2935a9b2f0ca61c59000df1b7b4bcce9dee6bca9d50",
+      "bytes": 361623,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72141HH500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72141HH500XB0_datasheet_en.pdf.md",
+      "sha256": "5b880d28ea3d1c873c0de406df97093d9b62804aed4faea94519a3c568c503e3",
+      "bytes": 361981,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72213BF500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72213BF500XB0_datasheet_en.pdf.md",
+      "sha256": "23794ecbc980e6a080b2c336bb97fb210fbfa73774165e6f3837730792734a22",
+      "bytes": 321303,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72225BF500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72225BF500XB0_datasheet_en.pdf.md",
+      "sha256": "9dae97343da2c6836e0424512954dd225cbb1167083a95960ed0f887c06df351",
+      "bytes": 314338,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72237AF500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72237AF500XB0_datasheet_en.pdf.md",
+      "sha256": "dc3bdc40bf0dd2b37b50430b7cb49be3d26854f6ec7045af8af6635edc51b1a3",
+      "bytes": 318743,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72237BF500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72237BF500XB0_datasheet_en.pdf.md",
+      "sha256": "ce8e047bdd3de9f8c7dfbf9796c8a71a5e70a7f654428c096662f75cacbd35d8",
+      "bytes": 346806,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72314HD500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72314HD500XB0_datasheet_en.pdf.md",
+      "sha256": "9a94a586016ae467a9b4b23f614e286cda952206ed866631c46a4b77ae014f88",
+      "bytes": 296576,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72324HD500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72324HD500XB0_datasheet_en.pdf.md",
+      "sha256": "809099acfcf432ca842f5ed6798c4708fbe11bb7cb34079a9db75c6f184e7571",
+      "bytes": 323357,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72334HD500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72334HD500XB0_datasheet_en.pdf.md",
+      "sha256": "9c477ede7a268b21722fcd1b040502d15c9f1f5b9253813b753de3e9832f19ad",
+      "bytes": 329576,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK50050BA001AB2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK50050BA001AB2_datasheet_en.pdf.md",
+      "sha256": "fd44f00a4786af14dbe530a4a89559c8b108fb1275781825ac9f7ff7ec666651",
+      "bytes": 306657,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK52062BS002FC2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK52062BS002FC2_datasheet_en.pdf.md",
+      "sha256": "c69a9a53397bbf97d750078e87290bc6d1bf8c8521bac3c3b58edfd7f258ada6",
+      "bytes": 336678,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK52062GS002AC2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK52062GS002AC2_datasheet_en.pdf.md",
+      "sha256": "0f7ea87b6e45bffb6cd463ee086c1e37df4d4dc70e22a65066dbff4648134dc3",
+      "bytes": 379186,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK52062GS002TC2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK52062GS002TC2_datasheet_en.pdf.md",
+      "sha256": "1b63f3143fcf27fc608dcab2127cfb84eac623eb79ce4288093a94a4f734a067",
+      "bytes": 353954,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK52080BA002FC2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK52080BA002FC2_datasheet_en.pdf.md",
+      "sha256": "4e42595cc68daf6bbd01ec021f814ab7998832a3263f0f35dd9eb0e97594fc96",
+      "bytes": 365272,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK52164GS002AC2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK52164GS002AC2_datasheet_en.pdf.md",
+      "sha256": "1d3d13c96fd1469b5182c59705f8c0476b39b0dc1f7afadbd0e67a6aba28fa46",
+      "bytes": 403845,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK52164GS002TC2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK52164GS002TC2_datasheet_en.pdf.md",
+      "sha256": "6b0efe6038fc6e6c478e2f5814c9c944b2f568c0cf4abdb42182e302acf847c8",
+      "bytes": 403937,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/8WD44205AB_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/8WD44205AB_datasheet_en.pdf.md",
+      "sha256": "8e14e33dddae922b34097cbafb874b018dbe57b102aed5979df01eef155a75f4",
+      "bytes": 261852,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/Eclipse Series - Inner Panels - EP and EPG.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/Eclipse Series - Inner Panels - EP and EPG.pdf.md",
+      "sha256": "e5cf850520350cc44bc3be35c488fc4eb1c89f5fd13ac538a4b4ce4a6fa66c53",
+      "bytes": 283869,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/Eclipse Series - Type 4 Mild Steel Wallmount Enclosures - EN4SD.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/Eclipse Series - Type 4 Mild Steel Wallmount Enclosures - EN4SD.pdf.md",
+      "sha256": "7047d377e7b915b8f38bd96fdd6b43921fc8a32efb20fbd14554228e0405aabe",
+      "bytes": 748979,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/README.md",
+      "companion": "docs/file-guide/files/docs/datasheets/README.md.md",
+      "sha256": "6d31ae92f3342513b8da7c3c8c4b7d09c5c10c7c4a9bc0e8fd6d7f6c73231008",
+      "bytes": 513,
+      "lines": 12,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/Two-Door Floor-Mount Enclosures with 3-Point Latches - Type 12 - Specification 00379.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/Two-Door Floor-Mount Enclosures with 3-Point Latches - Type 12 - Specification 00379.pdf.md",
+      "sha256": "c855f4a23b3ba2afc3b80531b0f9781a09c619f4ec34642de7766ca983cae6a2",
+      "bytes": 176091,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-11-06-final-package-qa.md",
+      "companion": "docs/file-guide/files/docs/evidence/2026-11-06-final-package-qa.md.md",
+      "sha256": "ec2a27239057e067e386af81ca288a20a1c68bf970e3123fcd9ef033376fe853",
+      "bytes": 6136,
+      "lines": 33,
+      "python": false,
+      "outgoing": [
+        "package.xml"
+      ]
+    },
+    {
+      "source": "docs/evidence/2026-11-06-hardware-terminal-integration-qa.md",
+      "companion": "docs/file-guide/files/docs/evidence/2026-11-06-hardware-terminal-integration-qa.md.md",
+      "sha256": "7074eedd4f8c6a35689fd84419042d04df8947dbc25a9aacf249ed9eb35003d4",
+      "bytes": 4105,
+      "lines": 25,
+      "python": false,
+      "outgoing": [
+        "tests/freecad/integracad_hardware_terminal.FCMacro"
+      ]
+    },
+    {
+      "source": "docs/evidence/2026-11-06-native-global-portable-qa.md",
+      "companion": "docs/file-guide/files/docs/evidence/2026-11-06-native-global-portable-qa.md.md",
+      "sha256": "0e1d1566a33ebcccc7943942a99d4e029d6a213ba0368de72d7f11d3469c263d",
+      "bytes": 7862,
+      "lines": 45,
+      "python": false,
+      "outgoing": [
+        "docs/evidence/integracad_addons_portable.json",
+        "docs/evidence/integracad_drawings.json",
+        "docs/evidence/integracad_gui_database_reopen.json",
+        "docs/evidence/integracad_gui_global_library.json",
+        "docs/evidence/integracad_lifecycle_extended.json",
+        "docs/evidence/native-techdraw-reference.png"
+      ]
+    },
+    {
+      "source": "docs/evidence/2026-11-06-pm-roadmap-consolidation.md",
+      "companion": "docs/file-guide/files/docs/evidence/2026-11-06-pm-roadmap-consolidation.md.md",
+      "sha256": "8f685d8611e29906d46124957a3e25b4fc92314e26b819d074171dd750dedb72",
+      "bytes": 7055,
+      "lines": 39,
+      "python": false,
+      "outgoing": [
+        "docs/STATUS.md",
+        "integracad/portable.py"
+      ]
+    },
+    {
+      "source": "docs/evidence/2026-11-06-source-package-audit.md",
+      "companion": "docs/file-guide/files/docs/evidence/2026-11-06-source-package-audit.md.md",
+      "sha256": "74cc78ed2c22ef8e4413463648458b558a78b63ff7a6fd7b102a7a81990d53b1",
+      "bytes": 5396,
+      "lines": 50,
+      "python": false,
+      "outgoing": [
+        "docs/evidence/integracad_import_formats.json",
+        "package.xml",
+        "scripts/package_workbench.py"
+      ]
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md",
+      "sha256": "a46522e8d2bb3658b1ae40990ff794523a3bb45bf2b443f91d763c17cef6314f",
+      "bytes": 3870,
+      "lines": 72,
+      "python": false,
+      "outgoing": [
+        "docs/evidence/integracad_gui_intake_edge_cases.json",
+        "tests/freecad/integracad_gui_intake_edge_cases.FCMacro",
+        "tests/test_actual_io_workflow.py",
+        "tests/test_project_intake.py",
+        "tests/test_signal_intake_gui.py"
+      ]
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/A_create_2_filled.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/A_create_2_filled.png.md",
+      "sha256": "e64a82fde768f71d12b86e1557c46cbfd7cc465c316bd2f109867c0de6c84584",
+      "bytes": 86290,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/B_edit_2_renamed.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/B_edit_2_renamed.png.md",
+      "sha256": "f0daeebf7eff0cb3f55cb9fea8ca74be0a4ab78dd02185dda3236cb70d672e57",
+      "bytes": 88670,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/C_cancel_2_edited.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/C_cancel_2_edited.png.md",
+      "sha256": "27b518d99a458639ea618ddcf642cab779cb635bef6d658782720c9114132dcf",
+      "bytes": 91247,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/D_legacy_2_loaded.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/D_legacy_2_loaded.png.md",
+      "sha256": "e64a82fde768f71d12b86e1557c46cbfd7cc465c316bd2f109867c0de6c84584",
+      "bytes": 86290,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/D_legacy_3_renamed.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/D_legacy_3_renamed.png.md",
+      "sha256": "501298073fdb35ad2012ce5556bb3a1de2bd6ca56ebc279dbe7807dc7d0ff61c",
+      "bytes": 85553,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/results.json",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/results.json.md",
+      "sha256": "9f033edf11658101a542f23f2b428d8f8eaeba938a5777bcf96dafe450aad1c2",
+      "bytes": 1081,
+      "lines": 49,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py.md",
+      "sha256": "cccf795856d6e279afc1cd2c2d717c8dd95f8e360e4c9ef6526eda36ba9b3d2d",
+      "bytes": 5719,
+      "lines": 110,
+      "python": true,
+      "outgoing": [
+        "docs/evidence/2026-12-09-actual-io-visible-window/results.json",
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/actual_io_dialog.py"
+      ]
+    },
+    {
+      "source": "docs/evidence/2026-12-09-techdraw-overflow/sheet-01-of-16.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-techdraw-overflow/sheet-01-of-16.png.md",
+      "sha256": "74a1ee44ba4ea56100a8794eec7c3fb87c0eefb190865a74b22f3b801ab96baa",
+      "bytes": 56711,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-techdraw-overflow/sheet-10-of-16.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-techdraw-overflow/sheet-10-of-16.png.md",
+      "sha256": "945c4bb55b91025ae4b95de9924711c62070ceebbd824e0c1a360ec40372839e",
+      "bytes": 48734,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-techdraw-overflow/sheet-16-of-16.png",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-techdraw-overflow/sheet-16-of-16.png.md",
+      "sha256": "26a2518a1dbfc050633ba3993297a0b536fd72cf51c06ea40e9532503a334fe4",
+      "bytes": 40418,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/2026-12-09-techdraw-overflow-r34.md",
+      "companion": "docs/file-guide/files/docs/evidence/2026-12-09-techdraw-overflow-r34.md.md",
+      "sha256": "9ca9446209711e91944b8837abb3665a83a61ffb0788a19ae8e9683ca17320b2",
+      "bytes": 2478,
+      "lines": 48,
+      "python": false,
+      "outgoing": [
+        "docs/evidence/integracad_techdraw_overflow.json",
+        "tests/freecad/integracad_techdraw_overflow.FCMacro"
+      ]
+    },
+    {
+      "source": "docs/evidence/integracad_acceptance.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_acceptance.json.md",
+      "sha256": "f9fae166cda3e1af82b99e8d87c4a2c89a0ac8062d85913df441a1da1d44c8db",
+      "bytes": 170,
+      "lines": 12,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_addons_portable.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_addons_portable.json.md",
+      "sha256": "540efebbd6142fcb19334f53b732d36a9cd763e28dbceb76c04dbc2ad1c88075",
+      "bytes": 1410,
+      "lines": 57,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_drawings.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_drawings.json.md",
+      "sha256": "22c26c05a964ee1f214a41beb1a2fb2e59f1f9a176191cf0c9f027de87f01c21",
+      "bytes": 2248,
+      "lines": 70,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_gui_database_reopen.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_gui_database_reopen.json.md",
+      "sha256": "faac41fdd97ae151cfcc5ccd89a0bab1bd988a72e66e4ed5a1693afa8379684c",
+      "bytes": 640,
+      "lines": 21,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_gui_global_library.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_gui_global_library.json.md",
+      "sha256": "61733fc51265d42caa93edacc0b7f979156545540ff7e1ec766abae09b77873c",
+      "bytes": 885,
+      "lines": 27,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_gui_intake_edge_cases.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_gui_intake_edge_cases.json.md",
+      "sha256": "d8bce554675524e7f33663eb89231ed16026474cdbe16b366da267f6c8332253",
+      "bytes": 588,
+      "lines": 17,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_gui_panel_suggestions.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_gui_panel_suggestions.json.md",
+      "sha256": "73bc24e11620bb538a3a44af0b22f2f87a19cff2eaaa2a25372ac5ec87325ec6",
+      "bytes": 1067,
+      "lines": 31,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_hardware_terminal.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_hardware_terminal.json.md",
+      "sha256": "de258d135fa2c28756bd8018b632602e0d4b669ea24aaa20e49d5cea8b773ce3",
+      "bytes": 877,
+      "lines": 27,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_icons.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_icons.json.md",
+      "sha256": "62ffbb77933208c7b1f501d63dfe029fe244eeebb27e468b162e0e12cffcde65",
+      "bytes": 960,
+      "lines": 46,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_import_formats.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_import_formats.json.md",
+      "sha256": "e5a051e2f425147a1d456c6e3b17a24f06f3d00a0518170533cd6b661705697f",
+      "bytes": 519,
+      "lines": 31,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_lifecycle_extended.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_lifecycle_extended.json.md",
+      "sha256": "b7df7314dc20294d4d3515fdcb54e4f2e52d89e633cd575590c1733dccdf4fc7",
+      "bytes": 535,
+      "lines": 22,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_persistence_e2e.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_persistence_e2e.json.md",
+      "sha256": "13b171bb10f3068b238c8a701078cfd11871b03fdc30aec549621464f1f81e18",
+      "bytes": 780,
+      "lines": 26,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_preferences_native.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_preferences_native.json.md",
+      "sha256": "2e8544a37eaab381f77e914452db26740e7d668cfaa93fab857d605b26682665",
+      "bytes": 42676,
+      "lines": 1776,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/integracad_techdraw_overflow.json",
+      "companion": "docs/file-guide/files/docs/evidence/integracad_techdraw_overflow.json.md",
+      "sha256": "af07e354f1e0b07c5cd51aad1400b5639ae8efa628c33bbe6272f4b187df215d",
+      "bytes": 471,
+      "lines": 17,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/native-techdraw-reference.png",
+      "companion": "docs/file-guide/files/docs/evidence/native-techdraw-reference.png.md",
+      "sha256": "1ee87edf4d77ce23d9cb1db3fd0300d5d87773d4ffe1c2ea993cfcc4b9906d2c",
+      "bytes": 34132,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/place-terminal-sizes.png",
+      "companion": "docs/file-guide/files/docs/evidence/place-terminal-sizes.png.md",
+      "sha256": "01104cae91458ce7488e567d24b551195153d629948341a4b151fb4318a4c487",
+      "bytes": 23457,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/toolbar-icons-dark.png",
+      "companion": "docs/file-guide/files/docs/evidence/toolbar-icons-dark.png.md",
+      "sha256": "19595f5da294ab928d33460e16ac867f18929fb7c0d6fee06bd20d4f729e79b2",
+      "bytes": 135354,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/evidence/toolbar-icons-light.png",
+      "companion": "docs/file-guide/files/docs/evidence/toolbar-icons-light.png.md",
+      "sha256": "a54c11e18c233b1832f9628c5afafd50f90d3b0932e2b7d426896cfe9bcf9a24",
+      "bytes": 146663,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/plans/README.md",
+      "companion": "docs/file-guide/files/docs/plans/README.md.md",
+      "sha256": "2acbeda7810d9a76c6e3383b56445d6e9c96d26a5b4c68b22516668352e77fb8",
+      "bytes": 641,
+      "lines": 8,
+      "python": false,
+      "outgoing": [
+        "docs/agents/issue-tracker.md"
+      ]
+    },
+    {
+      "source": "docs/reports/manufacturer-sources.pdf",
+      "companion": "docs/file-guide/files/docs/reports/manufacturer-sources.pdf.md",
+      "sha256": "ba4090d66d3e1594660d37a43a6fec4bfd5a24fb884db9c5e02e6b18700ed983",
+      "bytes": 241852,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/superpowers/plans/2026-11-06-integracad-alpha.md",
+      "companion": "docs/file-guide/files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md",
+      "sha256": "490e2d636b52bc709346130be0c8bc9c831495218707366ff31effd1e15cc1fb",
+      "bytes": 16693,
+      "lines": 186,
+      "python": false,
+      "outgoing": [
+        "README.md",
+        "docs/REQUIREMENTS_ACCEPTANCE.md",
+        "docs/superpowers/specs/2026-11-06-integracad-alpha.md",
+        "freecad/IntegraCADAlpha/collaboration.py",
+        "freecad/IntegraCADAlpha/contract.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "integracad/__init__.py",
+        "integracad/engineering.py",
+        "integracad/exports.py",
+        "integracad/portable.py",
+        "integracad/project.py",
+        "package.xml",
+        "tests/test_cad_contract.py",
+        "tests/test_engineering.py",
+        "tests/test_exports.py",
+        "tests/test_project.py",
+        "tests/test_service.py"
+      ]
+    },
+    {
+      "source": "docs/superpowers/plans/2026-12-05-configurator-workflow.md",
+      "companion": "docs/file-guide/files/docs/superpowers/plans/2026-12-05-configurator-workflow.md.md",
+      "sha256": "a62fae8de7b81a62f79d2617a39a6a1edc64357000ca33962e807c867bea5667",
+      "bytes": 1923,
+      "lines": 24,
+      "python": false,
+      "outgoing": [
+        "docs/superpowers/specs/2026-12-05-configurator-workflow-design.md"
+      ]
+    },
+    {
+      "source": "docs/superpowers/specs/2026-11-06-integracad-alpha.md",
+      "companion": "docs/file-guide/files/docs/superpowers/specs/2026-11-06-integracad-alpha.md.md",
+      "sha256": "695bf3a5e71817c67841b46da64e237c493b5c7741b549d410a39ee76566d45d",
+      "bytes": 12313,
+      "lines": 73,
+      "python": false,
+      "outgoing": [
+        "docs/REQUIREMENTS_ACCEPTANCE.md",
+        "integracad/portable.py"
+      ]
+    },
+    {
+      "source": "docs/superpowers/specs/2026-12-05-configurator-workflow-design.md",
+      "companion": "docs/file-guide/files/docs/superpowers/specs/2026-12-05-configurator-workflow-design.md.md",
+      "sha256": "a11c4d11d2bbdfe6429b50842254ba7232e39c0b61dbc5fec9988071f53a1355",
+      "bytes": 4365,
+      "lines": 79,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "examples/siemens-g2-catalog.json",
+      "companion": "docs/file-guide/files/examples/siemens-g2-catalog.json.md",
+      "sha256": "5f74fe5537786094fa68cb17ec8eabac25772e437593827259922b1a02c78006",
+      "bytes": 7605,
+      "lines": 174,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "examples/terminal-metadata.json",
+      "companion": "docs/file-guide/files/examples/terminal-metadata.json.md",
+      "sha256": "44a99ebf0420cf3de4aa176c9f04cc28bac7dc38a8da9f136f195d9b6574720a",
+      "bytes": 251,
+      "lines": 8,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/__init__.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/__init__.py.md",
+      "sha256": "a0caade23735824239d75b7ce6ab635f7bc08cc87da6971b973a5f7094fdb44b",
+      "bytes": 62,
+      "lines": 2,
+      "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/actual_io_dialog.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/actual_io_dialog.py.md",
+      "sha256": "60ae23260a255b678caa5ac7d3ed09e3b4336d0a5eb4c0842a5c13c32543d4ba",
+      "bytes": 14596,
+      "lines": 317,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "integracad/intake.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/collaboration.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/collaboration.py.md",
+      "sha256": "5dc93aad7d39e02802359262f28bf8acb618732be9eff5f5da0e4d54600669af",
+      "bytes": 11197,
+      "lines": 181,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/contract.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "integracad/__init__.py",
+        "integracad/bundle.py",
+        "integracad/portable.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/commands.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/commands.py.md",
+      "sha256": "0560f3e0dc26e3548dda8eca3075342b1718dfff7554a76e1cd2da83fc5f1858",
+      "bytes": 64624,
+      "lines": 1253,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/actual_io_dialog.py",
+        "freecad/IntegraCADAlpha/collaboration.py",
+        "freecad/IntegraCADAlpha/contract.py",
+        "freecad/IntegraCADAlpha/drawings.py",
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "freecad/IntegraCADAlpha/integrations.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/machine_placement_dialog.py",
+        "freecad/IntegraCADAlpha/managed_load_dialog.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "freecad/IntegraCADAlpha/preferences.py",
+        "freecad/IntegraCADAlpha/project_intake_dialog.py",
+        "freecad/IntegraCADAlpha/resources/icons/calculations.svg",
+        "freecad/IntegraCADAlpha/resources/icons/circuit.svg",
+        "freecad/IntegraCADAlpha/resources/icons/documents.svg",
+        "freecad/IntegraCADAlpha/resources/icons/edit.svg",
+        "freecad/IntegraCADAlpha/resources/icons/fasteners.svg",
+        "freecad/IntegraCADAlpha/resources/icons/forms.svg",
+        "freecad/IntegraCADAlpha/resources/icons/global_library.svg",
+        "freecad/IntegraCADAlpha/resources/icons/integracad.svg",
+        "freecad/IntegraCADAlpha/resources/icons/ladder.svg",
+        "freecad/IntegraCADAlpha/resources/icons/library.svg",
+        "freecad/IntegraCADAlpha/resources/icons/manager.svg",
+        "freecad/IntegraCADAlpha/resources/icons/open.svg",
+        "freecad/IntegraCADAlpha/resources/icons/panel.svg",
+        "freecad/IntegraCADAlpha/resources/icons/place_terminal.svg",
+        "freecad/IntegraCADAlpha/resources/icons/preferences.svg",
+        "freecad/IntegraCADAlpha/resources/icons/project.svg",
+        "freecad/IntegraCADAlpha/resources/icons/remount.svg",
+        "freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg",
+        "freecad/IntegraCADAlpha/resources/icons/trace.svg",
+        "freecad/IntegraCADAlpha/resources/icons/wiring.svg",
+        "freecad/IntegraCADAlpha/terminal_placement.py",
+        "integracad/__init__.py",
+        "integracad/calculations.py",
+        "integracad/configurator.py",
+        "integracad/engineering.py",
+        "integracad/exports.py",
+        "integracad/infeed_proposal.py",
+        "integracad/library.py",
+        "integracad/panel_configurator.py",
+        "integracad/project.py",
+        "integracad/terminals.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/contract.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/contract.py.md",
+      "sha256": "bb574076aad723ee0e7280d2ae21c3d349a598f68ec4b3d6530d84ad4ea8bb80",
+      "bytes": 4492,
+      "lines": 86,
+      "python": true,
+      "outgoing": [
+        "integracad/calculations.py",
+        "integracad/intake.py",
+        "integracad/portable.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/drawings.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/drawings.py.md",
+      "sha256": "1e3957b64f4bb7f3c00e82bba84d21782a76e32bb09ad8d5f6741322866ed565",
+      "bytes": 11080,
+      "lines": 204,
+      "python": true,
+      "outgoing": [
+        "integracad/exports.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/hardware_browser.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/hardware_browser.py.md",
+      "sha256": "c394ba5249f1b627dc65e8d9d110c63c2e0df0eafffc86d8c361c4a82a1739fd",
+      "bytes": 8227,
+      "lines": 122,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "integracad/catalog.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/init_gui.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/init_gui.py.md",
+      "sha256": "35413967c68d9fa00ec3fe3bc5c8e3868dbef483a49605e7e3ee24ecf833fc03",
+      "bytes": 244,
+      "lines": 5,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/workbench.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/integrations.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/integrations.py.md",
+      "sha256": "832cdccbf333f39e9ec1b4f64b5423af27f19bc771a08c080b189ab15c28ceed",
+      "bytes": 9073,
+      "lines": 175,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "integracad/parts.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/lifecycle.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/lifecycle.py.md",
+      "sha256": "52887304aaa8ba1287e6ab7ffa9e8f9e687e3b92eda578391b6be1c1bf632779",
+      "bytes": 16013,
+      "lines": 372,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/integrations.py",
+        "integracad/portable.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/machine_placement_dialog.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md",
+      "sha256": "d1a39286d0492db46482ccc2cd98b7c1be5df7f6aa4c74f4fbe5189088db6ba4",
+      "bytes": 3408,
+      "lines": 77,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "integracad/engineering.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/managed_load_dialog.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/managed_load_dialog.py.md",
+      "sha256": "4dba64e40623299a381e6f441156318b54668c151a4f4aa999ab24a8e73d03d3",
+      "bytes": 8772,
+      "lines": 198,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "integracad/controlled_loads.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/objects.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/objects.py.md",
+      "sha256": "572b6a9cded6db26dbe3b1adae3ab80b5b9b3a4cfb429262a8f40c864d18b97f",
+      "bytes": 6125,
+      "lines": 138,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/resources/icons/integracad.svg"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/preferences.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/preferences.py.md",
+      "sha256": "262cfed0c1c2a67559b6b0f1844f2574311a8c5f1279287bf465be8d7caf23d1",
+      "bytes": 5639,
+      "lines": 114,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/project_intake_dialog.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/project_intake_dialog.py.md",
+      "sha256": "dc2cbd3cc362020ec38d91693240a876f1289c70e630cb40b86c9c12405ec3b6",
+      "bytes": 26084,
+      "lines": 501,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "integracad/infeed_proposal.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/bom.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/bom.svg.md",
+      "sha256": "b40b4c90547ad4d08ac3de81432ae3dd4442cf12cd103b2c947ce1d976e34ecf",
+      "bytes": 1979,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/calculations.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/calculations.svg.md",
+      "sha256": "22f44af7b1f198d290acf7b9705159d6646c033bd5dac800ff0d9a5d4be71d83",
+      "bytes": 2444,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/circuit.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/circuit.svg.md",
+      "sha256": "4df3d9c483701aac9e355eb1dd455ecd26cdbb8bf520d75a417e46e6ad77ed6f",
+      "bytes": 1892,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/documents.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/documents.svg.md",
+      "sha256": "df493205a83860a1462d2537d988ea0a89ba112096d160323d6be3ba042478e6",
+      "bytes": 1967,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/edit.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/edit.svg.md",
+      "sha256": "7a9af344a58937584bb1f841e7fd62d644da7572c1661b68d86091364b387371",
+      "bytes": 2002,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/fasteners.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/fasteners.svg.md",
+      "sha256": "b82df4b7b24510854d4690ef1acd007e46bb834fce2d84629d442299627655cd",
+      "bytes": 2006,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/forms.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/forms.svg.md",
+      "sha256": "ab0765db279c89965fc14f5d9a8c227894c9c16224f95751e617058618323f6c",
+      "bytes": 1942,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/global_library.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/global_library.svg.md",
+      "sha256": "f67014a36da1509201ee8f5e3a5c5f32c3e76ecdfc84ed79fbfe110762424baf",
+      "bytes": 2015,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/hardware.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/hardware.svg.md",
+      "sha256": "42f77a98fbe09f99d8fec86a0c514f56782fe63c0aec7389aacb08e3da3c9b21",
+      "bytes": 2389,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/import.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/import.svg.md",
+      "sha256": "0aa53f830223f0332e318931b48ab28c86114c18f37d64c331e516b3fdd58ee5",
+      "bytes": 1912,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/integracad.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/integracad.svg.md",
+      "sha256": "d7d22be223aefe96bb123131bd88b7b8bf68667dbc24073ac33a5371a31dac2d",
+      "bytes": 368,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/ladder.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/ladder.svg.md",
+      "sha256": "1a46a9b8a208366f0e4149a78e9115c478caa582de5cb10994230d39c0769865",
+      "bytes": 2501,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/library.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/library.svg.md",
+      "sha256": "d7be3b264c61e96cb52d97396c1049b6d02d395502dd47a7e4fd47c46c31e4bf",
+      "bytes": 1928,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/manager.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/manager.svg.md",
+      "sha256": "8a4b8021599029417eea45c392b20b6d9921d78a48414cc36864bf2fd942cddc",
+      "bytes": 2017,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/open.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/open.svg.md",
+      "sha256": "07710a4edd3ba69aafc3f6c9d3a2879c6f3dc973ad5c4fb44b8edf7f5d83c02e",
+      "bytes": 1854,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/panel.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/panel.svg.md",
+      "sha256": "b55d72c2485e6b32c83899cdc8ca25a3c36f33dda4d5e8daf577ee5a212c123e",
+      "bytes": 2013,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/place_terminal.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/place_terminal.svg.md",
+      "sha256": "020cc1e32c19535f1a1d90a8434fcb4f67015d3b9ad06e78d5ba90e45fb64dd6",
+      "bytes": 2147,
+      "lines": 12,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/preferences-integracadalpha.svg.md",
+      "sha256": "bc75a4361fc1478da5fb9302f0f8f726ce52fbba50c5f367502ca11b10c035f8",
+      "bytes": 2155,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/preferences.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/preferences.svg.md",
+      "sha256": "75bb164d3f3887a0015420834d9166536be176c2d03f274e4c943f42fa22ebd8",
+      "bytes": 1899,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/project.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/project.svg.md",
+      "sha256": "86921211537c9af5d252a269fec7b00f7a02324dfe75fcdb366e7d744a7f08e8",
+      "bytes": 1966,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/remount.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/remount.svg.md",
+      "sha256": "4db8aacdab9ce6d66489d38186ef39c534a5f7cee3eebe9d2b908ca443ec80eb",
+      "bytes": 2067,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/safety.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/safety.svg.md",
+      "sha256": "27e0dd0eb886738705edf5d4631e7a8ed88d316ba0b805dcb22a7f9506571166",
+      "bytes": 1760,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/signal.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/signal.svg.md",
+      "sha256": "056eee0400812371769f38325cc9179aeaaa75c1fa14c5151a54baba1c7cdaa0",
+      "bytes": 2020,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/terminal.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/terminal.svg.md",
+      "sha256": "46b2e47d73a3140609637a26bcf235879151405cc6d440ea1eb5a65ef2ce4072",
+      "bytes": 2251,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg.md",
+      "sha256": "c660f350780c6b3955952c7f451c3cbd181af42422b9aca5e1028b76ca6ee0b3",
+      "bytes": 2130,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/trace.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/trace.svg.md",
+      "sha256": "f681e36d49f5e5529d8949b289e22e18ca5e6a2d55614ed4adbea702c78c0bea",
+      "bytes": 2091,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/resources/icons/wiring.svg",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/resources/icons/wiring.svg.md",
+      "sha256": "f482ecd5aab0528f8c0dd8204b7c98b74e0d054c4c5c6d1ece0a42f513c8190b",
+      "bytes": 1845,
+      "lines": 1,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/terminal_placement.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/terminal_placement.py.md",
+      "sha256": "492bc75b0e46c877c399507509e44ec6ba3dbf7b1bfcea47a1327d86d5d1fe82",
+      "bytes": 9828,
+      "lines": 166,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/contract.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/objects.py"
+      ]
+    },
+    {
+      "source": "freecad/IntegraCADAlpha/workbench.py",
+      "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/workbench.py.md",
+      "sha256": "431b2a4ae9373dd7d5420947efc4387054fd683a1261f23b293441cc3b260f7e",
+      "bytes": 949,
+      "lines": 25,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/preferences.py",
+        "freecad/IntegraCADAlpha/resources/icons/integracad.svg"
+      ]
+    },
+    {
+      "source": "integracad/__init__.py",
+      "companion": "docs/file-guide/files/integracad/__init__.py.md",
+      "sha256": "603aa2eb7b042c3773848b2184b5f73a802e0023ef0bd27d19455c124e798ad7",
+      "bytes": 131,
+      "lines": 4,
+      "python": true,
+      "outgoing": [
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "integracad/bundle.py",
+      "companion": "docs/file-guide/files/integracad/bundle.py.md",
+      "sha256": "77912f5eb0c73b810253d59b37e142b9304cbe68a91310426dd4a2b3c3fe2852",
+      "bytes": 10207,
+      "lines": 178,
+      "python": true,
+      "outgoing": [
+        "integracad/portable.py"
+      ]
+    },
+    {
+      "source": "integracad/calculations.py",
+      "companion": "docs/file-guide/files/integracad/calculations.py.md",
+      "sha256": "6d7a69e2b581be2c461496731f93ed35ebe265caac880eb078d0190041b9d878",
+      "bytes": 14675,
+      "lines": 366,
+      "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "integracad/catalog.py",
+      "companion": "docs/file-guide/files/integracad/catalog.py.md",
+      "sha256": "1275cb3baddb6f966138f9d803b010375d35bca8853be973028af772635bf2b2",
+      "bytes": 21247,
+      "lines": 461,
+      "python": true,
+      "outgoing": [
+        "integracad/panel_configurator.py"
+      ]
+    },
+    {
+      "source": "integracad/configurator.py",
+      "companion": "docs/file-guide/files/integracad/configurator.py.md",
+      "sha256": "9e654ea57f4039b1ebc5ba402a82842e0e3ac254de557d1605aeab47cf1f6718",
+      "bytes": 11692,
+      "lines": 241,
+      "python": true,
+      "outgoing": [
+        "integracad/controlled_loads.py",
+        "integracad/engineering.py",
+        "integracad/panel_configurator.py",
+        "integracad/parts.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "integracad/controlled_loads.py",
+      "companion": "docs/file-guide/files/integracad/controlled_loads.py.md",
+      "sha256": "3662bb65ce1fb7747328d04955cd020e0a873e4a6970e78267e7e69ab16f60df",
+      "bytes": 22533,
+      "lines": 456,
+      "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "integracad/engineering.py",
+      "companion": "docs/file-guide/files/integracad/engineering.py.md",
+      "sha256": "482a1ff7d53aed3e32132270912056bbe45350b70e9ad81dc33b81342336fdf6",
+      "bytes": 50961,
+      "lines": 871,
+      "python": true,
+      "outgoing": [
+        "integracad/controlled_loads.py",
+        "integracad/intake.py"
+      ]
+    },
+    {
+      "source": "integracad/exports.py",
+      "companion": "docs/file-guide/files/integracad/exports.py.md",
+      "sha256": "70c67aedb03a9e9bc8ae782053a2d4c786bdd3ba118360711a44a492dacb9917",
+      "bytes": 26939,
+      "lines": 490,
+      "python": true,
+      "outgoing": [
+        "integracad/calculations.py",
+        "integracad/controlled_loads.py",
+        "integracad/engineering.py",
+        "integracad/parts.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "integracad/infeed_proposal.py",
+      "companion": "docs/file-guide/files/integracad/infeed_proposal.py.md",
+      "sha256": "5aba2b1abed0b9be42c0ece15238eed2c628fcdc7e8ea22515c21b8491991219",
+      "bytes": 11471,
+      "lines": 203,
+      "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "integracad/intake.py",
+      "companion": "docs/file-guide/files/integracad/intake.py.md",
+      "sha256": "3be21fd555f8cb9278b65313098b0a1d884ca2357e71ee4f966d4d09e8828a8c",
+      "bytes": 33887,
+      "lines": 468,
+      "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "integracad/library.py",
+      "companion": "docs/file-guide/files/integracad/library.py.md",
+      "sha256": "b0e28692f1f4c1e52450b26f3cde58daef9c7f2ed925cf0419260ca8e84905c8",
+      "bytes": 9419,
+      "lines": 205,
+      "python": true,
+      "outgoing": [
+        "integracad/project.py",
+        "integracad/terminals.py"
+      ]
+    },
+    {
+      "source": "integracad/panel_configurator.py",
+      "companion": "docs/file-guide/files/integracad/panel_configurator.py.md",
+      "sha256": "d643007480e9edf789bbb460345f9be1ac4b7abdcc11f7769caaa6316bbe5a88",
+      "bytes": 28548,
+      "lines": 476,
+      "python": true,
+      "outgoing": [
+        "integracad/engineering.py"
+      ]
+    },
+    {
+      "source": "integracad/parts.py",
+      "companion": "docs/file-guide/files/integracad/parts.py.md",
+      "sha256": "1d0b4ff634f0fd70e9d6a47e095b0a4341d4016fa9013225df317fa47977a52e",
+      "bytes": 532,
+      "lines": 11,
+      "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "integracad/portable.py",
+      "companion": "docs/file-guide/files/integracad/portable.py.md",
+      "sha256": "db13b22d507d8a9e0cbeb520ac7c05c7c6eaa964f4932c8c322b0dc650b48eb7",
+      "bytes": 24348,
+      "lines": 451,
+      "python": true,
+      "outgoing": [
+        "integracad/__init__.py"
+      ]
+    },
+    {
+      "source": "integracad/project.py",
+      "companion": "docs/file-guide/files/integracad/project.py.md",
+      "sha256": "69bf53ab429edbeb468d2f0ee269dae2e47a8a6df96d5fdff477cedc1b3edc27",
+      "bytes": 22884,
+      "lines": 457,
+      "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "integracad/standards.py",
+      "companion": "docs/file-guide/files/integracad/standards.py.md",
+      "sha256": "277890dfabeafca6dce49045a3179516216d005f5b16dbc7cf1a6964a7ea4274",
+      "bytes": 29699,
+      "lines": 551,
+      "python": true,
+      "outgoing": [
+        "integracad/parts.py"
+      ]
+    },
+    {
+      "source": "integracad/terminals.py",
+      "companion": "docs/file-guide/files/integracad/terminals.py.md",
+      "sha256": "5bdfbed534a2356cdabf3ee9a2c1f8779f3526ca9f8791831e3e11c42918c484",
+      "bytes": 18381,
+      "lines": 452,
+      "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "integracad_server/__init__.py",
+      "companion": "docs/file-guide/files/integracad_server/__init__.py.md",
+      "sha256": "28114abd55ee57dbb6e8bfbffd2bc0eebf8a93d1ad0756fbe45ffa2f7120bc5a",
+      "bytes": 72,
+      "lines": 1,
+      "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "integracad_server/__main__.py",
+      "companion": "docs/file-guide/files/integracad_server/__main__.py.md",
+      "sha256": "f9bcc6b9d3254b0c708443ae1f120726207bc046a524d864dc47ac554aac7a35",
+      "bytes": 2726,
+      "lines": 64,
+      "python": true,
+      "outgoing": [
+        "integracad_server/app.py"
+      ]
+    },
+    {
+      "source": "integracad_server/app.py",
+      "companion": "docs/file-guide/files/integracad_server/app.py.md",
+      "sha256": "539be1c38fcb460440a0deccd0b220ba0512f8a4c7482cfe19dd46afb162eb5c",
+      "bytes": 18497,
+      "lines": 306,
+      "python": true,
+      "outgoing": [
+        "integracad_server/index.html"
+      ]
+    },
+    {
+      "source": "integracad_server/index.html",
+      "companion": "docs/file-guide/files/integracad_server/index.html.md",
+      "sha256": "2641f28f34d89b12d8fa116b471a1ab43fcdb5a39294262e49a76fa00ea36ca9",
+      "bytes": 11418,
+      "lines": 26,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "logs/2026-11-23.md",
+      "companion": "docs/file-guide/files/logs/2026-11-23.md.md",
+      "sha256": "597d35a72c5aadf3b64cb09f609329477b4cfe66555a00a1189e5c5389499e74",
+      "bytes": 567,
+      "lines": 3,
+      "python": false,
+      "outgoing": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "source": "package.xml",
+      "companion": "docs/file-guide/files/package.xml.md",
+      "sha256": "58fb7a28da6e04c2c0cf530d594f003021ebdcd97a64198a6da6cd1b98e3f778",
+      "bytes": 1096,
+      "lines": 23,
+      "python": false,
+      "outgoing": [
+        "LICENSE",
+        "freecad/IntegraCADAlpha/resources/icons/integracad.svg"
+      ]
+    },
+    {
+      "source": "pyproject.toml",
+      "companion": "docs/file-guide/files/pyproject.toml.md",
+      "sha256": "f64a86af4315dc1a5fd05ce5f0e3dd29315bbc0e49ea919c251b8ff815027ca7",
+      "bytes": 488,
+      "lines": 19,
+      "python": false,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/__init__.py",
+        "integracad/__init__.py",
+        "integracad_server/__init__.py"
+      ]
+    },
+    {
+      "source": "scripts/build_sources_report.py",
+      "companion": "docs/file-guide/files/scripts/build_sources_report.py.md",
+      "sha256": "bc138e6eb5ea6e7672ac153a2ea731ed475c453f6c8cf839b8cb57e73981ccdf",
+      "bytes": 5575,
+      "lines": 120,
+      "python": true,
+      "outgoing": [
+        "docs/reports/manufacturer-sources.pdf"
+      ]
+    },
+    {
+      "source": "scripts/explain_repository.py",
+      "companion": "docs/file-guide/files/scripts/explain_repository.py.md",
+      "sha256": "d2220886792b3d1ae6f78f85f4894c71023081be58d0051e9b16924d3ee8d068",
+      "bytes": 60443,
+      "lines": 872,
+      "python": true,
+      "outgoing": [
+        ".gitignore",
+        "AGENTS.md",
+        "GLOSSARY.md",
+        "LICENSE",
+        "README.md",
+        "catalogs/index.json",
+        "catalogs/s7_1200_g2.json",
+        "docs/BACKLOG.md",
+        "docs/FILE_CLEANUP_AUDIT.md",
+        "examples/siemens-g2-catalog.json",
+        "examples/terminal-metadata.json",
+        "freecad/IntegraCADAlpha/actual_io_dialog.py",
+        "freecad/IntegraCADAlpha/collaboration.py",
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/contract.py",
+        "freecad/IntegraCADAlpha/drawings.py",
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "freecad/IntegraCADAlpha/init_gui.py",
+        "freecad/IntegraCADAlpha/integrations.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/machine_placement_dialog.py",
+        "freecad/IntegraCADAlpha/managed_load_dialog.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "freecad/IntegraCADAlpha/preferences.py",
+        "freecad/IntegraCADAlpha/project_intake_dialog.py",
+        "freecad/IntegraCADAlpha/terminal_placement.py",
+        "freecad/IntegraCADAlpha/workbench.py",
+        "integracad/bundle.py",
+        "integracad/calculations.py",
+        "integracad/catalog.py",
+        "integracad/configurator.py",
+        "integracad/controlled_loads.py",
+        "integracad/engineering.py",
+        "integracad/exports.py",
+        "integracad/infeed_proposal.py",
+        "integracad/intake.py",
+        "integracad/library.py",
+        "integracad/panel_configurator.py",
+        "integracad/parts.py",
+        "integracad/portable.py",
+        "integracad/project.py",
+        "integracad/standards.py",
+        "integracad/terminals.py",
+        "integracad_server/__main__.py",
+        "integracad_server/app.py",
+        "integracad_server/index.html",
+        "package.xml",
+        "pyproject.toml",
+        "scripts/install_workbench.py",
+        "scripts/package_workbench.py",
+        "scripts/templates/file_mindmap.html",
+        "workflow.toml"
+      ]
+    },
+    {
+      "source": "scripts/hooks/post-checkout",
+      "companion": "docs/file-guide/files/scripts/hooks/post-checkout.md",
+      "sha256": "8d606e58cce98604696a4abcf3ae1ebde6f9f31ac72bb0d44e2444cc39f26030",
+      "bytes": 360,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "scripts/hooks/post-commit",
+      "companion": "docs/file-guide/files/scripts/hooks/post-commit.md",
+      "sha256": "f3eb4d1f62924c09d481a0563a84b158c66eb2feb3431cfdb3e6760aab4d661d",
+      "bytes": 356,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "scripts/hooks/post-merge",
+      "companion": "docs/file-guide/files/scripts/hooks/post-merge.md",
+      "sha256": "cecb594e8fa65831654fc95e96db9f1249e09c52810c6fbb2b428280aac22158",
+      "bytes": 354,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "scripts/hooks/pre-commit",
+      "companion": "docs/file-guide/files/scripts/hooks/pre-commit.md",
+      "sha256": "8ff85fdab8452cbb2fbef7f9aa9d610c2e1153b5b01c0d4e3588f6aeb20f1feb",
+      "bytes": 761,
+      "lines": 14,
+      "python": false,
+      "outgoing": [
+        "scripts/explain_repository.py",
+        "tests/test_retired_modules.py"
+      ]
+    },
+    {
+      "source": "scripts/hooks/pre-push",
+      "companion": "docs/file-guide/files/scripts/hooks/pre-push.md",
+      "sha256": "171aaba27b278c5e5edd961bec394ff243fdd4c5a1de14b3f7ab62ae1445f751",
+      "bytes": 440,
+      "lines": 9,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "scripts/install_workbench.py",
+      "companion": "docs/file-guide/files/scripts/install_workbench.py.md",
+      "sha256": "ed816e3a200a4f7751ff02b287368f450bcdd447cea964da1ce67356890495d4",
+      "bytes": 888,
+      "lines": 20,
+      "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "scripts/new_worktree.sh",
+      "companion": "docs/file-guide/files/scripts/new_worktree.sh.md",
+      "sha256": "ba716db0bae5e4ee367113229c01615bfd51cbddee582d8637a52f10999864e6",
+      "bytes": 428,
+      "lines": 10,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "scripts/package_workbench.py",
+      "companion": "docs/file-guide/files/scripts/package_workbench.py.md",
+      "sha256": "32efdafc24091bd6c0b9ab113f9234dc0a06c1959b3d707c19eac6d51787136e",
+      "bytes": 2431,
+      "lines": 42,
+      "python": true,
+      "outgoing": [
+        "LICENSE",
+        "docs/STATUS.md",
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/init_gui.py",
+        "integracad/project.py",
+        "package.xml"
+      ]
+    },
+    {
+      "source": "scripts/run_qt_tests.py",
+      "companion": "docs/file-guide/files/scripts/run_qt_tests.py.md",
+      "sha256": "d87d71a9dbbc8ec8d1e19e247fafa9bf09dbf1f566bb5cb43dbfd09500caf543",
+      "bytes": 1638,
+      "lines": 36,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/__init__.py"
+      ]
+    },
+    {
+      "source": "scripts/templates/file_mindmap.html",
+      "companion": "docs/file-guide/files/scripts/templates/file_mindmap.html.md",
+      "sha256": "1e22f2e209575e9042faed95badade19e7b1fa113666be8ba187dcaf84d09cba",
+      "bytes": 16419,
+      "lines": 48,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "scripts/vendor_classify.py",
+      "companion": "docs/file-guide/files/scripts/vendor_classify.py.md",
+      "sha256": "2640e0e2347db0d00724a14e737e672e53cbac4dc115dd40b12ab10831421608",
+      "bytes": 1058,
+      "lines": 26,
+      "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "tests/freecad/integracad_addons_portable.FCMacro",
+      "companion": "docs/file-guide/files/tests/freecad/integracad_addons_portable.FCMacro.md",
+      "sha256": "82d63f0a181b60336e1121df1482924a910f5b44da531f05b38c43ffc6e98a76",
+      "bytes": 5345,
+      "lines": 90,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/contract.py",
+        "freecad/IntegraCADAlpha/integrations.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "integracad/bundle.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/freecad/integracad_drawings_debug.FCMacro",
+      "companion": "docs/file-guide/files/tests/freecad/integracad_drawings_debug.FCMacro.md",
+      "sha256": "b865e2c599cefa52a95d5d3f1a63081969beec9cfcd1f83f9d924789308ae634",
+      "bytes": 2900,
+      "lines": 58,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/drawings.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/freecad/integracad_gui_global_library.FCMacro",
+      "companion": "docs/file-guide/files/tests/freecad/integracad_gui_global_library.FCMacro.md",
+      "sha256": "7955a89d3e88abc4521d014967dfc58ab31ce44358addb74a3bda46560ca993a",
+      "bytes": 10216,
+      "lines": 129,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/objects.py"
+      ]
+    },
+    {
+      "source": "tests/freecad/integracad_gui_intake_edge_cases.FCMacro",
+      "companion": "docs/file-guide/files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md",
+      "sha256": "0c1bd0977b0c8413689aa0207a9c1e0405963f8c63700cb5d720958202b082e4",
+      "bytes": 9346,
+      "lines": 196,
+      "python": true,
+      "outgoing": [
+        "docs/evidence/integracad_gui_intake_edge_cases.json",
+        "examples/siemens-g2-catalog.json",
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/managed_load_dialog.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "freecad/IntegraCADAlpha/project_intake_dialog.py",
+        "freecad/IntegraCADAlpha/terminal_placement.py",
+        "freecad/IntegraCADAlpha/workbench.py",
+        "integracad/configurator.py",
+        "integracad/controlled_loads.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/freecad/integracad_hardware_terminal.FCMacro",
+      "companion": "docs/file-guide/files/tests/freecad/integracad_hardware_terminal.FCMacro.md",
+      "sha256": "8eacd7333b0b882d889fba4530ef30dca19ad668a350acbfd7e741e02a93b370",
+      "bytes": 12703,
+      "lines": 156,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/contract.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "freecad/IntegraCADAlpha/workbench.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/freecad/integracad_icons.FCMacro",
+      "companion": "docs/file-guide/files/tests/freecad/integracad_icons.FCMacro.md",
+      "sha256": "bc7332b27344078d3ced57e4b45e9bc45c18706566f295a5f3590f2fc961121c",
+      "bytes": 2427,
+      "lines": 52,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/init_gui.py"
+      ]
+    },
+    {
+      "source": "tests/freecad/integracad_import_formats.FCMacro",
+      "companion": "docs/file-guide/files/tests/freecad/integracad_import_formats.FCMacro.md",
+      "sha256": "773619db01ce31a68ef1708db1bb94ae966315f040bddb47ad26309c9426cf95",
+      "bytes": 4881,
+      "lines": 131,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/freecad/integracad_lifecycle_extended.FCMacro",
+      "companion": "docs/file-guide/files/tests/freecad/integracad_lifecycle_extended.FCMacro.md",
+      "sha256": "af1e9b6116a18ed35a16febaaecee9698fea9928ba7aa313e5f1e3364b51d74e",
+      "bytes": 3863,
+      "lines": 81,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/freecad/integracad_persistence_e2e.FCMacro",
+      "companion": "docs/file-guide/files/tests/freecad/integracad_persistence_e2e.FCMacro.md",
+      "sha256": "5a6ba068fb9e142c8d18a7580d89c43db35faba36be0e8dcae7e7b5b56b452cc",
+      "bytes": 13168,
+      "lines": 263,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/contract.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "freecad/IntegraCADAlpha/terminal_placement.py",
+        "integracad/bundle.py",
+        "integracad/calculations.py",
+        "integracad/engineering.py",
+        "integracad/exports.py",
+        "integracad/library.py",
+        "integracad/project.py",
+        "integracad/terminals.py"
+      ]
+    },
+    {
+      "source": "tests/freecad/integracad_techdraw_overflow.FCMacro",
+      "companion": "docs/file-guide/files/tests/freecad/integracad_techdraw_overflow.FCMacro.md",
+      "sha256": "307d612aec1c4d35825d618e438824c7bf57c52dd3d8fccbdfb4ceb17a996e6c",
+      "bytes": 7137,
+      "lines": 150,
+      "python": true,
+      "outgoing": [
+        "docs/evidence/integracad_techdraw_overflow.json",
+        "freecad/IntegraCADAlpha/drawings.py",
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_acceptance_package.py",
+      "companion": "docs/file-guide/files/tests/test_acceptance_package.py.md",
+      "sha256": "4634c4aa83c024b785504ec96421e79e85828e759734ee93d79b0875cd6df7b9",
+      "bytes": 4678,
+      "lines": 89,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/drawings.py",
+        "integracad/calculations.py",
+        "integracad/engineering.py",
+        "integracad/exports.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_actual_io_workflow.py",
+      "companion": "docs/file-guide/files/tests/test_actual_io_workflow.py.md",
+      "sha256": "f0b9bfb793325b8511e5478bdbb030b55f65aee4df8155de56b6a0fbb3473ffa",
+      "bytes": 33465,
+      "lines": 594,
+      "python": true,
+      "outgoing": [
+        "docs/QUICK_START.md",
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/actual_io_dialog.py",
+        "freecad/IntegraCADAlpha/commands.py",
+        "integracad/intake.py",
+        "integracad/project.py",
+        "scripts/run_qt_tests.py"
+      ]
+    },
+    {
+      "source": "tests/test_bom_reconciliation.py",
+      "companion": "docs/file-guide/files/tests/test_bom_reconciliation.py.md",
+      "sha256": "64f0615a88800e46e29239923511f44d88e0349d4ec9c9e137110d05d26b9b1f",
+      "bytes": 872,
+      "lines": 13,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/integrations.py",
+        "integracad/exports.py"
+      ]
+    },
+    {
+      "source": "tests/test_bundle.py",
+      "companion": "docs/file-guide/files/tests/test_bundle.py.md",
+      "sha256": "a65397cd323772d3ed213dd9725223723089f694f96712bceefc7b117b56dd0d",
+      "bytes": 4273,
+      "lines": 69,
+      "python": true,
+      "outgoing": [
+        "integracad/bundle.py",
+        "integracad/portable.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_cad_contract.py",
+      "companion": "docs/file-guide/files/tests/test_cad_contract.py.md",
+      "sha256": "186118977244b2bfc4d97c4f669538759779361f7ec64c660920cf85d54cab50",
+      "bytes": 10879,
+      "lines": 202,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/contract.py",
+        "integracad/engineering.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_calculations_persistence.py",
+      "companion": "docs/file-guide/files/tests/test_calculations_persistence.py.md",
+      "sha256": "63b2a3cafa97139e77782ce0896b8060b2f4297060cc0da489f1d678296bff98",
+      "bytes": 8214,
+      "lines": 161,
+      "python": true,
+      "outgoing": [
+        "integracad/bundle.py",
+        "integracad/calculations.py",
+        "integracad/engineering.py",
+        "integracad/exports.py",
+        "integracad/parts.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_catalog.py",
+      "companion": "docs/file-guide/files/tests/test_catalog.py.md",
+      "sha256": "e3c8f9a676c3f24d6d7d01402c7237cbddf13e849e7fde6129f081bc0f6b7540",
+      "bytes": 3459,
+      "lines": 48,
+      "python": true,
+      "outgoing": [
+        "examples/siemens-g2-catalog.json",
+        "integracad/engineering.py"
+      ]
+    },
+    {
+      "source": "tests/test_catalog_integration_34.py",
+      "companion": "docs/file-guide/files/tests/test_catalog_integration_34.py.md",
+      "sha256": "37be0aeb4d781444dc9c22b87b5cc1f6fac83cb4f5631ba3b3a82f5e95da5bce",
+      "bytes": 13153,
+      "lines": 262,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
+        "integracad/configurator.py",
+        "integracad/engineering.py",
+        "integracad/panel_configurator.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "tests/test_catalog_issue32.py",
+      "companion": "docs/file-guide/files/tests/test_catalog_issue32.py.md",
+      "sha256": "75599a1980c01f894b7c1fc48a219ef283e730d92e810b5bafa9d0f57e118e2d",
+      "bytes": 8389,
+      "lines": 187,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
+        "integracad/panel_configurator.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "tests/test_catalog_issue33.py",
+      "companion": "docs/file-guide/files/tests/test_catalog_issue33.py.md",
+      "sha256": "23fed1cbae1e149b70634163d875f786f624f061b3f8810ef8ff2783a1b59ab5",
+      "bytes": 6244,
+      "lines": 111,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
+        "integracad/panel_configurator.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "tests/test_catalog_siemens_local.py",
+      "companion": "docs/file-guide/files/tests/test_catalog_siemens_local.py.md",
+      "sha256": "106bbd490bb358922981e9b1b454f2546e04125cf3c1e0577435c45f1e1c4a10",
+      "bytes": 16285,
+      "lines": 367,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
+        "integracad/configurator.py",
+        "integracad/engineering.py",
+        "integracad/panel_configurator.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "tests/test_configurator.py",
+      "companion": "docs/file-guide/files/tests/test_configurator.py.md",
+      "sha256": "dd5c187d669620330676cf3df68539d7fd7417a292ac249683e803544db1155b",
+      "bytes": 5201,
+      "lines": 86,
+      "python": true,
+      "outgoing": [
+        "integracad/configurator.py",
+        "integracad/engineering.py",
+        "integracad/panel_configurator.py"
+      ]
+    },
+    {
+      "source": "tests/test_configurator_workflow.py",
+      "companion": "docs/file-guide/files/tests/test_configurator_workflow.py.md",
+      "sha256": "b80529d60d2995201c88e7c3dd2b3f96fb3a6c3683128482db68e98510ed6232",
+      "bytes": 7929,
+      "lines": 145,
+      "python": true,
+      "outgoing": [
+        "examples/siemens-g2-catalog.json",
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/commands.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_controlled_loads.py",
+      "companion": "docs/file-guide/files/tests/test_controlled_loads.py.md",
+      "sha256": "5f766a8a0b510efcdcb296c35b8cf00cf961094a3be066855ee0bb524ea4b14a",
+      "bytes": 7064,
+      "lines": 146,
+      "python": true,
+      "outgoing": [
+        "integracad/controlled_loads.py",
+        "integracad/engineering.py",
+        "integracad/exports.py"
+      ]
+    },
+    {
+      "source": "tests/test_enclosure_pilot_catalog.py",
+      "companion": "docs/file-guide/files/tests/test_enclosure_pilot_catalog.py.md",
+      "sha256": "555c62bd04c535422a93de9fe15ad723849f8e4810365e8d96af581413491c1b",
+      "bytes": 14725,
+      "lines": 306,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
+        "integracad/configurator.py",
+        "integracad/engineering.py",
+        "integracad/panel_configurator.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "tests/test_engineering.py",
+      "companion": "docs/file-guide/files/tests/test_engineering.py.md",
+      "sha256": "698c535d9b877fe5a383cb158396ce2454bdd5c6fd8bebb6212e7d14ade06ed4",
+      "bytes": 18744,
+      "lines": 273,
+      "python": true,
+      "outgoing": [
+        "integracad/engineering.py"
+      ]
+    },
+    {
+      "source": "tests/test_example_terminal_maps.py",
+      "companion": "docs/file-guide/files/tests/test_example_terminal_maps.py.md",
+      "sha256": "dc3c24724e6b35d70a08a4fd0d3cac42ede0519ea3ed4290473a8d3a964713f9",
+      "bytes": 2119,
+      "lines": 54,
+      "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "tests/test_exports.py",
+      "companion": "docs/file-guide/files/tests/test_exports.py.md",
+      "sha256": "b41c82a289eafb773c454cbc76b2018047f1de435f004acc7d00d3d254a926e7",
+      "bytes": 9772,
+      "lines": 167,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/contract.py",
+        "freecad/IntegraCADAlpha/drawings.py",
+        "integracad/exports.py",
+        "integracad/portable.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_gui_edge_cases.py",
+      "companion": "docs/file-guide/files/tests/test_gui_edge_cases.py.md",
+      "sha256": "0e98e66141f4669340718096f96895da4bda0b0ac234a70b87264f2a88919a66",
+      "bytes": 2017,
+      "lines": 37,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "freecad/IntegraCADAlpha/terminal_placement.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_hardware_browser.py",
+      "companion": "docs/file-guide/files/tests/test_hardware_browser.py.md",
+      "sha256": "67bd25d704f33f2f0b435c7d91aab632ce081a54a9cb14c0ede597b0757b53dc",
+      "bytes": 2271,
+      "lines": 31,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/hardware_browser.py"
+      ]
+    },
+    {
+      "source": "tests/test_infeed_proposal.py",
+      "companion": "docs/file-guide/files/tests/test_infeed_proposal.py.md",
+      "sha256": "086a237e7b75ca740e7964cf8aae2f7ad7c47eb1a6ba0c464e25b9d227b395fc",
+      "bytes": 5966,
+      "lines": 116,
+      "python": true,
+      "outgoing": [
+        "integracad/infeed_proposal.py"
+      ]
+    },
+    {
+      "source": "tests/test_intake.py",
+      "companion": "docs/file-guide/files/tests/test_intake.py.md",
+      "sha256": "e751d80bb44c3d899aedc1cd6ccc0cc7b1cb181e6289eba0ddeacf0eee32ddc8",
+      "bytes": 17892,
+      "lines": 296,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "integracad/engineering.py",
+        "integracad/exports.py",
+        "integracad/intake.py"
+      ]
+    },
+    {
+      "source": "tests/test_integrations.py",
+      "companion": "docs/file-guide/files/tests/test_integrations.py.md",
+      "sha256": "6f76c7fdabbe942511101bc3a1b0c21b7bcab92e2c4a8f2af21c01558fdaa1da",
+      "bytes": 990,
+      "lines": 14,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/integrations.py"
+      ]
+    },
+    {
+      "source": "tests/test_layout_axes.py",
+      "companion": "docs/file-guide/files/tests/test_layout_axes.py.md",
+      "sha256": "6d3580f49b4f0a215b84afedce6c520a71ae1d4ee41ccbc19c1e69e49a89e41d",
+      "bytes": 2415,
+      "lines": 40,
+      "python": true,
+      "outgoing": [
+        "integracad/engineering.py"
+      ]
+    },
+    {
+      "source": "tests/test_library.py",
+      "companion": "docs/file-guide/files/tests/test_library.py.md",
+      "sha256": "ea02cba0a7a704d83df2761d9fa2ceb49bdb213f0e4ac1408f690a371dda2efe",
+      "bytes": 7287,
+      "lines": 105,
+      "python": true,
+      "outgoing": [
+        "integracad/library.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_lifecycle.py",
+      "companion": "docs/file-guide/files/tests/test_lifecycle.py.md",
+      "sha256": "84eb0245395c3cb453d5794480cc697ee6f387b3ebc790dbdae6b2c61d3aec97",
+      "bytes": 4394,
+      "lines": 70,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/lifecycle.py",
+        "freecad/IntegraCADAlpha/objects.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_lifecycle_persistence.py",
+      "companion": "docs/file-guide/files/tests/test_lifecycle_persistence.py.md",
+      "sha256": "c5a6b1dc0ecf86aac02cf9d2bb14f09584dfd736bfe9ec5d3e443db491fac774",
+      "bytes": 2905,
+      "lines": 65,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/lifecycle.py"
+      ]
+    },
+    {
+      "source": "tests/test_machine_placement.py",
+      "companion": "docs/file-guide/files/tests/test_machine_placement.py.md",
+      "sha256": "1db41c9d00c5723d80da9232c31876f95824112c76f3238356c580c484bbe0e9",
+      "bytes": 857,
+      "lines": 21,
+      "python": true,
+      "outgoing": [
+        "integracad/engineering.py"
+      ]
+    },
+    {
+      "source": "tests/test_managed_loads.py",
+      "companion": "docs/file-guide/files/tests/test_managed_loads.py.md",
+      "sha256": "30049a21821b0f975b40f6e2a8f8912ee2d67378adfecb0ca8f1b1abc0ed8b6a",
+      "bytes": 2153,
+      "lines": 40,
+      "python": true,
+      "outgoing": [
+        "integracad/engineering.py"
+      ]
+    },
+    {
+      "source": "tests/test_packaging.py",
+      "companion": "docs/file-guide/files/tests/test_packaging.py.md",
+      "sha256": "71da2c59e64faea38ebb18e65ed85c55d7f52c582ae445a0b74ee698952ef6b3",
+      "bytes": 3939,
+      "lines": 64,
+      "python": true,
+      "outgoing": [
+        "LICENSE",
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/init_gui.py",
+        "integracad/project.py",
+        "package.xml",
+        "scripts/package_workbench.py"
+      ]
+    },
+    {
+      "source": "tests/test_panel_configurator.py",
+      "companion": "docs/file-guide/files/tests/test_panel_configurator.py.md",
+      "sha256": "0804212c0e628c29ee722ceaff8684cfa5eaa941e0c6d599ab197ad826203fa9",
+      "bytes": 12680,
+      "lines": 172,
+      "python": true,
+      "outgoing": [
+        "integracad/panel_configurator.py"
+      ]
+    },
+    {
+      "source": "tests/test_portable.py",
+      "companion": "docs/file-guide/files/tests/test_portable.py.md",
+      "sha256": "f40fcc5154ed13e5bdd3ebff2ce7a27ab396926bd626a73d9c9c055be9192bdc",
+      "bytes": 14880,
+      "lines": 232,
+      "python": true,
+      "outgoing": [
+        "integracad/portable.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_preferences.py",
+      "companion": "docs/file-guide/files/tests/test_preferences.py.md",
+      "sha256": "efad7a85bf22b35f508ccc8074c453cde8e93eacc7e8c5a1cde2e72225defddc",
+      "bytes": 2402,
+      "lines": 31,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/preferences.py",
+        "integracad/engineering.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_project.py",
+      "companion": "docs/file-guide/files/tests/test_project.py.md",
+      "sha256": "d8538ffc74a86ff99537e9517e0b5ac991a02ab9a03cf043a2a51945091257f7",
+      "bytes": 9856,
+      "lines": 162,
+      "python": true,
+      "outgoing": [
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_project_intake.py",
+      "companion": "docs/file-guide/files/tests/test_project_intake.py.md",
+      "sha256": "1126c43839d6e16ab36888291ba4f9be37e3a5ccf5a6430a9c6048d345c05e86",
+      "bytes": 5988,
+      "lines": 122,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/commands.py",
+        "freecad/IntegraCADAlpha/project_intake_dialog.py",
+        "scripts/run_qt_tests.py"
+      ]
+    },
+    {
+      "source": "tests/test_repository_guide.py",
+      "companion": "docs/file-guide/files/tests/test_repository_guide.py.md",
+      "sha256": "13015108fe64fdafbcebd068105f31206b4f063b86589f128a805f47fa662e18",
+      "bytes": 3774,
+      "lines": 81,
+      "python": true,
+      "outgoing": [
+        "integracad/__init__.py",
+        "integracad_server/__init__.py",
+        "scripts/explain_repository.py"
+      ]
+    },
+    {
+      "source": "tests/test_retired_modules.py",
+      "companion": "docs/file-guide/files/tests/test_retired_modules.py.md",
+      "sha256": "1cc5c2787ea6b94bb4179f77c09697bef47d42a77683665493d00282ea1e48e8",
+      "bytes": 1633,
+      "lines": 39,
+      "python": true,
+      "outgoing": [
+        "integracad/__init__.py",
+        "integracad_server/__init__.py",
+        "package.xml",
+        "pyproject.toml",
+        "workflow.toml"
+      ]
+    },
+    {
+      "source": "tests/test_service.py",
+      "companion": "docs/file-guide/files/tests/test_service.py.md",
+      "sha256": "f7824bf10c78dfb07b25a20f89013aa5a1ac0153005424725e943db3880d58fd",
+      "bytes": 11425,
+      "lines": 171,
+      "python": true,
+      "outgoing": [
+        "integracad_server/__main__.py",
+        "integracad_server/app.py"
+      ]
+    },
+    {
+      "source": "tests/test_signal_intake_gui.py",
+      "companion": "docs/file-guide/files/tests/test_signal_intake_gui.py.md",
+      "sha256": "9cfdae3b9f6c32e964295d74db921b00f0aa5553c8032bd9d296501f1143d9f6",
+      "bytes": 2108,
+      "lines": 43,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/commands.py"
+      ]
+    },
+    {
+      "source": "tests/test_sourced_catalog.py",
+      "companion": "docs/file-guide/files/tests/test_sourced_catalog.py.md",
+      "sha256": "72deff6f3526741187858c141e4be3d5dbb05da911519ab0ee9ba1ff59abc9b0",
+      "bytes": 23638,
+      "lines": 486,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
+        "integracad/configurator.py",
+        "integracad/engineering.py",
+        "integracad/panel_configurator.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "tests/test_standards_guardrails.py",
+      "companion": "docs/file-guide/files/tests/test_standards_guardrails.py.md",
+      "sha256": "65cb5c6f0ab27538c4e5fd86d2d95696e99e150302864bec8881828265087c05",
+      "bytes": 6726,
+      "lines": 127,
+      "python": true,
+      "outgoing": [
+        "integracad/exports.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "tests/test_techdraw_overflow.py",
+      "companion": "docs/file-guide/files/tests/test_techdraw_overflow.py.md",
+      "sha256": "6c5bbe451cc0544bbd5c2a1358ee0e235a989caaf146e02456a78197f236e373",
+      "bytes": 4144,
+      "lines": 82,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/drawings.py"
+      ]
+    },
+    {
+      "source": "tests/test_terminal_placement.py",
+      "companion": "docs/file-guide/files/tests/test_terminal_placement.py.md",
+      "sha256": "ce62583d467fc9b39dd78eb2e759560fdec21eb300efe82bcdfc7462d2264ea4",
+      "bytes": 6179,
+      "lines": 87,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/terminal_placement.py",
+        "integracad/project.py"
+      ]
+    },
+    {
+      "source": "tests/test_terminals_persistence.py",
+      "companion": "docs/file-guide/files/tests/test_terminals_persistence.py.md",
+      "sha256": "52ba535a0ab73008a5db09d08b0a2cae219761a1eb4fe0da501b496c210c03b4",
+      "bytes": 8932,
+      "lines": 170,
+      "python": true,
+      "outgoing": [
+        "integracad/library.py",
+        "integracad/project.py",
+        "integracad/terminals.py"
+      ]
+    },
+    {
+      "source": "tests/test_ul508a_gate.py",
+      "companion": "docs/file-guide/files/tests/test_ul508a_gate.py.md",
+      "sha256": "8e013b0e3e776c217f8ef8eeb2927024d47e85e0ebbe71aa2673d1232328967d",
+      "bytes": 6243,
+      "lines": 125,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/drawings.py",
+        "integracad/exports.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "tests/test_vendor_classify.py",
+      "companion": "docs/file-guide/files/tests/test_vendor_classify.py.md",
+      "sha256": "0bac9bff61c3a2902b2f4fb7ed606c4f1eb36e4895da5be435b3a6b17d30d103",
+      "bytes": 1210,
+      "lines": 27,
+      "python": true,
+      "outgoing": [
+        "scripts/vendor_classify.py"
+      ]
+    },
+    {
+      "source": "workflow.toml",
+      "companion": "docs/file-guide/files/workflow.toml.md",
+      "sha256": "3860976af1bac7486a5976b7b848fc3997adba1baf39a8419c175ae2483ee0cc",
+      "bytes": 15945,
+      "lines": 580,
+      "python": false,
+      "outgoing": []
+    }
+  ]
+}
