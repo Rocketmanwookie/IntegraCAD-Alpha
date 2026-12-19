@@ -111,8 +111,8 @@
     {
       "source": "catalogs/pilot_stack_safety_3sk.json",
       "companion": "docs/file-guide/files/catalogs/pilot_stack_safety_3sk.json.md",
-      "sha256": "f35482fd01615696db4bb205d2ab7784200fe842fb7c26c809b526cf56bd54cf",
-      "bytes": 8656,
+      "sha256": "9426a1f131fa9579161127fafbdfc787395cfe064eaab2fde88222ebe56a0801",
+      "bytes": 8724,
       "lines": 224,
       "python": false,
       "outgoing": []
