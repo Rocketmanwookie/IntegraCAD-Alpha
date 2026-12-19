@@ -350,7 +350,7 @@ class SiemensLocalUL508AAndBrowserSeamTests(unittest.TestCase):
     def test_hardware_browser_surfaces_and_filters_all_newly_added_siemens_categories(self):
         catalog = read_catalog(default_hardware_catalog_path())
         items = catalog_items(catalog)
-        self.assertEqual(len(items), 67)
+        self.assertEqual(len(items), 68)
         self.assertEqual(
             categories(items),
             ['Backplate', 'Circuit breaker', 'Contactor', 'CPU', 'Dc circuit protector', 'Dc ups', 'Din accessory', 'Din rail', 'Disconnect', 'Door interface port', 'Enclosure', 'Ground bar', 'Ground terminal', 'HMI', 'Indicator', 'Interlock', 'Motor starter', 'Network switch', 'Overload relay', 'Power supply', 'Pushbutton', 'Safety contactor', 'Safety controller', 'Safety device', 'Signal module', 'Stack light', 'Surge protective device', 'Terminal strip', 'Thermal ac hx', 'Vfd', 'Wire duct'],
