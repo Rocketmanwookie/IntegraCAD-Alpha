@@ -1,0 +1,132 @@
+{
+  "slice": "power_control",
+  "description": "Power and control roles sourced from manufacturer web pages (Siemens, Phoenix Contact, Rittal, Grace Technologies), checked 2026-12-19. Vendor-stated values only; no UL directory verification, no CCN, no SCCR, no HazLoc or safety ratings asserted. Unpublished values are explicit null.",
+  "products": [
+    {
+      "id": "6EP4136-3AB00-0AY0",
+      "article_number": "6EP4136-3AB00-0AY0",
+      "manufacturer": "Siemens",
+      "label": "SITOP UPS1600 24 V DC / 20 A DC UPS module",
+      "kind": "dc_ups",
+      "roles": ["dc_ups"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "SITOP DC UPS Solutions for buffering 24 V in the automation (Siemens)",
+        "url": "https://cache.industry.siemens.com/dl/files/862/109765862/att_979718/v1/SITOP-DC-USV_en.pdf",
+        "revision": "Siemens product document, web copy",
+        "locator": "SITOP UPS1600 technical specifications table, column 24 V/20 A, Article No. 6EP4136-3AB00-0AY0 (rated output 20 A, 24 V DC; battery buffering via separate BAT1600/UPS1100 modules)",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "ups_type": "DC UPS buffer module",
+        "rated_voltage_dc": { "value": 24, "unit": "V" },
+        "rated_current_a": { "value": 20, "unit": "A" },
+        "energy_wh_or_kj": null,
+        "battery_chemistry": null,
+        "venting_required": null
+      }
+    },
+    {
+      "id": "2910410",
+      "article_number": "2910410",
+      "manufacturer": "Phoenix Contact",
+      "label": "CBMC E4 24DC/1-4A+ IOL electronic circuit breaker (4 channels)",
+      "kind": "dc_circuit_protector",
+      "roles": ["dc_circuit_protector"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Phoenix Contact product page, CBMC E4 24DC/1-4A+ IOL, article 2910410",
+        "url": "https://www.phoenixcontact.com/en-us/products/device-circuit-breakers-cbmc-e4-24dc1-4a-iol-2910410",
+        "revision": "Phoenix Contact online catalog page",
+        "locator": "Electrical properties: Rated voltage 24 V DC; No. of channels 4; Rated current IN 1/2/3/4 A DC adjustable per output channel; Signaling: Status output S and reset input RST. Notes/FAQ: four outputs meet NEC Class 2 requirements at max. 4 A setting",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "channels": { "value": 4, "unit": "count" },
+        "rated_voltage_dc": { "value": 24, "unit": "V" },
+        "channel_trip_current_a": { "min": 1, "max": 4, "unit": "A" },
+        "nec_class2_per_channel": true,
+        "status_signal_output": true
+      }
+    },
+    {
+      "id": "3187930",
+      "article_number": "3187930",
+      "manufacturer": "Rittal",
+      "label": "SK 3187930 Blue e+ wall-mounted cooling unit 2.6 kW",
+      "kind": "thermal_ac_hx",
+      "roles": ["thermal_ac_hx"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Rittal product page, Wall-mounted cooling unit Blue e+ 1.6 - 5.5 kW, SK 3187930",
+        "url": "https://www.rittal.com/com-en/products/PG20231215SCH101/PG20231512SCH301/PRO70850?variantId=3187930",
+        "revision": "Rittal online catalog page",
+        "locator": "Total cooling output to DIN EN 14511: L35 L35/50 Hz 2.6 kW; Rated operating voltage 110-240 V 1~ and 380-480 V 3~; Protection category NEMA UL Type 12 / UL Type 3R; Rated power input 1.05 kW",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "unit_type": "wall-mounted closed-loop cooling unit (Blue e+)",
+        "cooling_capacity_w_at_l35l35": { "value": 2600, "unit": "W" },
+        "power_voltage": { "min": 110, "max": 480, "unit": "V" },
+        "inrush_current_a": null,
+        "fla_a": null,
+        "nema_ul_type": "UL Type 12 / UL Type 3R",
+        "condensate_drain": null
+      }
+    },
+    {
+      "id": "P-P11R2-K3RF3",
+      "article_number": "P-P11R2-K3RF3",
+      "manufacturer": "Grace Technologies",
+      "label": "GracePort Thru-door panel interface (USB and Ethernet, 120 VAC 5 A outlet)",
+      "kind": "door_interface_port",
+      "roles": ["door_interface_port"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": "E207344",
+      "ul_standard": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Grace Technologies GracePort datasheet GP-GP-DS-EN (2405)",
+        "url": "https://www.graceport.com/hubfs/GracePort/GP-GP-DS-EN.pdf",
+        "revision": "GP-GP-DS-EN 2405",
+        "locator": "Features and sample component label: P-P11R2-K3RF3, 120VAC 5A (MAX), USB and ETHERNET, file E207344 printed on component label; UL Type 1 housing sizes B1-M1 and UL Type 4 surface-mount options (housing-dependent, not fixed by component)",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "interfaces": ["USB", "Ethernet"],
+        "nema_ul_type": null,
+        "cutout_dims_mm": null,
+        "circuit_breaker_protected": null
+      }
+    }
+  ]
+}

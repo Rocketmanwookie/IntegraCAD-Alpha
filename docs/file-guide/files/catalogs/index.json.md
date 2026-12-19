@@ -6,7 +6,7 @@
 
 Declares the modular Sourced Hardware Catalog manifest, subsystem slice order, and explicit open_catalog_gaps for unpopulated Control Panel Standard roles.
 
-Source SHA-256: `e0e6597ca348a53e94bec14a4277ee9a693de78b1a9dc7d691f54586b7906b52`. Size: 2,337 bytes.
+Source SHA-256: `a8145779e734a61ee0a52acb562ffd343ea3b636608766083b26fc02ba0ab0c7`. Size: 2,363 bytes.
 
 ## What it connects to
 
@@ -17,6 +17,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 - [catalogs/enclosure_mounting.json](enclosure_mounting.json.md) — literal reference on line 78.
 - [catalogs/hmi_network.json](hmi_network.json.md) — literal reference on line 77.
 - [catalogs/pilot_stack_safety_3sk.json](pilot_stack_safety_3sk.json.md) — literal reference on line 79.
+- [catalogs/power_control.json](power_control.json.md) — literal reference on line 84.
 - [catalogs/power_supply.json](power_supply.json.md) — literal reference on line 76.
 - [catalogs/s7_1200_g2.json](s7_1200_g2.json.md) — literal reference on line 75.
 - [catalogs/safety_ground_issue33.json](safety_ground_issue33.json.md) — literal reference on line 82.
@@ -65,39 +66,39 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L31"></a>31 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;safety_device&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L32"></a>32 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;ground_bar&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L33"></a>33 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;din_rail&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L34"></a>34 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;din_accessory&quot;</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L35"></a>35 | <code>&#160;&#160;&#160;&#160;],</code> | Closes the current JSON array; a trailing comma separates it from the next entry. |
-| <a id="L36"></a>36 | <code>&#160;&#160;&#160;&#160;&quot;open_catalog_gaps&quot;:&#160;[</code> | Defines the open_catalog_gaps field under item.scope: starts a list of values/records. |
-| <a id="L37"></a>37 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;cable_entry&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L38"></a>38 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;fastener&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L39"></a>39 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;enclosure_accessory&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L40"></a>40 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;line_side_shroud&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L41"></a>41 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;excepted_disconnect&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L42"></a>42 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;power_distribution_block&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L43"></a>43 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;fuse_assembly&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L44"></a>44 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;supplementary_protector&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L45"></a>45 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;power_monitor_relay&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L46"></a>46 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;power_meter&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L47"></a>47 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;soft_starter&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L48"></a>48 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;servo_drive&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L49"></a>49 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;drive_accessory&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L50"></a>50 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;ssr&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L51"></a>51 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;relay&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L52"></a>52 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;control_transformer&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L53"></a>53 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;dc_circuit_protector&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L54"></a>54 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;dc_ups&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L55"></a>55 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;panel_utility&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L56"></a>56 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;communications&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L57"></a>57 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;remote_io&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L58"></a>58 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;signal_conditioner&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L59"></a>59 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;network_gateway&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L60"></a>60 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;thin_client&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L61"></a>61 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;horn&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L62"></a>62 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;door_interface_port&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L63"></a>63 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;conductor_material&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L64"></a>64 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;cable_management&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L65"></a>65 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;thermal_cooling&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L66"></a>66 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;thermal_ac_hx&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L34"></a>34 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;din_accessory&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L35"></a>35 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;dc_ups&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L36"></a>36 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;dc_circuit_protector&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L37"></a>37 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;thermal_ac_hx&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L38"></a>38 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;door_interface_port&quot;</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L39"></a>39 | <code>&#160;&#160;&#160;&#160;],</code> | Closes the current JSON array; a trailing comma separates it from the next entry. |
+| <a id="L40"></a>40 | <code>&#160;&#160;&#160;&#160;&quot;open_catalog_gaps&quot;:&#160;[</code> | Defines the open_catalog_gaps field under item.scope: starts a list of values/records. |
+| <a id="L41"></a>41 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;cable_entry&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L42"></a>42 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;fastener&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L43"></a>43 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;enclosure_accessory&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L44"></a>44 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;line_side_shroud&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L45"></a>45 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;excepted_disconnect&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L46"></a>46 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;power_distribution_block&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L47"></a>47 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;fuse_assembly&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L48"></a>48 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;supplementary_protector&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L49"></a>49 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;power_monitor_relay&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L50"></a>50 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;power_meter&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L51"></a>51 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;soft_starter&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L52"></a>52 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;servo_drive&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L53"></a>53 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;drive_accessory&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L54"></a>54 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;ssr&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L55"></a>55 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;relay&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L56"></a>56 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;control_transformer&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L57"></a>57 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;panel_utility&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L58"></a>58 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;communications&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L59"></a>59 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;remote_io&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L60"></a>60 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;signal_conditioner&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L61"></a>61 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;network_gateway&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L62"></a>62 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;thin_client&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L63"></a>63 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;horn&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L64"></a>64 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;conductor_material&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L65"></a>65 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;cable_management&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L66"></a>66 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;thermal_cooling&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L67"></a>67 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;thermal_control&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L68"></a>68 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;bonding_jumper&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L69"></a>69 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;nameplate&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
@@ -114,6 +115,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L80"></a>80 | <code>&#160;&#160;&#160;&#160;&quot;terminal_grounding_spd.json&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L81"></a>81 | <code>&#160;&#160;&#160;&#160;&quot;controlled_loads_protection_32.json&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L82"></a>82 | <code>&#160;&#160;&#160;&#160;&quot;safety_ground_issue33.json&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L83"></a>83 | <code>&#160;&#160;&#160;&#160;&quot;din_rail_accessory.json&quot;</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L84"></a>84 | <code>&#160;&#160;]</code> | Closes the current JSON array; a trailing comma separates it from the next entry. |
-| <a id="L85"></a>85 | <code>}</code> | Closes the current JSON object; a trailing comma separates it from the next entry. |
+| <a id="L83"></a>83 | <code>&#160;&#160;&#160;&#160;&quot;din_rail_accessory.json&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L84"></a>84 | <code>&#160;&#160;&#160;&#160;&quot;power_control.json&quot;</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L85"></a>85 | <code>&#160;&#160;]</code> | Closes the current JSON array; a trailing comma separates it from the next entry. |
+| <a id="L86"></a>86 | <code>}</code> | Closes the current JSON object; a trailing comma separates it from the next entry. |
