@@ -38,10 +38,21 @@ def filter_items(items,category='',search=''):
     return [item for item in items if (not category or item['category']==category) and (not text or text in json.dumps(item['product'],ensure_ascii=False,sort_keys=True).casefold())]
 
 
+def default_hardware_catalog_path(saved_path='', *, root=None):
+    """Resolve saved preference, else modular Sourced Hardware Catalog, else legacy sample."""
+    if saved_path:
+        saved=Path(saved_path)
+        if saved.is_file():return saved
+    base=Path(root) if root is not None else Path(__file__).resolve().parents[2]
+    manifest=base/'catalogs'/'index.json'
+    if manifest.is_file():return manifest
+    return base/'examples'/'siemens-g2-catalog.json'
+
+
 def read_catalog(path):
-    """Load a user-selected catalog and reject nonfinite JSON values."""
-    def reject(value):raise ValueError('Nonfinite catalog value: '+value)
-    catalog=json.loads(Path(path).read_text(encoding='utf-8'),parse_constant=reject)
+    """Load a user-selected catalog or modular manifest and reject nonfinite JSON values."""
+    from integracad.catalog import load_catalog
+    catalog=load_catalog(path)
     catalog_items(catalog)
     return catalog
 
@@ -74,9 +85,8 @@ class HardwareBrowser:
             except Exception as exc:W.QMessageBox.warning(self.dialog,'Invalid catalog',str(exc))
         load.clicked.connect(load_file)
         prefs=App.ParamGet('User parameter:BaseApp/Preferences/Mod/IntegraCADAlpha')
-        path=prefs.GetString('HardwareCatalog','')
-        if not path or not Path(path).is_file():path=str(ROOT/'examples/siemens-g2-catalog.json')
-        if Path(path).is_file():self.load(path)
+        path=default_hardware_catalog_path(prefs.GetString('HardwareCatalog',''),root=ROOT)
+        if path.is_file():self.load(path)
         else:
             self.category.addItem('All categories','');self.refresh_items()
             self.description.setText('Choose a sourced catalog JSON file. This installation contains no default catalog.')
