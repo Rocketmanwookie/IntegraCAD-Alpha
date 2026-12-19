@@ -19,6 +19,7 @@ Incoming imports and literal references from other scanned files:
 - [freecad/IntegraCADAlpha/hardware_browser.py](../freecad/IntegraCADAlpha/hardware_browser.py.md) — import on line 54; literal reference on line 54.
 - [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 45.
 - [tests/test_catalog_siemens_local.py](../tests/test_catalog_siemens_local.py.md) — import on line 13; literal reference on line 13.
+- [tests/test_enclosure_pilot_catalog.py](../tests/test_enclosure_pilot_catalog.py.md) — import on line 24; literal reference on line 24.
 - [tests/test_sourced_catalog.py](../tests/test_sourced_catalog.py.md) — import on line 17; literal reference on line 17.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):
