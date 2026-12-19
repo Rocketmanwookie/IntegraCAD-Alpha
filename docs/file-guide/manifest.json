@@ -103,6 +103,15 @@
       "outgoing": []
     },
     {
+      "source": "catalogs/distribution_relay_protection_32.json",
+      "companion": "docs/file-guide/files/catalogs/distribution_relay_protection_32.json.md",
+      "sha256": "3f52a4d2e2e934cb0fc8bf90f27b348d375ef38f25eff9ba2787de1c5e4cd58e",
+      "bytes": 4609,
+      "lines": 99,
+      "python": false,
+      "outgoing": []
+    },
+    {
       "source": "catalogs/enclosure_mounting.json",
       "companion": "docs/file-guide/files/catalogs/enclosure_mounting.json.md",
       "sha256": "5c2bda2ce30250e853aa1353f29d6da228905102d23311d8502cca100fad2f42",
@@ -123,13 +132,14 @@
     {
       "source": "catalogs/index.json",
       "companion": "docs/file-guide/files/catalogs/index.json.md",
-      "sha256": "a8145779e734a61ee0a52acb562ffd343ea3b636608766083b26fc02ba0ab0c7",
-      "bytes": 2363,
-      "lines": 86,
+      "sha256": "63aaab1f380744a6314ce8df6079a7443ffed912b19f239fba5a6a11fa429c77",
+      "bytes": 2408,
+      "lines": 87,
       "python": false,
       "outgoing": [
         "catalogs/controlled_loads_protection_32.json",
         "catalogs/din_rail_accessory.json",
+        "catalogs/distribution_relay_protection_32.json",
         "catalogs/enclosure_mounting.json",
         "catalogs/hmi_network.json",
         "catalogs/pilot_stack_safety_3sk.json",
@@ -3256,11 +3266,25 @@
       ]
     },
     {
+      "source": "tests/test_catalog_32_remaining.py",
+      "companion": "docs/file-guide/files/tests/test_catalog_32_remaining.py.md",
+      "sha256": "ad214d62e7475422b048845457583d5c7b0d6f0fa05944740d9a9713c16bab95",
+      "bytes": 8447,
+      "lines": 174,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
+        "integracad/panel_configurator.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
       "source": "tests/test_catalog_integration_34.py",
       "companion": "docs/file-guide/files/tests/test_catalog_integration_34.py.md",
-      "sha256": "2697eeb2f82404fe05b0c44c0989856997e3872a08ec21c80e6c3946834d5294",
-      "bytes": 13220,
-      "lines": 262,
+      "sha256": "429621d2c9a9eb134f766132bf2a0cb896f435be2db03733928aaff1059169f1",
+      "bytes": 13415,
+      "lines": 264,
       "python": true,
       "outgoing": [
         "freecad/IntegraCADAlpha/hardware_browser.py",
@@ -3274,8 +3298,8 @@
     {
       "source": "tests/test_catalog_issue32.py",
       "companion": "docs/file-guide/files/tests/test_catalog_issue32.py.md",
-      "sha256": "75599a1980c01f894b7c1fc48a219ef283e730d92e810b5bafa9d0f57e118e2d",
-      "bytes": 8389,
+      "sha256": "e5f1575d7de5710bfce2f2c5c7f8580a501ebc7caec01ddab8e141ed52ee3d54",
+      "bytes": 8431,
       "lines": 187,
       "python": true,
       "outgoing": [
@@ -3329,8 +3353,8 @@
     {
       "source": "tests/test_catalog_siemens_local.py",
       "companion": "docs/file-guide/files/tests/test_catalog_siemens_local.py.md",
-      "sha256": "59426c9f13feec3f6cc0b794279c75ba19dc643e6cb5ec5ff5e9779b5f75d2b4",
-      "bytes": 16439,
+      "sha256": "0c2fcc0ab3a13ca63c707c34c01ef74e80937e831bff456ed25450b56799ff88",
+      "bytes": 16503,
       "lines": 367,
       "python": true,
       "outgoing": [
@@ -3708,8 +3732,8 @@
     {
       "source": "tests/test_sourced_catalog.py",
       "companion": "docs/file-guide/files/tests/test_sourced_catalog.py.md",
-      "sha256": "92c62d001eca62ac6c1c4e72af7fba29f0a7e8f8f32bbc0d746ae0956c5510ea",
-      "bytes": 23792,
+      "sha256": "fa6f5d7cdce366420e826efdae22cff1fed3e37a0f0c69535d76441392e48e1d",
+      "bytes": 23856,
       "lines": 486,
       "python": true,
       "outgoing": [

@@ -21,7 +21,7 @@ SLICE_ARTICLES = {
     '3SE5324-0SD21-1AE4', '5SY6303-7', '3RV2011-1JA10', '3RT2026-1AB00',
     '3RB3016-2SB0', '6SL3210-5BE21-5UV0', '3LD2030-0TK11',
 }
-OPEN_GAPS = ('power_distribution_block', 'fuse_assembly', 'supplementary_protector', 'relay', 'remote_io')
+OPEN_GAPS = ('fuse_assembly', 'remote_io')  # power_distribution_block, supplementary_protector, relay populated in distribution_relay_protection_32
 ALL_ROLES = {role for group in STANDARD_PANEL_SUBSYSTEMS.values() for role in group['roles']}
 
 
