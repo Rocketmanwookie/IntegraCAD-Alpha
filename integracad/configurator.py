@@ -112,6 +112,12 @@ def run_s7_1200_configurator(
     # 3. Generation-segregated Siemens S7-1200 selection & safety-CPU hard block
     filtered_products, gen_issues = _filter_generation_catalog(catalog, generation)
     issues.extend(gen_issues)
+    has_ext_safety = any(
+        str(_props(r).get('device_role') or _props(r).get('role') or '').lower() == 'safety_controller'
+        and _props(r).get('safety_rated') is True
+        for r in bom_candidates(recs)
+    )
+    need_f_cpu = bool(safety_io_keys) or (cat3_requested and not has_ext_safety)
     if safety_io_keys:
         # Standard non-safety CPUs/modules cannot satisfy FDI/FDO demand
         safe_products = []
@@ -125,17 +131,25 @@ def run_s7_1200_configurator(
             safe_products.append(p)
         filtered_products = safe_products
 
+    cpu_records = [p for p in filtered_products if str(p.get('kind', p.get('category', ''))).lower() == 'cpu']
+    if need_f_cpu:
+        if any(p.get('safety_rated') is True for p in cpu_records):
+            filtered_products = [
+                p for p in filtered_products
+                if str(p.get('kind', p.get('category', ''))).lower() != 'cpu' or p.get('safety_rated') is True
+            ]
+    elif any(p.get('safety_rated') is not True for p in cpu_records):
+        filtered_products = [
+            p for p in filtered_products
+            if str(p.get('kind', p.get('category', ''))).lower() != 'cpu' or p.get('safety_rated') is not True
+        ]
+
     plc_proposal = configure_hardware(recs, {'products': filtered_products}, spare=effective_spare)
     if plc_proposal['selected']:
         by_id = {str(p.get('id', p.get('article_number', ''))): p for p in filtered_products}
         sel_cpu = by_id.get(plc_proposal['selected']['cpu'], {})
         if (safety_io_keys or cat3_requested) and sel_cpu.get('safety_rated') is not True:
             # Standard S7-1200 CPU is valid ONLY if safety circuits use an independent safety controller
-            has_ext_safety = any(
-                str(_props(r).get('device_role') or _props(r).get('role') or '').lower() == 'safety_controller'
-                and _props(r).get('safety_rated') is True
-                for r in bom_candidates(recs)
-            )
             if safety_io_keys or (cat3_requested and not has_ext_safety):
                 issues.append(
                     f"Selected standard S7-1200 CPU '{sel_cpu.get('id')}' (safety_rated=False) cannot serve as Category 3 / F-I/O safety solver; add a dedicated safety controller or select an S7-1200 F-CPU"
