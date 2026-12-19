@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **309 project files**, **256 text files**, and **29,608 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **310 project files**, **257 text files**, and **29,728 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -1819,7 +1819,7 @@ Repository text/configuration file; its original content and line explanations f
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+**Referenced by:** [scripts/build_sources_report.py](files/scripts/build_sources_report.py.md)
 
 ### docs/superpowers/plans/2026-11-06-integracad-alpha.md
 
@@ -2551,7 +2551,24 @@ Historical activity or verification record: Activity log — 2026-11-23. The com
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md)
 
-## scripts (6 files)
+## scripts (7 files)
+
+### scripts/build_sources_report.py
+
+[Source](../../scripts/build_sources_report.py) · [Explanation and every line](files/scripts/build_sources_report.py.md)
+
+Build docs/reports/manufacturer-sources.pdf for any project.
+
+Usage: python3 scripts/build_sources_report.py [--root PATH]
+
+Reads every catalogs/*.json under the project root and lists each manufacturer
+source: a local copy in docs/datasheets (linked on the project's GitHub) or
+the manufacturer page. Renders HTML and prints it to PDF with headless
+Chromium (or the binary named by $CHROMIUM).
+
+**Connects to:** [docs/reports/manufacturer-sources.pdf](files/docs/reports/manufacturer-sources.pdf.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
 ### scripts/explain_repository.py
 
