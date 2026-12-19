@@ -30,6 +30,7 @@ Incoming imports and literal references from other scanned files:
 - [tests/test_cad_contract.py](../tests/test_cad_contract.py.md) — import on line 44; import on line 59; literal reference on line 44.
 - [tests/test_calculations_persistence.py](../tests/test_calculations_persistence.py.md) — import on line 9; literal reference on line 9.
 - [tests/test_catalog.py](../tests/test_catalog.py.md) — import on line 6; literal reference on line 6.
+- [tests/test_catalog_integration_34.py](../tests/test_catalog_integration_34.py.md) — import on line 26; literal reference on line 26.
 - [tests/test_catalog_siemens_local.py](../tests/test_catalog_siemens_local.py.md) — import on line 15; literal reference on line 15.
 - [tests/test_configurator.py](../tests/test_configurator.py.md) — import on line 7; literal reference on line 7.
 - [tests/test_controlled_loads.py](../tests/test_controlled_loads.py.md) — import on line 17; literal reference on line 17.
