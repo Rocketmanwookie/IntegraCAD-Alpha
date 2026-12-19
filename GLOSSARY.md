@@ -44,6 +44,10 @@ _Avoid_: Managed load, power channel, generic load, field device
 The physical manufacturer nameplate or sticker data on a controlling motor (such as FLA, rated voltage, phase, frequency, HP/kW, service factor, design/code letter, and duty) that governs required branch-circuit protection, overload sizing, and drive or controller selection.
 _Avoid_: Motor specs, datasheet guess, load estimate, nameplate estimate
 
+**Sourced Hardware Catalog**:
+A collection of manufacturer-cited hardware metadata records with explicit provenance and explicit unresolved blockers used by the **Configurator** and panel layout workflows, remaining distinct from an engineer-approved parts list or certified compliance inventory.
+_Avoid_: Vendor inventory, approved parts list, certified catalog, default parts database
+
 ### Standards & Compliance Guardrails
 
 **UL 508A Listing Gate**:

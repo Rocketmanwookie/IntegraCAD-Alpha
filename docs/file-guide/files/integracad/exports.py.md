@@ -24,7 +24,7 @@ Incoming imports and literal references from other scanned files:
 - [docs/superpowers/plans/2026-11-06-integracad-alpha.md](../docs/superpowers/plans/2026-11-06-integracad-alpha.md.md) — literal reference on line 68.
 - [freecad/IntegraCADAlpha/commands.py](../freecad/IntegraCADAlpha/commands.py.md) — import on line 657; import on line 702; literal reference on line 657.
 - [freecad/IntegraCADAlpha/drawings.py](../freecad/IntegraCADAlpha/drawings.py.md) — import on line 159; import on line 22; literal reference on line 22.
-- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 49.
+- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 50.
 - [tests/freecad/integracad_persistence_e2e.FCMacro](../tests/freecad/integracad_persistence_e2e.FCMacro.md) — import on line 26; literal reference on line 26.
 - [tests/test_acceptance_package.py](../tests/test_acceptance_package.py.md) — import on line 9; literal reference on line 9.
 - [tests/test_bom_reconciliation.py](../tests/test_bom_reconciliation.py.md) — import on line 2; literal reference on line 2.

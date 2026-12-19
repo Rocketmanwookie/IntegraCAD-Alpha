@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **251 project files**, **239 text files**, and **24,703 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **255 project files**, **243 text files**, and **26,138 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -116,6 +116,28 @@ Describes the intended ten-stage workflow, inputs, outputs, forms, and tree layo
 **Connects to:** No direct scanned reference found.
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/WORKFLOW_ALIGNMENT.md](files/docs/WORKFLOW_ALIGNMENT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+
+## catalogs (2 files)
+
+### catalogs/index.json
+
+[Source](../../catalogs/index.json) · [Explanation and every line](files/catalogs/index.json.md)
+
+Declares the modular Sourced Hardware Catalog manifest, subsystem slice order, and explicit open_catalog_gaps for unpopulated Control Panel Standard roles.
+
+**Connects to:** [catalogs/s7_1200_g2.json](files/catalogs/s7_1200_g2.json.md)
+
+**Referenced by:** [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+### catalogs/s7_1200_g2.json
+
+[Source](../../catalogs/s7_1200_g2.json) · [Explanation and every line](files/catalogs/s7_1200_g2.json.md)
+
+Stores verified Siemens S7-1200 G2 CPU and local signal-module metadata with structured provenance and explicit unresolved UL/HazLoc review status.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [catalogs/index.json](files/catalogs/index.json.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
 ## docs (122 files)
 
@@ -1349,7 +1371,7 @@ Supplies example Siemens G2 CPU/module catalog data and compatibility/source met
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [docs/IO_INTAKE_TEST_DRIVE.md](files/docs/IO_INTAKE_TEST_DRIVE.md.md), [docs/REFERENCE_REGISTER.md](files/docs/REFERENCE_REGISTER.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_catalog.py](files/tests/test_catalog.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md)
+**Referenced by:** [docs/IO_INTAKE_TEST_DRIVE.md](files/docs/IO_INTAKE_TEST_DRIVE.md.md), [docs/REFERENCE_REGISTER.md](files/docs/REFERENCE_REGISTER.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_catalog.py](files/tests/test_catalog.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md)
 
 ### examples/terminal-metadata.json
 
@@ -1429,9 +1451,9 @@ Creates native TechDraw sheets with geometry, editable dimensions, and paginated
 
 Reads a catalog, filters products by category/search, and returns an explicit native Qt product selection.
 
-**Connects to:** [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
+**Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/catalog.py](files/integracad/catalog.py.md)
 
-**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_gui_edge_cases.py](files/tests/test_gui_edge_cases.py.md), [tests/test_hardware_browser.py](files/tests/test_hardware_browser.py.md)
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_gui_edge_cases.py](files/tests/test_gui_edge_cases.py.md), [tests/test_hardware_browser.py](files/tests/test_hardware_browser.py.md), [tests/test_sourced_catalog.py](files/tests/test_sourced_catalog.py.md)
 
 ### freecad/IntegraCADAlpha/init_gui.py
 
@@ -1803,7 +1825,7 @@ Declares the ordered Workflow and Designer toolbars/menus and initializes comman
 
 **Referenced by:** [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md)
 
-## integracad (16 files)
+## integracad (17 files)
 
 ### integracad/__init__.py
 
@@ -1835,6 +1857,16 @@ Persists versioned calculation records, fingerprints their governing inputs, det
 
 **Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [integracad/exports.py](files/integracad/exports.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_acceptance_package.py](files/tests/test_acceptance_package.py.md), [tests/test_calculations_persistence.py](files/tests/test_calculations_persistence.py.md)
 
+### integracad/catalog.py
+
+[Source](../../integracad/catalog.py) · [Explanation and every line](files/integracad/catalog.py.md)
+
+Loads modular Sourced Hardware Catalog manifests or single-file JSON catalogs and validates provenance, units, generation segregation, and review-status invariants.
+
+**Connects to:** [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md)
+
+**Referenced by:** [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_sourced_catalog.py](files/tests/test_sourced_catalog.py.md)
+
 ### integracad/configurator.py
 
 [Source](../../integracad/configurator.py) · [Explanation and every line](files/integracad/configurator.py.md)
@@ -1843,7 +1875,7 @@ Coordinates I/O demand, Controlled Loads, Siemens hardware generation filtering,
 
 **Connects to:** [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/parts.py](files/integracad/parts.py.md), [integracad/standards.py](files/integracad/standards.py.md)
 
-**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_configurator.py](files/tests/test_configurator.py.md)
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_configurator.py](files/tests/test_configurator.py.md), [tests/test_sourced_catalog.py](files/tests/test_sourced_catalog.py.md)
 
 ### integracad/controlled_loads.py
 
@@ -1863,7 +1895,7 @@ Calculates source-governed hardware, wiring, load, layout, safety-documentation,
 
 **Connects to:** [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/intake.py](files/integracad/intake.py.md)
 
-**Referenced by:** [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_acceptance_package.py](files/tests/test_acceptance_package.py.md), [tests/test_cad_contract.py](files/tests/test_cad_contract.py.md), [tests/test_calculations_persistence.py](files/tests/test_calculations_persistence.py.md), [tests/test_catalog.py](files/tests/test_catalog.py.md), [tests/test_configurator.py](files/tests/test_configurator.py.md), [tests/test_controlled_loads.py](files/tests/test_controlled_loads.py.md), [tests/test_engineering.py](files/tests/test_engineering.py.md), [tests/test_intake.py](files/tests/test_intake.py.md), [tests/test_layout_axes.py](files/tests/test_layout_axes.py.md), [tests/test_machine_placement.py](files/tests/test_machine_placement.py.md), [tests/test_managed_loads.py](files/tests/test_managed_loads.py.md), [tests/test_preferences.py](files/tests/test_preferences.py.md)
+**Referenced by:** [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_acceptance_package.py](files/tests/test_acceptance_package.py.md), [tests/test_cad_contract.py](files/tests/test_cad_contract.py.md), [tests/test_calculations_persistence.py](files/tests/test_calculations_persistence.py.md), [tests/test_catalog.py](files/tests/test_catalog.py.md), [tests/test_configurator.py](files/tests/test_configurator.py.md), [tests/test_controlled_loads.py](files/tests/test_controlled_loads.py.md), [tests/test_engineering.py](files/tests/test_engineering.py.md), [tests/test_intake.py](files/tests/test_intake.py.md), [tests/test_layout_axes.py](files/tests/test_layout_axes.py.md), [tests/test_machine_placement.py](files/tests/test_machine_placement.py.md), [tests/test_managed_loads.py](files/tests/test_managed_loads.py.md), [tests/test_preferences.py](files/tests/test_preferences.py.md), [tests/test_sourced_catalog.py](files/tests/test_sourced_catalog.py.md)
 
 ### integracad/exports.py
 
@@ -1913,7 +1945,7 @@ Matches sourced catalog items to explicit panel accessory and subsystem requirem
 
 **Connects to:** [integracad/engineering.py](files/integracad/engineering.py.md)
 
-**Referenced by:** [docs/ControlPanelStandard.md](files/docs/ControlPanelStandard.md.md), [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_configurator.py](files/tests/test_configurator.py.md), [tests/test_panel_configurator.py](files/tests/test_panel_configurator.py.md)
+**Referenced by:** [docs/ControlPanelStandard.md](files/docs/ControlPanelStandard.md.md), [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/catalog.py](files/integracad/catalog.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_configurator.py](files/tests/test_configurator.py.md), [tests/test_panel_configurator.py](files/tests/test_panel_configurator.py.md), [tests/test_sourced_catalog.py](files/tests/test_sourced_catalog.py.md)
 
 ### integracad/parts.py
 
@@ -1953,7 +1985,7 @@ Evaluates structured UL 508A, profile-isolation, safety-architecture, and hazard
 
 **Connects to:** [integracad/parts.py](files/integracad/parts.py.md)
 
-**Referenced by:** [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/exports.py](files/integracad/exports.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_standards_guardrails.py](files/tests/test_standards_guardrails.py.md), [tests/test_ul508a_gate.py](files/tests/test_ul508a_gate.py.md)
+**Referenced by:** [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/exports.py](files/integracad/exports.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_sourced_catalog.py](files/tests/test_sourced_catalog.py.md), [tests/test_standards_guardrails.py](files/tests/test_standards_guardrails.py.md), [tests/test_ul508a_gate.py](files/tests/test_ul508a_gate.py.md)
 
 ### integracad/terminals.py
 
@@ -2027,7 +2059,7 @@ Historical activity or verification record: Activity log — 2026-11-23. The com
 
 Builds this file inventory and per-line companion pages by inspecting syntax, imports, literal paths, and source hashes without executing the workbench.
 
-**Connects to:** [.gitignore](files/.gitignore.md), [AGENTS.md](files/AGENTS.md.md), [GLOSSARY.md](files/GLOSSARY.md.md), [LICENSE](files/LICENSE.md), [README.md](files/README.md.md), [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [examples/terminal-metadata.json](files/examples/terminal-metadata.json.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [integracad/bundle.py](files/integracad/bundle.py.md), [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/infeed_proposal.py](files/integracad/infeed_proposal.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad/library.py](files/integracad/library.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/parts.py](files/integracad/parts.py.md), [integracad/portable.py](files/integracad/portable.py.md), [integracad/project.py](files/integracad/project.py.md), [integracad/standards.py](files/integracad/standards.py.md), [integracad/terminals.py](files/integracad/terminals.py.md), [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [integracad_server/app.py](files/integracad_server/app.py.md), [integracad_server/index.html](files/integracad_server/index.html.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [scripts/install_workbench.py](files/scripts/install_workbench.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/templates/file_mindmap.html](files/scripts/templates/file_mindmap.html.md), [workflow.toml](files/workflow.toml.md)
+**Connects to:** [.gitignore](files/.gitignore.md), [AGENTS.md](files/AGENTS.md.md), [GLOSSARY.md](files/GLOSSARY.md.md), [LICENSE](files/LICENSE.md), [README.md](files/README.md.md), [catalogs/index.json](files/catalogs/index.json.md), [catalogs/s7_1200_g2.json](files/catalogs/s7_1200_g2.json.md), [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [examples/terminal-metadata.json](files/examples/terminal-metadata.json.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [integracad/bundle.py](files/integracad/bundle.py.md), [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/catalog.py](files/integracad/catalog.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/infeed_proposal.py](files/integracad/infeed_proposal.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad/library.py](files/integracad/library.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/parts.py](files/integracad/parts.py.md), [integracad/portable.py](files/integracad/portable.py.md), [integracad/project.py](files/integracad/project.py.md), [integracad/standards.py](files/integracad/standards.py.md), [integracad/terminals.py](files/integracad/terminals.py.md), [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [integracad_server/app.py](files/integracad_server/app.py.md), [integracad_server/index.html](files/integracad_server/index.html.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [scripts/install_workbench.py](files/scripts/install_workbench.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/templates/file_mindmap.html](files/scripts/templates/file_mindmap.html.md), [workflow.toml](files/workflow.toml.md)
 
 **Referenced by:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md)
 
@@ -2090,7 +2122,7 @@ Defines the standalone interactive mind-map page; the guide generator fills its 
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
-## tests (48 files)
+## tests (49 files)
 
 ### tests/freecad/integracad_addons_portable.FCMacro
 
@@ -2533,6 +2565,16 @@ Automated regression tests for signal intake gui. Pure adapter checks for the gu
 **Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md)
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md](files/docs/evidence/2026-12-09-actual-io-after-intake-editor-retirement.md.md)
+
+### tests/test_sourced_catalog.py
+
+[Source](../../tests/test_sourced_catalog.py) · [Explanation and every line](files/tests/test_sourced_catalog.py.md)
+
+Automated regression tests for sourced catalog. End-to-end tests for the Sourced Hardware Catalog vertical slice (#29).
+
+**Connects to:** [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [integracad/catalog.py](files/integracad/catalog.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/standards.py](files/integracad/standards.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
 ### tests/test_standards_guardrails.py
 
