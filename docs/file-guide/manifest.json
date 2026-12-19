@@ -27,6 +27,21 @@
       ]
     },
     {
+      "source": "CLAUDE.md",
+      "companion": "docs/file-guide/files/CLAUDE.md.md",
+      "sha256": "a85c3aa6e028f6dc5c9a6d5783b9977dfb59a568155b9aa8fa3d139dca6f52c0",
+      "bytes": 729,
+      "lines": 17,
+      "python": false,
+      "outgoing": [
+        "GLOSSARY.md",
+        "docs/QUICK_START.md",
+        "docs/agents/domain.md",
+        "docs/agents/issue-tracker.md",
+        "docs/agents/triage-labels.md"
+      ]
+    },
+    {
       "source": "GLOSSARY.md",
       "companion": "docs/file-guide/files/GLOSSARY.md.md",
       "sha256": "f3e053bb380055c1d3f23a2c7cd596580f208f9c5362c2863b3afb464277dd3e",
@@ -405,6 +420,15 @@
       "sha256": "d9e5aeac7f6124136f38b0e57599e9e219e67eba2a0a35a98a44327cd3abe7d7",
       "bytes": 1887,
       "lines": 15,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/adr/0000-template.md",
+      "companion": "docs/file-guide/files/docs/adr/0000-template.md.md",
+      "sha256": "2aa69cf4edf4ad71800baa3bf2dcba81c73f6a7dd958158c83ac1bdac453e4c1",
+      "bytes": 607,
+      "lines": 18,
       "python": false,
       "outgoing": []
     },
@@ -1477,6 +1501,17 @@
       "lines": null,
       "python": false,
       "outgoing": []
+    },
+    {
+      "source": "docs/plans/README.md",
+      "companion": "docs/file-guide/files/docs/plans/README.md.md",
+      "sha256": "2acbeda7810d9a76c6e3383b56445d6e9c96d26a5b4c68b22516668352e77fb8",
+      "bytes": 641,
+      "lines": 8,
+      "python": false,
+      "outgoing": [
+        "docs/agents/issue-tracker.md"
+      ]
     },
     {
       "source": "docs/superpowers/plans/2026-11-06-integracad-alpha.md",
