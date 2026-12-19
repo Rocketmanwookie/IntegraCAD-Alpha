@@ -1,6 +1,6 @@
 {
   "slice": "pilot_stack_safety_3sk",
-  "description": "SIRIUS ACT pilot devices, 8WD4 stack light element, and 3SK2 standalone safety relay base unit from local Siemens data sheets. Ratings are as printed; UL file numbers, CCN, SCCR and HazLoc are not printed and are null or Unverified. ISO 13849-1 PFHd is not printed for the 3SK2 base unit and is null. Contact modules and holders are not registered because no canonical role applies. Not an engineer-approved parts list.",
+  "description": "SIRIUS ACT pilot devices, 8WD4 stack light element, and 3SK2 standalone safety relay base unit from local Siemens data sheets. Ratings are as printed; UL file numbers, CCN, SCCR and HazLoc are not printed and are null or Unverified. ISO 13849-1 PFHd is not printed for the 3SK2 base unit and is null; the IEC 61508 PFHD (1E-8 1/h) is printed and quoted in the locator. Contact modules and holders are not registered because no canonical role applies. Not an engineer-approved parts list.",
   "products": [
     {
       "id": "3SU1000-1HB20-0AA0",
