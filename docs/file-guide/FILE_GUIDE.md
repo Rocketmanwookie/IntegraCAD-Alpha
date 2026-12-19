@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **310 project files**, **257 text files**, and **29,728 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **311 project files**, **258 text files**, and **29,786 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -2639,7 +2639,7 @@ Defines the standalone interactive mind-map page; the guide generator fills its 
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
-## tests (53 files)
+## tests (54 files)
 
 ### tests/freecad/integracad_addons_portable.FCMacro
 
@@ -2917,6 +2917,16 @@ Automated regression tests for engineering. The test methods below specify the i
 **Connects to:** [integracad/engineering.py](files/integracad/engineering.py.md)
 
 **Referenced by:** [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md)
+
+### tests/test_example_terminal_maps.py
+
+[Source](../../tests/test_example_terminal_maps.py) · [Explanation and every line](files/tests/test_example_terminal_maps.py.md)
+
+Automated regression tests for example terminal maps. Checks for the example terminal maps built from Siemens EPLAN connection points.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
 ### tests/test_exports.py
 
