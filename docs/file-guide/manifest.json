@@ -1187,6 +1187,375 @@
       "outgoing": []
     },
     {
+      "source": "docs/datasheets/3SK21121AA10_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/3SK21121AA10_datasheet_en.pdf.md",
+      "sha256": "03bcdfddc0626e66f74daa4c37509ae5cd9ccb165942956154b0028284e1ab9a",
+      "bytes": 364675,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/3SU10001HB200AA0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/3SU10001HB200AA0_datasheet_en.pdf.md",
+      "sha256": "f9c5c0f896ffbdee520656efc9ae9d3131fb5f713debb3cd72a906d895e70b54",
+      "bytes": 360794,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/3SU11026AA501AA0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/3SU11026AA501AA0_datasheet_en.pdf.md",
+      "sha256": "b7ee9c60a1c1ef9663a93a36cd1aa009faf045d78faa3671b7d4bdc4594d429d",
+      "bytes": 373351,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/3SU11066AA201AA0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/3SU11066AA201AA0_datasheet_en.pdf.md",
+      "sha256": "182b5ad1621f871385f802ddabbeab90bd12a507b59a0761fbe2d81712fe5751",
+      "bytes": 371582,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6AV21232DB030AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6AV21232DB030AX0_datasheet_en.pdf.md",
+      "sha256": "1cc154db987eda65cf065d8919ca378694ede5b250e11a56176f7ef882a2b261",
+      "bytes": 341027,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6AV21232JB030AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6AV21232JB030AX0_datasheet_en.pdf.md",
+      "sha256": "cbc235167633fc8ce354c2872da9dad517f572e58ac14c6a8ea7d92268624c5c",
+      "bytes": 325882,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6AV21233GB320AW0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6AV21233GB320AW0_datasheet_en.pdf.md",
+      "sha256": "4f20a455923b0dd6c3145b20bb479fcd272ab04f9e74f6ef5444734b7a372a25",
+      "bytes": 343889,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6AV21233KB320AW0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6AV21233KB320AW0_datasheet_en.pdf.md",
+      "sha256": "097899432cc4696ec13f78b1fac2cb5667292d5261c0c646c233b044d6dc3eb9",
+      "bytes": 374612,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP33334SB003AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP33334SB003AX0_datasheet_en.pdf.md",
+      "sha256": "1757ddffffd67253ea48b3796db61dbf2c05e19927fa4cd43e1546e1c1c95845",
+      "bytes": 308551,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP33334SC003AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP33334SC003AX0_datasheet_en.pdf.md",
+      "sha256": "c23a85a21d1a98771a671f07a1d564e81e4399949a6060fd1cad123063b020a1",
+      "bytes": 327189,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP33337SB000AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP33337SB000AX0_datasheet_en.pdf.md",
+      "sha256": "074f71b7d26ea3942b33f1945c8e090dbd28de2ee5e211ec59c8fcf176be237c",
+      "bytes": 320698,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP33367SB003AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP33367SB003AX0_datasheet_en.pdf.md",
+      "sha256": "e3c3ab148dc421755f2520a5e849a64d4e0f20547ee56ff9f68226b5137a4cf0",
+      "bytes": 328324,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP33378SB000AY0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP33378SB000AY0_datasheet_en.pdf.md",
+      "sha256": "91949f70dcc81e6368491095529986a4a5fd7a448c13e2d5fe20f8cb857d198c",
+      "bytes": 326646,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP33378SC000AY0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP33378SC000AY0_datasheet_en.pdf.md",
+      "sha256": "db796d80b8f085e9115c7cce8f61a2ddf57a056424f4417e35c8b304c0c353cf",
+      "bytes": 322566,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP34337SC000AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP34337SC000AX0_datasheet_en.pdf.md",
+      "sha256": "469719734b17e28ec9c9bb539aa3eb7d0e2072f234ef9ab50f8b77a7d15206c6",
+      "bytes": 299753,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6EP34347SB003AX0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6EP34347SB003AX0_datasheet_en.pdf.md",
+      "sha256": "281af505c7d9e8531ed8a9f8eed15bf0783b25c86c4ccc0faf1a07b6d252ffd6",
+      "bytes": 324080,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72121AG500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72121AG500XB0_datasheet_en.pdf.md",
+      "sha256": "8e792ea841d1fce821e6e694ce1fb1d44e063d61aac1d3cd77ae6a51a7292e83",
+      "bytes": 363252,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72121BG500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72121BG500XB0_datasheet_en.pdf.md",
+      "sha256": "7125cfc068d699df2aabeb11468586ee497b5c3d9dea3ca6909d9e2a1afd36af",
+      "bytes": 425572,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72121HG500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72121HG500XB0_datasheet_en.pdf.md",
+      "sha256": "cdc7332bff4377f801ec7e1a9d050cb37650799d0e27729c67e97c183be957b4",
+      "bytes": 361342,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72141AF500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72141AF500XB0_datasheet_en.pdf.md",
+      "sha256": "5e5ec0c8d8a0f2eb972b38e9edcc8eeaf634d4f45e43435abbad2f6e93ec3931",
+      "bytes": 364611,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72141HF500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72141HF500XB0_datasheet_en.pdf.md",
+      "sha256": "608f33376d21363238ade2935a9b2f0ca61c59000df1b7b4bcce9dee6bca9d50",
+      "bytes": 361623,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72141HH500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72141HH500XB0_datasheet_en.pdf.md",
+      "sha256": "5b880d28ea3d1c873c0de406df97093d9b62804aed4faea94519a3c568c503e3",
+      "bytes": 361981,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72213BF500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72213BF500XB0_datasheet_en.pdf.md",
+      "sha256": "23794ecbc980e6a080b2c336bb97fb210fbfa73774165e6f3837730792734a22",
+      "bytes": 321303,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72225BF500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72225BF500XB0_datasheet_en.pdf.md",
+      "sha256": "9dae97343da2c6836e0424512954dd225cbb1167083a95960ed0f887c06df351",
+      "bytes": 314338,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72237AF500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72237AF500XB0_datasheet_en.pdf.md",
+      "sha256": "dc3bdc40bf0dd2b37b50430b7cb49be3d26854f6ec7045af8af6635edc51b1a3",
+      "bytes": 318743,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72237BF500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72237BF500XB0_datasheet_en.pdf.md",
+      "sha256": "ce8e047bdd3de9f8c7dfbf9796c8a71a5e70a7f654428c096662f75cacbd35d8",
+      "bytes": 346806,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72314HD500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72314HD500XB0_datasheet_en.pdf.md",
+      "sha256": "9a94a586016ae467a9b4b23f614e286cda952206ed866631c46a4b77ae014f88",
+      "bytes": 296576,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72324HD500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72324HD500XB0_datasheet_en.pdf.md",
+      "sha256": "809099acfcf432ca842f5ed6798c4708fbe11bb7cb34079a9db75c6f184e7571",
+      "bytes": 323357,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6ES72334HD500XB0_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6ES72334HD500XB0_datasheet_en.pdf.md",
+      "sha256": "9c477ede7a268b21722fcd1b040502d15c9f1f5b9253813b753de3e9832f19ad",
+      "bytes": 329576,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK50050BA001AB2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK50050BA001AB2_datasheet_en.pdf.md",
+      "sha256": "fd44f00a4786af14dbe530a4a89559c8b108fb1275781825ac9f7ff7ec666651",
+      "bytes": 306657,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK52062BS002FC2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK52062BS002FC2_datasheet_en.pdf.md",
+      "sha256": "c69a9a53397bbf97d750078e87290bc6d1bf8c8521bac3c3b58edfd7f258ada6",
+      "bytes": 336678,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK52062GS002AC2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK52062GS002AC2_datasheet_en.pdf.md",
+      "sha256": "0f7ea87b6e45bffb6cd463ee086c1e37df4d4dc70e22a65066dbff4648134dc3",
+      "bytes": 379186,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK52062GS002TC2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK52062GS002TC2_datasheet_en.pdf.md",
+      "sha256": "1b63f3143fcf27fc608dcab2127cfb84eac623eb79ce4288093a94a4f734a067",
+      "bytes": 353954,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK52080BA002FC2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK52080BA002FC2_datasheet_en.pdf.md",
+      "sha256": "4e42595cc68daf6bbd01ec021f814ab7998832a3263f0f35dd9eb0e97594fc96",
+      "bytes": 365272,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK52164GS002AC2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK52164GS002AC2_datasheet_en.pdf.md",
+      "sha256": "1d3d13c96fd1469b5182c59705f8c0476b39b0dc1f7afadbd0e67a6aba28fa46",
+      "bytes": 403845,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/6GK52164GS002TC2_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/6GK52164GS002TC2_datasheet_en.pdf.md",
+      "sha256": "6b0efe6038fc6e6c478e2f5814c9c944b2f568c0cf4abdb42182e302acf847c8",
+      "bytes": 403937,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/8WD44205AB_datasheet_en.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/8WD44205AB_datasheet_en.pdf.md",
+      "sha256": "8e14e33dddae922b34097cbafb874b018dbe57b102aed5979df01eef155a75f4",
+      "bytes": 261852,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/Eclipse Series - Inner Panels - EP and EPG.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/Eclipse Series - Inner Panels - EP and EPG.pdf.md",
+      "sha256": "e5cf850520350cc44bc3be35c488fc4eb1c89f5fd13ac538a4b4ce4a6fa66c53",
+      "bytes": 283869,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/Eclipse Series - Type 4 Mild Steel Wallmount Enclosures - EN4SD.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/Eclipse Series - Type 4 Mild Steel Wallmount Enclosures - EN4SD.pdf.md",
+      "sha256": "7047d377e7b915b8f38bd96fdd6b43921fc8a32efb20fbd14554228e0405aabe",
+      "bytes": 748979,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/README.md",
+      "companion": "docs/file-guide/files/docs/datasheets/README.md.md",
+      "sha256": "6d31ae92f3342513b8da7c3c8c4b7d09c5c10c7c4a9bc0e8fd6d7f6c73231008",
+      "bytes": 513,
+      "lines": 12,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/datasheets/Two-Door Floor-Mount Enclosures with 3-Point Latches - Type 12 - Specification 00379.pdf",
+      "companion": "docs/file-guide/files/docs/datasheets/Two-Door Floor-Mount Enclosures with 3-Point Latches - Type 12 - Specification 00379.pdf.md",
+      "sha256": "c855f4a23b3ba2afc3b80531b0f9781a09c619f4ec34642de7766ca983cae6a2",
+      "bytes": 176091,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
       "source": "docs/evidence/2026-11-06-final-package-qa.md",
       "companion": "docs/file-guide/files/docs/evidence/2026-11-06-final-package-qa.md.md",
       "sha256": "ec2a27239057e067e386af81ca288a20a1c68bf970e3123fcd9ef033376fe853",
