@@ -9,11 +9,15 @@
       "plc_module",
       "power_supply",
       "hmi",
-      "network_switch"
-    ],
-    "open_catalog_gaps": [
+      "network_switch",
       "enclosure",
       "backplate",
+      "pushbutton",
+      "indicator",
+      "stack_light",
+      "safety_controller"
+    ],
+    "open_catalog_gaps": [
       "din_rail",
       "din_accessory",
       "cable_entry",
@@ -47,12 +51,8 @@
       "signal_conditioner",
       "network_gateway",
       "thin_client",
-      "safety_controller",
       "safety_contactor",
       "safety_device",
-      "pushbutton",
-      "indicator",
-      "stack_light",
       "horn",
       "door_interface_port",
       "terminal_strip",
@@ -74,6 +74,8 @@
   "files": [
     "s7_1200_g2.json",
     "power_supply.json",
-    "hmi_network.json"
+    "hmi_network.json",
+    "enclosure_mounting.json",
+    "pilot_stack_safety_3sk.json"
   ]
 }
