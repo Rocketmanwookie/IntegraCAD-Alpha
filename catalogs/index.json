@@ -35,7 +35,10 @@
       "dc_ups",
       "dc_circuit_protector",
       "thermal_ac_hx",
-      "door_interface_port"
+      "door_interface_port",
+      "power_distribution_block",
+      "supplementary_protector",
+      "relay"
     ],
     "open_catalog_gaps": [
       "cable_entry",
@@ -43,16 +46,13 @@
       "enclosure_accessory",
       "line_side_shroud",
       "excepted_disconnect",
-      "power_distribution_block",
       "fuse_assembly",
-      "supplementary_protector",
       "power_monitor_relay",
       "power_meter",
       "soft_starter",
       "servo_drive",
       "drive_accessory",
       "ssr",
-      "relay",
       "control_transformer",
       "panel_utility",
       "communications",
@@ -81,6 +81,7 @@
     "controlled_loads_protection_32.json",
     "safety_ground_issue33.json",
     "din_rail_accessory.json",
-    "power_control.json"
+    "power_control.json",
+    "distribution_relay_protection_32.json"
   ]
 }

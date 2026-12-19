@@ -11,7 +11,7 @@ evaluate_ul508a_listing_gate, and the Hardware Browser. Each populated role
 is backed by a SiePortal (Siemens official product page) citation with the
 checked date 2026-12-19; unprinted ratings stay null/Unverified.
 
-Source SHA-256: `75599a1980c01f894b7c1fc48a219ef283e730d92e810b5bafa9d0f57e118e2d`. Size: 8,389 bytes.
+Source SHA-256: `e5f1575d7de5710bfce2f2c5c7f8580a501ebc7caec01ddab8e141ed52ee3d54`. Size: 8,431 bytes.
 
 ## What it connects to
 
@@ -90,7 +90,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L21"></a>21 | <code>&#160;&#160;&#160;&#160;&#x27;3SE5324-0SD21-1AE4&#x27;,&#160;&#x27;5SY6303-7&#x27;,&#160;&#x27;3RV2011-1JA10&#x27;,&#160;&#x27;3RT2026-1AB00&#x27;,</code> | Continues the operation begun on line 20: Assigns a set containing &#x27;3SE5324-0SD21-1AE4&#x27;, &#x27;5SY6303-7&#x27;, &#x27;3RV2011-1JA10&#x27;, &#x27;3RT2026-1AB00&#x27;, &#x27;3RB3016-2SB0&#x27;, &#x27;6SL3210-5BE21-5UV0&#x27;, &#x27;3LD2030-0TK11&#x27; to SLICE_ARTICLES. |
 | <a id="L22"></a>22 | <code>&#160;&#160;&#160;&#160;&#x27;3RB3016-2SB0&#x27;,&#160;&#x27;6SL3210-5BE21-5UV0&#x27;,&#160;&#x27;3LD2030-0TK11&#x27;,</code> | Continues the operation begun on line 20: Assigns a set containing &#x27;3SE5324-0SD21-1AE4&#x27;, &#x27;5SY6303-7&#x27;, &#x27;3RV2011-1JA10&#x27;, &#x27;3RT2026-1AB00&#x27;, &#x27;3RB3016-2SB0&#x27;, &#x27;6SL3210-5BE21-5UV0&#x27;, &#x27;3LD2030-0TK11&#x27; to SLICE_ARTICLES. |
 | <a id="L23"></a>23 | <code>}</code> | Closes or continues the expression begun on line 20: Assigns a set containing &#x27;3SE5324-0SD21-1AE4&#x27;, &#x27;5SY6303-7&#x27;, &#x27;3RV2011-1JA10&#x27;, &#x27;3RT2026-1AB00&#x27;, &#x27;3RB3016-2SB0&#x27;, &#x27;6SL3210-5BE21-5UV0&#x27;, &#x27;3LD2030-0TK11&#x27; to SLICE_ARTICLES. |
-| <a id="L24"></a>24 | <code>OPEN_GAPS&#160;=&#160;(&#x27;power_distribution_block&#x27;,&#160;&#x27;fuse_assembly&#x27;,&#160;&#x27;supplementary_protector&#x27;,&#160;&#x27;relay&#x27;,&#160;&#x27;remote_io&#x27;)</code> | Assigns a tuple containing &#x27;power_distribution_block&#x27;, &#x27;fuse_assembly&#x27;, &#x27;supplementary_protector&#x27;, &#x27;relay&#x27;, &#x27;remote_io&#x27; to OPEN_GAPS. |
+| <a id="L24"></a>24 | <code>OPEN_GAPS&#160;=&#160;(&#x27;fuse_assembly&#x27;,&#160;&#x27;remote_io&#x27;)&#160;&#160;#&#160;power_distribution_block,&#160;supplementary_protector,&#160;relay&#160;populated&#160;in&#160;distribution_relay_protection_32</code> | Assigns a tuple containing &#x27;fuse_assembly&#x27;, &#x27;remote_io&#x27; to OPEN_GAPS. The trailing # comment is explanatory text. |
 | <a id="L25"></a>25 | <code>ALL_ROLES&#160;=&#160;{role&#160;for&#160;group&#160;in&#160;STANDARD_PANEL_SUBSYSTEMS.values()&#160;for&#160;role&#160;in&#160;group[&#x27;roles&#x27;]}</code> | Assigns values built from role, for group in the result of STANDARD_PANEL_SUBSYSTEMS.values(); for role in group[&#x27;roles&#x27;] to ALL_ROLES. |
 | <a id="L26"></a>26 | <code></code> | Blank separator; no executable instruction. |
 | <a id="L27"></a>27 | <code></code> | Blank separator; no executable instruction. |

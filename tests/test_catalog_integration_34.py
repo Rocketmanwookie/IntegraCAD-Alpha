@@ -159,7 +159,8 @@ class ProjectCase2ControlledLoadIntegrationTests(unittest.TestCase):
 
     def test_controlled_load_and_protection_roles_are_listed_as_open_gaps(self):
         # Issue #32 populated the 7 roles with manufacturer-cited entries; the rest stay open gaps.
-        populated_now = {'disconnect', 'interlock', 'circuit_breaker', 'motor_starter', 'contactor', 'overload_relay', 'vfd'}
+        populated_now = {'disconnect', 'interlock', 'circuit_breaker', 'motor_starter', 'contactor', 'overload_relay', 'vfd',
+                        'power_distribution_block', 'supplementary_protector', 'relay'}
         still_gaps = [r for r in CASE2_ROLES if r not in populated_now]
         missing = [r for r in still_gaps if r not in self.gaps]
         self.assertEqual(missing, [], 'Case 2 roles populated: move them out of gaps and add tests')
@@ -170,7 +171,8 @@ class ProjectCase2ControlledLoadIntegrationTests(unittest.TestCase):
             {r for p in self.catalog['products'] for r in p['roles']} & set(CASE2_ROLES)
         )
         self.assertEqual(populated_case2, ['circuit_breaker', 'contactor', 'disconnect', 'interlock',
-                                           'motor_starter', 'overload_relay', 'vfd'])
+                                           'motor_starter', 'overload_relay', 'power_distribution_block',
+                                           'relay', 'supplementary_protector', 'vfd'])
 
     def test_recommender_reports_unresolved_not_silent_proposal_for_controlled_load_requirement(self):
         reqs = {'items': [{'id': 'vfd_1', 'role': 'vfd', 'quantity': 1, 'source': SRC,

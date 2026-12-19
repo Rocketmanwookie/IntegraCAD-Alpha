@@ -1,0 +1,99 @@
+{
+  "slice": "distribution_relay_protection_32",
+  "description": "Issue #32 remaining roles: distribution block, UL 1077 supplementary protector, and interposing relay. Manufacturer product pages only; unprinted ratings are null or Unverified. Not an engineer-approved parts list.",
+  "products": [
+    {
+      "id": "3273198",
+      "article_number": "3273198",
+      "manufacturer": "Phoenix Contact",
+      "label": "PTFIX 6/6X2,5-NS35A GY distribution block (7 connections, 2.5 mm2, gray)",
+      "kind": "power_distribution_block",
+      "roles": ["power_distribution_block"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://www.phoenixcontact.com/en-us/products/distributor-terminal-block-ptfix-66x25-ns35a-gy-3273198",
+        "document": "Phoenix Contact product page, PTFIX 6/6X2,5-NS35A GY distribution block, article 3273198 (online, no login)",
+        "revision": "Phoenix Contact online product page; no revision printed",
+        "locator": "Product description: nominal voltage 690 V, nominal current 24 A, number of connections 7, nominal cross section 2.5 mm2. Product properties: number of connections 7. Poles not printed (block is not a pole-rated device); SCCR and UL file not printed on this page.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "poles": null,
+        "rated_voltage": {"value": 690, "unit": "V"},
+        "rated_current": {"value": 24, "unit": "A"},
+        "sccr_ka": null
+      }
+    },
+    {
+      "id": "FAZ-D10/2",
+      "article_number": "FAZ-D10/2",
+      "manufacturer": "Eaton",
+      "label": "FAZ-D10/2 UL 1077 supplementary protector, 10 A, 2-pole, D curve",
+      "kind": "supplementary_protector",
+      "roles": ["supplementary_protector"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": "UL 1077",
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://www.eaton.com/us/en-us/skuPage.FAZ-D10%7B%7D2.html",
+        "document": "Eaton product page, FAZ-D10/2 FAZ supplementary protector (online, no login)",
+        "revision": "Eaton online product page; no revision printed",
+        "locator": "Physical Attributes: number of poles Two-pole. Performance Ratings: amperage rating 10 A, trip type 10-20X (D curve). Certifications: IEC 60947-2, CSA C22.2 No.235, UL 1077. Voltage rating, UL file number and CCN not printed on this page.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "poles": {"value": 2, "unit": "poles"},
+        "rated_voltage": null,
+        "rated_current": {"value": 10, "unit": "A"},
+        "breaking_capacity_ka": null,
+        "trip_curve": "D"
+      }
+    },
+    {
+      "id": "2966171",
+      "article_number": "2966171",
+      "manufacturer": "Phoenix Contact",
+      "label": "PLC-RSC- 24DC/21 interposing relay module, 24 V DC coil, 1 changeover power contact",
+      "kind": "relay",
+      "roles": ["relay"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://www.phoenixcontact.com/en-pc/products/relay-module-plc-rsc-24dc-21-2966171",
+        "document": "Phoenix Contact product page, PLC-RSC- 24DC/21 relay module, article 2966171 (online, no login)",
+        "revision": "Phoenix Contact online product page; data management status date 06.11.2026 printed",
+        "locator": "Input data: nominal input voltage UN 24 V DC. Output data: contact switching type 1 changeover contact; maximum switching voltage 250 V AC/DC; limiting continuous current 6 A. UL file and CCN not printed on this page.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "coil_voltage": {"value": 24, "unit": "V"},
+        "contact_voltage": {"value": 250, "unit": "V"},
+        "contact_current": {"value": 6, "unit": "A"}
+      }
+    }
+  ]
+}
