@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **323 project files**, **270 text files**, and **30,548 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **325 project files**, **272 text files**, and **30,790 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -137,13 +137,23 @@ Describes the intended ten-stage workflow, inputs, outputs, forms, and tree layo
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/WORKFLOW_ALIGNMENT.md](files/docs/WORKFLOW_ALIGNMENT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
 
-## catalogs (9 files)
+## catalogs (10 files)
 
 ### catalogs/controlled_loads_protection_32.json
 
 [Source](../../catalogs/controlled_loads_protection_32.json) · [Explanation and every line](files/catalogs/controlled_loads_protection_32.json.md)
 
 Structured project data for controlled loads protection 32; keys and values are explained in the line walkthrough.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [catalogs/index.json](files/catalogs/index.json.md)
+
+### catalogs/din_rail_accessory.json
+
+[Source](../../catalogs/din_rail_accessory.json) · [Explanation and every line](files/catalogs/din_rail_accessory.json.md)
+
+Structured project data for din rail accessory; keys and values are explained in the line walkthrough.
 
 **Connects to:** No direct scanned reference found.
 
@@ -175,7 +185,7 @@ Structured project data for hmi network; keys and values are explained in the li
 
 Declares the modular Sourced Hardware Catalog manifest, subsystem slice order, and explicit open_catalog_gaps for unpopulated Control Panel Standard roles.
 
-**Connects to:** [catalogs/controlled_loads_protection_32.json](files/catalogs/controlled_loads_protection_32.json.md), [catalogs/enclosure_mounting.json](files/catalogs/enclosure_mounting.json.md), [catalogs/hmi_network.json](files/catalogs/hmi_network.json.md), [catalogs/pilot_stack_safety_3sk.json](files/catalogs/pilot_stack_safety_3sk.json.md), [catalogs/power_supply.json](files/catalogs/power_supply.json.md), [catalogs/s7_1200_g2.json](files/catalogs/s7_1200_g2.json.md), [catalogs/safety_ground_issue33.json](files/catalogs/safety_ground_issue33.json.md), [catalogs/terminal_grounding_spd.json](files/catalogs/terminal_grounding_spd.json.md)
+**Connects to:** [catalogs/controlled_loads_protection_32.json](files/catalogs/controlled_loads_protection_32.json.md), [catalogs/din_rail_accessory.json](files/catalogs/din_rail_accessory.json.md), [catalogs/enclosure_mounting.json](files/catalogs/enclosure_mounting.json.md), [catalogs/hmi_network.json](files/catalogs/hmi_network.json.md), [catalogs/pilot_stack_safety_3sk.json](files/catalogs/pilot_stack_safety_3sk.json.md), [catalogs/power_supply.json](files/catalogs/power_supply.json.md), [catalogs/s7_1200_g2.json](files/catalogs/s7_1200_g2.json.md), [catalogs/safety_ground_issue33.json](files/catalogs/safety_ground_issue33.json.md), [catalogs/terminal_grounding_spd.json](files/catalogs/terminal_grounding_spd.json.md)
 
 **Referenced by:** [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
@@ -1983,7 +1993,7 @@ Reads a catalog, filters products by category/search, and returns an explicit na
 
 **Connects to:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/catalog.py](files/integracad/catalog.py.md)
 
-**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_catalog_integration_34.py](files/tests/test_catalog_integration_34.py.md), [tests/test_catalog_issue32.py](files/tests/test_catalog_issue32.py.md), [tests/test_catalog_issue33.py](files/tests/test_catalog_issue33.py.md), [tests/test_catalog_issue33_safety.py](files/tests/test_catalog_issue33_safety.py.md), [tests/test_catalog_siemens_local.py](files/tests/test_catalog_siemens_local.py.md), [tests/test_enclosure_pilot_catalog.py](files/tests/test_enclosure_pilot_catalog.py.md), [tests/test_gui_edge_cases.py](files/tests/test_gui_edge_cases.py.md), [tests/test_hardware_browser.py](files/tests/test_hardware_browser.py.md), [tests/test_sourced_catalog.py](files/tests/test_sourced_catalog.py.md)
+**Referenced by:** [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_catalog_integration_34.py](files/tests/test_catalog_integration_34.py.md), [tests/test_catalog_issue32.py](files/tests/test_catalog_issue32.py.md), [tests/test_catalog_issue33.py](files/tests/test_catalog_issue33.py.md), [tests/test_catalog_issue33_safety.py](files/tests/test_catalog_issue33_safety.py.md), [tests/test_catalog_siemens_local.py](files/tests/test_catalog_siemens_local.py.md), [tests/test_enclosure_pilot_catalog.py](files/tests/test_enclosure_pilot_catalog.py.md), [tests/test_gui_edge_cases.py](files/tests/test_gui_edge_cases.py.md), [tests/test_hardware_browser.py](files/tests/test_hardware_browser.py.md), [tests/test_panel_accessory_gaps.py](files/tests/test_panel_accessory_gaps.py.md), [tests/test_sourced_catalog.py](files/tests/test_sourced_catalog.py.md)
 
 ### freecad/IntegraCADAlpha/init_gui.py
 
@@ -2395,7 +2405,7 @@ Loads modular Sourced Hardware Catalog manifests or single-file JSON catalogs an
 
 **Connects to:** [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md)
 
-**Referenced by:** [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_catalog_integration_34.py](files/tests/test_catalog_integration_34.py.md), [tests/test_catalog_issue32.py](files/tests/test_catalog_issue32.py.md), [tests/test_catalog_issue33.py](files/tests/test_catalog_issue33.py.md), [tests/test_catalog_issue33_safety.py](files/tests/test_catalog_issue33_safety.py.md), [tests/test_catalog_siemens_local.py](files/tests/test_catalog_siemens_local.py.md), [tests/test_enclosure_pilot_catalog.py](files/tests/test_enclosure_pilot_catalog.py.md), [tests/test_sourced_catalog.py](files/tests/test_sourced_catalog.py.md)
+**Referenced by:** [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_catalog_integration_34.py](files/tests/test_catalog_integration_34.py.md), [tests/test_catalog_issue32.py](files/tests/test_catalog_issue32.py.md), [tests/test_catalog_issue33.py](files/tests/test_catalog_issue33.py.md), [tests/test_catalog_issue33_safety.py](files/tests/test_catalog_issue33_safety.py.md), [tests/test_catalog_siemens_local.py](files/tests/test_catalog_siemens_local.py.md), [tests/test_enclosure_pilot_catalog.py](files/tests/test_enclosure_pilot_catalog.py.md), [tests/test_panel_accessory_gaps.py](files/tests/test_panel_accessory_gaps.py.md), [tests/test_sourced_catalog.py](files/tests/test_sourced_catalog.py.md)
 
 ### integracad/configurator.py
 
@@ -2475,7 +2485,7 @@ Matches sourced catalog items to explicit panel accessory and subsystem requirem
 
 **Connects to:** [integracad/engineering.py](files/integracad/engineering.py.md)
 
-**Referenced by:** [docs/ControlPanelStandard.md](files/docs/ControlPanelStandard.md.md), [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/catalog.py](files/integracad/catalog.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_catalog_integration_34.py](files/tests/test_catalog_integration_34.py.md), [tests/test_catalog_issue32.py](files/tests/test_catalog_issue32.py.md), [tests/test_catalog_issue33.py](files/tests/test_catalog_issue33.py.md), [tests/test_catalog_issue33_safety.py](files/tests/test_catalog_issue33_safety.py.md), [tests/test_catalog_siemens_local.py](files/tests/test_catalog_siemens_local.py.md), [tests/test_configurator.py](files/tests/test_configurator.py.md), [tests/test_enclosure_pilot_catalog.py](files/tests/test_enclosure_pilot_catalog.py.md), [tests/test_panel_configurator.py](files/tests/test_panel_configurator.py.md), [tests/test_sourced_catalog.py](files/tests/test_sourced_catalog.py.md)
+**Referenced by:** [docs/ControlPanelStandard.md](files/docs/ControlPanelStandard.md.md), [docs/STANDARDS_GUARDRAILS_AND_GAPS.md](files/docs/STANDARDS_GUARDRAILS_AND_GAPS.md.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/catalog.py](files/integracad/catalog.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_catalog_integration_34.py](files/tests/test_catalog_integration_34.py.md), [tests/test_catalog_issue32.py](files/tests/test_catalog_issue32.py.md), [tests/test_catalog_issue33.py](files/tests/test_catalog_issue33.py.md), [tests/test_catalog_issue33_safety.py](files/tests/test_catalog_issue33_safety.py.md), [tests/test_catalog_siemens_local.py](files/tests/test_catalog_siemens_local.py.md), [tests/test_configurator.py](files/tests/test_configurator.py.md), [tests/test_enclosure_pilot_catalog.py](files/tests/test_enclosure_pilot_catalog.py.md), [tests/test_panel_accessory_gaps.py](files/tests/test_panel_accessory_gaps.py.md), [tests/test_panel_configurator.py](files/tests/test_panel_configurator.py.md), [tests/test_sourced_catalog.py](files/tests/test_sourced_catalog.py.md)
 
 ### integracad/parts.py
 
@@ -2733,7 +2743,7 @@ downloaded files into vendor folders; a non-vendor file must classify as [].
 
 **Referenced by:** [tests/test_vendor_classify.py](files/tests/test_vendor_classify.py.md)
 
-## tests (57 files)
+## tests (58 files)
 
 ### tests/freecad/integracad_addons_portable.FCMacro
 
@@ -3178,6 +3188,19 @@ Automated regression tests for managed loads. Stage 3 managed-load contract.
 Automated regression tests for packaging. Source archives must never label uncommitted bytes with a committed SHA.
 
 **Connects to:** [LICENSE](files/LICENSE.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [integracad/project.py](files/integracad/project.py.md), [package.xml](files/package.xml.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_panel_accessory_gaps.py
+
+[Source](../../tests/test_panel_accessory_gaps.py) · [Explanation and every line](files/tests/test_panel_accessory_gaps.py.md)
+
+Automated regression tests for panel accessory gaps. Panel-accessory slice seams: DIN rail and DIN rail end clamp (Phoenix / Weidmuller online sources).
+
+Seams covered: scope partition (validator-visible roles), the integrity validator, the
+recommend_system candidate path, and the hardware browser listing.
+
+**Connects to:** [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [integracad/catalog.py](files/integracad/catalog.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md)
 
 **Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 

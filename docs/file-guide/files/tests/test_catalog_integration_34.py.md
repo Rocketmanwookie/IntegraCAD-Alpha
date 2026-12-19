@@ -11,7 +11,7 @@ Browser directly on the shipped manifest (no mocked provenance or ratings).
 Roles without sourced products are asserted as explicit open gaps rather than
 silently passing.
 
-Source SHA-256: `1ad8a184e1d6d5182ce3520b29f9aa0fca417ac870ba1bcf8214151a7e1cdb2e`. Size: 13,231 bytes.
+Source SHA-256: `2697eeb2f82404fe05b0c44c0989856997e3872a08ec21c80e6c3946834d5294`. Size: 13,220 bytes.
 
 ## What it connects to
 
@@ -202,7 +202,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L129"></a>129 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertEqual(cand[&#x27;review_status&#x27;],&#160;&#x27;needs_review&#x27;)</code> | Runs the test check self.assertEqual(cand[&#x27;review_status&#x27;], &#x27;needs_review&#x27;); a failed assertion marks the test as failed. |
 | <a id="L130"></a>130 | <code></code> | Blank separator; no executable instruction. |
 | <a id="L131"></a>131 | <code>&#160;&#160;&#160;&#160;def&#160;test_remote_io_and_wiring_roles_are_open_gaps_with_no_fabricated_candidates(self):</code> | Defines test_remote_io_and_wiring_roles_are_open_gaps_with_no_fabricated_candidates(self); its body runs when called. |
-| <a id="L132"></a>132 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;for&#160;role&#160;in&#160;(&#x27;remote_io&#x27;,&#160;&#x27;din_rail&#x27;):</code> | Loops through a tuple containing &#x27;remote_io&#x27;, &#x27;din_rail&#x27;, assigning each item to role. |
+| <a id="L132"></a>132 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;for&#160;role&#160;in&#160;(&#x27;remote_io&#x27;,):</code> | Loops through a tuple containing &#x27;remote_io&#x27;, assigning each item to role. |
 | <a id="L133"></a>133 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertIn(role,&#160;self.catalog[&#x27;scope&#x27;][&#x27;open_catalog_gaps&#x27;])</code> | Runs the test check self.assertIn(role, self.catalog[&#x27;scope&#x27;][&#x27;open_catalog_gaps&#x27;]); a failed assertion marks the test as failed. |
 | <a id="L134"></a>134 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertFalse(</code> | Runs the test check self.assertFalse([p for p in self.catalog[&#x27;products&#x27;] if role in p[&#x27;roles&#x27;]], f&#x27;{role} unexpectedly populated; move it out of open_catalog_gaps&#x27;); a failed assertion marks the test as failed. |
 | <a id="L135"></a>135 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;[p&#160;for&#160;p&#160;in&#160;self.catalog[&#x27;products&#x27;]&#160;if&#160;role&#160;in&#160;p[&#x27;roles&#x27;]],</code> | Continues the operation begun on line 134: Runs the test check self.assertFalse([p for p in self.catalog[&#x27;products&#x27;] if role in p[&#x27;roles&#x27;]], f&#x27;{role} unexpectedly populated; move it out of open_catalog_gaps&#x27;); a failed assertion marks the test as failed. |

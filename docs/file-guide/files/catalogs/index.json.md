@@ -6,13 +6,14 @@
 
 Declares the modular Sourced Hardware Catalog manifest, subsystem slice order, and explicit open_catalog_gaps for unpopulated Control Panel Standard roles.
 
-Source SHA-256: `780054f7de824ecfa0b31666f7b8b2d9542760e9e72d78e62cee84ecdf5dd09e`. Size: 2,306 bytes.
+Source SHA-256: `e0e6597ca348a53e94bec14a4277ee9a693de78b1a9dc7d691f54586b7906b52`. Size: 2,337 bytes.
 
 ## What it connects to
 
 Outgoing imports and literal file/module references (all branches, including test-only and lazy imports):
 
 - [catalogs/controlled_loads_protection_32.json](controlled_loads_protection_32.json.md) — literal reference on line 81.
+- [catalogs/din_rail_accessory.json](din_rail_accessory.json.md) — literal reference on line 83.
 - [catalogs/enclosure_mounting.json](enclosure_mounting.json.md) — literal reference on line 78.
 - [catalogs/hmi_network.json](hmi_network.json.md) — literal reference on line 77.
 - [catalogs/pilot_stack_safety_3sk.json](pilot_stack_safety_3sk.json.md) — literal reference on line 79.
@@ -62,11 +63,11 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L29"></a>29 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;vfd&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L30"></a>30 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;safety_contactor&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L31"></a>31 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;safety_device&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L32"></a>32 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;ground_bar&quot;</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L33"></a>33 | <code>&#160;&#160;&#160;&#160;],</code> | Closes the current JSON array; a trailing comma separates it from the next entry. |
-| <a id="L34"></a>34 | <code>&#160;&#160;&#160;&#160;&quot;open_catalog_gaps&quot;:&#160;[</code> | Defines the open_catalog_gaps field under item.scope: starts a list of values/records. |
-| <a id="L35"></a>35 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;din_rail&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L36"></a>36 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;din_accessory&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L32"></a>32 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;ground_bar&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L33"></a>33 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;din_rail&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L34"></a>34 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;din_accessory&quot;</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L35"></a>35 | <code>&#160;&#160;&#160;&#160;],</code> | Closes the current JSON array; a trailing comma separates it from the next entry. |
+| <a id="L36"></a>36 | <code>&#160;&#160;&#160;&#160;&quot;open_catalog_gaps&quot;:&#160;[</code> | Defines the open_catalog_gaps field under item.scope: starts a list of values/records. |
 | <a id="L37"></a>37 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;cable_entry&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L38"></a>38 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;fastener&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L39"></a>39 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&quot;enclosure_accessory&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
@@ -112,6 +113,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L79"></a>79 | <code>&#160;&#160;&#160;&#160;&quot;pilot_stack_safety_3sk.json&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L80"></a>80 | <code>&#160;&#160;&#160;&#160;&quot;terminal_grounding_spd.json&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
 | <a id="L81"></a>81 | <code>&#160;&#160;&#160;&#160;&quot;controlled_loads_protection_32.json&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L82"></a>82 | <code>&#160;&#160;&#160;&#160;&quot;safety_ground_issue33.json&quot;</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
-| <a id="L83"></a>83 | <code>&#160;&#160;]</code> | Closes the current JSON array; a trailing comma separates it from the next entry. |
-| <a id="L84"></a>84 | <code>}</code> | Closes the current JSON object; a trailing comma separates it from the next entry. |
+| <a id="L82"></a>82 | <code>&#160;&#160;&#160;&#160;&quot;safety_ground_issue33.json&quot;,</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L83"></a>83 | <code>&#160;&#160;&#160;&#160;&quot;din_rail_accessory.json&quot;</code> | Adds the literal value shown here to the current JSON array; JSON stores data and executes no functions. |
+| <a id="L84"></a>84 | <code>&#160;&#160;]</code> | Closes the current JSON array; a trailing comma separates it from the next entry. |
+| <a id="L85"></a>85 | <code>}</code> | Closes the current JSON object; a trailing comma separates it from the next entry. |

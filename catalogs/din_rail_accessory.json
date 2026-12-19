@@ -1,0 +1,128 @@
+{
+  "slice": "din_rail_accessory",
+  "description": "EN 60715 DIN rails and a DIN rail end clamp, from manufacturer online product or data sheet pages (Phoenix Contact, Weidmuller). Dimensions and material are as printed; the UL 94 flammability class is recorded only where printed. No UL file, CCN, SCCR or HazLoc rating is printed on the cited pages and those fields are null or Unverified. Short-time withstand current values are not recorded as SCCR. Not an engineer-approved parts list.",
+  "products": [
+    {
+      "id": "0801733",
+      "article_number": "0801733",
+      "manufacturer": "Phoenix Contact",
+      "label": "NS 35/7,5 PERF 2000MM DIN rail, perforated, steel galvanized and passivated, 2000 mm",
+      "kind": "din_rail",
+      "roles": [
+        "din_rail"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": "Phoenix Contact product page 0801733 prints EN 60715 conformance and no UL file, CCN or listing number.",
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://www.phoenixcontact.com/en-us/products/din-rail-ns-35-75-perf-2000mm-0801733",
+        "document": "Phoenix Contact product page NS 35/ 7,5 PERF 2000MM - DIN rail perforated, Item 0801733",
+        "revision": "Online product page, read 2026-12-19",
+        "locator": "Product details > Dimensions: Width 35 mm, Hole width 15 mm, Hole height 6.2 mm, Depth 7.5 mm, Length 2000 mm, Drill hole spacing 25 mm; Material specifications: Steel, galvanized and passivated with a thick layer; Standards and regulations: Tests acc. to EN 60715; Commercial data: Item number 0801733.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "length": {
+          "value": 2000,
+          "unit": "mm"
+        },
+        "profile": "TS35x7.5",
+        "slotted": true,
+        "material": "steel, galvanized and passivated",
+        "ul_grounding_rated": null
+      }
+    },
+    {
+      "id": "0383400000",
+      "article_number": "0383400000",
+      "manufacturer": "Weidmuller",
+      "label": "TS 35X7.5 ST/ZN DIN rail, unperforated, steel galvanic zinc plated and passivated, 2000 mm",
+      "kind": "din_rail",
+      "roles": [
+        "din_rail"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": "Weidmuller data sheet 0383400000 prints RoHS and DIN EN 60715 standards only; no UL file, CCN or listing number is printed.",
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://datasheet.weidmueller.com/pdf/en/0383400000/scope/1/",
+        "document": "Weidmuller data sheet TS 35X7.5 ST/ZN, Order No. 0383400000 (manufacturer datasheet page)",
+        "revision": "Manufacturer online data sheet, read 2026-12-19",
+        "locator": "General ordering data: Order No. 0383400000, Type TS 35X7.5 ST/ZN, Width 2000 mm; Dimensions: Depth 7.5 mm, Height 35 mm; Mounting rail: Standards DIN EN 60715, Surface finish galvanic zinc plated and passivated, Basic material Steel, Pre-punched mounting rail No.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "length": {
+          "value": 2000,
+          "unit": "mm"
+        },
+        "profile": "TS35x7.5",
+        "slotted": false,
+        "material": "steel, galvanic zinc plated and passivated",
+        "ul_grounding_rated": null
+      }
+    },
+    {
+      "id": "3022276",
+      "article_number": "3022276",
+      "manufacturer": "Phoenix Contact",
+      "label": "CLIPFIX 35-5 end bracket, PA, UL 94 V0, gray, for NS 35/7,5 and NS 35/15 DIN rail",
+      "kind": "din_accessory",
+      "roles": [
+        "din_accessory"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": "Phoenix Contact product page 3022276 prints the UL 94 V0 flammability class only; no UL file, CCN or listing number is printed.",
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://www.phoenixcontact.com/en-us/products/end-block-clipfix-35-5-3022276",
+        "document": "Phoenix Contact product page CLIPFIX 35-5 - End bracket, Item 3022276",
+        "revision": "Online product page, read 2026-12-19",
+        "locator": "Product details > Dimensions: Width 5.2 mm, Height 48.6 mm, Depth 35.3 mm, Depth on NS 35/7,5 37.1 mm, Depth on NS 35/15 44.6 mm, Length 48.6 mm; Material specifications: Color gray (RAL 7042), Material PA, Flammability rating according to UL 94 V0; Mounting: NS 35/7,5 and NS 35/15; Commercial data: Item number 3022276.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "accessory_type": "end_clamp",
+        "compatible_rail_profiles": [
+          "TS35x7.5",
+          "TS35x15"
+        ],
+        "width": {
+          "value": 5.2,
+          "unit": "mm"
+        },
+        "height": {
+          "value": 48.6,
+          "unit": "mm"
+        },
+        "depth": {
+          "value": 35.3,
+          "unit": "mm"
+        },
+        "material": "PA",
+        "flammability_ul94": "V0"
+      }
+    }
+  ]
+}

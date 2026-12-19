@@ -28,6 +28,7 @@ Incoming imports and literal references from other scanned files:
 - [tests/test_enclosure_pilot_catalog.py](../../tests/test_enclosure_pilot_catalog.py.md) — import on line 17; literal reference on line 8.
 - [tests/test_gui_edge_cases.py](../../tests/test_gui_edge_cases.py.md) — import on line 8; literal reference on line 8.
 - [tests/test_hardware_browser.py](../../tests/test_hardware_browser.py.md) — import on line 2; literal reference on line 2.
+- [tests/test_panel_accessory_gaps.py](../../tests/test_panel_accessory_gaps.py.md) — import on line 13; literal reference on line 13.
 - [tests/test_sourced_catalog.py](../../tests/test_sourced_catalog.py.md) — import on line 10; literal reference on line 10.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):
