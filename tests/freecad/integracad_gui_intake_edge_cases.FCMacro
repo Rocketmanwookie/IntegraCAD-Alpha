@@ -1,0 +1,196 @@
+"""Isolated FreeCAD 1.1.4 GUI acceptance for guided intake, Controlled Loads, Configurator & R43/R44 edge cases (#9).
+
+Run with: INTEGRACAD_QA_ISOLATED=1 INTEGRACAD_QA_CLOSE=1 FreeCAD <macro>
+"""
+import json
+import math
+import os
+import sys
+import tempfile
+import traceback
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if os.environ.get('INTEGRACAD_QA_ISOLATED') != '1':
+    raise RuntimeError('Run in isolated FreeCAD process with INTEGRACAD_QA_ISOLATED=1')
+sys.path.insert(0, str(ROOT))
+import freecad
+if str(ROOT / 'freecad') not in freecad.__path__:
+    freecad.__path__.append(str(ROOT / 'freecad'))
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+from PySide import QtCore, QtWidgets as W
+
+REPORT = Path(os.environ.get(
+    'INTEGRACAD_QA_REPORT',
+    str(ROOT / 'docs/evidence/integracad_gui_intake_edge_cases.json'),
+)).absolute()
+REPORT.parent.mkdir(parents=True, exist_ok=True)
+
+result = {'runtime': f"FreeCAD {'.'.join(App.Version()[:3])} (R{App.Version()[3].split()[0]})"}
+owned_docs = set()
+
+try:
+    from integracad.project import ProjectStore
+    from integracad.configurator import run_s7_1200_configurator
+    from integracad.controlled_loads import controlled_load_defaults, derive_controlled_load_requirements
+    from freecad.IntegraCADAlpha import commands as C
+    from freecad.IntegraCADAlpha.lifecycle import attach, store_for, transaction
+    from freecad.IntegraCADAlpha.objects import bind, find_object
+    from freecad.IntegraCADAlpha.hardware_browser import HardwareBrowser
+    from freecad.IntegraCADAlpha.terminal_placement import apply_mapping
+    from freecad.IntegraCADAlpha.project_intake_dialog import edit_project
+    from freecad.IntegraCADAlpha.managed_load_dialog import edit_controlled_load
+    from freecad.IntegraCADAlpha.workbench import IntegraCADWorkbench
+
+    if 'IntegraCADWorkbench' not in Gui.listWorkbenches():
+        Gui.addWorkbench(IntegraCADWorkbench())
+    Gui.activateWorkbench('IntegraCADWorkbench')
+
+    temp = Path(tempfile.mkdtemp(prefix='integracad-gui-edge-'))
+    doc = App.newDocument('GuiEdgeCases')
+    owned_docs.add(doc.Name)
+    db = ProjectStore(temp / 'project.sqlite')
+    attach(doc, db)
+
+    # 1. Project Intake dialog: Cancel leaves store untouched, Save returns valid payload
+    def _reject_modal():
+        m = W.QApplication.activeModalWidget()
+        if m is None:
+            QtCore.QTimer.singleShot(10, _reject_modal)
+            return
+        m.reject()
+
+    QtCore.QTimer.singleShot(0, _reject_modal)
+    cancelled_proj = edit_project()
+    result['project_dialog_cancel_no_side_effect'] = cancelled_proj is None and len(db.list()) == 0
+
+    def _accept_project():
+        m = W.QApplication.activeModalWidget()
+        if m is None:
+            QtCore.QTimer.singleShot(10, _accept_project)
+            return
+        buttons = m.findChild(W.QDialogButtonBox)
+        buttons.button(W.QDialogButtonBox.Save).click()
+
+    QtCore.QTimer.singleShot(0, _accept_project)
+    saved_proj_data = edit_project({'label': 'GUI Acceptance Project', 'electrical_type': 'AC', 'voltage_v': 480, 'phases': 3})
+    result['project_dialog_save_valid'] = isinstance(saved_proj_data, dict) and saved_proj_data.get('label') == 'GUI Acceptance Project'
+
+    # 2. Controlled Load dialog: Cancel leaves store untouched, Save returns Motor Plate payload
+    QtCore.QTimer.singleShot(0, _reject_modal)
+    cancelled_load = edit_controlled_load()
+    result['controlled_load_cancel_no_side_effect'] = cancelled_load is None and len(db.list()) == 0
+
+    def _accept_load():
+        m = W.QApplication.activeModalWidget()
+        if m is None:
+            QtCore.QTimer.singleShot(10, _accept_load)
+            return
+        buttons = m.findChild(W.QDialogButtonBox)
+        buttons.button(W.QDialogButtonBox.Save).click()
+
+    seed_load = controlled_load_defaults()
+    seed_load.update(tag='M1-VFD', branch_category='vfd_motor', voltage_v=480, phases=3, fla=7.6)
+    seed_load['motor_plate'].update(connected_voltage_v=480, phases=3, nameplate_fla_a=7.6, service_factor=1.15)
+    QtCore.QTimer.singleShot(0, _accept_load)
+    saved_load_data = edit_controlled_load(seed_load)
+    result['controlled_load_save_valid'] = (
+        isinstance(saved_load_data, dict)
+        and saved_load_data.get('branch_category') == 'vfd_motor'
+        and saved_load_data.get('motor_plate', {}).get('nameplate_fla_a') == 7.6
+    )
+
+    # 3. Persist Project + Actual I/O + Controlled Load + Panel + DIN Rail + Device
+    with transaction(doc, 'Seed GUI acceptance project'):
+        proj_rec = db.create('CI_Project', saved_proj_data['label'], saved_proj_data)
+        sig_rec = db.create('CI_Signal', 'Start PB', {'signal_class': 'DI', 'interface': 'PNP', 'quantity': 8})
+        cl_rec = db.create('CI_ControlledLoad', saved_load_data['tag'], saved_load_data)
+        panel = db.create('CI_Panel', 'Panel', {'width': 600, 'height': 800, 'depth': 250, 'layout_plane': 'XZ'})
+        rail = db.create('CI_DINRail', 'Rail-1', {'width': 400, 'height': 35, 'depth': 7.5, 'position': [40, 0, 60], 'layout_plane': 'XZ'}, panel['id'])
+        dev = db.create('CI_Device', 'CPU-1', {'device_role': 'cpu', 'article_number': '6ES7214-1AH50-0XB0', 'mounting': 'DIN', 'width': 80, 'height': 125, 'depth': 100, 'position': [10, 0, 0]}, rail['id'])
+        for rec in (proj_rec, sig_rec, cl_rec, panel, rail, dev):
+            bind(doc, rec)
+
+    # 4. Run Siemens S7-1200 Configurator against live FreeCAD project records
+    g2_catalog = json.loads((ROOT / 'examples/siemens-g2-catalog.json').read_text(encoding='utf-8'))
+    cfg = run_s7_1200_configurator(db.list(), g2_catalog, generation='S7-1200 G2')
+    result['configurator_live_proposal_ok'] = (
+        cfg['plc_station']['selected'] is not None
+        and cfg['plc_station']['selected']['cpu'] == '6ES7214-1AH50-0XB0'
+        and len(cfg['controlled_loads']) == 1
+        and len(cfg['panel_subsystems']) == 13
+    )
+
+    # 5. R43 Hardware Browser edge cases: empty/no-match filter clears selection & disables Place, Cancel has no side effects
+    browser = HardwareBrowser(db)
+    browser.load(str(ROOT / 'examples/siemens-g2-catalog.json'))
+    before_count = len(db.list())
+    browser.search.setText('NONEXISTENT_ARTICLE_ZZZ_999')
+    result['r43_empty_search_disables_place'] = (
+        browser.item.count() == 0
+        and not browser.place.isEnabled()
+        and 'No matching item' in browser.details.toPlainText()
+    )
+    browser.search.setText('')
+    browser.category.setCurrentText('CPU')
+    first_item = browser.item.currentText()
+    browser.category.setCurrentText('Signal module')
+    second_item = browser.item.currentText()
+    result['r43_category_switch_invalidates_stale_selection'] = (
+        bool(first_item) and bool(second_item) and first_item != second_item and '1214C' not in second_item
+    )
+    QtCore.QTimer.singleShot(0, lambda: browser.dialog.reject())
+    exec_rc = browser.exec_()
+    result['r43_cancel_no_side_effect'] = exec_rc == 0 and browser.action is None and len(db.list()) == before_count
+
+    # 6. R44 Place Terminal edge cases: invalid owner rejected, nonfinite coords rejected, valid pin survives save/reopen
+    before_terms = len(db.list('CI_Terminal'))
+    try:
+        apply_mapping(db, panel['id'], {'pin': 'X1:1', 'position': [0, 0, 0], 'direction': [0, 0, 1], 'mapping': 'manual'})
+        result['r44_invalid_owner_rejected'] = False
+    except ValueError:
+        result['r44_invalid_owner_rejected'] = len(db.list('CI_Terminal')) == before_terms
+
+    try:
+        apply_mapping(db, dev['id'], {'pin': 'X1:BAD', 'position': [float('nan'), 0, 0], 'direction': [0, 0, 1], 'mapping': 'manual'})
+        result['r44_nonfinite_coords_rejected'] = False
+    except ValueError:
+        result['r44_nonfinite_coords_rejected'] = len(db.list('CI_Terminal')) == before_terms
+
+    good_term = apply_mapping(db, dev['id'], {'pin': 'X1:1', 'position': [10.0, 0.0, 5.0], 'direction': [0, 0, 1], 'mapping': 'manual'})
+    bind(doc, good_term)
+    doc.recompute()
+
+    # 7. Save FCStd -> close -> reopen -> verify Controlled Load, terminal, and DIN ownership survive
+    fcstd = temp / 'gui_edge_cases.FCStd'
+    doc.saveAs(str(fcstd))
+    App.closeDocument(doc.Name)
+    reopened = App.openDocument(str(fcstd))
+    owned_docs.add(reopened.Name)
+    re_db = store_for(reopened)
+    result['reopen_preserves_controlled_load_and_terminal'] = (
+        re_db is not None
+        and re_db.get(cl_rec['id'])['properties']['branch_category'] == 'vfd_motor'
+        and re_db.get(good_term['id'])['parent_id'] == dev['id']
+        and re_db.get(dev['id'])['parent_id'] == rail['id']
+    )
+
+    checks = [v for k, v in result.items() if isinstance(v, bool)]
+    result['passed_checks'] = sum(1 for v in checks if v)
+    result['total_checks'] = len(checks)
+    result['ok'] = all(checks) and len(checks) >= 10
+except Exception:
+    result['error'] = traceback.format_exc()
+    result['ok'] = False
+finally:
+    for name in list(owned_docs):
+        if name in App.listDocuments():
+            App.closeDocument(name)
+    tmp = REPORT.with_name(REPORT.name + '.tmp')
+    tmp.write_text(json.dumps(result, indent=2), encoding='utf-8')
+    tmp.replace(REPORT)
+    if os.environ.get('INTEGRACAD_QA_CLOSE') == '1':
+        QtCore.QTimer.singleShot(100, Gui.getMainWindow().close)

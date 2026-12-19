@@ -1,0 +1,226 @@
+{
+  "slice": "controlled_loads_protection_32",
+  "description": "Issue #32 controlled-load and protection slice. Each product is cited to the Siemens SiePortal product page (Siemens official online product data, viewed without login on 2026-12-19). Only ratings printed on the cited page are recorded; anything else is null or Unverified. UL file/CCN, SCCR, HazLoc and thermal values are not printed on the cited pages and remain unresolved.",
+  "products": [
+    {
+      "id": "3SE5324-0SD21-1AE4",
+      "article_number": "3SE5324-0SD21-1AE4",
+      "manufacturer": "Siemens",
+      "label": "3SE5 safety switch with solenoid monitoring (24 V DC magnet, 1300 N)",
+      "kind": "interlock",
+      "roles": ["interlock"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://sieportal.siemens.com/en-us/products-services/detail/3SE5324-0SD21-1AE4",
+        "document": "Siemens SiePortal product page 3SE5324-0SD21-1AE4 (online, no login)",
+        "revision": "SiePortal product description as viewed 2026-12-19",
+        "locator": "Product description: safety switch with tumbler, solenoid monitoring, locking force 1300 N, magnet voltage 24 V DC, monitoring 1x door and 1x interlock; actuator 3SE5000-0AV0 must be ordered separately (the page lists -0AV0 and -0AW.. actuators)",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "compatible_articles": ["3SE5000-0AV0"],
+        "locking_force": {"value": 1300, "unit": "N"},
+        "magnet_voltage": {"value": 24, "unit": "V"},
+        "monitoring": "1x door, 1x interlock (solenoid monitored)"
+      }
+    },
+    {
+      "id": "5SY6303-7",
+      "article_number": "5SY6303-7",
+      "manufacturer": "Siemens",
+      "label": "5SY6 miniature circuit breaker 3 A C-curve 3-pole 400 V 6 kA",
+      "kind": "circuit_breaker",
+      "roles": ["circuit_breaker"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://sieportal.siemens.com/en-us/products-services/detail/5SY6303-7",
+        "document": "Siemens SiePortal product page 5SY6303-7 (online, no login)",
+        "revision": "SiePortal product description as viewed 2026-12-19",
+        "locator": "Product description: Miniature circuit breaker 400 V 6kA, 3-pole, C, 3 A, D=70 mm. UL 489 listing is not printed on this page.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "rated_voltage": {"value": 400, "unit": "V"},
+        "rated_current": {"value": 3, "unit": "A"},
+        "poles": {"value": 3, "unit": "poles"},
+        "breaking_capacity_ka": {"value": 6, "unit": "kA"},
+        "trip_curve": "C"
+      }
+    },
+    {
+      "id": "3RV2011-1JA10",
+      "article_number": "3RV2011-1JA10",
+      "manufacturer": "Siemens",
+      "label": "3RV2 motor starter protector size S00, class 10, 7-10 A",
+      "kind": "motor_starter",
+      "roles": ["motor_starter"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://sieportal.siemens.com/en-us/products-services/detail/3RV20111JA10",
+        "document": "Siemens SiePortal product page 3RV2011-1JA10 (online, no login)",
+        "revision": "SiePortal product description as viewed 2026-12-19",
+        "locator": "Product title and image caption: circuit breaker size S00 for motor protection, CLASS 10, A-release 7...10 A, N release 130 A, screw terminal, standard switching capacity. SCCR not printed on this page.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "starter_type": "motor protector",
+        "frame_size": "S00",
+        "overload_release_a": {"min": 7, "max": 10, "unit": "A"},
+        "sccr_ka": null
+      }
+    },
+    {
+      "id": "3RT2026-1AB00",
+      "article_number": "3RT2026-1AB00",
+      "manufacturer": "Siemens",
+      "label": "3RT2 power contactor AC-3 25 A 11 kW 400 V, 24 V AC coil, 1NO+1NC",
+      "kind": "contactor",
+      "roles": ["contactor"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://sieportal.siemens.com/en-us/products-services/detail/3RT2026-1AB00",
+        "document": "Siemens SiePortal product page 3RT2026-1AB00 (online, no login)",
+        "revision": "SiePortal product description as viewed 2026-12-19",
+        "locator": "Product title: CONTACTOR, AC3: 11 kW 1NO+1NC AC24V 50HZ; product description: power contactor, AC-3e/AC-3, 25 A, 11 kW / 400 V, 3-pole, 24 V AC, 50 Hz, auxiliary contacts 1 NO + 1 NC, screw terminal, size S0",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "coil_voltage": {"value": 24, "unit": "V"},
+        "contact_voltage": {"value": 400, "unit": "V"},
+        "contact_current": {"value": 25, "unit": "A"},
+        "rated_power_ac3": {"value": 11, "unit": "kW"},
+        "frame_size": "S0"
+      }
+    },
+    {
+      "id": "3RB3016-2SB0",
+      "article_number": "3RB3016-2SB0",
+      "manufacturer": "Siemens",
+      "label": "3RB30 electronic overload relay 3-12 A, class 20E, size S00",
+      "kind": "overload_relay",
+      "roles": ["overload_relay"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://sieportal.siemens.com/en-us/products-services/detail/3RB3016-2SB0",
+        "document": "Siemens SiePortal product page 3RB3016-2SB0 (online, no login)",
+        "revision": "SiePortal product description as viewed 2026-12-19",
+        "locator": "Product description: Overload relay 3...12 A, electronic, for motor protection, size S00, class 20E, contactor mounting, screw terminals, manual-automatic-reset",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "relay_type": "electronic",
+        "trip_class": "20E",
+        "setting_range": {"min": 3, "max": 12, "unit": "A"},
+        "frame_size": "S00"
+      }
+    },
+    {
+      "id": "6SL3210-5BE21-5UV0",
+      "article_number": "6SL3210-5BE21-5UV0",
+      "manufacturer": "Siemens",
+      "label": "SINAMICS V20 1.5 kW 3AC 380-480 V unfiltered (discontinued; successor 6SL3210-5BE21-5UV1 listed)",
+      "kind": "vfd",
+      "roles": ["vfd"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://sieportal.siemens.com/en-us/products-services/detail/6SL32105BE215UV0",
+        "document": "Siemens SiePortal product page 6SL3210-5BE21-5UV0 (online, no login)",
+        "revision": "SiePortal product description as viewed 2026-12-19",
+        "locator": "Product title: SINAMICS V20, 3AC 400V 1.5kW UNFILTERED; technical description: SINAMICS V20 380-480 V 3 AC -15/+10% 47-63 Hz rated power 1.5 kW, 150% overload 60 s, unfiltered, IP20/UL open. Output current and SCCR not printed on this page.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "input_voltage_v": {"min": 380, "max": 480, "unit": "V"},
+        "rated_power": {"value": 1.5, "unit": "kW"},
+        "rated_output_current_a": null,
+        "sccr_ka": null
+      }
+    },
+    {
+      "id": "3LD2030-0TK11",
+      "article_number": "3LD2030-0TK11",
+      "manufacturer": "Siemens",
+      "label": "3LD2 main switch disconnector 16 A 3-pole, knob-operated, in distribution board",
+      "kind": "disconnect",
+      "roles": ["disconnect"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://sieportal.siemens.com/en-us/products-services/detail/3LD2030-0TK11",
+        "document": "Siemens SiePortal product page 3LD2030-0TK11 (online, no login)",
+        "revision": "SiePortal product description as viewed 2026-12-19",
+        "locator": "Product description: SENTRON switch disconnector 3LD, main switch, 3-pole, Iu 16 A, operating power at AC-23 at 400 V 7.5 kW, installation in distribution boards, knob-operated mechanism. Rated voltage and lockability are not printed on this page.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "rated_voltage": null,
+        "rated_current": {"value": 16, "unit": "A"},
+        "poles": {"value": 3, "unit": "poles"},
+        "lockable": null,
+        "ac23_operating_power_400v": {"value": 7.5, "unit": "kW"}
+      }
+    }
+  ]
+}

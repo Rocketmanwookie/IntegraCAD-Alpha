@@ -1,0 +1,26 @@
+{
+  "runtime": "FreeCAD 1.1.4 (1.1.4R45040)",
+  "using_real_siemens_cad": true,
+  "siemens_article": "6ES7212-1AG50-0XB0",
+  "prototype_finite_bounds": true,
+  "prototype_bbox_mm": [
+    71.2,
+    130.0,
+    100.29
+  ],
+  "eplan_terminals_imported": 23,
+  "eplan_expected_23": true,
+  "terminal_arrow_marker_rendered": true,
+  "sidecar_roundtrip_ok": true,
+  "global_lib_terminal_update": true,
+  "instance_sync_preserves_wire": true,
+  "direct_reopen_auto_attached": true,
+  "direct_reopen_native_move_synced": true,
+  "route_preserved_without_cables_obj": true,
+  "calculation_stale_after_edit": true,
+  "export_has_calculations_csv": true,
+  "export_reports_stale_calc": true,
+  "bundle_contains_cad_and_rule": true,
+  "divergence_detected_and_backed_up": true,
+  "ok": true
+}

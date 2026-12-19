@@ -1,0 +1,1193 @@
+{
+  "slice": "plc_io_siemens_s7_1200_g2",
+  "description": "Seed Siemens S7-1200 G2 CPUs and signal modules/boards. Original seed entries cite the Siemens V20 manual; entries added from local Siemens data sheets cite the local copy. No UL, SCCR, HazLoc, or safety claim beyond printed values.",
+  "products": [
+    {
+      "id": "6ES7214-1AH50-0XB0",
+      "article_number": "6ES7214-1AH50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "CPU 1214C DC/DC/DC",
+      "kind": "cpu",
+      "roles": [
+        "plc_cpu"
+      ],
+      "generation": "S7-1200 G2",
+      "safety_rated": false,
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "width": 80,
+      "height": 125,
+      "depth": 100,
+      "mounting": "DIN",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DI:PNP": 14,
+        "DO:PNP": 10
+      },
+      "supported_modules": [
+        "6ES7221-1BH50-0XB0",
+        "6ES7222-5BH50-0XB0",
+        "6ES7231-4HF50-0XB0",
+        "6ES7232-4HF50-0XB0"
+      ],
+      "max_modules": 10,
+      "expansion_power_ma": {
+        "value": 1600,
+        "unit": "mA"
+      },
+      "expansion_power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DI:PNP": 14,
+          "DO:PNP": 10
+        },
+        "expansion_power_ma": {
+          "value": 1600,
+          "unit": "mA"
+        },
+        "expansion_power_rail_v": {
+          "value": 5,
+          "unit": "V"
+        }
+      },
+      "capacity_note": "Single PNP application profile; all fourteen digital inputs and ten sourcing outputs are physical channels, not duplicated across alternative input modes.",
+      "expansion_note": "The manufacturer specifies ten combined SM+CM slots. This catalog contains only the four explicitly listed local SM types and no CM or SB devices, so the ten-slot bound applies only to this SM-only search. Expansion bus current is 5V DC; it is not a complete 24V field-load or power-supply budget.",
+      "source": {
+        "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/cpu-1214c/general-specifications-and-features?contentId=QQwhCsPNNHLgFJGmgvYSiA",
+        "checked_date": "2026-11-06",
+        "revision": "Siemens S7-1200 G2 manual collection V20, publication 12/2024",
+        "locator": "CPU 1214C: General table (1600mA expansion current at 5V DC) and CPU features table"
+      }
+    },
+    {
+      "id": "6ES7221-1BH50-0XB0",
+      "article_number": "6ES7221-1BH50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "SM 1221 DI 16x24VDC",
+      "kind": "module",
+      "roles": [
+        "plc_module"
+      ],
+      "generation": "S7-1200 G2",
+      "compatible_cpu_ids": [
+        "6ES7214-1AH50-0XB0"
+      ],
+      "safety_rated": false,
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "width": 30,
+      "height": 125,
+      "depth": 100,
+      "mounting": "DIN",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DI:PNP": 16
+      },
+      "power_ma": {
+        "value": 90,
+        "unit": "mA"
+      },
+      "power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DI:PNP": 16
+        },
+        "power_ma": {
+          "value": 90,
+          "unit": "mA"
+        },
+        "power_rail_v": {
+          "value": 5,
+          "unit": "V"
+        }
+      },
+      "capacity_note": "All sixteen inputs allocated to the selected PNP field-device interface; alternative sink/source applications are not additional channels.",
+      "source": {
+        "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/digital-signal-modules-sms/sm-1221-di-16x24vdc",
+        "checked_date": "2026-11-06",
+        "revision": "Siemens S7-1200 G2 manual collection V20, publication 12/2024",
+        "locator": "General specifications table: article, dimensions and 5V bus current; I/O characteristics table: physical channel count and electrical mode"
+      }
+    },
+    {
+      "id": "6ES7222-5BH50-0XB0",
+      "article_number": "6ES7222-5BH50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "SM 1222 DQ 16x24VDC",
+      "kind": "module",
+      "roles": [
+        "plc_module"
+      ],
+      "generation": "S7-1200 G2",
+      "compatible_cpu_ids": [
+        "6ES7214-1AH50-0XB0"
+      ],
+      "safety_rated": false,
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "width": 30,
+      "height": 125,
+      "depth": 100,
+      "mounting": "DIN",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DO:PNP": 16
+      },
+      "power_ma": {
+        "value": 120,
+        "unit": "mA"
+      },
+      "power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DO:PNP": 16
+        },
+        "power_ma": {
+          "value": 120,
+          "unit": "mA"
+        },
+        "power_rail_v": {
+          "value": 5,
+          "unit": "V"
+        }
+      },
+      "capacity_note": "Sixteen sourcing MOSFET outputs; field load current, common-group limits, protection and switching requirements need project review.",
+      "source": {
+        "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/digital-signal-modules-sms/sm-1222-dq-16x24vdc?contentId=JcSgyuD91RrJN9I0nldarQ",
+        "checked_date": "2026-11-06",
+        "revision": "Siemens S7-1200 G2 manual collection V20, publication 12/2024",
+        "locator": "General specifications table: article, dimensions and 5V bus current; I/O characteristics table: physical channel count and electrical mode"
+      }
+    },
+    {
+      "id": "6ES7231-4HF50-0XB0",
+      "article_number": "6ES7231-4HF50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "SM 1231 AI 8x14bit",
+      "kind": "module",
+      "roles": [
+        "plc_module"
+      ],
+      "generation": "S7-1200 G2",
+      "compatible_cpu_ids": [
+        "6ES7214-1AH50-0XB0"
+      ],
+      "safety_rated": false,
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "width": 30,
+      "height": 125,
+      "depth": 100,
+      "mounting": "DIN",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "AI:4-20mA": 8
+      },
+      "power_ma": {
+        "value": 75,
+        "unit": "mA"
+      },
+      "power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "AI:4-20mA": 8
+        },
+        "power_ma": {
+          "value": 75,
+          "unit": "mA"
+        },
+        "power_rail_v": {
+          "value": 5,
+          "unit": "V"
+        }
+      },
+      "capacity_note": "All eight analog inputs allocated to 4-20mA mode; mode is selected in groups of two. Alternative voltage/current ranges do not create more channels.",
+      "source": {
+        "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/analog-signal-modules-sms/sm-1231-ai-8x14bit?contentId=RlGjMZEieiCdBMWq14_n3A",
+        "checked_date": "2026-11-06",
+        "revision": "Siemens S7-1200 G2 manual collection V20, publication 12/2024",
+        "locator": "General specifications table: article, dimensions and 5V bus current; I/O characteristics table: physical channel count and electrical mode"
+      }
+    },
+    {
+      "id": "6ES7232-4HF50-0XB0",
+      "article_number": "6ES7232-4HF50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "SM 1232 AQ 8x14bit",
+      "kind": "module",
+      "roles": [
+        "plc_module"
+      ],
+      "generation": "S7-1200 G2",
+      "compatible_cpu_ids": [
+        "6ES7214-1AH50-0XB0"
+      ],
+      "safety_rated": false,
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "width": 30,
+      "height": 125,
+      "depth": 100,
+      "mounting": "DIN",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "AO:0-10V": 8
+      },
+      "power_ma": {
+        "value": 90,
+        "unit": "mA"
+      },
+      "power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "AO:0-10V": 8
+        },
+        "power_ma": {
+          "value": 90,
+          "unit": "mA"
+        },
+        "power_rail_v": {
+          "value": 5,
+          "unit": "V"
+        }
+      },
+      "capacity_note": "All eight analog outputs allocated to a 0-10V application within the specified +/-10V output range. Load impedance, scaling and project configuration require review; current-output modes are not additional channels.",
+      "source": {
+        "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/technical-specifications/analog-signal-modules-sms/sm-1232-aq-8x14bit?contentId=5a5CZK~JtHH5r0twv7MfHQ",
+        "checked_date": "2026-11-06",
+        "revision": "Siemens S7-1200 G2 manual collection V20, publication 12/2024",
+        "locator": "General specifications table: article, dimensions and 5V bus current; I/O characteristics table: physical channel count and electrical mode"
+      }
+    },
+    {
+      "id": "6ES7212-1AG50-0XB0",
+      "article_number": "6ES7212-1AG50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "CPU 1212C DC/DC/DC",
+      "kind": "cpu",
+      "roles": [
+        "plc_cpu"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7212-1AG50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72121AG500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "CPU 1212C DC/DC/DC: onboard 8 DI 24 V DC and 6 DO 24 V DC; 5 V DC backplane max 1000 mA; modules per system max 6; 70x125x100 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "safety_rated": false,
+      "max_modules": 6,
+      "width": 70,
+      "height": 125,
+      "depth": 100,
+      "mounting": "DIN",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DI:PNP": 8,
+        "DO:PNP": 6
+      },
+      "expansion_power_ma": {
+        "value": 1000,
+        "unit": "mA"
+      },
+      "expansion_power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "supported_modules": [
+        "6ES7221-1BH50-0XB0",
+        "6ES7222-5BH50-0XB0",
+        "6ES7231-4HF50-0XB0",
+        "6ES7232-4HF50-0XB0"
+      ],
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DI:PNP": 8,
+          "DO:PNP": 6
+        },
+        "expansion_power_ma": {
+          "value": 1000,
+          "unit": "mA"
+        }
+      }
+    },
+    {
+      "id": "6ES7212-1BG50-0XB0",
+      "article_number": "6ES7212-1BG50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "CPU 1212C AC/DC/RLY",
+      "kind": "cpu",
+      "roles": [
+        "plc_cpu"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7212-1BG50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72121BG500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "CPU 1212C AC/DC/RLY: onboard 8 DI 24 V DC and 6 relay DO 2 A; 5 V DC backplane max 1000 mA; modules per system max 6; 70x125x100 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "safety_rated": false,
+      "max_modules": 6,
+      "width": 70,
+      "height": 125,
+      "depth": 100,
+      "mounting": "DIN",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DI:PNP": 8,
+        "DO:relay": 6
+      },
+      "expansion_power_ma": {
+        "value": 1000,
+        "unit": "mA"
+      },
+      "expansion_power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "supported_modules": [
+        "6ES7221-1BH50-0XB0",
+        "6ES7222-5BH50-0XB0",
+        "6ES7231-4HF50-0XB0",
+        "6ES7232-4HF50-0XB0"
+      ],
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DI:PNP": 8,
+          "DO:relay": 6
+        },
+        "expansion_power_ma": {
+          "value": 1000,
+          "unit": "mA"
+        }
+      }
+    },
+    {
+      "id": "6ES7212-1HG50-0XB0",
+      "article_number": "6ES7212-1HG50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "CPU 1212C DC/DC/RLY",
+      "kind": "cpu",
+      "roles": [
+        "plc_cpu"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7212-1HG50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72121HG500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "CPU 1212C DC/DC/RLY: onboard 8 DI 24 V DC and 6 relay DO 2 A; 5 V DC backplane max 1000 mA; modules per system max 6; 70x125x100 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "safety_rated": false,
+      "max_modules": 6,
+      "width": 70,
+      "height": 125,
+      "depth": 100,
+      "mounting": "DIN",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DI:PNP": 8,
+        "DO:relay": 6
+      },
+      "expansion_power_ma": {
+        "value": 1000,
+        "unit": "mA"
+      },
+      "expansion_power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "supported_modules": [
+        "6ES7221-1BH50-0XB0",
+        "6ES7222-5BH50-0XB0",
+        "6ES7231-4HF50-0XB0",
+        "6ES7232-4HF50-0XB0"
+      ],
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DI:PNP": 8,
+          "DO:relay": 6
+        },
+        "expansion_power_ma": {
+          "value": 1000,
+          "unit": "mA"
+        }
+      }
+    },
+    {
+      "id": "6ES7214-1AF50-0XB0",
+      "article_number": "6ES7214-1AF50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "CPU 1214FC DC/DC/DC",
+      "kind": "cpu",
+      "roles": [
+        "plc_cpu"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7214-1AF50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72141AF500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "CPU 1214FC DC/DC/DC: failsafe; onboard 14 DI and 10 DO 24 V DC; no onboard F-I/O printed; PL e, SIL 3; 5 V DC backplane max 1600 mA; modules per system max 10; 80x125x100 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "safety_rated": true,
+      "max_modules": 10,
+      "width": 80,
+      "height": 125,
+      "depth": 100,
+      "mounting": "DIN",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DI:PNP": 14,
+        "DO:PNP": 10
+      },
+      "expansion_power_ma": {
+        "value": 1600,
+        "unit": "mA"
+      },
+      "expansion_power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "supported_modules": [
+        "6ES7221-1BH50-0XB0",
+        "6ES7222-5BH50-0XB0",
+        "6ES7231-4HF50-0XB0",
+        "6ES7232-4HF50-0XB0"
+      ],
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DI:PNP": 14,
+          "DO:PNP": 10
+        },
+        "expansion_power_ma": {
+          "value": 1600,
+          "unit": "mA"
+        },
+        "max_pl": "PLe",
+        "max_sil": "SIL 3"
+      },
+      "max_pl": "PLe",
+      "max_sil": "SIL 3"
+    },
+    {
+      "id": "6ES7214-1HF50-0XB0",
+      "article_number": "6ES7214-1HF50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "CPU 1214FC DC/DC/RLY",
+      "kind": "cpu",
+      "roles": [
+        "plc_cpu"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7214-1HF50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72141HF500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "CPU 1214FC DC/DC/RLY: failsafe; onboard 14 DI 24 V DC and 10 relay DO; no onboard F-I/O printed; PL e, SIL 3; 5 V DC backplane max 1600 mA; modules per system max 10; 80x125x100 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "safety_rated": true,
+      "max_modules": 10,
+      "width": 80,
+      "height": 125,
+      "depth": 100,
+      "mounting": "DIN",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DI:PNP": 14,
+        "DO:relay": 10
+      },
+      "expansion_power_ma": {
+        "value": 1600,
+        "unit": "mA"
+      },
+      "expansion_power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "supported_modules": [
+        "6ES7221-1BH50-0XB0",
+        "6ES7222-5BH50-0XB0",
+        "6ES7231-4HF50-0XB0",
+        "6ES7232-4HF50-0XB0"
+      ],
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DI:PNP": 14,
+          "DO:relay": 10
+        },
+        "expansion_power_ma": {
+          "value": 1600,
+          "unit": "mA"
+        },
+        "max_pl": "PLe",
+        "max_sil": "SIL 3"
+      },
+      "max_pl": "PLe",
+      "max_sil": "SIL 3"
+    },
+    {
+      "id": "6ES7214-1HH50-0XB0",
+      "article_number": "6ES7214-1HH50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "CPU 1214C DC/DC/RLY",
+      "kind": "cpu",
+      "roles": [
+        "plc_cpu"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7214-1HH50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72141HH500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "CPU 1214C DC/DC/RLY: onboard 14 DI 24 V DC and 10 relay DO 2 A; 5 V DC backplane max 1600 mA; modules per system max 10; 80x125x100 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "safety_rated": false,
+      "max_modules": 10,
+      "width": 80,
+      "height": 125,
+      "depth": 100,
+      "mounting": "DIN",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DI:PNP": 14,
+        "DO:relay": 10
+      },
+      "expansion_power_ma": {
+        "value": 1600,
+        "unit": "mA"
+      },
+      "expansion_power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "supported_modules": [
+        "6ES7221-1BH50-0XB0",
+        "6ES7222-5BH50-0XB0",
+        "6ES7231-4HF50-0XB0",
+        "6ES7232-4HF50-0XB0"
+      ],
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DI:PNP": 14,
+          "DO:relay": 10
+        },
+        "expansion_power_ma": {
+          "value": 1600,
+          "unit": "mA"
+        }
+      }
+    },
+    {
+      "id": "6ES7221-3BF50-0XB0",
+      "article_number": "6ES7221-3BF50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "SB 1221 DI 8x24VDC",
+      "kind": "module",
+      "roles": [
+        "plc_module"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7221-3BF50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72213BF500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "Technical specifications: I/O channel count and type, 5 V DC backplane current (where printed), dimensions 15x62x63 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "compatible_cpu_ids": [
+        "6ES7212-1AG50-0XB0",
+        "6ES7212-1BG50-0XB0",
+        "6ES7212-1HG50-0XB0",
+        "6ES7214-1AF50-0XB0",
+        "6ES7214-1AH50-0XB0",
+        "6ES7214-1HF50-0XB0",
+        "6ES7214-1HH50-0XB0"
+      ],
+      "safety_rated": false,
+      "width": 15,
+      "height": 62,
+      "depth": 63,
+      "mounting": "signal board",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DI:PNP": 8
+      },
+      "power_ma": {
+        "value": 0,
+        "unit": "mA"
+      },
+      "power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "capacity_note": "Digital input board: 8 DI 24 V DC sink/source. Datasheet prints no 5 V DC backplane current for this board; recorded as 0 mA (not a verified figure).",
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DI:PNP": 8
+        },
+        "power_ma": {
+          "value": 0,
+          "unit": "mA"
+        },
+        "power_rail_v": {
+          "value": 5,
+          "unit": "V"
+        }
+      }
+    },
+    {
+      "id": "6ES7222-5BF50-0XB0",
+      "article_number": "6ES7222-5BF50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "SB 1222 DQ 8x24VDC",
+      "kind": "module",
+      "roles": [
+        "plc_module"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7222-5BF50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72225BF500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "Technical specifications: I/O channel count and type, 5 V DC backplane current (where printed), dimensions 15x62x63 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "compatible_cpu_ids": [
+        "6ES7212-1AG50-0XB0",
+        "6ES7212-1BG50-0XB0",
+        "6ES7212-1HG50-0XB0",
+        "6ES7214-1AF50-0XB0",
+        "6ES7214-1AH50-0XB0",
+        "6ES7214-1HF50-0XB0",
+        "6ES7214-1HH50-0XB0"
+      ],
+      "safety_rated": false,
+      "width": 15,
+      "height": 62,
+      "depth": 63,
+      "mounting": "signal board",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DO:PNP": 8
+      },
+      "power_ma": {
+        "value": 0,
+        "unit": "mA"
+      },
+      "power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "capacity_note": "Digital output board: 8 DQ 24 V DC 0.1 A sink/source. Datasheet prints no 5 V DC backplane current; recorded as 0 mA (not a verified figure).",
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DO:PNP": 8
+        },
+        "power_ma": {
+          "value": 0,
+          "unit": "mA"
+        },
+        "power_rail_v": {
+          "value": 5,
+          "unit": "V"
+        }
+      }
+    },
+    {
+      "id": "6ES7223-7AF50-0XB0",
+      "article_number": "6ES7223-7AF50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "SB 1223 DI 4x5VDC/DQ 4x5VDC",
+      "kind": "module",
+      "roles": [
+        "plc_module"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7223-7AF50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72237AF500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "Technical specifications: I/O channel count and type, 5 V DC backplane current (where printed), dimensions 15x62x63 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "compatible_cpu_ids": [
+        "6ES7212-1AG50-0XB0",
+        "6ES7212-1BG50-0XB0",
+        "6ES7212-1HG50-0XB0",
+        "6ES7214-1AF50-0XB0",
+        "6ES7214-1AH50-0XB0",
+        "6ES7214-1HF50-0XB0",
+        "6ES7214-1HH50-0XB0"
+      ],
+      "safety_rated": false,
+      "width": 15,
+      "height": 62,
+      "depth": 63,
+      "mounting": "signal board",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DI:5V": 4,
+        "DO:5V": 4
+      },
+      "power_ma": {
+        "value": 0,
+        "unit": "mA"
+      },
+      "power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "capacity_note": "4 DI 5 V DC and 4 DQ 5 V DC 0.1 A. Datasheet prints no 5 V DC backplane current; recorded as 0 mA (not a verified figure).",
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DI:5V": 4,
+          "DO:5V": 4
+        },
+        "power_ma": {
+          "value": 0,
+          "unit": "mA"
+        },
+        "power_rail_v": {
+          "value": 5,
+          "unit": "V"
+        }
+      }
+    },
+    {
+      "id": "6ES7223-7BF50-0XB0",
+      "article_number": "6ES7223-7BF50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "SB 1223 DI 4x24VDC/DQ 4x24VDC",
+      "kind": "module",
+      "roles": [
+        "plc_module"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7223-7BF50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72237BF500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "Technical specifications: I/O channel count and type, 5 V DC backplane current (where printed), dimensions 15x62x63 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "compatible_cpu_ids": [
+        "6ES7212-1AG50-0XB0",
+        "6ES7212-1BG50-0XB0",
+        "6ES7212-1HG50-0XB0",
+        "6ES7214-1AF50-0XB0",
+        "6ES7214-1AH50-0XB0",
+        "6ES7214-1HF50-0XB0",
+        "6ES7214-1HH50-0XB0"
+      ],
+      "safety_rated": false,
+      "width": 15,
+      "height": 62,
+      "depth": 63,
+      "mounting": "signal board",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "DI:PNP": 4,
+        "DO:PNP": 4
+      },
+      "power_ma": {
+        "value": 0,
+        "unit": "mA"
+      },
+      "power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "capacity_note": "4 DI 24 V DC sink/source and 4 DQ 24 V DC 0.1 A sink/source. Datasheet prints no 5 V DC backplane current; recorded as 0 mA (not a verified figure).",
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "DI:PNP": 4,
+          "DO:PNP": 4
+        },
+        "power_ma": {
+          "value": 0,
+          "unit": "mA"
+        },
+        "power_rail_v": {
+          "value": 5,
+          "unit": "V"
+        }
+      }
+    },
+    {
+      "id": "6ES7231-4HD50-0XB0",
+      "article_number": "6ES7231-4HD50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "SB 1231 AI 4x14bit",
+      "kind": "module",
+      "roles": [
+        "plc_module"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7231-4HD50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72314HD500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "Technical specifications: I/O channel count and type, 5 V DC backplane current (where printed), dimensions 15x62x63 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "compatible_cpu_ids": [
+        "6ES7212-1AG50-0XB0",
+        "6ES7212-1BG50-0XB0",
+        "6ES7212-1HG50-0XB0",
+        "6ES7214-1AF50-0XB0",
+        "6ES7214-1AH50-0XB0",
+        "6ES7214-1HF50-0XB0",
+        "6ES7214-1HH50-0XB0"
+      ],
+      "safety_rated": false,
+      "width": 15,
+      "height": 62,
+      "depth": 63,
+      "mounting": "signal board",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "AI:4-20mA": 4
+      },
+      "power_ma": {
+        "value": 28,
+        "unit": "mA"
+      },
+      "power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "capacity_note": "4 AI, current or voltage differential inputs; current ranges 0-20 mA and 4-20 mA printed; 5 V DC backplane typ. 28 mA",
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "AI:4-20mA": 4
+        },
+        "power_ma": {
+          "value": 28,
+          "unit": "mA"
+        },
+        "power_rail_v": {
+          "value": 5,
+          "unit": "V"
+        }
+      }
+    },
+    {
+      "id": "6ES7232-4HD50-0XB0",
+      "article_number": "6ES7232-4HD50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "SB 1232 AQ 4x14bit",
+      "kind": "module",
+      "roles": [
+        "plc_module"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7232-4HD50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72324HD500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "Technical specifications: I/O channel count and type, 5 V DC backplane current (where printed), dimensions 15x62x63 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "compatible_cpu_ids": [
+        "6ES7212-1AG50-0XB0",
+        "6ES7212-1BG50-0XB0",
+        "6ES7212-1HG50-0XB0",
+        "6ES7214-1AF50-0XB0",
+        "6ES7214-1AH50-0XB0",
+        "6ES7214-1HF50-0XB0",
+        "6ES7214-1HH50-0XB0"
+      ],
+      "safety_rated": false,
+      "width": 15,
+      "height": 62,
+      "depth": 63,
+      "mounting": "signal board",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "AO:0-10V": 4,
+        "AO:4-20mA": 4
+      },
+      "power_ma": {
+        "value": 25,
+        "unit": "mA"
+      },
+      "power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "capacity_note": "4 AQ; output ranges -10 V to +10 V (which covers the 0-10 V range) and 0-20 mA / 4-20 mA; 5 V DC backplane typ. 25 mA",
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "AO:0-10V": 4,
+          "AO:4-20mA": 4
+        },
+        "power_ma": {
+          "value": 25,
+          "unit": "mA"
+        },
+        "power_rail_v": {
+          "value": 5,
+          "unit": "V"
+        }
+      }
+    },
+    {
+      "id": "6ES7233-4HD50-0XB0",
+      "article_number": "6ES7233-4HD50-0XB0",
+      "manufacturer": "Siemens",
+      "label": "SB 1233 AI 2x/AQ 2x",
+      "kind": "module",
+      "roles": [
+        "plc_module"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens data sheet 6ES7233-4HD50-0XB0 (local copy: CAD_Files/11_DataSheets/EN/6ES72334HD500XB0_datasheet_en.pdf)",
+        "revision": "Siemens English data sheet, local copy",
+        "locator": "Technical specifications: I/O channel count and type, 5 V DC backplane current (where printed), dimensions 15x62x63 mm",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "compatible_cpu_ids": [
+        "6ES7212-1AG50-0XB0",
+        "6ES7212-1BG50-0XB0",
+        "6ES7212-1HG50-0XB0",
+        "6ES7214-1AF50-0XB0",
+        "6ES7214-1AH50-0XB0",
+        "6ES7214-1HF50-0XB0",
+        "6ES7214-1HH50-0XB0"
+      ],
+      "safety_rated": false,
+      "width": 15,
+      "height": 62,
+      "depth": 63,
+      "mounting": "signal board",
+      "geometry_basis": "manufacturer dimensional envelope; not electro-enhanced CAD",
+      "capacities": {
+        "AI:4-20mA": 2,
+        "AO:0-10V": 2
+      },
+      "power_ma": {
+        "value": 29,
+        "unit": "mA"
+      },
+      "power_rail_v": {
+        "value": 5,
+        "unit": "V"
+      },
+      "capacity_note": "2 AI (0-20 mA / 4-20 mA printed) and 2 AQ (-10 V to +10 V, covering 0-10 V; 0-20 mA / 4-20 mA); 5 V DC backplane typ. 29 mA",
+      "properties": {
+        "generation": "S7-1200 G2",
+        "capacities": {
+          "AI:4-20mA": 2,
+          "AO:0-10V": 2
+        },
+        "power_ma": {
+          "value": 29,
+          "unit": "mA"
+        },
+        "power_rail_v": {
+          "value": 5,
+          "unit": "V"
+        }
+      }
+    }
+  ]
+}

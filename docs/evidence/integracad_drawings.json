@@ -1,0 +1,70 @@
+{
+  "moved": true,
+  "undo_db": true,
+  "undo_cad": true,
+  "redo_db": true,
+  "two_documents": true,
+  "native_move_db": true,
+  "native_undo_db": true,
+  "native_undo_cad": true,
+  "drawings": true,
+  "diagnostics": [
+    {
+      "name": "IA_Front",
+      "scale": 0.09166666666666666,
+      "scale_type": "Custom",
+      "edges": "[<Edge object at 0x603c0c13bfe0>, <Edge object at 0x603c06ad7fd0>, <Edge object at 0x603c0c1cb260>, <Edge object at 0x603c0c1cc480>, <Edge object at 0x603c0c3084b0>, <Edge object at 0x603c0c1b68f0>, <Edge object at 0x603c08aaed50>]",
+      "source": [
+        [
+          "Geometry001",
+          "BoundBox (0, 0, 0, 500, 7.5, 35)",
+          131250.0
+        ],
+        [
+          "Geometry002",
+          "BoundBox (0, 0, 0, 100, 75, 100)",
+          750000.0
+        ]
+      ]
+    },
+    {
+      "name": "IA_Side",
+      "scale": 0.09166666666666666,
+      "scale_type": "Custom",
+      "edges": "[<Edge object at 0x603c0c13bfe0>, <Edge object at 0x603c06ad7fd0>, <Edge object at 0x603c0c1cb260>, <Edge object at 0x603c0c1cc480>, <Edge object at 0x603c0c3084b0>, <Edge object at 0x603c0c1b68f0>, <Edge object at 0x603c08aaed50>, <Edge object at 0x603c0894f460>]",
+      "source": [
+        [
+          "Geometry001",
+          "BoundBox (0, 0, 0, 500, 7.5, 35)",
+          131250.0
+        ],
+        [
+          "Geometry002",
+          "BoundBox (0, 0, 0, 100, 75, 100)",
+          750000.0
+        ]
+      ]
+    },
+    {
+      "name": "IA_Top",
+      "scale": 0.09166666666666666,
+      "scale_type": "Custom",
+      "edges": "[<Edge object at 0x603c06ad7fd0>, <Edge object at 0x603c0c1cb260>, <Edge object at 0x603c0c1cc480>, <Edge object at 0x603c0c3084b0>, <Edge object at 0x603c0c1b68f0>, <Edge object at 0x603c08aaed50>, <Edge object at 0x603c0894f460>, <Edge object at 0x603c0c2d49a0>, <Edge object at 0x603c0c492ae0>, <Edge object at 0x603c01d43050>]",
+      "source": [
+        [
+          "Geometry001",
+          "BoundBox (0, 0, 0, 500, 7.5, 35)",
+          131250.0
+        ],
+        [
+          "Geometry002",
+          "BoundBox (0, 0, 0, 100, 75, 100)",
+          750000.0
+        ]
+      ]
+    }
+  ],
+  "directory": "/tmp/integracad-test-othx8rps",
+  "reopen_database": true,
+  "ok": true
+}
