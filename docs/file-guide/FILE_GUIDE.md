@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **308 project files**, **256 text files**, and **29,608 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **309 project files**, **256 text files**, and **29,608 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -199,7 +199,7 @@ Structured project data for terminal grounding spd; keys and values are explaine
 
 **Referenced by:** [catalogs/index.json](files/catalogs/index.json.md)
 
-## docs (165 files)
+## docs (166 files)
 
 ### docs/AGENT_ROSTER.md
 
@@ -1808,6 +1808,16 @@ Saved visual evidence: toolbar icons light. It documents a captured rendering, r
 Implementation plan: Plans & Design Specs. The companion lists its sections and direct file references.
 
 **Connects to:** [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/reports/manufacturer-sources.pdf
+
+[Source](../reports/manufacturer-sources.pdf) · [Explanation and every line](files/docs/reports/manufacturer-sources.pdf.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
 
 **Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
