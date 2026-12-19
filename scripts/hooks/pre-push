@@ -1,0 +1,9 @@
+#!/bin/sh
+# Versioned pre-push hook: run the full suite; block the push on any failure.
+# Enabled by: git config core.hooksPath scripts/hooks (already set in this clone).
+cd "$(git rev-parse --show-toplevel)" || exit 1
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.
+if ! python3 -W error::ResourceWarning -m unittest discover -s tests -q; then
+    echo "Test suite failed; push blocked. Fix the failures, then push again." >&2
+    exit 1
+fi

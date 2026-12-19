@@ -2828,14 +2828,23 @@
     {
       "source": "scripts/hooks/pre-commit",
       "companion": "docs/file-guide/files/scripts/hooks/pre-commit.md",
-      "sha256": "d0dce6981f8aa5dea537d93db0f0f389b8865429824edbb79b732beae87ff889",
-      "bytes": 608,
-      "lines": 11,
+      "sha256": "8ff85fdab8452cbb2fbef7f9aa9d610c2e1153b5b01c0d4e3588f6aeb20f1feb",
+      "bytes": 761,
+      "lines": 14,
       "python": false,
       "outgoing": [
         "scripts/explain_repository.py",
         "tests/test_retired_modules.py"
       ]
+    },
+    {
+      "source": "scripts/hooks/pre-push",
+      "companion": "docs/file-guide/files/scripts/hooks/pre-push.md",
+      "sha256": "171aaba27b278c5e5edd961bec394ff243fdd4c5a1de14b3f7ab62ae1445f751",
+      "bytes": 440,
+      "lines": 9,
+      "python": false,
+      "outgoing": []
     },
     {
       "source": "scripts/install_workbench.py",
@@ -2844,6 +2853,15 @@
       "bytes": 888,
       "lines": 20,
       "python": true,
+      "outgoing": []
+    },
+    {
+      "source": "scripts/new_worktree.sh",
+      "companion": "docs/file-guide/files/scripts/new_worktree.sh.md",
+      "sha256": "ba716db0bae5e4ee367113229c01615bfd51cbddee582d8637a52f10999864e6",
+      "bytes": 428,
+      "lines": 10,
+      "python": false,
       "outgoing": []
     },
     {
@@ -2880,6 +2898,15 @@
       "bytes": 16419,
       "lines": 48,
       "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "scripts/vendor_classify.py",
+      "companion": "docs/file-guide/files/scripts/vendor_classify.py.md",
+      "sha256": "2640e0e2347db0d00724a14e737e672e53cbac4dc115dd40b12ab10831421608",
+      "bytes": 1058,
+      "lines": 26,
+      "python": true,
       "outgoing": []
     },
     {
@@ -3614,6 +3641,17 @@
         "freecad/IntegraCADAlpha/drawings.py",
         "integracad/exports.py",
         "integracad/standards.py"
+      ]
+    },
+    {
+      "source": "tests/test_vendor_classify.py",
+      "companion": "docs/file-guide/files/tests/test_vendor_classify.py.md",
+      "sha256": "0bac9bff61c3a2902b2f4fb7ed606c4f1eb36e4895da5be435b3a6b17d30d103",
+      "bytes": 1210,
+      "lines": 27,
+      "python": true,
+      "outgoing": [
+        "scripts/vendor_classify.py"
       ]
     },
     {
