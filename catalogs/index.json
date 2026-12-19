@@ -6,7 +6,10 @@
     "siemens_plc_generation_segregation": "S7-1200 G2 and S7-1200 Classic hardware are strictly segregated.",
     "populated_roles": [
       "plc_cpu",
-      "plc_module"
+      "plc_module",
+      "power_supply",
+      "hmi",
+      "network_switch"
     ],
     "open_catalog_gaps": [
       "enclosure",
@@ -36,16 +39,13 @@
       "ssr",
       "relay",
       "control_transformer",
-      "power_supply",
       "dc_circuit_protector",
       "dc_ups",
       "panel_utility",
       "communications",
       "remote_io",
       "signal_conditioner",
-      "network_switch",
       "network_gateway",
-      "hmi",
       "thin_client",
       "safety_controller",
       "safety_contactor",
@@ -72,6 +72,8 @@
     ]
   },
   "files": [
-    "s7_1200_g2.json"
+    "s7_1200_g2.json",
+    "power_supply.json",
+    "hmi_network.json"
   ]
 }

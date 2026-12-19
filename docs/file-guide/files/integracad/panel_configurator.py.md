@@ -22,6 +22,7 @@ Incoming imports and literal references from other scanned files:
 - [integracad/catalog.py](catalog.py.md) — import on line 16.
 - [integracad/configurator.py](configurator.py.md) — import on line 14.
 - [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 44.
+- [tests/test_catalog_siemens_local.py](../tests/test_catalog_siemens_local.py.md) — import on line 16; literal reference on line 16.
 - [tests/test_configurator.py](../tests/test_configurator.py.md) — import on line 8; literal reference on line 8.
 - [tests/test_panel_configurator.py](../tests/test_panel_configurator.py.md) — import on line 3; literal reference on line 3.
 - [tests/test_sourced_catalog.py](../tests/test_sourced_catalog.py.md) — import on line 27; literal reference on line 27.

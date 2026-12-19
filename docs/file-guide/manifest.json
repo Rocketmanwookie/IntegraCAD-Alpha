@@ -61,22 +61,42 @@
       ]
     },
     {
+      "source": "catalogs/hmi_network.json",
+      "companion": "docs/file-guide/files/catalogs/hmi_network.json.md",
+      "sha256": "91b7034f93f1733ea78b2e908efef65008f5fc72eb79c8d86e790cebd07ff1a7",
+      "bytes": 15031,
+      "lines": 500,
+      "python": false,
+      "outgoing": []
+    },
+    {
       "source": "catalogs/index.json",
       "companion": "docs/file-guide/files/catalogs/index.json.md",
-      "sha256": "705d114f199f0e80b1913d18a0dfe1c9b25493b158bd11abac5b3cd18031486b",
-      "bytes": 2079,
-      "lines": 77,
+      "sha256": "8d1245b600e6713d3fcbf51a780b6342798bb3ce1393047bfd12d9de17e88156",
+      "bytes": 2128,
+      "lines": 79,
       "python": false,
       "outgoing": [
+        "catalogs/hmi_network.json",
+        "catalogs/power_supply.json",
         "catalogs/s7_1200_g2.json"
       ]
     },
     {
+      "source": "catalogs/power_supply.json",
+      "companion": "docs/file-guide/files/catalogs/power_supply.json.md",
+      "sha256": "490c7abe7fe3ff0e2dd7f17fdd455928e50a01d97b509db333164630bae660a6",
+      "bytes": 14562,
+      "lines": 440,
+      "python": false,
+      "outgoing": []
+    },
+    {
       "source": "catalogs/s7_1200_g2.json",
       "companion": "docs/file-guide/files/catalogs/s7_1200_g2.json.md",
-      "sha256": "f62b64b71c866ded71d35101b24501fe0b2aba748fabfb5955c693eed0c7a1ec",
-      "bytes": 10926,
-      "lines": 323,
+      "sha256": "5878ff3e197f694b7dd8f224af7837bbc3076e627544d053e19f5f52aa25005d",
+      "bytes": 37318,
+      "lines": 1193,
       "python": false,
       "outgoing": []
     },
@@ -2075,9 +2095,9 @@
     {
       "source": "integracad/configurator.py",
       "companion": "docs/file-guide/files/integracad/configurator.py.md",
-      "sha256": "2d71263bc904e81eb619693eb86cb1b1d2278aba8ec76cbce1ed0a3f59bb0bad",
-      "bytes": 10986,
-      "lines": 227,
+      "sha256": "9e654ea57f4039b1ebc5ba402a82842e0e3ac254de557d1605aeab47cf1f6718",
+      "bytes": 11692,
+      "lines": 241,
       "python": true,
       "outgoing": [
         "integracad/controlled_loads.py",
@@ -2670,6 +2690,22 @@
       ]
     },
     {
+      "source": "tests/test_catalog_siemens_local.py",
+      "companion": "docs/file-guide/files/tests/test_catalog_siemens_local.py.md",
+      "sha256": "1ecb74c0ccad086ae41ceee7bf6b7dfeaa08fa60b6e8333356fd7be0e6595b87",
+      "bytes": 16018,
+      "lines": 367,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
+        "integracad/configurator.py",
+        "integracad/engineering.py",
+        "integracad/panel_configurator.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
       "source": "tests/test_configurator.py",
       "companion": "docs/file-guide/files/tests/test_configurator.py.md",
       "sha256": "dd5c187d669620330676cf3df68539d7fd7417a292ac249683e803544db1155b",
@@ -2997,9 +3033,9 @@
     {
       "source": "tests/test_sourced_catalog.py",
       "companion": "docs/file-guide/files/tests/test_sourced_catalog.py.md",
-      "sha256": "4d72150445be3493368d7de1ca29f9304ecdc1e8bce8dbea0e77a02fd90a2166",
-      "bytes": 22945,
-      "lines": 479,
+      "sha256": "8079615c85a1b228d9b23b533955670dd31f9b0f4a8e9f27352d62378fd583cb",
+      "bytes": 23371,
+      "lines": 486,
       "python": true,
       "outgoing": [
         "freecad/IntegraCADAlpha/hardware_browser.py",
