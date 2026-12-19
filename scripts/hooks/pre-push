@@ -2,6 +2,9 @@
 # Versioned pre-push hook: run the full suite; block the push on any failure.
 # Enabled by: git config core.hooksPath scripts/hooks (already set in this clone).
 cd "$(git rev-parse --show-toplevel)" || exit 1
+# Git exports GIT_DIR and friends into hooks. Tests that run git in temp repos inherit them and
+# can commit into this repository, so clear them before the suite runs.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.
 if ! python3 -W error::ResourceWarning -m unittest discover -s tests -q; then
     echo "Test suite failed; push blocked. Fix the failures, then push again." >&2
