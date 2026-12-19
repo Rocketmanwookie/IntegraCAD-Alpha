@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **315 project files**, **262 text files**, and **29,861 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **316 project files**, **263 text files**, and **29,862 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -35,7 +35,17 @@ flowchart TD
 
 Connections below are statically found Python imports and exact file/module references with source line evidence, plus the inspected toolbar icon-name rule. They include optional and test imports. They are not a runtime call graph. Dynamic command names, shared database record kinds, paths assembled from fragments, FreeCAD callbacks, external callers and external documentation can connect files without an edge here. A file with no incoming edge is a review candidate, never automatic evidence that it can be removed.
 
-## Repository root (9 files)
+## Repository root (10 files)
+
+### .gitattributes
+
+[Source](../../.gitattributes) · [Explanation and every line](files/.gitattributes.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
 ### .gitignore
 
