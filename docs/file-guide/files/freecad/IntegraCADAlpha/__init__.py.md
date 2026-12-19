@@ -27,7 +27,7 @@ Incoming imports and literal references from other scanned files:
 - [tests/freecad/integracad_persistence_e2e.FCMacro](../../tests/freecad/integracad_persistence_e2e.FCMacro.md) — import on line 28; literal reference on line 28.
 - [tests/test_actual_io_workflow.py](../../tests/test_actual_io_workflow.py.md) — import on line 12; literal reference on line 12.
 - [tests/test_configurator_workflow.py](../../tests/test_configurator_workflow.py.md) — import on line 12; literal reference on line 12.
-- [tests/test_packaging.py](../../tests/test_packaging.py.md) — literal reference on line 18.
+- [tests/test_packaging.py](../../tests/test_packaging.py.md) — literal reference on line 21.
 - [tests/test_project_intake.py](../../tests/test_project_intake.py.md) — import on line 91; literal reference on line 91.
 
 ## Line-by-line walkthrough

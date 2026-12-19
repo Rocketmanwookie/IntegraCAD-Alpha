@@ -3501,9 +3501,9 @@
     {
       "source": "tests/test_packaging.py",
       "companion": "docs/file-guide/files/tests/test_packaging.py.md",
-      "sha256": "c709a8d095910e483728d9006f9523e49f00f6bbe5444271f6b3de34fe0d65de",
-      "bytes": 3655,
-      "lines": 61,
+      "sha256": "71da2c59e64faea38ebb18e65ed85c55d7f52c582ae445a0b74ee698952ef6b3",
+      "bytes": 3939,
+      "lines": 64,
       "python": true,
       "outgoing": [
         "LICENSE",

@@ -20,7 +20,7 @@ Incoming imports and literal references from other scanned files:
 - [package.xml](package.xml.md) — literal reference on line 7.
 - [scripts/explain_repository.py](scripts/explain_repository.py.md) — literal reference on line 34.
 - [scripts/package_workbench.py](scripts/package_workbench.py.md) — literal reference on line 20.
-- [tests/test_packaging.py](tests/test_packaging.py.md) — literal reference on line 18.
+- [tests/test_packaging.py](tests/test_packaging.py.md) — literal reference on line 21.
 
 ## Line-by-line walkthrough
 
