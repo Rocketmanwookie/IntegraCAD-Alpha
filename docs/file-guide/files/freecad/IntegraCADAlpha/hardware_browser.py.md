@@ -24,6 +24,7 @@ Incoming imports and literal references from other scanned files:
 - [tests/test_catalog_issue32.py](../../tests/test_catalog_issue32.py.md) — import on line 13; literal reference on line 13.
 - [tests/test_catalog_issue33.py](../../tests/test_catalog_issue33.py.md) — import on line 9; literal reference on line 9.
 - [tests/test_catalog_issue33_safety.py](../../tests/test_catalog_issue33_safety.py.md) — import on line 14; literal reference on line 14.
+- [tests/test_catalog_power_control.py](../../tests/test_catalog_power_control.py.md) — import on line 10; literal reference on line 10.
 - [tests/test_catalog_siemens_local.py](../../tests/test_catalog_siemens_local.py.md) — import on line 6; literal reference on line 6.
 - [tests/test_enclosure_pilot_catalog.py](../../tests/test_enclosure_pilot_catalog.py.md) — import on line 17; literal reference on line 8.
 - [tests/test_gui_edge_cases.py](../../tests/test_gui_edge_cases.py.md) — import on line 8; literal reference on line 8.

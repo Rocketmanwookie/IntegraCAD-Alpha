@@ -31,7 +31,11 @@
       "safety_device",
       "ground_bar",
       "din_rail",
-      "din_accessory"
+      "din_accessory",
+      "dc_ups",
+      "dc_circuit_protector",
+      "thermal_ac_hx",
+      "door_interface_port"
     ],
     "open_catalog_gaps": [
       "cable_entry",
@@ -50,8 +54,6 @@
       "ssr",
       "relay",
       "control_transformer",
-      "dc_circuit_protector",
-      "dc_ups",
       "panel_utility",
       "communications",
       "remote_io",
@@ -59,11 +61,9 @@
       "network_gateway",
       "thin_client",
       "horn",
-      "door_interface_port",
       "conductor_material",
       "cable_management",
       "thermal_cooling",
-      "thermal_ac_hx",
       "thermal_control",
       "bonding_jumper",
       "nameplate",
@@ -80,6 +80,7 @@
     "terminal_grounding_spd.json",
     "controlled_loads_protection_32.json",
     "safety_ground_issue33.json",
-    "din_rail_accessory.json"
+    "din_rail_accessory.json",
+    "power_control.json"
   ]
 }
