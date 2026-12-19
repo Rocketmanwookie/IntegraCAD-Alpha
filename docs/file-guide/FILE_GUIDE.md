@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **310 project files**, **257 text files**, and **29,728 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **325 project files**, **267 text files**, and **3,123,728 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -199,7 +199,7 @@ Structured project data for terminal grounding spd; keys and values are explaine
 
 **Referenced by:** [catalogs/index.json](files/catalogs/index.json.md)
 
-## docs (166 files)
+## docs (181 files)
 
 ### docs/AGENT_ROSTER.md
 
@@ -1040,6 +1040,156 @@ Agent workflow instructions: Triage labels. The companion lists its sections and
 **Connects to:** No direct scanned reference found.
 
 **Referenced by:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md)
+
+### docs/cad/G_ST70_XX_10176V.stp
+
+[Source](../cad/G_ST70_XX_10176V.stp) · [Explanation and every line](files/docs/cad/G_ST70_XX_10176V.stp.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10177V.dxf
+
+[Source](../cad/G_ST70_XX_10177V.dxf) · [Explanation and every line](files/docs/cad/G_ST70_XX_10177V.dxf.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10184V.stp
+
+[Source](../cad/G_ST70_XX_10184V.stp) · [Explanation and every line](files/docs/cad/G_ST70_XX_10184V.stp.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10185V.dxf
+
+[Source](../cad/G_ST70_XX_10185V.dxf) · [Explanation and every line](files/docs/cad/G_ST70_XX_10185V.dxf.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10190V.stp
+
+[Source](../cad/G_ST70_XX_10190V.stp) · [Explanation and every line](files/docs/cad/G_ST70_XX_10190V.stp.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10191V.dxf
+
+[Source](../cad/G_ST70_XX_10191V.dxf) · [Explanation and every line](files/docs/cad/G_ST70_XX_10191V.dxf.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10204V.stp
+
+[Source](../cad/G_ST70_XX_10204V.stp) · [Explanation and every line](files/docs/cad/G_ST70_XX_10204V.stp.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10205V.dxf
+
+[Source](../cad/G_ST70_XX_10205V.dxf) · [Explanation and every line](files/docs/cad/G_ST70_XX_10205V.dxf.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10208V.stp
+
+[Source](../cad/G_ST70_XX_10208V.stp) · [Explanation and every line](files/docs/cad/G_ST70_XX_10208V.stp.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10209V.dxf
+
+[Source](../cad/G_ST70_XX_10209V.dxf) · [Explanation and every line](files/docs/cad/G_ST70_XX_10209V.dxf.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10280V.edz
+
+[Source](../cad/G_ST70_XX_10280V.edz) · [Explanation and every line](files/docs/cad/G_ST70_XX_10280V.edz.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10288V.edz
+
+[Source](../cad/G_ST70_XX_10288V.edz) · [Explanation and every line](files/docs/cad/G_ST70_XX_10288V.edz.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10294V.edz
+
+[Source](../cad/G_ST70_XX_10294V.edz) · [Explanation and every line](files/docs/cad/G_ST70_XX_10294V.edz.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10308V.edz
+
+[Source](../cad/G_ST70_XX_10308V.edz) · [Explanation and every line](files/docs/cad/G_ST70_XX_10308V.edz.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### docs/cad/G_ST70_XX_10312V.edz
+
+[Source](../cad/G_ST70_XX_10312V.edz) · [Explanation and every line](files/docs/cad/G_ST70_XX_10312V.edz.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
 ### docs/datasheets/3SK21121AA10_datasheet_en.pdf
 

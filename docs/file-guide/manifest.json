@@ -1187,6 +1187,141 @@
       "outgoing": []
     },
     {
+      "source": "docs/cad/G_ST70_XX_10176V.stp",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10176V.stp.md",
+      "sha256": "611fdc0c5b034b3f31a050c414dbf89951c1814614d865c149b8a60f72663416",
+      "bytes": 18599348,
+      "lines": 349450,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10177V.dxf",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10177V.dxf.md",
+      "sha256": "120670da33df99b46b57c71539c7748ba0e2b42e1c6c12fc0bada97453a24736",
+      "bytes": 4700800,
+      "lines": 684444,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10184V.stp",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10184V.stp.md",
+      "sha256": "10e40d0c4cd6497ade8cec7077634a4424e85362515361a3d8cda1f8c5a68c58",
+      "bytes": 8471969,
+      "lines": 164953,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10185V.dxf",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10185V.dxf.md",
+      "sha256": "f8186b428729bc690c79a250a5e8bf1ac0f86e966d3f0aac98205ff4dbc16ba8",
+      "bytes": 2864206,
+      "lines": 359538,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10190V.stp",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10190V.stp.md",
+      "sha256": "39b33e4254e205f2db6fdb65f9eb781d93fba09cadb61b3673e0f3e2bb24e775",
+      "bytes": 8669539,
+      "lines": 167526,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10191V.dxf",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10191V.dxf.md",
+      "sha256": "9fa11eb890b9530e9056f43cdf87037aa1f3c71dfbd2cdf1f1162960bdba275c",
+      "bytes": 3022510,
+      "lines": 375800,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10204V.stp",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10204V.stp.md",
+      "sha256": "9c526496171854e7ee8bcb8279c8e58c83eed8a0068d696e036dcfe6824e59d4",
+      "bytes": 8437712,
+      "lines": 164736,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10205V.dxf",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10205V.dxf.md",
+      "sha256": "c28becd5a01d57a18ef8c70b9f4033155fd525aeb78ae928f5b0ae0d99e4c81f",
+      "bytes": 2540075,
+      "lines": 326762,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10208V.stp",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10208V.stp.md",
+      "sha256": "82943494bc65f6beb6998530414e17f92c6500b54c4dd29221693c21e16c9c74",
+      "bytes": 8554435,
+      "lines": 166179,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10209V.dxf",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10209V.dxf.md",
+      "sha256": "f902875d88d7667ba500608592053d2dd2f5bce7e4c86144a549e9af2b928018",
+      "bytes": 2626880,
+      "lines": 334612,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10280V.edz",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10280V.edz.md",
+      "sha256": "6b42d95d23316d65740ed85515f5bf2262f4db4c604f926562d97a878752a09d",
+      "bytes": 3760740,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10288V.edz",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10288V.edz.md",
+      "sha256": "4d5f5dabac8108282f95d13ee8556f9a9948254c3f008dc126f33502af19df25",
+      "bytes": 2167149,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10294V.edz",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10294V.edz.md",
+      "sha256": "1d8b93b754b89e880a5e7bf0818ad836ec4e3a7a8f509b512a15d70bb5574660",
+      "bytes": 2167505,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10308V.edz",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10308V.edz.md",
+      "sha256": "adba50b3608b4f444eab8e0a449bd1d218c458a6352d94809ce069a28b47a126",
+      "bytes": 1643089,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "docs/cad/G_ST70_XX_10312V.edz",
+      "companion": "docs/file-guide/files/docs/cad/G_ST70_XX_10312V.edz.md",
+      "sha256": "d36a51f75edcf34cca0304b931bccb67c85c6368a9cdb75105ff762cc012bd93",
+      "bytes": 1627403,
+      "lines": null,
+      "python": false,
+      "outgoing": []
+    },
+    {
       "source": "docs/datasheets/3SK21121AA10_datasheet_en.pdf",
       "companion": "docs/file-guide/files/docs/datasheets/3SK21121AA10_datasheet_en.pdf.md",
       "sha256": "03bcdfddc0626e66f74daa4c37509ae5cd9ccb165942956154b0028284e1ab9a",
