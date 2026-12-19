@@ -6,7 +6,7 @@
 
 Repository text/configuration file; its original content and line explanations follow.
 
-Source SHA-256: `11a3d28a1b4cf1b4671dbc0f57230e673ff384c02c31dd2797614d68cf73a4f1`. Size: 241,847 bytes.
+Source SHA-256: `ba4090d66d3e1594660d37a43a6fec4bfd5a24fb884db9c5e02e6b18700ed983`. Size: 241,852 bytes.
 
 ## What it connects to
 
@@ -16,7 +16,7 @@ No direct reference found within the scanned source set. This does not prove the
 
 Incoming imports and literal references from other scanned files:
 
-No direct reference found within the scanned source set. This does not prove the file is unused.
+- [scripts/build_sources_report.py](../../scripts/build_sources_report.py.md) — literal reference on line 1.
 
 ## Binary contents
 
