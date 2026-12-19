@@ -99,11 +99,12 @@ class CatalogRegistrationTests(unittest.TestCase):
         self.assertEqual(by[ENCLOSURE_HOFFMAN]['ul_status'], 'UL_Listed')
         self.assertIsNone(by[ENCLOSURE_HOFFMAN]['ul_ccn'])
 
-    def test_din_rail_stays_an_open_gap_and_populated_roles_grow(self):
+    def test_din_rail_is_populated_by_din_rail_accessory_slice_and_populated_roles_grow(self):
         scope = _catalog()['scope']
-        self.assertIn('din_rail', scope['open_catalog_gaps'])
-        self.assertIn('din_accessory', scope['open_catalog_gaps'])
-        self.assertNotIn('din_rail', scope['populated_roles'])
+        self.assertNotIn('din_rail', scope['open_catalog_gaps'])
+        self.assertNotIn('din_accessory', scope['open_catalog_gaps'])
+        self.assertIn('din_rail', scope['populated_roles'])
+        self.assertIn('din_accessory', scope['populated_roles'])
         for role in ('enclosure', 'backplate', 'pushbutton', 'indicator', 'stack_light', 'safety_controller'):
             self.assertIn(role, scope['populated_roles'])
         all_roles = {r for sub in STANDARD_PANEL_SUBSYSTEMS.values() for r in sub['roles']}

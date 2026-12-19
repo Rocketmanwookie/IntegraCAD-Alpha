@@ -129,7 +129,7 @@ class ProjectCase1ConveyorIntegrationTests(unittest.TestCase):
                 self.assertEqual(cand['review_status'], 'needs_review')
 
     def test_remote_io_and_wiring_roles_are_open_gaps_with_no_fabricated_candidates(self):
-        for role in ('remote_io', 'din_rail'):
+        for role in ('remote_io',):
             self.assertIn(role, self.catalog['scope']['open_catalog_gaps'])
             self.assertFalse(
                 [p for p in self.catalog['products'] if role in p['roles']],

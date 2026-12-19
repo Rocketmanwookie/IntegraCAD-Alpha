@@ -350,10 +350,10 @@ class SiemensLocalUL508AAndBrowserSeamTests(unittest.TestCase):
     def test_hardware_browser_surfaces_and_filters_all_newly_added_siemens_categories(self):
         catalog = read_catalog(default_hardware_catalog_path())
         items = catalog_items(catalog)
-        self.assertEqual(len(items), 60)
+        self.assertEqual(len(items), 63)
         self.assertEqual(
             categories(items),
-            ['Backplate', 'Circuit breaker', 'Contactor', 'CPU', 'Disconnect', 'Enclosure', 'Ground bar', 'Ground terminal', 'HMI', 'Indicator', 'Interlock', 'Motor starter', 'Network switch', 'Overload relay', 'Power supply', 'Pushbutton', 'Safety contactor', 'Safety controller', 'Safety device', 'Signal module', 'Stack light', 'Surge protective device', 'Terminal strip', 'Vfd', 'Wire duct'],
+            ['Backplate', 'Circuit breaker', 'Contactor', 'CPU', 'Din accessory', 'Din rail', 'Disconnect', 'Enclosure', 'Ground bar', 'Ground terminal', 'HMI', 'Indicator', 'Interlock', 'Motor starter', 'Network switch', 'Overload relay', 'Power supply', 'Pushbutton', 'Safety contactor', 'Safety controller', 'Safety device', 'Signal module', 'Stack light', 'Surge protective device', 'Terminal strip', 'Vfd', 'Wire duct'],
         )
         self.assertEqual(len(filter_items(items, 'CPU', '1214FC')), 2)
         self.assertEqual(len(filter_items(items, 'Power supply', 'PSU6200')), 4)

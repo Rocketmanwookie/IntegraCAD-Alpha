@@ -29,11 +29,11 @@
       "vfd",
       "safety_contactor",
       "safety_device",
-      "ground_bar"
+      "ground_bar",
+      "din_rail",
+      "din_accessory"
     ],
     "open_catalog_gaps": [
-      "din_rail",
-      "din_accessory",
       "cable_entry",
       "fastener",
       "enclosure_accessory",
@@ -79,6 +79,7 @@
     "pilot_stack_safety_3sk.json",
     "terminal_grounding_spd.json",
     "controlled_loads_protection_32.json",
-    "safety_ground_issue33.json"
+    "safety_ground_issue33.json",
+    "din_rail_accessory.json"
   ]
 }

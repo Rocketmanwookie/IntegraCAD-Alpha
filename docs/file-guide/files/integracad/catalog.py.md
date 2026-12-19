@@ -24,6 +24,7 @@ Incoming imports and literal references from other scanned files:
 - [tests/test_catalog_issue33_safety.py](../tests/test_catalog_issue33_safety.py.md) — import on line 15; literal reference on line 15.
 - [tests/test_catalog_siemens_local.py](../tests/test_catalog_siemens_local.py.md) — import on line 13; literal reference on line 13.
 - [tests/test_enclosure_pilot_catalog.py](../tests/test_enclosure_pilot_catalog.py.md) — import on line 24; literal reference on line 24.
+- [tests/test_panel_accessory_gaps.py](../tests/test_panel_accessory_gaps.py.md) — import on line 14; literal reference on line 14.
 - [tests/test_sourced_catalog.py](../tests/test_sourced_catalog.py.md) — import on line 17; literal reference on line 17.
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):
