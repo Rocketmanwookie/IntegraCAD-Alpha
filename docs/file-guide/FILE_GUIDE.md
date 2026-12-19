@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **311 project files**, **258 text files**, and **29,786 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **315 project files**, **262 text files**, and **29,861 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -2551,7 +2551,7 @@ Historical activity or verification record: Activity log — 2026-11-23. The com
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md)
 
-## scripts (7 files)
+## scripts (10 files)
 
 ### scripts/build_sources_report.py
 
@@ -2590,6 +2590,16 @@ Repository text/configuration file; its original content and line explanations f
 
 **Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
+### scripts/hooks/pre-push
+
+[Source](../../scripts/hooks/pre-push) · [Explanation and every line](files/scripts/hooks/pre-push.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
 ### scripts/install_workbench.py
 
 [Source](../../scripts/install_workbench.py) · [Explanation and every line](files/scripts/install_workbench.py.md)
@@ -2599,6 +2609,16 @@ Installs a symlink from a chosen FreeCAD Mod directory to this checkout, refusin
 **Connects to:** No direct scanned reference found.
 
 **Referenced by:** [docs/IO_INTAKE_TEST_DRIVE.md](files/docs/IO_INTAKE_TEST_DRIVE.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+### scripts/new_worktree.sh
+
+[Source](../../scripts/new_worktree.sh) · [Explanation and every line](files/scripts/new_worktree.sh.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
 ### scripts/package_workbench.py
 
@@ -2639,7 +2659,21 @@ Defines the standalone interactive mind-map page; the guide generator fills its 
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
-## tests (54 files)
+### scripts/vendor_classify.py
+
+[Source](../../scripts/vendor_classify.py) · [Explanation and every line](files/scripts/vendor_classify.py.md)
+
+Classify a file as belonging to a manufacturer, by explicit word.
+
+Word boundaries stop substrings from matching: 'nvent' must not match 'Inventory' or
+'Convention', and 'hammond' must not match an unrelated word. Used when sorting
+downloaded files into vendor folders; a non-vendor file must classify as [].
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [tests/test_vendor_classify.py](files/tests/test_vendor_classify.py.md)
+
+## tests (55 files)
 
 ### tests/freecad/integracad_addons_portable.FCMacro
 
@@ -3205,6 +3239,16 @@ Automated regression tests for terminals persistence. Tests for Siemens EPLAN XM
 Automated regression tests for ul508a gate. Tests for UL 508A Listing Gate across parts DB, CSV, SVG, review JSON, and TechDraw tables (#3).
 
 **Connects to:** [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/standards.py](files/integracad/standards.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### tests/test_vendor_classify.py
+
+[Source](../../tests/test_vendor_classify.py) · [Explanation and every line](files/tests/test_vendor_classify.py.md)
+
+Automated regression tests for vendor classify. Fixtures for scripts/vendor_classify.py: real vendor names match, look-alikes do not.
+
+**Connects to:** [scripts/vendor_classify.py](files/scripts/vendor_classify.py.md)
 
 **Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
