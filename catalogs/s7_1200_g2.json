@@ -1,6 +1,6 @@
 {
-  "slice": "s7_1200_g2",
-  "description": "Seed Siemens S7-1200 G2 CPUs and signal modules/boards from local Siemens data sheets; no UL, SCCR, HazLoc, or safety claim beyond printed values.",
+  "slice": "plc_io_siemens_s7_1200_g2",
+  "description": "Seed Siemens S7-1200 G2 CPUs and signal modules/boards. Original seed entries cite the Siemens V20 manual; entries added from local Siemens data sheets cite the local copy. No UL, SCCR, HazLoc, or safety claim beyond printed values.",
   "products": [
     {
       "id": "6ES7214-1AH50-0XB0",

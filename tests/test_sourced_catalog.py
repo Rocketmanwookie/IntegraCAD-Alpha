@@ -44,7 +44,7 @@ class SourcedCatalogLoaderTests(unittest.TestCase):
         self.assertGreater(len(catalog['scope']['open_catalog_gaps']), 0)
 
         articles = [p['article_number'] for p in catalog['products']]
-        # #29 seed was these five; #30 adds the Siemens slices (power_supply.json, hmi_network.json, expanded s7_1200_g2.json).
+        # Seed order is stable: the five original seed entries come first.
         self.assertEqual(
             articles[:5],
             [

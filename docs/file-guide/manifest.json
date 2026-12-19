@@ -85,8 +85,8 @@
     {
       "source": "catalogs/power_supply.json",
       "companion": "docs/file-guide/files/catalogs/power_supply.json.md",
-      "sha256": "5a1b6bbb510b65c7bf29b1564e00102cf5523de402f1287b93dd4efdb685b8b6",
-      "bytes": 13721,
+      "sha256": "490c7abe7fe3ff0e2dd7f17fdd455928e50a01d97b509db333164630bae660a6",
+      "bytes": 14562,
       "lines": 440,
       "python": false,
       "outgoing": []
@@ -94,8 +94,8 @@
     {
       "source": "catalogs/s7_1200_g2.json",
       "companion": "docs/file-guide/files/catalogs/s7_1200_g2.json.md",
-      "sha256": "0d769966b20f2bf83435de1df091bc8edee4d21e46c371daf17312ed85eb8a45",
-      "bytes": 37217,
+      "sha256": "5878ff3e197f694b7dd8f224af7837bbc3076e627544d053e19f5f52aa25005d",
+      "bytes": 37318,
       "lines": 1193,
       "python": false,
       "outgoing": []
@@ -3033,8 +3033,8 @@
     {
       "source": "tests/test_sourced_catalog.py",
       "companion": "docs/file-guide/files/tests/test_sourced_catalog.py.md",
-      "sha256": "30cbd0bd4e077f2b113225185174389800c99b612e91afd2f559a5ecab96406d",
-      "bytes": 23424,
+      "sha256": "8079615c85a1b228d9b23b533955670dd31f9b0f4a8e9f27352d62378fd583cb",
+      "bytes": 23371,
       "lines": 486,
       "python": true,
       "outgoing": [
