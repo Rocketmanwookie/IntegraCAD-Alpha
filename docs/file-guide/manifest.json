@@ -1915,8 +1915,8 @@
     {
       "source": "docs/reports/manufacturer-sources.pdf",
       "companion": "docs/file-guide/files/docs/reports/manufacturer-sources.pdf.md",
-      "sha256": "11a3d28a1b4cf1b4671dbc0f57230e673ff384c02c31dd2797614d68cf73a4f1",
-      "bytes": 241847,
+      "sha256": "ba4090d66d3e1594660d37a43a6fec4bfd5a24fb884db9c5e02e6b18700ed983",
+      "bytes": 241852,
       "lines": null,
       "python": false,
       "outgoing": []
@@ -2750,6 +2750,17 @@
         "freecad/IntegraCADAlpha/__init__.py",
         "integracad/__init__.py",
         "integracad_server/__init__.py"
+      ]
+    },
+    {
+      "source": "scripts/build_sources_report.py",
+      "companion": "docs/file-guide/files/scripts/build_sources_report.py.md",
+      "sha256": "bc138e6eb5ea6e7672ac153a2ea731ed475c453f6c8cf839b8cb57e73981ccdf",
+      "bytes": 5575,
+      "lines": 120,
+      "python": true,
+      "outgoing": [
+        "docs/reports/manufacturer-sources.pdf"
       ]
     },
     {
