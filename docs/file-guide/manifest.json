@@ -2766,9 +2766,9 @@
     {
       "source": "scripts/explain_repository.py",
       "companion": "docs/file-guide/files/scripts/explain_repository.py.md",
-      "sha256": "6b3e338de1838e3f63cb70cd46a50080f74a3d4ecd082bf3e17fc47139bb51ab",
-      "bytes": 60187,
-      "lines": 868,
+      "sha256": "d2220886792b3d1ae6f78f85f4894c71023081be58d0051e9b16924d3ee8d068",
+      "bytes": 60443,
+      "lines": 872,
       "python": true,
       "outgoing": [
         ".gitignore",
@@ -3255,6 +3255,15 @@
       "outgoing": [
         "integracad/engineering.py"
       ]
+    },
+    {
+      "source": "tests/test_example_terminal_maps.py",
+      "companion": "docs/file-guide/files/tests/test_example_terminal_maps.py.md",
+      "sha256": "dc3c24724e6b35d70a08a4fd0d3cac42ede0519ea3ed4290473a8d3a964713f9",
+      "bytes": 2119,
+      "lines": 54,
+      "python": true,
+      "outgoing": []
     },
     {
       "source": "tests/test_exports.py",

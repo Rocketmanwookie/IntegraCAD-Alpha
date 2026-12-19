@@ -119,8 +119,12 @@ def source_paths():
         ['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'], cwd=ROOT
     ).decode()
     paths = {Path(name) for name in raw.split('\0') if name}
+    # docs/cad holds manufacturer CAD binaries (tens of MB). They stay in Git but are not
+    # copied into the guide; the terminal maps beside them are the reviewable data.
     return sorted(path for path in paths
-                  if not path.is_relative_to(OUTPUT) and (ROOT / path).is_file())
+                  if not path.is_relative_to(OUTPUT)
+                  and not path.is_relative_to(Path('docs/cad'))
+                  and (ROOT / path).is_file())
 
 
 def code(value):
