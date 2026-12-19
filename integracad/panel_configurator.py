@@ -216,13 +216,53 @@ def _constraint(spec):
         for count in value.values():_whole(count,0)
 
 
-def _matches(actual,spec):
+_KEY_UNIT_SUFFIXES = (
+    ('_w_at_l35l35', 'W'),
+    ('_ka', 'kA'),
+    ('_ma', 'mA'),
+    ('_mm', 'mm'),
+    ('_v', 'V'),
+    ('_a', 'A'),
+)
+_EXACT_KEY_UNITS = {
+    'va_rating': 'VA',
+    'port_count_copper': 'count',
+    'channels': 'count',
+    'phases': 'count',
+}
+
+
+def _implied_unit_for_key(key):
+    if not isinstance(key, str):
+        return None
+    if key in _EXACT_KEY_UNITS:
+        return _EXACT_KEY_UNITS[key]
+    for suffix, unit in _KEY_UNIT_SUFFIXES:
+        if key.endswith(suffix):
+            return unit
+    return None
+
+
+def _matches_plain_unit_key(key, actual, unit):
+    return (
+        isinstance(actual, (int, float))
+        and not isinstance(actual, bool)
+        and _implied_unit_for_key(key) == unit
+    )
+
+
+def _matches(actual,spec,key=None):
     _constraint(spec);op=spec['op'];required=spec['value'];unit=spec.get('unit')
     if op=='covers':
-        if not isinstance(actual,dict) or actual.get('unit')!=unit:return False
-        if 'min' in actual and 'max' in actual:
-            return _number(actual['min'])<=required<=_number(actual['max'])
-    if unit and op!='capacity':actual=_measurement(actual,unit)
+        if isinstance(actual,dict):
+            if actual.get('unit')!=unit:return False
+            if 'min' in actual and 'max' in actual:
+                return _number(actual['min'])<=required<=_number(actual['max'])
+        elif not _matches_plain_unit_key(key,actual,unit):
+            return False
+    if unit and op!='capacity':
+        if _matches_plain_unit_key(key,actual,unit):actual=_number(actual)
+        else:actual=_measurement(actual,unit)
     if op=='min':return actual>=required
     if op=='max':return actual<=required
     if op=='eq':return type(actual) is type(required) and actual==required if isinstance(required,bool) else actual==required
@@ -375,7 +415,7 @@ def recommend_system(records,catalog,requirements):
     derived,unresolved=_derive(records,items,policies)
     proposals=[];seen=set();seen_ids=set();blocked_roles={issue['role'] for issue in unresolved}
     for item in items:
-        if not isinstance(item,dict) or item.get('role') not in ROLE_FACTS:
+        if not isinstance(item,dict) or item.get('role') not in EXTENDED_ROLE_FACTS:
             unresolved.append({'role':item.get('role') if isinstance(item,dict) else None,'missing':['recognized role'],'reason':'Use a documented canonical panel role'})
             continue
         role=item['role']
@@ -394,7 +434,7 @@ def recommend_system(records,catalog,requirements):
         except (ValueError,TypeError):quantity=None;missing.append('quantity')
         constraints=item.get('constraints',{})
         if not isinstance(constraints,dict):constraints={};missing.append('constraints object')
-        missing.extend(key for key in ROLE_FACTS[role] if key not in constraints)
+        missing.extend(key for key in EXTENDED_ROLE_FACTS[role] if key not in constraints)
         for key,spec in constraints.items():
             try:_constraint(spec)
             except (ValueError,TypeError) as exc:missing.append(key+': '+str(exc))
@@ -420,7 +460,7 @@ def recommend_system(records,catalog,requirements):
                 if product.get('generation')!=generation:reasons.append('hardware generation compatibility')
             for key,spec in constraints.items():
                 try:
-                    if key not in properties or not _matches(properties[key],spec):reasons.append(key+' constraint')
+                    if key not in properties or not _matches(properties[key],spec,key=key):reasons.append(key+' constraint')
                 except (ValueError,TypeError):reasons.append(key+' value/unit evidence')
             if reasons:excluded.append({'article_number':article,'reasons':reasons})
             else:candidates.append(copy.deepcopy(product))

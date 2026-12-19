@@ -18,7 +18,7 @@ Incoming imports and literal references from other scanned files:
 
 - [docs/FILE_CLEANUP_AUDIT.md](../../docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 140.
 - [docs/RESTART_HANDOFF.md](../../docs/RESTART_HANDOFF.md.md) — literal reference on line 39.
-- [scripts/explain_repository.py](../explain_repository.py.md) — literal reference on line 76.
+- [scripts/explain_repository.py](../explain_repository.py.md) — literal reference on line 77.
 
 ## Line-by-line walkthrough
 

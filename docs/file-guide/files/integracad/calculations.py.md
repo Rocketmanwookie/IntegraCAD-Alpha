@@ -19,7 +19,7 @@ Incoming imports and literal references from other scanned files:
 - [freecad/IntegraCADAlpha/commands.py](../freecad/IntegraCADAlpha/commands.py.md) — import on line 1028; import on line 1089; import on line 437; import on line 483; literal reference on line 437.
 - [freecad/IntegraCADAlpha/contract.py](../freecad/IntegraCADAlpha/contract.py.md) — import on line 69; literal reference on line 69.
 - [integracad/exports.py](exports.py.md) — import on line 15.
-- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 45.
+- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 46.
 - [tests/freecad/integracad_persistence_e2e.FCMacro](../tests/freecad/integracad_persistence_e2e.FCMacro.md) — import on line 24; literal reference on line 24.
 - [tests/test_acceptance_package.py](../tests/test_acceptance_package.py.md) — import on line 7; literal reference on line 7.
 - [tests/test_calculations_persistence.py](../tests/test_calculations_persistence.py.md) — import on line 10; literal reference on line 10.
