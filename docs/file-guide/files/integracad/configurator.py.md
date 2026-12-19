@@ -23,6 +23,7 @@ Incoming imports and literal references from other scanned files:
 - [freecad/IntegraCADAlpha/commands.py](../freecad/IntegraCADAlpha/commands.py.md) — import on line 565; literal reference on line 565.
 - [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 42.
 - [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](../tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md) — import on line 37; literal reference on line 37.
+- [tests/test_catalog_integration_34.py](../tests/test_catalog_integration_34.py.md) — import on line 25; literal reference on line 25.
 - [tests/test_catalog_siemens_local.py](../tests/test_catalog_siemens_local.py.md) — import on line 14; literal reference on line 14.
 - [tests/test_configurator.py](../tests/test_configurator.py.md) — import on line 6; literal reference on line 6.
 - [tests/test_enclosure_pilot_catalog.py](../tests/test_enclosure_pilot_catalog.py.md) — import on line 25; literal reference on line 25.
