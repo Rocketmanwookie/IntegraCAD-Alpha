@@ -2916,9 +2916,9 @@
     {
       "source": "scripts/hooks/pre-push",
       "companion": "docs/file-guide/files/scripts/hooks/pre-push.md",
-      "sha256": "171aaba27b278c5e5edd961bec394ff243fdd4c5a1de14b3f7ab62ae1445f751",
-      "bytes": 440,
-      "lines": 9,
+      "sha256": "c329b0b416a6e8db99ba6f891fb8d764a6c43d84003995033dc8e5e776118136",
+      "bytes": 662,
+      "lines": 12,
       "python": false,
       "outgoing": []
     },
@@ -2955,6 +2955,15 @@
         "integracad/project.py",
         "package.xml"
       ]
+    },
+    {
+      "source": "scripts/pr_sanity.sh",
+      "companion": "docs/file-guide/files/scripts/pr_sanity.sh.md",
+      "sha256": "8fe1b29ff7cbec7b6fff3e424e231aa822e56a0474579c9175b1f56867fc74bb",
+      "bytes": 728,
+      "lines": 14,
+      "python": false,
+      "outgoing": []
     },
     {
       "source": "scripts/run_qt_tests.py",

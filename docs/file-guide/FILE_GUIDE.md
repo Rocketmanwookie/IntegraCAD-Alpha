@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **327 project files**, **274 text files**, and **31,050 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **328 project files**, **275 text files**, and **31,067 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -2601,7 +2601,7 @@ Historical activity or verification record: Activity log — 2026-11-23. The com
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md)
 
-## scripts (13 files)
+## scripts (14 files)
 
 ### scripts/build_sources_report.py
 
@@ -2709,6 +2709,16 @@ Builds a source add-on ZIP from a clean committed checkout and records its commi
 **Connects to:** [LICENSE](files/LICENSE.md), [docs/STATUS.md](files/docs/STATUS.md.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [integracad/project.py](files/integracad/project.py.md), [package.xml](files/package.xml.md)
 
 **Referenced by:** [docs/evidence/2026-11-06-source-package-audit.md](files/docs/evidence/2026-11-06-source-package-audit.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md)
+
+### scripts/pr_sanity.sh
+
+[Source](../../scripts/pr_sanity.sh) · [Explanation and every line](files/scripts/pr_sanity.sh.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
 ### scripts/run_qt_tests.py
 
