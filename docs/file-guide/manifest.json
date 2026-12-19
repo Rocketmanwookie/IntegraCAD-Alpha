@@ -2075,9 +2075,9 @@
     {
       "source": "integracad/configurator.py",
       "companion": "docs/file-guide/files/integracad/configurator.py.md",
-      "sha256": "2d71263bc904e81eb619693eb86cb1b1d2278aba8ec76cbce1ed0a3f59bb0bad",
-      "bytes": 10986,
-      "lines": 227,
+      "sha256": "9e654ea57f4039b1ebc5ba402a82842e0e3ac254de557d1605aeab47cf1f6718",
+      "bytes": 11692,
+      "lines": 241,
       "python": true,
       "outgoing": [
         "integracad/controlled_loads.py",
@@ -2667,6 +2667,22 @@
       "outgoing": [
         "examples/siemens-g2-catalog.json",
         "integracad/engineering.py"
+      ]
+    },
+    {
+      "source": "tests/test_catalog_siemens_local.py",
+      "companion": "docs/file-guide/files/tests/test_catalog_siemens_local.py.md",
+      "sha256": "1ecb74c0ccad086ae41ceee7bf6b7dfeaa08fa60b6e8333356fd7be0e6595b87",
+      "bytes": 16018,
+      "lines": 367,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
+        "integracad/configurator.py",
+        "integracad/engineering.py",
+        "integracad/panel_configurator.py",
+        "integracad/standards.py"
       ]
     },
     {
