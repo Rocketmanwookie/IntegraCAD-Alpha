@@ -9,7 +9,8 @@
       "label": "SIRIUS ACT EMERGENCY STOP mushroom pushbutton 40 mm red, latching, rotate-to-unlatch",
       "kind": "pushbutton",
       "roles": [
-        "pushbutton"
+        "pushbutton",
+        "safety_device"
       ],
       "review_status": "needs_review",
       "ul_status": "Unverified",
@@ -35,6 +36,7 @@
           "EMERGENCY OFF",
           "positive opening"
         ],
+        "safe_state": "positive opening",
         "color": "red",
         "ip_rating": "IP66, IP67, IP69K",
         "iso_13849_device_type": {

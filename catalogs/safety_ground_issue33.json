@@ -1,0 +1,104 @@
+{
+  "slice": "safety_ground_issue33",
+  "description": "Issue #33 remainder: force-guided-style safety contactor (Siemens 3TF6833-8DB4 vacuum contactor with mirror NC contact), Type 4 safety light curtain as a safety_device (Pilz PSEN op4F-s-14-015/1, article 630740), and a copper PE ground bar (nVent HOFFMAN PE Busbar NS750). All values come from manufacturer product pages checked 2026-12-19; no local PDF exists for these articles. UL file/CCN, SCCR, HazLoc and PFHd are not printed on the cited pages and remain Unverified or null. Guard interlock devices are not registered (no manufacturer-cited article selected yet). Not an engineer-approved parts list.",
+  "products": [
+    {
+      "id": "3TF6833-8DB4",
+      "article_number": "3TF6833-8DB4",
+      "manufacturer": "Siemens",
+      "label": "SIRIUS 3TF6833-8DB4 vacuum contactor size 14, 3-pole, AC-3 630 A at 400 V, Uc 24 V DC, mirror contact",
+      "kind": "safety_contactor",
+      "roles": ["safety_contactor"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": "Siemens product page and data sheet 3TF6833-8DB4; no UL file, CCN or listing number printed on the cited pages.",
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Siemens SiePortal product page and data sheet 3TF6833-8DB4 (manufacturer)",
+        "url": "https://sieportal.siemens.com/en-ww/products-services/detail/3TF6833-8DB4?tree=CatalogTree",
+        "revision": "Siemens data sheet 3TF6833-8DB4, last modified 4/4/2026; SiePortal product page",
+        "locator": "Product page: vacuum contactor AC-3e/AC-3 630 A, 335 kW / 400 V, Ue 1000 V, 3-pole, Uc 24 V DC. Data sheet: operational current AC-3 at 400 V 630 A; Safety related data: mirror contact according to IEC 60947-4-1 Yes (one NC contact per auxiliary switch block in series), positively driven operation according to IEC 60947-5-1 No, B10 1 000 000 (SN 31920).",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "force_guided_mirror_nc": "mirror contact Yes (IEC 60947-4-1); positively driven operation No (IEC 60947-5-1)",
+        "coil_voltage": {"value": 24, "unit": "V"},
+        "coil_voltage_type": "DC",
+        "ac3_current_a": {"value": 630, "unit": "A"},
+        "b10_high_demand_cycles": {"value": 1000000, "unit": "cycles"},
+        "pfhd_iso13849": null
+      }
+    },
+    {
+      "id": "630740",
+      "article_number": "630740",
+      "manufacturer": "Pilz",
+      "label": "PSEN op4F-s-14-015/1 Type 4 safety light curtain, finger protection, 14 mm resolution, 150 mm protected field, 24 V",
+      "kind": "safety_device",
+      "roles": ["safety_device"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": "Pilz product page 630740; no UL file, CCN or listing number printed on the cited page.",
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "Pilz eshop product page PSEN op4F-s-14-015/1, article 630740 (Basic Type 4 light curtain, finger protection) (manufacturer)",
+        "url": "https://www.pilz.com/en-INT/eshop/Sensor-technology/Safety-light-curtain/PSENopt-Safety-light-curtains/Basic-Type-4-light-curtain-finger-protection/c/0010600219704080GR",
+        "revision": "Pilz INT eshop product listing, accessed 2026-12-19",
+        "locator": "Product listing 630740 (GTIN 4046548062069): Safety light guard, Type 4, PL e, finger protection (resolution 14 mm), protected field height 150 mm, supply voltage 24 V, connector M12.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "function": ["Type 4 safety light curtain, finger protection"],
+        "safe_state": null,
+        "resolution": {"value": 14, "unit": "mm"},
+        "protected_field_height": {"value": 150, "unit": "mm"},
+        "supply_voltage": {"value": 24, "unit": "V"},
+        "iso_13849_performance_level": "PL e",
+        "pfhd_iso13849": null
+      }
+    },
+    {
+      "id": "NS750",
+      "article_number": "NS750",
+      "manufacturer": "nVent HOFFMAN",
+      "label": "PE Busbar NS750, copper, 750 mm x 12 mm x 3 mm, 50 pre-threaded M5 holes for OKD1 terminals",
+      "kind": "ground_bar",
+      "roles": ["ground_bar"],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": "nVent HOFFMAN product page NS750; no UL file, CCN or listing number printed on the cited page.",
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "document": "nVent HOFFMAN product page PE Busbar, NS750 (manufacturer)",
+        "url": "https://www.nvent.com/en-us/hoffman/products/pe-busbar-ns750-0",
+        "revision": "nVent HOFFMAN online product page, accessed 2026-12-19",
+        "locator": "Features: PE-bar in 750 mm length with 50 threaded holes; Dimensions 750 x 12 x 3; Material CU. Specifications table: material Copper; benefits: PE busbar with pre-made holes threaded M5.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "material": "Copper",
+        "positions": {"value": 50, "unit": "count"},
+        "length": {"value": 750, "unit": "mm"},
+        "thread": "M5"
+      }
+    }
+  ]
+}

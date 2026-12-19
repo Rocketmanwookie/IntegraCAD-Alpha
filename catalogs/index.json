@@ -26,7 +26,10 @@
       "motor_starter",
       "contactor",
       "overload_relay",
-      "vfd"
+      "vfd",
+      "safety_contactor",
+      "safety_device",
+      "ground_bar"
     ],
     "open_catalog_gaps": [
       "din_rail",
@@ -55,8 +58,6 @@
       "signal_conditioner",
       "network_gateway",
       "thin_client",
-      "safety_contactor",
-      "safety_device",
       "horn",
       "door_interface_port",
       "conductor_material",
@@ -64,7 +65,6 @@
       "thermal_cooling",
       "thermal_ac_hx",
       "thermal_control",
-      "ground_bar",
       "bonding_jumper",
       "nameplate",
       "wire_device_marker",
@@ -78,6 +78,7 @@
     "enclosure_mounting.json",
     "pilot_stack_safety_3sk.json",
     "terminal_grounding_spd.json",
-    "controlled_loads_protection_32.json"
+    "controlled_loads_protection_32.json",
+    "safety_ground_issue33.json"
   ]
 }

@@ -11,7 +11,7 @@ Browser directly on the shipped manifest (no mocked provenance or ratings).
 Roles without sourced products are asserted as explicit open gaps rather than
 silently passing.
 
-Source SHA-256: `37be0aeb4d781444dc9c22b87b5cc1f6fac83cb4f5631ba3b3a82f5e95da5bce`. Size: 13,153 bytes.
+Source SHA-256: `1ad8a184e1d6d5182ce3520b29f9aa0fca417ac870ba1bcf8214151a7e1cdb2e`. Size: 13,231 bytes.
 
 ## What it connects to
 
@@ -59,7 +59,7 @@ Other imported modules (standard library, optional add-ons, or runtime-provided 
 | <code>ProjectCase3SafetyIntegrationTests.setUpClass</code> | [L187](#L187) | Defines setUpClass(cls); its body runs when called. |
 | <code>ProjectCase3SafetyIntegrationTests.test_fail_safe_cpu_selected_for_category3_and_no_onboard_fdi_fabricated</code> | [L191](#L191) | Regression scenario: fail safe cpu selected for category3 and no onboard fdi fabricated. Read the assertions for the exact expected result. |
 | <code>ProjectCase3SafetyIntegrationTests.test_standalone_3sk_safety_controller_proposed_with_sourced_ratings</code> | [L215](#L215) | Regression scenario: standalone 3sk safety controller proposed with sourced ratings. Read the assertions for the exact expected result. |
-| <code>ProjectCase3SafetyIntegrationTests.test_safety_contactor_is_open_gap_without_candidates</code> | [L227](#L227) | Regression scenario: safety contactor is open gap without candidates. Read the assertions for the exact expected result. |
+| <code>ProjectCase3SafetyIntegrationTests.test_safety_contactor_is_populated_by_issue33_slice</code> | [L227](#L227) | Regression scenario: safety contactor is populated by issue33 slice. Read the assertions for the exact expected result. |
 | <code>ProjectCase3SafetyIntegrationTests.test_ul508a_gate_blocks_safety_parts_without_certifying</code> | [L233](#L233) | Regression scenario: ul508a gate blocks safety parts without certifying. Read the assertions for the exact expected result. |
 | <code>LegacyAndBrowserCompatibilityTests</code> | [L240](#L240) | Defines the LegacyAndBrowserCompatibilityTests class, based on unittest.TestCase. Its methods and attributes are defined below. |
 | <code>LegacyAndBrowserCompatibilityTests.test_default_hardware_browser_resolves_to_manifest_and_loads_all_products</code> | [L241](#L241) | Regression scenario: default hardware browser resolves to manifest and loads all products. Read the assertions for the exact expected result. |
@@ -297,11 +297,11 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L224"></a>224 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertEqual(part[&#x27;ul_status&#x27;],&#160;&#x27;Unverified&#x27;)</code> | Runs the test check self.assertEqual(part[&#x27;ul_status&#x27;], &#x27;Unverified&#x27;); a failed assertion marks the test as failed. |
 | <a id="L225"></a>225 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertIsNone(part[&#x27;ul_ccn&#x27;])</code> | Runs the test check self.assertIsNone(part[&#x27;ul_ccn&#x27;]); a failed assertion marks the test as failed. |
 | <a id="L226"></a>226 | <code></code> | Blank separator; no executable instruction. |
-| <a id="L227"></a>227 | <code>&#160;&#160;&#160;&#160;def&#160;test_safety_contactor_is_open_gap_without_candidates(self):</code> | Defines test_safety_contactor_is_open_gap_without_candidates(self); its body runs when called. |
-| <a id="L228"></a>228 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;gaps&#160;=&#160;set(self.catalog[&#x27;scope&#x27;][&#x27;open_catalog_gaps&#x27;])</code> | Assigns a set of unique values from self.catalog[&#x27;scope&#x27;][&#x27;open_catalog_gaps&#x27;] to gaps. |
-| <a id="L229"></a>229 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;for&#160;role&#160;in&#160;(&#x27;safety_contactor&#x27;,):</code> | Loops through a tuple containing &#x27;safety_contactor&#x27;, assigning each item to role. |
-| <a id="L230"></a>230 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertIn(role,&#160;gaps)</code> | Runs the test check self.assertIn(role, gaps); a failed assertion marks the test as failed. |
-| <a id="L231"></a>231 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertFalse([p&#160;for&#160;p&#160;in&#160;self.catalog[&#x27;products&#x27;]&#160;if&#160;role&#160;in&#160;p[&#x27;roles&#x27;]])</code> | Runs the test check self.assertFalse([p for p in self.catalog[&#x27;products&#x27;] if role in p[&#x27;roles&#x27;]]); a failed assertion marks the test as failed. |
+| <a id="L227"></a>227 | <code>&#160;&#160;&#160;&#160;def&#160;test_safety_contactor_is_populated_by_issue33_slice(self):</code> | Defines test_safety_contactor_is_populated_by_issue33_slice(self); its body runs when called. |
+| <a id="L228"></a>228 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#&#160;Issue&#160;#33&#160;populated&#160;safety_contactor&#160;(Siemens&#160;3TF6833-8DB4);&#160;it&#160;is&#160;no&#160;longer&#160;an&#160;open&#160;gap.</code> | Comment for the reader; Python does not execute it. |
+| <a id="L229"></a>229 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;gaps&#160;=&#160;set(self.catalog[&#x27;scope&#x27;][&#x27;open_catalog_gaps&#x27;])</code> | Assigns a set of unique values from self.catalog[&#x27;scope&#x27;][&#x27;open_catalog_gaps&#x27;] to gaps. |
+| <a id="L230"></a>230 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertNotIn(&#x27;safety_contactor&#x27;,&#160;gaps)</code> | Runs the test check self.assertNotIn(&#x27;safety_contactor&#x27;, gaps); a failed assertion marks the test as failed. |
+| <a id="L231"></a>231 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertTrue([p&#160;for&#160;p&#160;in&#160;self.catalog[&#x27;products&#x27;]&#160;if&#160;&#x27;safety_contactor&#x27;&#160;in&#160;p[&#x27;roles&#x27;]])</code> | Runs the test check self.assertTrue([p for p in self.catalog[&#x27;products&#x27;] if &#x27;safety_contactor&#x27; in p[&#x27;roles&#x27;]]); a failed assertion marks the test as failed. |
 | <a id="L232"></a>232 | <code></code> | Blank separator; no executable instruction. |
 | <a id="L233"></a>233 | <code>&#160;&#160;&#160;&#160;def&#160;test_ul508a_gate_blocks_safety_parts_without_certifying(self):</code> | Defines test_ul508a_gate_blocks_safety_parts_without_certifying(self); its body runs when called. |
 | <a id="L234"></a>234 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;parts&#160;=&#160;[self.by_article[&#x27;6ES7214-1AF50-0XB0&#x27;],&#160;self.by_article[&#x27;3SK2112-1AA10&#x27;]]</code> | Assigns a list containing self.by_article[&#x27;6ES7214-1AF50-0XB0&#x27;], self.by_article[&#x27;3SK2112-1AA10&#x27;] to parts. |
