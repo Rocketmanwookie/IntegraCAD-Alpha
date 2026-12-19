@@ -15,7 +15,11 @@
       "pushbutton",
       "indicator",
       "stack_light",
-      "safety_controller"
+      "safety_controller",
+      "terminal_strip",
+      "wire_duct",
+      "ground_terminal",
+      "spd"
     ],
     "open_catalog_gaps": [
       "din_rail",
@@ -55,17 +59,13 @@
       "safety_device",
       "horn",
       "door_interface_port",
-      "terminal_strip",
-      "wire_duct",
       "conductor_material",
       "cable_management",
       "thermal_cooling",
       "thermal_ac_hx",
       "thermal_control",
       "ground_bar",
-      "ground_terminal",
       "bonding_jumper",
-      "spd",
       "nameplate",
       "wire_device_marker",
       "documentation_kit"
@@ -76,6 +76,7 @@
     "power_supply.json",
     "hmi_network.json",
     "enclosure_mounting.json",
-    "pilot_stack_safety_3sk.json"
+    "pilot_stack_safety_3sk.json",
+    "terminal_grounding_spd.json"
   ]
 }
