@@ -1,0 +1,374 @@
+{
+  "article_number": "6ES7222-5BH50-0XB0",
+  "units": "mm",
+  "coordinate_frame": "EPLAN part origin (connectionpoints XML); confirm against the STEP model",
+  "source": {
+    "document": "Siemens product master CAx package, EPLAN macro G_ST70_XX_10294V.edz",
+    "cad_file": "docs/cad/G_ST70_XX_10294V.edz",
+    "locator": "items/partxml/*.connectionpoints.xml (terminalPosition xpos/ypos/zpos, xdir/ydir/zdir)",
+    "checked_date": "2026-12-19"
+  },
+  "review_status": "needs_review",
+  "terminals": [
+    {
+      "device_tag": "X10",
+      "pin": "1",
+      "label": "X10:1",
+      "position": [
+        17.21,
+        130.65,
+        58.11
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X10",
+      "pin": "2",
+      "label": "X10:2",
+      "position": [
+        27.81,
+        130.65,
+        58.11
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X10",
+      "pin": "3",
+      "label": "X10:3",
+      "position": [
+        17.21,
+        130.65,
+        61.61
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X10",
+      "pin": "4",
+      "label": "X10:4",
+      "position": [
+        27.81,
+        130.65,
+        61.61
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X10",
+      "pin": "5",
+      "label": "X10:5",
+      "position": [
+        17.21,
+        130.65,
+        65.11
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X10",
+      "pin": "6",
+      "label": "X10:6",
+      "position": [
+        27.81,
+        130.65,
+        65.11
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X10",
+      "pin": "7",
+      "label": "X10:7",
+      "position": [
+        17.21,
+        130.65,
+        68.61
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X10",
+      "pin": "8",
+      "label": "X10:8",
+      "position": [
+        27.81,
+        130.65,
+        68.61
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X10",
+      "pin": "9",
+      "label": "X10:9",
+      "position": [
+        17.21,
+        130.65,
+        72.11
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X10",
+      "pin": "10",
+      "label": "X10:10",
+      "position": [
+        27.81,
+        130.65,
+        72.11
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X11",
+      "pin": "1",
+      "label": "X11:1",
+      "position": [
+        17.21,
+        12.2,
+        71.84
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X11",
+      "pin": "2",
+      "label": "X11:2",
+      "position": [
+        27.81,
+        12.2,
+        71.84
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X11",
+      "pin": "3",
+      "label": "X11:3",
+      "position": [
+        17.21,
+        12.2,
+        68.34
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X11",
+      "pin": "4",
+      "label": "X11:4",
+      "position": [
+        27.81,
+        12.2,
+        68.34
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X11",
+      "pin": "5",
+      "label": "X11:5",
+      "position": [
+        17.21,
+        12.2,
+        64.84
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X11",
+      "pin": "6",
+      "label": "X11:6",
+      "position": [
+        27.81,
+        12.2,
+        64.84
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X11",
+      "pin": "7",
+      "label": "X11:7",
+      "position": [
+        17.21,
+        12.2,
+        61.34
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X11",
+      "pin": "8",
+      "label": "X11:8",
+      "position": [
+        27.81,
+        12.2,
+        61.34
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X11",
+      "pin": "9",
+      "label": "X11:9",
+      "position": [
+        17.21,
+        12.2,
+        57.84
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    },
+    {
+      "device_tag": "X11",
+      "pin": "10",
+      "label": "X11:10",
+      "position": [
+        27.81,
+        12.2,
+        57.84
+      ],
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "max_cross_section_mm2": 1.5,
+      "wire": null,
+      "terminating_cap": true
+    }
+  ]
+}
