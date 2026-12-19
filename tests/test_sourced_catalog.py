@@ -44,8 +44,9 @@ class SourcedCatalogLoaderTests(unittest.TestCase):
         self.assertGreater(len(catalog['scope']['open_catalog_gaps']), 0)
 
         articles = [p['article_number'] for p in catalog['products']]
+        # #29 seed was these five; #30 adds the Siemens slices (power_supply.json, hmi_network.json, expanded s7_1200_g2.json).
         self.assertEqual(
-            articles,
+            articles[:5],
             [
                 '6ES7214-1AH50-0XB0',
                 '6ES7221-1BH50-0XB0',
@@ -54,6 +55,8 @@ class SourcedCatalogLoaderTests(unittest.TestCase):
                 '6ES7232-4HF50-0XB0',
             ],
         )
+        self.assertEqual(len(articles), 37)
+        self.assertEqual(len(set(articles)), len(articles))
 
     def test_load_catalog_reads_untouched_legacy_single_file_catalog(self):
         legacy = load_catalog(LEGACY_SAMPLE)
@@ -380,7 +383,11 @@ class ExtendedRoleRecommendationTests(unittest.TestCase):
         }
         result = recommend_system([], catalog, requirements)
         by_role = {p['role']: p for p in result['proposals']}
-        self.assertEqual([c['article_number'] for c in by_role['plc_cpu']['candidates']], ['6ES7214-1AH50-0XB0'])
+        # The requirement is capacity-only (14 DI / 10 DO PNP, >=1000 mA), so the 1214FC F-CPU with the same I/O also qualifies.
+        self.assertEqual(
+            sorted(c['article_number'] for c in by_role['plc_cpu']['candidates']),
+            ['6ES7214-1AF50-0XB0', '6ES7214-1AH50-0XB0'],
+        )
         self.assertEqual([c['article_number'] for c in by_role['plc_module']['candidates']], ['6ES7221-1BH50-0XB0'])
 
 
@@ -462,9 +469,9 @@ class HardwareBrowserCatalogSeamTests(unittest.TestCase):
     def test_hardware_browser_reads_default_manifest_and_legacy_sample_losslessly(self):
         default_cat = read_catalog(default_hardware_catalog_path())
         items = catalog_items(default_cat)
-        self.assertEqual(len(items), 5)
-        self.assertEqual(categories(items), ['CPU', 'Signal module'])
-        cpu_matches = filter_items(items, 'CPU', '1214C')
+        self.assertEqual(len(items), 37)
+        self.assertEqual(categories(items), ['CPU', 'HMI', 'Network switch', 'Power supply', 'Signal module'])
+        cpu_matches = filter_items(items, 'CPU', '1214C DC/DC/DC')
         self.assertEqual([i['article_number'] for i in cpu_matches], ['6ES7214-1AH50-0XB0'])
         self.assertEqual(cpu_matches[0]['product']['review_status'], 'needs_review')
         self.assertTrue(cpu_matches[0]['product']['source']['url'].startswith('https://docs.tia.siemens.cloud/'))
