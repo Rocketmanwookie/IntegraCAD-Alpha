@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **256 project files**, **244 text files**, and **26,519 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **258 project files**, **246 text files**, and **28,338 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -117,7 +117,17 @@ Describes the intended ten-stage workflow, inputs, outputs, forms, and tree layo
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/TOOLBAR_WORKFLOW.md](files/docs/TOOLBAR_WORKFLOW.md.md), [docs/WORKFLOW_ALIGNMENT.md](files/docs/WORKFLOW_ALIGNMENT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
 
-## catalogs (2 files)
+## catalogs (4 files)
+
+### catalogs/hmi_network.json
+
+[Source](../../catalogs/hmi_network.json) · [Explanation and every line](files/catalogs/hmi_network.json.md)
+
+Structured project data for hmi network; keys and values are explained in the line walkthrough.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [catalogs/index.json](files/catalogs/index.json.md)
 
 ### catalogs/index.json
 
@@ -125,9 +135,19 @@ Describes the intended ten-stage workflow, inputs, outputs, forms, and tree layo
 
 Declares the modular Sourced Hardware Catalog manifest, subsystem slice order, and explicit open_catalog_gaps for unpopulated Control Panel Standard roles.
 
-**Connects to:** [catalogs/s7_1200_g2.json](files/catalogs/s7_1200_g2.json.md)
+**Connects to:** [catalogs/hmi_network.json](files/catalogs/hmi_network.json.md), [catalogs/power_supply.json](files/catalogs/power_supply.json.md), [catalogs/s7_1200_g2.json](files/catalogs/s7_1200_g2.json.md)
 
 **Referenced by:** [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+
+### catalogs/power_supply.json
+
+[Source](../../catalogs/power_supply.json) · [Explanation and every line](files/catalogs/power_supply.json.md)
+
+Structured project data for power supply; keys and values are explained in the line walkthrough.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [catalogs/index.json](files/catalogs/index.json.md)
 
 ### catalogs/s7_1200_g2.json
 

@@ -61,22 +61,42 @@
       ]
     },
     {
+      "source": "catalogs/hmi_network.json",
+      "companion": "docs/file-guide/files/catalogs/hmi_network.json.md",
+      "sha256": "91b7034f93f1733ea78b2e908efef65008f5fc72eb79c8d86e790cebd07ff1a7",
+      "bytes": 15031,
+      "lines": 500,
+      "python": false,
+      "outgoing": []
+    },
+    {
       "source": "catalogs/index.json",
       "companion": "docs/file-guide/files/catalogs/index.json.md",
-      "sha256": "705d114f199f0e80b1913d18a0dfe1c9b25493b158bd11abac5b3cd18031486b",
-      "bytes": 2079,
-      "lines": 77,
+      "sha256": "8d1245b600e6713d3fcbf51a780b6342798bb3ce1393047bfd12d9de17e88156",
+      "bytes": 2128,
+      "lines": 79,
       "python": false,
       "outgoing": [
+        "catalogs/hmi_network.json",
+        "catalogs/power_supply.json",
         "catalogs/s7_1200_g2.json"
       ]
     },
     {
+      "source": "catalogs/power_supply.json",
+      "companion": "docs/file-guide/files/catalogs/power_supply.json.md",
+      "sha256": "5a1b6bbb510b65c7bf29b1564e00102cf5523de402f1287b93dd4efdb685b8b6",
+      "bytes": 13721,
+      "lines": 440,
+      "python": false,
+      "outgoing": []
+    },
+    {
       "source": "catalogs/s7_1200_g2.json",
       "companion": "docs/file-guide/files/catalogs/s7_1200_g2.json.md",
-      "sha256": "f62b64b71c866ded71d35101b24501fe0b2aba748fabfb5955c693eed0c7a1ec",
-      "bytes": 10926,
-      "lines": 323,
+      "sha256": "0d769966b20f2bf83435de1df091bc8edee4d21e46c371daf17312ed85eb8a45",
+      "bytes": 37217,
+      "lines": 1193,
       "python": false,
       "outgoing": []
     },
@@ -3013,9 +3033,9 @@
     {
       "source": "tests/test_sourced_catalog.py",
       "companion": "docs/file-guide/files/tests/test_sourced_catalog.py.md",
-      "sha256": "4d72150445be3493368d7de1ca29f9304ecdc1e8bce8dbea0e77a02fd90a2166",
-      "bytes": 22945,
-      "lines": 479,
+      "sha256": "30cbd0bd4e077f2b113225185174389800c99b612e91afd2f559a5ecab96406d",
+      "bytes": 23424,
+      "lines": 486,
       "python": true,
       "outgoing": [
         "freecad/IntegraCADAlpha/hardware_browser.py",
