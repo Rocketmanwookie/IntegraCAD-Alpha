@@ -21,7 +21,7 @@ Incoming imports and literal references from other scanned files:
 - [integracad/configurator.py](configurator.py.md) — import on line 15.
 - [integracad/exports.py](exports.py.md) — import on line 72.
 - [integracad/standards.py](standards.py.md) — import on line 13.
-- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 48.
+- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 49.
 - [tests/test_calculations_persistence.py](../tests/test_calculations_persistence.py.md) — import on line 17; literal reference on line 17.
 
 ## Definitions to know

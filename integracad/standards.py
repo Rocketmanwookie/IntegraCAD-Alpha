@@ -52,30 +52,68 @@ def _project_props(records_or_project: Any) -> dict[str, Any]:
 
 
 def _extract_ul_fields(part: dict[str, Any]) -> dict[str, Any]:
-    p = _props(part) if 'properties' in part and isinstance(part['properties'], dict) else part
-    cert = p.get('certification') if isinstance(p.get('certification'), dict) else {}
-    ul_status = p.get('ul_status', p.get('ul508a_status', cert.get('ul_status', cert.get('ul508a_status'))))
-    ul_ccn = p.get('ul_ccn', p.get('ul_category_code', cert.get('ul_ccn', cert.get('ul_category_code', ''))))
-    ul_file = p.get('ul_file_number', cert.get('ul_file_number', ''))
-    ul_std = p.get('ul_standard', cert.get('ul_standard', ''))
-    source = p.get('listing_source', cert.get('listing_source', p.get('source')))
-    coas = p.get('ul_conditions_of_acceptability', cert.get('ul_conditions_of_acceptability', []))
-    coa_reviewed = p.get('coa_reviewed', cert.get('coa_reviewed', False))
-    coa_disp = p.get('coa_reviewer_disposition', cert.get('coa_reviewer_disposition', ''))
+    props = _props(part) if 'properties' in part and isinstance(part['properties'], dict) else {}
+    prop_cert = props.get('certification') if isinstance(props.get('certification'), dict) else {}
+    top_cert = part.get('certification') if isinstance(part.get('certification'), dict) else {}
+    containers = [c for c in (props, prop_cert, part, top_cert) if isinstance(c, dict) and c]
+
+    def _pick(*keys: str, default: Any = None, allow_false: bool = False) -> Any:
+        for k in keys:
+            for container in containers:
+                if k in container:
+                    val = container[k]
+                    if val is None or val == '':
+                        continue
+                    if val is False and not allow_false:
+                        continue
+                    return val
+        return default
+
+    ul_status = _pick('ul_status', 'ul508a_status')
+    ul_ccn = _pick('ul_ccn', 'ul_category_code', default='')
+    ul_file = _pick('ul_file_number', default='')
+    ul_std = _pick('ul_standard', default='')
+    source = _pick('listing_source', 'source')
+    coas: Any = []
+    for container in containers:
+        val = container.get('ul_conditions_of_acceptability')
+        if isinstance(val, list) and val:
+            coas = list(val)
+            break
+        if isinstance(val, str) and val.strip():
+            coas = [val]
+            break
+    coa_reviewed = _pick('coa_reviewed', default=False, allow_false=True)
+    coa_disp = _pick('coa_reviewer_disposition', default='')
+
+    device_role = _pick('device_role', 'role', default='')
+    if not device_role:
+        for container in (props, part):
+            roles = container.get('roles')
+            if isinstance(roles, list) and roles and isinstance(roles[0], str):
+                device_role = roles[0]
+                break
+
+    sccr_raw = _pick('sccr_ka')
+    if isinstance(sccr_raw, dict):
+        sccr_val = sccr_raw.get('value') if sccr_raw.get('unit') == 'kA' else None
+    else:
+        sccr_val = sccr_raw
+
     return {
         'ul_status': str(ul_status).strip() if ul_status not in (None, '') else 'Unverified',
         'ul_ccn': str(ul_ccn or '').strip(),
         'ul_file_number': str(ul_file or '').strip(),
         'ul_standard': str(ul_std or '').strip(),
         'listing_source': source,
-        'ul_conditions_of_acceptability': list(coas) if isinstance(coas, list) else ([str(coas)] if coas else []),
+        'ul_conditions_of_acceptability': coas,
         'coa_reviewed': bool(coa_reviewed),
         'coa_reviewer_disposition': str(coa_disp or '').strip(),
-        'circuit_zone': str(p.get('circuit_zone') or '').strip().lower(),
-        'device_role': str(p.get('device_role') or p.get('role') or '').strip().lower(),
-        'sccr_ka': p.get('sccr_ka'),
-        'article_number': str(p.get('article_number') or p.get('part_number') or '').strip(),
-        'manufacturer': str(p.get('manufacturer') or '').strip(),
+        'circuit_zone': str(_pick('circuit_zone', default='') or '').strip().lower(),
+        'device_role': str(device_role or '').strip().lower(),
+        'sccr_ka': sccr_val,
+        'article_number': str(_pick('article_number', 'part_number', default='') or '').strip(),
+        'manufacturer': str(_pick('manufacturer', default='') or '').strip(),
     }
 
 

@@ -34,7 +34,7 @@ Incoming imports and literal references from other scanned files:
 
 - [README.md](../README.md.md) — literal reference on line 16.
 - [docs/RESTART_HANDOFF.md](RESTART_HANDOFF.md.md) — literal reference on line 37.
-- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 80.
+- [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 83.
 
 ## Document sections
 

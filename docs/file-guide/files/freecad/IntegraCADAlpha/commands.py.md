@@ -60,14 +60,14 @@ Incoming imports and literal references from other scanned files:
 
 - [freecad/IntegraCADAlpha/actual_io_dialog.py](actual_io_dialog.py.md) — import on line 125.
 - [freecad/IntegraCADAlpha/collaboration.py](collaboration.py.md) — import on line 33; import on line 65.
-- [freecad/IntegraCADAlpha/hardware_browser.py](hardware_browser.py.md) — import on line 52.
+- [freecad/IntegraCADAlpha/hardware_browser.py](hardware_browser.py.md) — import on line 63.
 - [freecad/IntegraCADAlpha/machine_placement_dialog.py](machine_placement_dialog.py.md) — import on line 7.
 - [freecad/IntegraCADAlpha/managed_load_dialog.py](managed_load_dialog.py.md) — import on line 13.
 - [freecad/IntegraCADAlpha/preferences.py](preferences.py.md) — import on line 43; import on line 84.
 - [freecad/IntegraCADAlpha/project_intake_dialog.py](project_intake_dialog.py.md) — import on line 181.
 - [freecad/IntegraCADAlpha/terminal_placement.py](terminal_placement.py.md) — import on line 120.
 - [freecad/IntegraCADAlpha/workbench.py](workbench.py.md) — import on line 11.
-- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 54.
+- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 55.
 - [tests/freecad/integracad_gui_global_library.FCMacro](../../tests/freecad/integracad_gui_global_library.FCMacro.md) — import on line 12.
 - [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](../../tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md) — import on line 39.
 - [tests/freecad/integracad_hardware_terminal.FCMacro](../../tests/freecad/integracad_hardware_terminal.FCMacro.md) — import on line 37.
