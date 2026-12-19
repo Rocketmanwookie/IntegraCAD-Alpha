@@ -17,6 +17,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 Incoming imports and literal references from other scanned files:
 
 - [AGENTS.md](../../AGENTS.md.md) — literal reference on line 13.
+- [CLAUDE.md](../../CLAUDE.md.md) — literal reference on line 13.
 
 ## Document sections
 
