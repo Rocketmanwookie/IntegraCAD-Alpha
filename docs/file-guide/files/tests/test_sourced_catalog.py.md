@@ -6,7 +6,7 @@
 
 Automated regression tests for sourced catalog. End-to-end tests for the Sourced Hardware Catalog vertical slice (#29).
 
-Source SHA-256: `30cbd0bd4e077f2b113225185174389800c99b612e91afd2f559a5ecab96406d`. Size: 23,424 bytes.
+Source SHA-256: `8079615c85a1b228d9b23b533955670dd31f9b0f4a8e9f27352d62378fd583cb`. Size: 23,371 bytes.
 
 ## What it connects to
 
@@ -106,7 +106,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L44"></a>44 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertGreater(len(catalog[&#x27;scope&#x27;][&#x27;open_catalog_gaps&#x27;]),&#160;0)</code> | Runs the test check self.assertGreater(len(catalog[&#x27;scope&#x27;][&#x27;open_catalog_gaps&#x27;]), 0); a failed assertion marks the test as failed. |
 | <a id="L45"></a>45 | <code></code> | Blank separator; no executable instruction. |
 | <a id="L46"></a>46 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;articles&#160;=&#160;[p[&#x27;article_number&#x27;]&#160;for&#160;p&#160;in&#160;catalog[&#x27;products&#x27;]]</code> | Assigns values built from p[&#x27;article_number&#x27;], for p in catalog[&#x27;products&#x27;] to articles. |
-| <a id="L47"></a>47 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#&#160;#29&#160;seed&#160;was&#160;these&#160;five;&#160;#30&#160;adds&#160;the&#160;Siemens&#160;slices&#160;(power_supply.json,&#160;hmi_network.json,&#160;expanded&#160;s7_1200_g2.json).</code> | Comment for the reader; Python does not execute it. |
+| <a id="L47"></a>47 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;#&#160;Seed&#160;order&#160;is&#160;stable:&#160;the&#160;five&#160;original&#160;seed&#160;entries&#160;come&#160;first.</code> | Comment for the reader; Python does not execute it. |
 | <a id="L48"></a>48 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertEqual(</code> | Runs the test check self.assertEqual(articles[:5], [&#x27;6ES7214-1AH50-0XB0&#x27;, &#x27;6ES7221-1BH50-0XB0&#x27;, &#x27;6ES7222-5BH50-0XB0&#x27;, &#x27;6ES7231-4HF50-0XB0&#x27;, &#x27;6ES7232-4HF50-0XB0&#x27;]); a failed assertion marks the test as failed. |
 | <a id="L49"></a>49 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;articles[:5],</code> | Continues the operation begun on line 48: Runs the test check self.assertEqual(articles[:5], [&#x27;6ES7214-1AH50-0XB0&#x27;, &#x27;6ES7221-1BH50-0XB0&#x27;, &#x27;6ES7222-5BH50-0XB0&#x27;, &#x27;6ES7231-4HF50-0XB0&#x27;, &#x27;6ES7232-4HF50-0XB0&#x27;]); a failed assertion marks the test as failed. |
 | <a id="L50"></a>50 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;[</code> | Continues the operation begun on line 48: Runs the test check self.assertEqual(articles[:5], [&#x27;6ES7214-1AH50-0XB0&#x27;, &#x27;6ES7221-1BH50-0XB0&#x27;, &#x27;6ES7222-5BH50-0XB0&#x27;, &#x27;6ES7231-4HF50-0XB0&#x27;, &#x27;6ES7232-4HF50-0XB0&#x27;]); a failed assertion marks the test as failed. |

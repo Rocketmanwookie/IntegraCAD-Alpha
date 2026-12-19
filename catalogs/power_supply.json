@@ -1,6 +1,6 @@
 {
   "slice": "power_supply",
-  "description": "SITOP and SIMATIC PM 24 V DC power supplies from local Siemens data sheets; UL status only where a cULus listing with file number is printed.",
+  "description": "SITOP and SIMATIC PM 24 V DC power supplies from local Siemens data sheets. UL status is vendor-stated where the data sheet prints a cULus listing and file number; not verified against a UL directory.",
   "products": [
     {
       "id": "6EP3333-7SB00-0AX0",
@@ -16,7 +16,7 @@
       "ul_ccn": null,
       "ul_file_number": "E197259",
       "ul_standard": "UL 508, CSA C22.2 No. 107.1",
-      "listing_source": "Input 120-240 V AC; output 24 V DC / 5 A; cULus-Listed (UL 508, CSA C22.2 No. 107.1), File E197259",
+      "listing_source": "Vendor-stated in data sheet (not verified in UL directory): Input 120-240 V AC; output 24 V DC / 5 A; cULus-Listed (UL 508, CSA C22.2 No. 107.1), File E197259",
       "ul_conditions_of_acceptability": [],
       "coa_reviewed": false,
       "coa_reviewer_disposition": "",
@@ -70,7 +70,7 @@
       "ul_ccn": null,
       "ul_file_number": "E197259",
       "ul_standard": "UL 508, CSA C22.2 No. 107.1",
-      "listing_source": "Input 120-240 V AC; output 24 V DC / 20 A; cULus-Listed (UL 508, CSA C22.2 No. 107.1), File E197259; no CCN printed",
+      "listing_source": "Vendor-stated in data sheet (not verified in UL directory): Input 120-240 V AC; output 24 V DC / 20 A; cULus-Listed (UL 508, CSA C22.2 No. 107.1), File E197259; no CCN printed",
       "ul_conditions_of_acceptability": [],
       "coa_reviewed": false,
       "coa_reviewer_disposition": "",
@@ -124,7 +124,7 @@
       "ul_ccn": null,
       "ul_file_number": "E197259",
       "ul_standard": "UL 508, CSA C22.2 No. 107.1",
-      "listing_source": "Input 120/230 V AC nominal; two input ranges printed (AC 85-132 V and AC 170-264 V); recorded as one envelope 85-264 V, which hides the 132-170 V gap; output 24 V / 40 A; cULus-Listed File E197259",
+      "listing_source": "Vendor-stated in data sheet (not verified in UL directory): Input 120/230 V AC nominal; two input ranges printed (AC 85-132 V and AC 170-264 V); recorded as one envelope 85-264 V, which hides the 132-170 V gap; output 24 V / 40 A; cULus-Listed File E197259",
       "ul_conditions_of_acceptability": [],
       "coa_reviewed": false,
       "coa_reviewer_disposition": "",
@@ -179,7 +179,7 @@
       "ul_ccn": null,
       "ul_file_number": "E197259",
       "ul_standard": "UL 508, CSA C22.2 No. 107.1",
-      "listing_source": "Input two ranges (AC 85-132 V, 170-264 V) as for 6EP3337-8SB00-0AY0; output 24 V / 40 A; cULus-Listed File E197259",
+      "listing_source": "Vendor-stated in data sheet (not verified in UL directory): Input two ranges (AC 85-132 V, 170-264 V) as for 6EP3337-8SB00-0AY0; output 24 V / 40 A; cULus-Listed File E197259",
       "ul_conditions_of_acceptability": [],
       "coa_reviewed": false,
       "coa_reviewer_disposition": "",
@@ -230,11 +230,11 @@
         "power_supply"
       ],
       "review_status": "needs_review",
-      "ul_status": "Unverified",
+      "ul_status": "UL_Listed",
       "ul_ccn": null,
-      "ul_file_number": null,
-      "ul_standard": null,
-      "listing_source": null,
+      "ul_file_number": "E143289",
+      "ul_standard": "UL 61010, CSA C22.2 No. 107.1",
+      "listing_source": "Vendor-stated in data sheet (not verified in UL directory): Input 120-240 V AC; output 24 V DC / 5 A; cULus-listed (UL 61010, CSA C22.2 No. 107.1), File E143289; ULhazloc approval printed as No",
       "ul_conditions_of_acceptability": [],
       "coa_reviewed": false,
       "coa_reviewer_disposition": "",
@@ -242,7 +242,7 @@
       "source": {
         "document": "Siemens data sheet 6EP3333-4SB00-3AX0 (local copy: CAD_Files/11_DataSheets/EN/6EP33334SB003AX0_datasheet_en.pdf)",
         "revision": "Siemens English data sheet, local copy",
-        "locator": "Input 120-240 V AC; output 24 V DC / 5 A; hazardous-location listing printed (listed/Cat. Div. Q); no UL 508 listing number printed, so UL status left Unverified",
+        "locator": "Input 120-240 V AC; output 24 V DC / 5 A; cULus-listed (UL 61010, CSA C22.2 No. 107.1), File E143289; ULhazloc approval printed as No",
         "checked_date": "2026-12-19"
       },
       "input_voltage": {
@@ -284,11 +284,11 @@
         "power_supply"
       ],
       "review_status": "needs_review",
-      "ul_status": "Unverified",
+      "ul_status": "UL_Listed",
       "ul_ccn": null,
-      "ul_file_number": null,
-      "ul_standard": null,
-      "listing_source": null,
+      "ul_file_number": "E143289",
+      "ul_standard": "UL 61010, CSA C22.2 No. 107.1",
+      "listing_source": "Vendor-stated in data sheet (not verified in UL directory): Input 120-240 V AC; output 24 V DC / 5 A; cULus-listed (UL 61010, CSA C22.2 No. 107.1), File E143289; ULhazloc approval printed as No for this variant",
       "ul_conditions_of_acceptability": [],
       "coa_reviewed": false,
       "coa_reviewer_disposition": "",
@@ -296,7 +296,7 @@
       "source": {
         "document": "Siemens data sheet 6EP3333-4SC00-3AX0 (local copy: CAD_Files/11_DataSheets/EN/6EP33334SC003AX0_datasheet_en.pdf)",
         "revision": "Siemens English data sheet, local copy",
-        "locator": "Input 120-240 V AC; output 24 V DC / 5 A; hazardous-location listing printed (listed/Cat. Div. Q); no UL 508 listing number printed, so UL status left Unverified",
+        "locator": "Input 120-240 V AC; output 24 V DC / 5 A; cULus-listed (UL 61010, CSA C22.2 No. 107.1), File E143289; ULhazloc approval printed as No for this variant",
         "checked_date": "2026-12-19"
       },
       "input_voltage": {
@@ -342,7 +342,7 @@
       "ul_ccn": null,
       "ul_file_number": "E197259",
       "ul_standard": "UL 508, CSA C22.2 No. 107.1",
-      "listing_source": "Input 400-500 V AC; output 24 V DC / 5 A; cULus-Listed (UL 508, CSA C22.2 No. 107.1), File E197259; no CCN printed",
+      "listing_source": "Vendor-stated in data sheet (not verified in UL directory): Input 400-500 V AC; output 24 V DC / 5 A; cULus-Listed (UL 508, CSA C22.2 No. 107.1), File E197259; no CCN printed",
       "ul_conditions_of_acceptability": [],
       "coa_reviewed": false,
       "coa_reviewer_disposition": "",
@@ -396,7 +396,7 @@
       "ul_ccn": null,
       "ul_file_number": "E197259",
       "ul_standard": "UL 508, CSA C22.2 No. 107.1",
-      "listing_source": "Input 400-500 V AC; output 24 V DC / 10 A; cULus-Listed (UL 508, CSA C22.2 No. 107.1), File E197259; no CCN printed",
+      "listing_source": "Vendor-stated in data sheet (not verified in UL directory): Input 400-500 V AC; output 24 V DC / 10 A; cULus-Listed (UL 508, CSA C22.2 No. 107.1), File E197259; no CCN printed",
       "ul_conditions_of_acceptability": [],
       "coa_reviewed": false,
       "coa_reviewer_disposition": "",
