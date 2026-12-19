@@ -19,7 +19,14 @@
       "terminal_strip",
       "wire_duct",
       "ground_terminal",
-      "spd"
+      "spd",
+      "disconnect",
+      "interlock",
+      "circuit_breaker",
+      "motor_starter",
+      "contactor",
+      "overload_relay",
+      "vfd"
     ],
     "open_catalog_gaps": [
       "din_rail",
@@ -27,20 +34,13 @@
       "cable_entry",
       "fastener",
       "enclosure_accessory",
-      "disconnect",
-      "interlock",
       "line_side_shroud",
       "excepted_disconnect",
       "power_distribution_block",
-      "circuit_breaker",
       "fuse_assembly",
       "supplementary_protector",
       "power_monitor_relay",
       "power_meter",
-      "motor_starter",
-      "contactor",
-      "overload_relay",
-      "vfd",
       "soft_starter",
       "servo_drive",
       "drive_accessory",
@@ -77,6 +77,7 @@
     "hmi_network.json",
     "enclosure_mounting.json",
     "pilot_stack_safety_3sk.json",
-    "terminal_grounding_spd.json"
+    "terminal_grounding_spd.json",
+    "controlled_loads_protection_32.json"
   ]
 }
