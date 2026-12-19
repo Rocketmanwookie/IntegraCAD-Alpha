@@ -224,11 +224,11 @@ class ProjectCase3SafetyIntegrationTests(unittest.TestCase):
         self.assertEqual(part['ul_status'], 'Unverified')
         self.assertIsNone(part['ul_ccn'])
 
-    def test_safety_contactor_is_open_gap_without_candidates(self):
+    def test_safety_contactor_is_populated_by_issue33_slice(self):
+        # Issue #33 populated safety_contactor (Siemens 3TF6833-8DB4); it is no longer an open gap.
         gaps = set(self.catalog['scope']['open_catalog_gaps'])
-        for role in ('safety_contactor',):
-            self.assertIn(role, gaps)
-            self.assertFalse([p for p in self.catalog['products'] if role in p['roles']])
+        self.assertNotIn('safety_contactor', gaps)
+        self.assertTrue([p for p in self.catalog['products'] if 'safety_contactor' in p['roles']])
 
     def test_ul508a_gate_blocks_safety_parts_without_certifying(self):
         parts = [self.by_article['6ES7214-1AF50-0XB0'], self.by_article['3SK2112-1AA10']]

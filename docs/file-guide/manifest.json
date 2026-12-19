@@ -114,9 +114,9 @@
     {
       "source": "catalogs/index.json",
       "companion": "docs/file-guide/files/catalogs/index.json.md",
-      "sha256": "b5d4996b265e411eca1c3335b4e9d40cdeb8f8b5b0abd5ec5167fcd0b1bb3a13",
-      "bytes": 2272,
-      "lines": 83,
+      "sha256": "780054f7de824ecfa0b31666f7b8b2d9542760e9e72d78e62cee84ecdf5dd09e",
+      "bytes": 2306,
+      "lines": 84,
       "python": false,
       "outgoing": [
         "catalogs/controlled_loads_protection_32.json",
@@ -125,15 +125,16 @@
         "catalogs/pilot_stack_safety_3sk.json",
         "catalogs/power_supply.json",
         "catalogs/s7_1200_g2.json",
+        "catalogs/safety_ground_issue33.json",
         "catalogs/terminal_grounding_spd.json"
       ]
     },
     {
       "source": "catalogs/pilot_stack_safety_3sk.json",
       "companion": "docs/file-guide/files/catalogs/pilot_stack_safety_3sk.json.md",
-      "sha256": "9426a1f131fa9579161127fafbdfc787395cfe064eaab2fde88222ebe56a0801",
-      "bytes": 8724,
-      "lines": 224,
+      "sha256": "0e59033c2e609ceefce9daed634221100554a7ebe2871d8deab6c4b3e2965543",
+      "bytes": 8791,
+      "lines": 226,
       "python": false,
       "outgoing": []
     },
@@ -152,6 +153,15 @@
       "sha256": "5878ff3e197f694b7dd8f224af7837bbc3076e627544d053e19f5f52aa25005d",
       "bytes": 37318,
       "lines": 1193,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": "catalogs/safety_ground_issue33.json",
+      "companion": "docs/file-guide/files/catalogs/safety_ground_issue33.json.md",
+      "sha256": "cf67d0aac66c5c0a2a85e54681c1f8796772452848a967434e84f9d416e29a80",
+      "bytes": 5735,
+      "lines": 104,
       "python": false,
       "outgoing": []
     },
@@ -3219,8 +3229,8 @@
     {
       "source": "tests/test_catalog_integration_34.py",
       "companion": "docs/file-guide/files/tests/test_catalog_integration_34.py.md",
-      "sha256": "37be0aeb4d781444dc9c22b87b5cc1f6fac83cb4f5631ba3b3a82f5e95da5bce",
-      "bytes": 13153,
+      "sha256": "1ad8a184e1d6d5182ce3520b29f9aa0fca417ac870ba1bcf8214151a7e1cdb2e",
+      "bytes": 13231,
       "lines": 262,
       "python": true,
       "outgoing": [
@@ -3261,10 +3271,24 @@
       ]
     },
     {
+      "source": "tests/test_catalog_issue33_safety.py",
+      "companion": "docs/file-guide/files/tests/test_catalog_issue33_safety.py.md",
+      "sha256": "00c566ea781f4cd85d43a850bddaf0dded4c6c4192278c8357901d440581f0ef",
+      "bytes": 7271,
+      "lines": 148,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
+        "integracad/panel_configurator.py",
+        "integracad/standards.py"
+      ]
+    },
+    {
       "source": "tests/test_catalog_siemens_local.py",
       "companion": "docs/file-guide/files/tests/test_catalog_siemens_local.py.md",
-      "sha256": "106bbd490bb358922981e9b1b454f2546e04125cf3c1e0577435c45f1e1c4a10",
-      "bytes": 16285,
+      "sha256": "021948ece8a2fab4cc6684c2a07ab7e09dc54f38dde9b1c28cbca5e0dde5dcf3",
+      "bytes": 16336,
       "lines": 367,
       "python": true,
       "outgoing": [
@@ -3629,8 +3653,8 @@
     {
       "source": "tests/test_sourced_catalog.py",
       "companion": "docs/file-guide/files/tests/test_sourced_catalog.py.md",
-      "sha256": "72deff6f3526741187858c141e4be3d5dbb05da911519ab0ee9ba1ff59abc9b0",
-      "bytes": 23638,
+      "sha256": "38093aca59637adf8f9060331b3282d05f4a9f003d24aba433a0a544790666a5",
+      "bytes": 23689,
       "lines": 486,
       "python": true,
       "outgoing": [
