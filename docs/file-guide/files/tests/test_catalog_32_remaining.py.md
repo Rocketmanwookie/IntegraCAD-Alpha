@@ -11,7 +11,7 @@ Seams: catalog validator + manifest scope, recommend_system, evaluate_ul508a_lis
 product cites a manufacturer product page checked 2026-12-19; unprinted ratings stay null.
 fuse_assembly and remote_io remain open gaps (no cited assembly rating / S7-1200 G2 compatibility yet).
 
-Source SHA-256: `ad214d62e7475422b048845457583d5c7b0d6f0fa05944740d9a9713c16bab95`. Size: 8,447 bytes.
+Source SHA-256: `de995d031749a4587778b1fea2890b8acd599af958e7d8117ddf73e492f162a2`. Size: 8,448 bytes.
 
 ## What it connects to
 
@@ -87,7 +87,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L18"></a>18 | <code></code> | Blank separator; no executable instruction. |
 | <a id="L19"></a>19 | <code>NEW_ARTICLES&#160;=&#160;{&#x27;2966171&#x27;,&#160;&#x27;3273198&#x27;,&#160;&#x27;FAZ-D10/2&#x27;}</code> | Assigns a set containing &#x27;2966171&#x27;, &#x27;3273198&#x27;, &#x27;FAZ-D10/2&#x27; to NEW_ARTICLES. |
 | <a id="L20"></a>20 | <code>NEW_ROLES&#160;=&#160;(&#x27;power_distribution_block&#x27;,&#160;&#x27;supplementary_protector&#x27;,&#160;&#x27;relay&#x27;)</code> | Assigns a tuple containing &#x27;power_distribution_block&#x27;, &#x27;supplementary_protector&#x27;, &#x27;relay&#x27; to NEW_ROLES. |
-| <a id="L21"></a>21 | <code>STILL_OPEN&#160;=&#160;(&#x27;fuse_assembly&#x27;,&#160;&#x27;remote_io&#x27;)</code> | Assigns a tuple containing &#x27;fuse_assembly&#x27;, &#x27;remote_io&#x27; to STILL_OPEN. |
+| <a id="L21"></a>21 | <code>STILL_OPEN&#160;=&#160;(&#x27;soft_starter&#x27;,&#160;&#x27;servo_drive&#x27;)</code> | Assigns a tuple containing &#x27;soft_starter&#x27;, &#x27;servo_drive&#x27; to STILL_OPEN. |
 | <a id="L22"></a>22 | <code>SRC&#160;=&#160;{&#x27;document&#x27;:&#160;&#x27;Project&#160;basis&#x27;,&#160;&#x27;locator&#x27;:&#160;&#x27;Rev&#160;A&#x27;,&#160;&#x27;checked_date&#x27;:&#160;&#x27;2026-12-19&#x27;}</code> | Assigns a dictionary with keys &#x27;document&#x27;, &#x27;locator&#x27;, &#x27;checked_date&#x27; to SRC. |
 | <a id="L23"></a>23 | <code></code> | Blank separator; no executable instruction. |
 | <a id="L24"></a>24 | <code></code> | Blank separator; no executable instruction. |

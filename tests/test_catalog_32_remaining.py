@@ -18,7 +18,7 @@ from integracad.standards import UL508A_BLOCKED, evaluate_ul508a_listing_gate
 
 NEW_ARTICLES = {'2966171', '3273198', 'FAZ-D10/2'}
 NEW_ROLES = ('power_distribution_block', 'supplementary_protector', 'relay')
-STILL_OPEN = ('fuse_assembly', 'remote_io')
+STILL_OPEN = ('soft_starter', 'servo_drive')
 SRC = {'document': 'Project basis', 'locator': 'Rev A', 'checked_date': '2026-12-19'}
 
 

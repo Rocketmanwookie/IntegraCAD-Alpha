@@ -128,13 +128,11 @@ class ProjectCase1ConveyorIntegrationTests(unittest.TestCase):
             for cand in proposal['candidates']:
                 self.assertEqual(cand['review_status'], 'needs_review')
 
-    def test_remote_io_and_wiring_roles_are_open_gaps_with_no_fabricated_candidates(self):
-        for role in ('remote_io',):
-            self.assertIn(role, self.catalog['scope']['open_catalog_gaps'])
-            self.assertFalse(
-                [p for p in self.catalog['products'] if role in p['roles']],
-                f'{role} unexpectedly populated; move it out of open_catalog_gaps',
-            )
+    def test_remote_io_is_populated_by_issue32_gap_slice_not_a_gap(self):
+        # Issue #32 gap roles: remote_io is now populated (io_fuse_gap_roles_32.json) and no longer a gap.
+        self.assertNotIn('remote_io', self.catalog['scope']['open_catalog_gaps'])
+        self.assertIn('remote_io', self.catalog['scope']['populated_roles'])
+        self.assertTrue([p for p in self.catalog['products'] if 'remote_io' in p['roles']])
 
     def test_ul508a_gate_reports_blocked_for_case1_parts_without_certifying(self):
         parts = [
@@ -160,7 +158,7 @@ class ProjectCase2ControlledLoadIntegrationTests(unittest.TestCase):
     def test_controlled_load_and_protection_roles_are_listed_as_open_gaps(self):
         # Issue #32 populated the 7 roles with manufacturer-cited entries; the rest stay open gaps.
         populated_now = {'disconnect', 'interlock', 'circuit_breaker', 'motor_starter', 'contactor', 'overload_relay', 'vfd',
-                        'power_distribution_block', 'supplementary_protector', 'relay'}
+                        'power_distribution_block', 'supplementary_protector', 'relay', 'fuse_assembly'}
         still_gaps = [r for r in CASE2_ROLES if r not in populated_now]
         missing = [r for r in still_gaps if r not in self.gaps]
         self.assertEqual(missing, [], 'Case 2 roles populated: move them out of gaps and add tests')
@@ -170,7 +168,7 @@ class ProjectCase2ControlledLoadIntegrationTests(unittest.TestCase):
         populated_case2 = sorted(
             {r for p in self.catalog['products'] for r in p['roles']} & set(CASE2_ROLES)
         )
-        self.assertEqual(populated_case2, ['circuit_breaker', 'contactor', 'disconnect', 'interlock',
+        self.assertEqual(populated_case2, ['circuit_breaker', 'contactor', 'disconnect', 'fuse_assembly', 'interlock',
                                            'motor_starter', 'overload_relay', 'power_distribution_block',
                                            'relay', 'supplementary_protector', 'vfd'])
 
