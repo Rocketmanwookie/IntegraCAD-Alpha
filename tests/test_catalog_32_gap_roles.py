@@ -117,15 +117,22 @@ class GapRolesRecommenderTests(unittest.TestCase):
         reasons = [r for e in proposal['excluded'] if e['article_number'] == '3NW6004-1' for r in e['reasons']]
         self.assertTrue(any('poles' in r for r in reasons), reasons)
 
-    def test_remote_io_not_silently_met_when_printed_power_voltage_absent(self):
+    def test_remote_io_power_voltage_covers_24V_and_still_excludes_without_it(self):
         reqs = {'cpu_id': '6ES7214-1AH50-0XB0', 'generation': 'S7-1200 G2', 'items': [_req('rio1', 'remote_io', {
             'protocols': {'op': 'contains', 'value': 'PROFINET'},
             'channel_capacity': {'op': 'capacity', 'value': {'io_modules': 16}, 'unit': 'count'},
-            'power_voltage': {'op': 'eq', 'value': 24, 'unit': 'V'},
+            'power_voltage': {'op': 'covers', 'value': 24, 'unit': 'V'},
         })]}
         proposal = _by_req(recommend_system([], self.catalog, reqs))['rio1']
-        self.assertNotIn(NEW_REMOTE_IO, _articles(proposal))
-        reasons = [r for e in proposal['excluded'] if e['article_number'] == NEW_REMOTE_IO for r in e['reasons']]
+        self.assertIn(NEW_REMOTE_IO, _articles(proposal))
+        reqs48 = {'cpu_id': '6ES7214-1AH50-0XB0', 'generation': 'S7-1200 G2', 'items': [_req('rio1b', 'remote_io', {
+            'protocols': {'op': 'contains', 'value': 'PROFINET'},
+            'channel_capacity': {'op': 'capacity', 'value': {'io_modules': 16}, 'unit': 'count'},
+            'power_voltage': {'op': 'covers', 'value': 48, 'unit': 'V'},
+        })]}
+        proposal48 = _by_req(recommend_system([], self.catalog, reqs48))['rio1b']
+        self.assertNotIn(NEW_REMOTE_IO, _articles(proposal48))
+        reasons = [r for e in proposal48['excluded'] if e['article_number'] == NEW_REMOTE_IO for r in e['reasons']]
         self.assertTrue(any('power_voltage' in r for r in reasons), reasons)
 
     def test_remote_io_cpu_and_protocol_match_is_evaluated_before_power(self):
@@ -133,7 +140,7 @@ class GapRolesRecommenderTests(unittest.TestCase):
         reqs = {'cpu_id': '6ES7214-1AH50-0XB0', 'generation': 'S7-1200 G2', 'items': [_req('rio2', 'remote_io', {
             'protocols': {'op': 'contains', 'value': 'PROFINET'},
             'channel_capacity': {'op': 'capacity', 'value': {'io_modules': 16}, 'unit': 'count'},
-            'power_voltage': {'op': 'eq', 'value': 24, 'unit': 'V'},
+            'power_voltage': {'op': 'covers', 'value': 24, 'unit': 'V'},
         })]}
         proposal = _by_req(recommend_system([], self.catalog, reqs))['rio2']
         reasons = [r for e in proposal['excluded'] if e['article_number'] == NEW_REMOTE_IO for r in e['reasons']]

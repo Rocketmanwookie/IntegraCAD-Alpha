@@ -154,8 +154,8 @@
     {
       "source": "catalogs/io_fuse_gap_roles_32.json",
       "companion": "docs/file-guide/files/catalogs/io_fuse_gap_roles_32.json.md",
-      "sha256": "2a483fc53a79a1b69926d23d029e8c06234646f75d48397f32114379951026ed",
-      "bytes": 6267,
+      "sha256": "58488ab37914558b95b6edd522366b5e3c990830c05fb648f3d4fb3d8839081b",
+      "bytes": 6637,
       "lines": 132,
       "python": false,
       "outgoing": []
@@ -2918,9 +2918,9 @@
     {
       "source": "tests/test_catalog_32_gap_roles.py",
       "companion": "docs/file-guide/files/tests/test_catalog_32_gap_roles.py.md",
-      "sha256": "c2e5e8e57a93e9344c07085cd3006aca0776cc8f8585f9aa8bdc35bb95a0101f",
-      "bytes": 8217,
-      "lines": 163,
+      "sha256": "1a20e0501c7fcf468e91cabc21da2463ac7cd791e197568dad21bcbfa0532798",
+      "bytes": 8740,
+      "lines": 170,
       "python": true,
       "outgoing": [
         "freecad/IntegraCADAlpha/hardware_browser.py",
