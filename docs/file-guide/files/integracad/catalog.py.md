@@ -18,6 +18,7 @@ Incoming imports and literal references from other scanned files:
 
 - [freecad/IntegraCADAlpha/hardware_browser.py](../freecad/IntegraCADAlpha/hardware_browser.py.md) — import on line 54; literal reference on line 54.
 - [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 45.
+- [tests/test_catalog_32_gap_roles.py](../tests/test_catalog_32_gap_roles.py.md) — import on line 12; literal reference on line 12.
 - [tests/test_catalog_32_remaining.py](../tests/test_catalog_32_remaining.py.md) — import on line 15; literal reference on line 15.
 - [tests/test_catalog_integration_34.py](../tests/test_catalog_integration_34.py.md) — import on line 20; literal reference on line 20.
 - [tests/test_catalog_issue32.py](../tests/test_catalog_issue32.py.md) — import on line 14; import on line 68; literal reference on line 14.

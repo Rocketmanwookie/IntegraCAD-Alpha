@@ -24,6 +24,8 @@
       "interlock",
       "circuit_breaker",
       "motor_starter",
+      "remote_io",
+      "fuse_assembly",
       "contactor",
       "overload_relay",
       "vfd",
@@ -46,7 +48,6 @@
       "enclosure_accessory",
       "line_side_shroud",
       "excepted_disconnect",
-      "fuse_assembly",
       "power_monitor_relay",
       "power_meter",
       "soft_starter",
@@ -56,7 +57,6 @@
       "control_transformer",
       "panel_utility",
       "communications",
-      "remote_io",
       "signal_conditioner",
       "network_gateway",
       "thin_client",
@@ -82,6 +82,7 @@
     "safety_ground_issue33.json",
     "din_rail_accessory.json",
     "power_control.json",
-    "distribution_relay_protection_32.json"
+    "distribution_relay_protection_32.json",
+    "io_fuse_gap_roles_32.json"
   ]
 }

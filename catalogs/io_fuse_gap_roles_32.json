@@ -1,0 +1,132 @@
+{
+  "slice": "io_fuse_gap_roles_32",
+  "description": "Issue #32 final gap roles: remote_io (Siemens ET 200SP PROFINET interface module) and fuse_assembly (Siemens SENTRON 3NW6 cylindrical gG fuse links). Every entry cites an official Siemens online page checked 2026-12-19; unprinted UL, SCCR, HazLoc and thermal values stay Unverified or null. Entries are needs_review and not engineer-approved.",
+  "products": [
+    {
+      "id": "6ES7155-6AU01-0BN0",
+      "article_number": "6ES7155-6AU01-0BN0",
+      "manufacturer": "Siemens",
+      "label": "SIMATIC ET 200SP PROFINET interface module IM 155-6PN Standard (max. 32 I/O modules, 16 ET 200AL)",
+      "kind": "remote_io",
+      "roles": [
+        "remote_io"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://mall.industry.siemens.com/mall/en/internationalenergytechnikltd/Catalog/Product?mlfb=6ES7155-6AU01-0BN0&SiepCountryCode=OE",
+        "document": "Siemens Industry Mall product page 6ES7155-6AU01-0BN0 (online; datasheet download link on page, not cited as value source). Compatibility: Siemens PROFINET with STEP 7 function manual, https://support.industry.siemens.com/dl/files/856/49948856/att_1306771/v3/profinet_step7_function_manual_en-US_en-US.pdf",
+        "revision": "Industry Mall page as viewed 2026-12-19; PROFINET with STEP 7 function manual v3 (en-US)",
+        "locator": "Product description: 'SIMATIC ET 200SP, PROFINET interface module IM 155-6PN Standard, max. 32 I/O modules, and 16 ET 200AL modules, single hot swap, incl. server module (6ES7193-6PA00-0AA0)'. Page notes: product replaced by successor 6ES7155-6AU02-0BN0 (fully compatible alternative 6ES7155-6MU01-0CN0). Compatible CPUs: PROFINET with STEP 7 function manual lists 'SIMATIC S7-1200 G2 as of FW version V4.2' as a CPU family usable with 'interface modules for ET 200SP'; the family is listed here, not individual CPU articles. Channel capacity printed as 'max. 32 I/O modules' (and 16 ET 200AL modules): recorded as capacity map io_modules=32, et200al_modules=16. Power voltage is not printed on the cited page: null.",
+        "checked_date": "2026-12-19"
+      },
+      "generation": "S7-1200 G2",
+      "compatible_cpu_ids": [
+        "6ES7212-1AG50-0XB0",
+        "6ES7212-1BG50-0XB0",
+        "6ES7212-1HG50-0XB0",
+        "6ES7214-1AF50-0XB0",
+        "6ES7214-1AH50-0XB0",
+        "6ES7214-1HF50-0XB0",
+        "6ES7214-1HH50-0XB0"
+      ],
+      "properties": {
+        "generation": "S7-1200 G2",
+        "protocols": [
+          "PROFINET"
+        ],
+        "channel_capacity": {
+          "io_modules": 32,
+          "et200al_modules": 16
+        },
+        "power_voltage": null
+      }
+    },
+    {
+      "id": "3NW6004-1",
+      "article_number": "3NW6004-1",
+      "manufacturer": "Siemens",
+      "label": "SENTRON cylindrical fuse link 10 x 38 mm, 4 A, gG, 500 V AC",
+      "kind": "fuse_assembly",
+      "roles": [
+        "fuse_assembly"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://cache.industry.siemens.com/dl/files/641/109750641/att_1039955/v1/07_FuseSystems_LV10_102020_EN_202012011440136464.pdf",
+        "document": "Siemens LV 10 Low-Voltage Power Distribution and Electrical Installation Technology catalog, chapter 07 Fuse Systems (PDF, 10/2020)",
+        "revision": "Siemens LV 10 · 10/2020 (catalog revision; online PDF; no later revision checked)",
+        "locator": "Fuse links | Fuse Systems, 'Quick selection guide, page 7/1', table 'Cylindrical fuse links, operational class gG', row 4 A, column size 10 x 38 mm at Un AC 500 V = 3NW6004-1. Operational class gG and 4 A from the same table. UL/CSA file numbers are printed on page 7/5 for the 3NW70 family, not for 3NW6004-1: not applied here.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "fuse_class": "gG",
+        "poles": null,
+        "rated_voltage": {
+          "value": 500,
+          "unit": "V"
+        },
+        "rated_current": {
+          "value": 4,
+          "unit": "A"
+        }
+      }
+    },
+    {
+      "id": "3NW6104-1",
+      "article_number": "3NW6104-1",
+      "manufacturer": "Siemens",
+      "label": "SENTRON cylindrical fuse link 14 x 51 mm, 4 A, gG, 690 V AC",
+      "kind": "fuse_assembly",
+      "roles": [
+        "fuse_assembly"
+      ],
+      "review_status": "needs_review",
+      "ul_status": "Unverified",
+      "ul_ccn": null,
+      "ul_file_number": null,
+      "ul_standard": null,
+      "listing_source": null,
+      "ul_conditions_of_acceptability": [],
+      "coa_reviewed": false,
+      "coa_reviewer_disposition": "",
+      "hazloc_rating": "Unverified",
+      "source": {
+        "url": "https://cache.industry.siemens.com/dl/files/641/109750641/att_1039955/v1/07_FuseSystems_LV10_102020_EN_202012011440136464.pdf",
+        "document": "Siemens LV 10 Low-Voltage Power Distribution and Electrical Installation Technology catalog, chapter 07 Fuse Systems (PDF, 10/2020)",
+        "revision": "Siemens LV 10 · 10/2020 (catalog revision; online PDF; no later revision checked)",
+        "locator": "Fuse links | Fuse Systems, 'Quick selection guide, page 7/1', table 'Cylindrical fuse links, operational class gG', row 4 A, column size 14 x 51 mm at Un AC 690 V = 3NW6104-1. Operational class gG and 4 A from the same table. UL/CSA ratings not printed for this row: not applied.",
+        "checked_date": "2026-12-19"
+      },
+      "properties": {
+        "fuse_class": "gG",
+        "poles": null,
+        "rated_voltage": {
+          "value": 690,
+          "unit": "V"
+        },
+        "rated_current": {
+          "value": 4,
+          "unit": "A"
+        }
+      }
+    }
+  ]
+}

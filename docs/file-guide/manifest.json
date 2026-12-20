@@ -132,9 +132,9 @@
     {
       "source": "catalogs/index.json",
       "companion": "docs/file-guide/files/catalogs/index.json.md",
-      "sha256": "63aaab1f380744a6314ce8df6079a7443ffed912b19f239fba5a6a11fa429c77",
-      "bytes": 2408,
-      "lines": 87,
+      "sha256": "b59f1623d05f67a47ed63f58708f7b0889895ac67fec9f6b304480b7ef73b0ca",
+      "bytes": 2441,
+      "lines": 88,
       "python": false,
       "outgoing": [
         "catalogs/controlled_loads_protection_32.json",
@@ -142,6 +142,7 @@
         "catalogs/distribution_relay_protection_32.json",
         "catalogs/enclosure_mounting.json",
         "catalogs/hmi_network.json",
+        "catalogs/io_fuse_gap_roles_32.json",
         "catalogs/pilot_stack_safety_3sk.json",
         "catalogs/power_control.json",
         "catalogs/power_supply.json",
@@ -149,6 +150,15 @@
         "catalogs/safety_ground_issue33.json",
         "catalogs/terminal_grounding_spd.json"
       ]
+    },
+    {
+      "source": "catalogs/io_fuse_gap_roles_32.json",
+      "companion": "docs/file-guide/files/catalogs/io_fuse_gap_roles_32.json.md",
+      "sha256": "2a483fc53a79a1b69926d23d029e8c06234646f75d48397f32114379951026ed",
+      "bytes": 6267,
+      "lines": 132,
+      "python": false,
+      "outgoing": []
     },
     {
       "source": "catalogs/pilot_stack_safety_3sk.json",
@@ -3266,10 +3276,23 @@
       ]
     },
     {
+      "source": "tests/test_catalog_32_gap_roles.py",
+      "companion": "docs/file-guide/files/tests/test_catalog_32_gap_roles.py.md",
+      "sha256": "c2e5e8e57a93e9344c07085cd3006aca0776cc8f8585f9aa8bdc35bb95a0101f",
+      "bytes": 8217,
+      "lines": 163,
+      "python": true,
+      "outgoing": [
+        "freecad/IntegraCADAlpha/hardware_browser.py",
+        "integracad/catalog.py",
+        "integracad/panel_configurator.py"
+      ]
+    },
+    {
       "source": "tests/test_catalog_32_remaining.py",
       "companion": "docs/file-guide/files/tests/test_catalog_32_remaining.py.md",
-      "sha256": "ad214d62e7475422b048845457583d5c7b0d6f0fa05944740d9a9713c16bab95",
-      "bytes": 8447,
+      "sha256": "de995d031749a4587778b1fea2890b8acd599af958e7d8117ddf73e492f162a2",
+      "bytes": 8448,
       "lines": 174,
       "python": true,
       "outgoing": [
@@ -3282,9 +3305,9 @@
     {
       "source": "tests/test_catalog_integration_34.py",
       "companion": "docs/file-guide/files/tests/test_catalog_integration_34.py.md",
-      "sha256": "429621d2c9a9eb134f766132bf2a0cb896f435be2db03733928aaff1059169f1",
-      "bytes": 13415,
-      "lines": 264,
+      "sha256": "e348ed3ec1925766b3b64ef1960a43ccdf2b83381c1dbe18b75a08c7ff919657",
+      "bytes": 13473,
+      "lines": 262,
       "python": true,
       "outgoing": [
         "freecad/IntegraCADAlpha/hardware_browser.py",
@@ -3298,8 +3321,8 @@
     {
       "source": "tests/test_catalog_issue32.py",
       "companion": "docs/file-guide/files/tests/test_catalog_issue32.py.md",
-      "sha256": "e5f1575d7de5710bfce2f2c5c7f8580a501ebc7caec01ddab8e141ed52ee3d54",
-      "bytes": 8431,
+      "sha256": "0e4b0ce4ebd2de01bad19956d4dc564fb13bd02f586f32a0f3492730188254f9",
+      "bytes": 8454,
       "lines": 187,
       "python": true,
       "outgoing": [
@@ -3353,8 +3376,8 @@
     {
       "source": "tests/test_catalog_siemens_local.py",
       "companion": "docs/file-guide/files/tests/test_catalog_siemens_local.py.md",
-      "sha256": "0c2fcc0ab3a13ca63c707c34c01ef74e80937e831bff456ed25450b56799ff88",
-      "bytes": 16503,
+      "sha256": "85b0e2630b3f8f8534ccef63de78fbee8173ff25102c516f9b13d855b04a93c1",
+      "bytes": 16534,
       "lines": 367,
       "python": true,
       "outgoing": [
@@ -3732,8 +3755,8 @@
     {
       "source": "tests/test_sourced_catalog.py",
       "companion": "docs/file-guide/files/tests/test_sourced_catalog.py.md",
-      "sha256": "fa6f5d7cdce366420e826efdae22cff1fed3e37a0f0c69535d76441392e48e1d",
-      "bytes": 23856,
+      "sha256": "a6c6181db4892e3cb703eeccb829eca65ad56ba7c609507e5aefcfccb2c7144b",
+      "bytes": 23887,
       "lines": 486,
       "python": true,
       "outgoing": [
