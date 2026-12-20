@@ -12,3 +12,6 @@ build/
 dist/
 *.egg-info/
 BUILD_INFO.json
+
+# Vendor PDFs are local-only (see issue #30 rule: no raw vendor PDFs in git)
+docs/datasheets/*.pdf
