@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **292 project files**, **279 text files**, and **31,716 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **292 project files**, **279 text files**, and **31,717 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -2574,7 +2574,7 @@ Automated regression tests for catalog. The shipped catalog must exercise real s
 Automated regression tests for catalog 32 gap roles. Issue #32 final gap roles: remote_io (PROFINET ET 200SP head) and fuse_assembly (UL 248 cylindrical fuse links).
 
 Seams: catalog validator + manifest scope, recommend_system, Hardware Browser categories.
-Every entry cites a Siemens online page checked 2026-12-19; unprinted ratings stay null.
+Every entry cites a Siemens online page checked 2026-12-19 and 2026-12-20; unprinted ratings stay null.
 
 **Connects to:** [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [integracad/catalog.py](files/integracad/catalog.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md)
 
