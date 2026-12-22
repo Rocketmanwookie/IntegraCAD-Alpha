@@ -1,6 +1,6 @@
 {
   "slice": "io_fuse_gap_roles_32",
-  "description": "Issue #32 final gap roles: remote_io (Siemens ET 200SP PROFINET interface module) and fuse_assembly (Siemens SENTRON 3NW6 cylindrical gG fuse links). Every entry cites an official Siemens online page checked 2026-12-19; unprinted UL, SCCR, HazLoc and thermal values stay Unverified or null. Entries are needs_review and not engineer-approved.",
+  "description": "Issue #32 final gap roles: remote_io (Siemens ET 200SP PROFINET interface module) and fuse_assembly (Siemens SENTRON 3NW6 cylindrical gG fuse links). Every entry cites official Siemens online sources checked 2026-12-19 and 2026-12-20; unprinted UL, SCCR, HazLoc and thermal values stay Unverified or null. Entries are needs_review and not engineer-approved.",
   "products": [
     {
       "id": "6ES7155-6AU01-0BN0",
@@ -23,10 +23,10 @@
       "hazloc_rating": "Unverified",
       "source": {
         "url": "https://mall.industry.siemens.com/mall/en/internationalenergytechnikltd/Catalog/Product?mlfb=6ES7155-6AU01-0BN0&SiepCountryCode=OE",
-        "document": "Siemens Industry Mall product page 6ES7155-6AU01-0BN0 (online; datasheet download link on page, not cited as value source). Compatibility: Siemens PROFINET with STEP 7 function manual, https://support.industry.siemens.com/dl/files/856/49948856/att_1306771/v3/profinet_step7_function_manual_en-US_en-US.pdf",
-        "revision": "Industry Mall page as viewed 2026-12-19; PROFINET with STEP 7 function manual v3 (en-US)",
-        "locator": "Product description: 'SIMATIC ET 200SP, PROFINET interface module IM 155-6PN Standard, max. 32 I/O modules, and 16 ET 200AL modules, single hot swap, incl. server module (6ES7193-6PA00-0AA0)'. Page notes: product replaced by successor 6ES7155-6AU02-0BN0 (fully compatible alternative 6ES7155-6MU01-0CN0). Compatible CPUs: PROFINET with STEP 7 function manual lists 'SIMATIC S7-1200 G2 as of FW version V4.2' as a CPU family usable with 'interface modules for ET 200SP'; the family is listed here, not individual CPU articles. Channel capacity printed as 'max. 32 I/O modules' (and 16 ET 200AL modules): recorded as capacity map io_modules=32, et200al_modules=16. Power voltage is not printed on the cited page: null.",
-        "checked_date": "2026-12-19"
+        "document": "Siemens Industry Mall product page 6ES7155-6AU01-0BN0 (online; datasheet download link on page). Supply-voltage value source: Siemens SIMATIC ET 200SP IM 155-6PN ST equipment manual (en-US), https://cache.industry.siemens.com/dl/files/173/59768173/att_918231/v1/et200sp_im_155_6_pn_st_manual_en-US_en-US.pdf. Compatibility: Siemens PROFINET with STEP 7 function manual, https://support.industry.siemens.com/dl/files/856/49948856/att_1306771/v3/profinet_step7_function_manual_en-US_en-US.pdf",
+        "revision": "Industry Mall page as viewed 2026-12-19; ET 200SP IM 155-6PN ST equipment manual v1 (en-US) as viewed 2026-12-20; PROFINET with STEP 7 function manual v3 (en-US)",
+        "locator": "Product description: 'SIMATIC ET 200SP, PROFINET interface module IM 155-6PN Standard, max. 32 I/O modules, and 16 ET 200AL modules, single hot swap, incl. server module (6ES7193-6PA00-0AA0)'. Page notes: product replaced by successor 6ES7155-6AU02-0BN0 (fully compatible alternative 6ES7155-6MU01-0CN0). Compatible CPUs: PROFINET with STEP 7 function manual lists 'SIMATIC S7-1200 G2 as of FW version V4.2' as a CPU family usable with 'interface modules for ET 200SP'; the family is listed here, not individual CPU articles. Channel capacity printed as 'max. 32 I/O modules' (and 16 ET 200AL modules): recorded as capacity map io_modules=32, et200al_modules=16. Supply voltage (24 V DC rated, permissible 19.2-28.8 V DC) is printed in the Siemens equipment manual 'et200sp_im_155_6_pn_st_manual_en-US' (https://cache.industry.siemens.com/dl/files/173/59768173/att_918231/v1/et200sp_im_155_6_pn_st_manual_en-US_en-US.pdf, Technical specifications, checked 2026-12-20) and in the Siemens datasheet for 6ES7155-6AU01-0BN0; recorded as the min/max range.",
+        "checked_date": "2026-12-20"
       },
       "generation": "S7-1200 G2",
       "compatible_cpu_ids": [
@@ -47,7 +47,11 @@
           "io_modules": 32,
           "et200al_modules": 16
         },
-        "power_voltage": null
+        "power_voltage": {
+          "min": 19.2,
+          "max": 28.8,
+          "unit": "V"
+        }
       }
     },
     {

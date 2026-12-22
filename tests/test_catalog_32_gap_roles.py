@@ -1,7 +1,7 @@
 """Issue #32 final gap roles: remote_io (PROFINET ET 200SP head) and fuse_assembly (UL 248 cylindrical fuse links).
 
 Seams: catalog validator + manifest scope, recommend_system, Hardware Browser categories.
-Every entry cites a Siemens online page checked 2026-12-19; unprinted ratings stay null.
+Every entry cites a Siemens online page checked 2026-12-19 and 2026-12-20; unprinted ratings stay null.
 """
 from __future__ import annotations
 
@@ -33,6 +33,14 @@ def _articles(proposal):
     return [c['article_number'] for c in proposal['candidates']]
 
 
+def _remote_io_reqs(item_id, voltage):
+    return {'cpu_id': '6ES7214-1AH50-0XB0', 'generation': 'S7-1200 G2', 'items': [_req(item_id, 'remote_io', {
+        'protocols': {'op': 'contains', 'value': 'PROFINET'},
+        'channel_capacity': {'op': 'capacity', 'value': {'io_modules': 16}, 'unit': 'count'},
+        'power_voltage': {'op': 'covers', 'value': voltage, 'unit': 'V'},
+    })]}
+
+
 class GapRolesScopeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -57,7 +65,8 @@ class GapRolesScopeTests(unittest.TestCase):
         p = self.by_article[NEW_REMOTE_IO]
         self.assertIn('remote_io', p['roles'])
         self.assertTrue(p['source']['url'].startswith('https://mall.industry.siemens.com/'))
-        self.assertEqual(p['source']['checked_date'], '2026-12-19')
+        self.assertEqual(p['source']['checked_date'], '2026-12-20')
+        self.assertIn('equipment manual', p['source']['revision'])
         self.assertEqual(p['generation'], 'S7-1200 G2')
         self.assertEqual(p['review_status'], 'needs_review')
         self.assertIs(p['coa_reviewed'], False)
@@ -117,26 +126,21 @@ class GapRolesRecommenderTests(unittest.TestCase):
         reasons = [r for e in proposal['excluded'] if e['article_number'] == '3NW6004-1' for r in e['reasons']]
         self.assertTrue(any('poles' in r for r in reasons), reasons)
 
-    def test_remote_io_not_silently_met_when_printed_power_voltage_absent(self):
-        reqs = {'cpu_id': '6ES7214-1AH50-0XB0', 'generation': 'S7-1200 G2', 'items': [_req('rio1', 'remote_io', {
-            'protocols': {'op': 'contains', 'value': 'PROFINET'},
-            'channel_capacity': {'op': 'capacity', 'value': {'io_modules': 16}, 'unit': 'count'},
-            'power_voltage': {'op': 'eq', 'value': 24, 'unit': 'V'},
-        })]}
-        proposal = _by_req(recommend_system([], self.catalog, reqs))['rio1']
-        self.assertNotIn(NEW_REMOTE_IO, _articles(proposal))
-        reasons = [r for e in proposal['excluded'] if e['article_number'] == NEW_REMOTE_IO for r in e['reasons']]
+    def test_remote_io_power_voltage_covers_24V_and_excludes_out_of_range_demand(self):
+        proposal = _by_req(recommend_system([], self.catalog, _remote_io_reqs('rio1', 24)))['rio1']
+        self.assertIn(NEW_REMOTE_IO, _articles(proposal))
+        proposal48 = _by_req(recommend_system([], self.catalog, _remote_io_reqs('rio1b', 48)))['rio1b']
+        self.assertNotIn(NEW_REMOTE_IO, _articles(proposal48))
+        reasons = [r for e in proposal48['excluded'] if e['article_number'] == NEW_REMOTE_IO for r in e['reasons']]
         self.assertTrue(any('power_voltage' in r for r in reasons), reasons)
 
     def test_remote_io_cpu_and_protocol_match_is_evaluated_before_power(self):
-        # Compatibility with a listed S7-1200 G2 CPU must pass; only the unprinted power fact excludes.
-        reqs = {'cpu_id': '6ES7214-1AH50-0XB0', 'generation': 'S7-1200 G2', 'items': [_req('rio2', 'remote_io', {
-            'protocols': {'op': 'contains', 'value': 'PROFINET'},
-            'channel_capacity': {'op': 'capacity', 'value': {'io_modules': 16}, 'unit': 'count'},
-            'power_voltage': {'op': 'eq', 'value': 24, 'unit': 'V'},
-        })]}
-        proposal = _by_req(recommend_system([], self.catalog, reqs))['rio2']
+        # Out-of-range 48 V demand: CPU/protocol/capacity still match, so only the
+        # power_voltage reason may appear for the excluded entry.
+        proposal = _by_req(recommend_system([], self.catalog, _remote_io_reqs('rio2', 48)))['rio2']
+        self.assertNotIn(NEW_REMOTE_IO, _articles(proposal))
         reasons = [r for e in proposal['excluded'] if e['article_number'] == NEW_REMOTE_IO for r in e['reasons']]
+        self.assertTrue(any('power_voltage' in r for r in reasons), reasons)
         self.assertNotIn('exact CPU compatibility', reasons)
         self.assertNotIn('protocols constraint', reasons)
         self.assertNotIn('channel_capacity constraint', reasons)
