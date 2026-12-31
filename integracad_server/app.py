@@ -16,6 +16,9 @@ import sqlite3
 import time
 from uuid import uuid4
 
+from integracad.controlled_loads import validate_controlled_load
+from integracad.intake import validate_intake
+
 
 def reject_constant(value):
     raise ValueError('Non-finite JSON numeric constant: '+value)
@@ -37,6 +40,7 @@ class Accounts:
         self.path = str(path)
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         with self.db() as db:
+            db.execute('PRAGMA journal_mode=WAL')
             db.executescript('''
             CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL, role TEXT NOT NULL, organization TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS sessions(hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), expires REAL NOT NULL);
@@ -166,7 +170,9 @@ class Application:
         return [body]
 
     def route(self, method, path, data, env):
-        if path == '/api/login' and method == 'POST':
+        if path == '/api/login':
+            if method != 'POST':
+                raise HTTPError(405,'Method not allowed')
             return 200,self.accounts.login(data.get('username',''),data.get('password',''),env.get('REMOTE_ADDR',''))
         user = self.accounts.authenticate(env.get('HTTP_AUTHORIZATION',''))
         if path == '/api/me' and method == 'GET':
@@ -222,7 +228,7 @@ class Application:
                     if row['status']=='approved' or (row['status']=='submitted' and not designer):
                         raise HTTPError(409,'This request cannot be edited in its current state')
                     values={key:data.get(key,json.loads(row[key]) if key=='fields' else row[key]) for key in ('project','title','fields')}
-                    self.validate_submission(values)
+                    self.validate_submission(values, validate_fields='fields' in data)
                     state='draft' if row['status']=='rejected' else row['status']
                     db.execute('UPDATE submissions SET project=?,title=?,fields=?,status=?,version=version+1,reviewer=NULL,note=NULL,updated=? WHERE id=?',(values['project'].strip(),values['title'].strip(),json.dumps(values['fields'],allow_nan=False),state,now(),identifier))
                     self.audit(db,user,'edit',identifier,{'previous_version':row['version'],'previous_fields':json.loads(row['fields']),'fields':values['fields'],'previous_title':row['title'],'title':values['title'],'previous_project':row['project'],'project':values['project']})
@@ -247,6 +253,8 @@ class Application:
                     fields=data.get('fields',json.loads(row['fields']))
                     if not isinstance(fields,dict):
                         raise HTTPError(400,'Fields must be an object')
+                    if 'fields' in data:
+                        self.validate_submission({'project':row['project'],'title':row['title'],'fields':fields})
                     note=data.get('note','')
                     if not isinstance(note,str) or len(note)>10000:
                         raise HTTPError(400,'Review note must be a bounded string')
@@ -257,14 +265,50 @@ class Application:
         raise HTTPError(404,'Not found')
 
     @staticmethod
-    def validate_submission(data):
+    def _extract_intake_payload(fields, props):
+        if props is not None and 'intake' in props:
+            return props['intake']
+        if 'schema_version' in fields or 'signals' in fields:
+            return fields
+        if fields.get('kind') == 'CI_Signal':
+            raise HTTPError(400, 'CI_Signal submission requires an Actual I/O intake payload')
+        return None
+
+    @staticmethod
+    def validate_submission(data, *, validate_fields=True):
         if (not isinstance(data.get('project'),str) or not data['project'].strip() or len(data['project'])>256
                 or not isinstance(data.get('title'),str) or not data['title'].strip() or len(data['title'])>500
                 or not isinstance(data.get('fields'),dict)):
             raise HTTPError(400,'Require bounded project/title strings and a fields object')
+        if not validate_fields:
+            return
+        fields = data['fields']
+        props = fields.get('properties') if isinstance(fields.get('properties'), dict) else None
+        kind = fields.get('kind')
+        intake_payload = Application._extract_intake_payload(fields, props)
+        if intake_payload is not None:
+            result = validate_intake(intake_payload)
+            if result['issues']:
+                raise HTTPError(400, '; '.join(result['issues']))
+            return
+
+        is_controlled_load = (
+            kind in ('CI_ControlledLoad', 'CI_ManagedLoad')
+            or (kind == 'CI_Circuit' and props is not None)
+            or 'branch_category' in fields
+            or 'motor_plate' in fields
+            or (props is not None and any(k in props for k in ('branch_category', 'motor_plate', 'tag', 'load_type')))
+        )
+        if is_controlled_load:
+            result = validate_controlled_load(fields)
+            if result['issues']:
+                raise HTTPError(400, '; '.join(result['issues']))
 
     def audit(self,db,user,action,entity,detail):
         db.execute('INSERT INTO audit(actor,action,entity,at,detail) VALUES(?,?,?,?,?)',(user['id'],action,entity,now(),json.dumps(detail)))
+
+
+_CACHED_APP = {}
 
 
 def application(environ,start_response):
@@ -272,7 +316,13 @@ def application(environ,start_response):
     if not path:
         start_response('503 Service Unavailable',[('Content-Type','application/json')])
         return [b'{"error":"Operator must configure INTEGRACAD_SERVICE_DB"}']
-    return Application(Accounts(path))(environ,start_response)
+    networks_raw = os.environ.get('INTEGRACAD_TRUSTED_PROXY_NETWORKS','')
+    key = (path, networks_raw)
+    app = _CACHED_APP.get(key)
+    if app is None:
+        app = TrustedProxyAddress(Application(Accounts(path)), networks_raw.split(','))
+        _CACHED_APP[key] = app
+    return app(environ,start_response)
 
 
 class TrustedProxyAddress:

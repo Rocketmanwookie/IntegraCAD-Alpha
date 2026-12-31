@@ -3,6 +3,789 @@
   "scope": "Git-visible project files excluding docs/file-guide",
   "files": [
     {
+      "source": ".agents/skills/ask-matt/PHASE-BOUNDARIES.md",
+      "companion": "docs/file-guide/files/.agents/skills/ask-matt/PHASE-BOUNDARIES.md.md",
+      "sha256": "a8aa20158609ef39e2b308b6ba0660c91066838d07a867202e63a7744a88a3ed",
+      "bytes": 4249,
+      "lines": 55,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/ask-matt/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/ask-matt/SKILL.md.md",
+      "sha256": "e2256c5fe1e7a0e674eb7eb3fb5e0c70462d09cfd6ceb3dbe0afcaecc1cdbfbe",
+      "bytes": 12623,
+      "lines": 97,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/ask-matt/PHASE-BOUNDARIES.md",
+        "AGENTS.md",
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/ask-matt/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/ask-matt/agents/openai.yaml.md",
+      "sha256": "bdffbc5a0a99ed1b6ef3253d251d755fd18162b9845972e380007f844b09b05c",
+      "bytes": 137,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/code-review/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/code-review/SKILL.md.md",
+      "sha256": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+      "bytes": 6672,
+      "lines": 89,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/code-review/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/code-review/agents/openai.yaml.md",
+      "sha256": "8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352",
+      "bytes": 100,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/codebase-design/DEEPENING.md",
+      "companion": "docs/file-guide/files/.agents/skills/codebase-design/DEEPENING.md.md",
+      "sha256": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+      "bytes": 2553,
+      "lines": 37,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/codebase-design/SKILL.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/codebase-design/DESIGN-IT-TWICE.md",
+      "companion": "docs/file-guide/files/.agents/skills/codebase-design/DESIGN-IT-TWICE.md.md",
+      "sha256": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
+      "bytes": 2699,
+      "lines": 44,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/codebase-design/DEEPENING.md",
+        ".agents/skills/codebase-design/SKILL.md",
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/codebase-design/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/codebase-design/SKILL.md.md",
+      "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+      "bytes": 6446,
+      "lines": 114,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/codebase-design/DEEPENING.md",
+        ".agents/skills/codebase-design/DESIGN-IT-TWICE.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/codebase-design/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/codebase-design/agents/openai.yaml.md",
+      "sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f",
+      "bytes": 102,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/diagnosing-bugs/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/diagnosing-bugs/SKILL.md.md",
+      "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+      "bytes": 8664,
+      "lines": 138,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh",
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/diagnosing-bugs/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/diagnosing-bugs/agents/openai.yaml.md",
+      "sha256": "3e430dbe4334a87597488c060cb3dc3786bb00c9182877d6f5ec41f62490e90b",
+      "bytes": 103,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh",
+      "companion": "docs/file-guide/files/.agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh.md",
+      "sha256": "35103539fc36873eea36074769ad454f9379d6fc8b2dc0e26ce987fd3bfe5503",
+      "bytes": 1316,
+      "lines": 44,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/domain-modeling/ADR-FORMAT.md",
+      "companion": "docs/file-guide/files/.agents/skills/domain-modeling/ADR-FORMAT.md.md",
+      "sha256": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
+      "bytes": 2981,
+      "lines": 50,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/domain-modeling/GLOSSARY-FORMAT.md",
+      "companion": "docs/file-guide/files/.agents/skills/domain-modeling/GLOSSARY-FORMAT.md.md",
+      "sha256": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
+      "bytes": 2504,
+      "lines": 61,
+      "python": false,
+      "outgoing": [
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/domain-modeling/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/domain-modeling/SKILL.md.md",
+      "sha256": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092",
+      "bytes": 3426,
+      "lines": 74,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/domain-modeling/ADR-FORMAT.md",
+        ".agents/skills/domain-modeling/GLOSSARY-FORMAT.md",
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/domain-modeling/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/domain-modeling/agents/openai.yaml.md",
+      "sha256": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b",
+      "bytes": 101,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/grill-me/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/grill-me/SKILL.md.md",
+      "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637",
+      "bytes": 157,
+      "lines": 7,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/grill-me/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/grill-me/agents/openai.yaml.md",
+      "sha256": "c061e39c3e0f9d865fb1b97556d485704af2a8a58f4b8221a8917a5c2074a32b",
+      "bytes": 137,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/grill-with-docs/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/grill-with-docs/SKILL.md.md",
+      "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
+      "bytes": 247,
+      "lines": 7,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/grill-with-docs/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/grill-with-docs/agents/openai.yaml.md",
+      "sha256": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9",
+      "bytes": 145,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/grilling/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/grilling/SKILL.md.md",
+      "sha256": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb",
+      "bytes": 1921,
+      "lines": 30,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/grilling/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/grilling/agents/openai.yaml.md",
+      "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b",
+      "bytes": 113,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/handoff/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/handoff/SKILL.md.md",
+      "sha256": "b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05",
+      "bytes": 1136,
+      "lines": 18,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/handoff/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/handoff/agents/openai.yaml.md",
+      "sha256": "5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28",
+      "bytes": 141,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/implement/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/implement/SKILL.md.md",
+      "sha256": "8985000d99a4634448f5c82000ef67e65aee9502355a9b90d0b4bc45207b3edb",
+      "bytes": 699,
+      "lines": 17,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/implement/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/implement/agents/openai.yaml.md",
+      "sha256": "8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc",
+      "bytes": 139,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/implement-spec/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/implement-spec/SKILL.md.md",
+      "sha256": "345e208863ad4a5404e0a323b2db3b1d974993e1e9f1c49b3044e835a75d3db0",
+      "bytes": 2985,
+      "lines": 42,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/implement-spec/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/implement-spec/agents/openai.yaml.md",
+      "sha256": "fd41efb42c60c96320d6531be7e4bf15cbf5518cd652d57dff27ccffa46988e9",
+      "bytes": 168,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/improve-codebase-architecture/HTML-REPORT.md",
+      "companion": "docs/file-guide/files/.agents/skills/improve-codebase-architecture/HTML-REPORT.md.md",
+      "sha256": "deb066baae18bfb513f42895e3a805e3937720cb7966b4f41923055f69abc6b4",
+      "bytes": 6638,
+      "lines": 123,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/improve-codebase-architecture/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/improve-codebase-architecture/SKILL.md.md",
+      "sha256": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2",
+      "bytes": 5974,
+      "lines": 71,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/improve-codebase-architecture/HTML-REPORT.md",
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/improve-codebase-architecture/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/improve-codebase-architecture/agents/openai.yaml.md",
+      "sha256": "c8cb20f68ebf0edb4e497bc11ae5fcaa196004e661cd189015b04f4109ced7f1",
+      "bytes": 166,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/pr/CREDITS.md",
+      "companion": "docs/file-guide/files/.agents/skills/pr/CREDITS.md.md",
+      "sha256": "a7a087127665d7298a72280ef6e19c41ad8404523712a788c8dc3ab414bc2497",
+      "bytes": 604,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/pr/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/pr/SKILL.md.md",
+      "sha256": "ffa172ba12ad4db878e49c67cc434a94581899cb29560e527a557d47d954e917",
+      "bytes": 4126,
+      "lines": 166,
+      "python": false,
+      "outgoing": [
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/pr/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/pr/agents/openai.yaml.md",
+      "sha256": "2295b586624db4ef546f3fd4695492f039d941a46d8a1593a702ce3ca511b8ad",
+      "bytes": 93,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/prototype/LOGIC.md",
+      "companion": "docs/file-guide/files/.agents/skills/prototype/LOGIC.md.md",
+      "sha256": "f61c7d249e786a79ef289018901c348271e1798dd0b0bc5607b5c6f4d4a01ab9",
+      "bytes": 6036,
+      "lines": 67,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/prototype/SKILL.md",
+        ".agents/skills/prototype/UI.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/prototype/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/prototype/SKILL.md.md",
+      "sha256": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a",
+      "bytes": 2603,
+      "lines": 26,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/prototype/LOGIC.md",
+        ".agents/skills/prototype/UI.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/prototype/UI.md",
+      "companion": "docs/file-guide/files/.agents/skills/prototype/UI.md.md",
+      "sha256": "723211e878acbc7b6ff09755263f3295cde724ba902ff0064da41eed51d45ad3",
+      "bytes": 6913,
+      "lines": 112,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/prototype/LOGIC.md",
+        ".agents/skills/prototype/SKILL.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/prototype/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/prototype/agents/openai.yaml.md",
+      "sha256": "5af65e43ab41a350436697b81e27b7f848d36782043b73c322bb2c9fa9cc55dc",
+      "bytes": 100,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/research/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/research/SKILL.md.md",
+      "sha256": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
+      "bytes": 832,
+      "lines": 12,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/research/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/research/agents/openai.yaml.md",
+      "sha256": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d",
+      "bytes": 94,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/retro/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/retro/SKILL.md.md",
+      "sha256": "627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1",
+      "bytes": 4379,
+      "lines": 44,
+      "python": false,
+      "outgoing": [
+        "AGENTS.md",
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/retro/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/retro/agents/openai.yaml.md",
+      "sha256": "cb6fb9d7e6b4be5975f41f6def1dd00a1255bad5d9b02696b124c924a8b8745c",
+      "bytes": 146,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/setup-matt-pocock-skills/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md",
+      "sha256": "f127d9014f637ee69c6544477c81835fa675da82490e06aff6d3e6028092cacd",
+      "bytes": 7535,
+      "lines": 122,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/setup-matt-pocock-skills/domain.md",
+        ".agents/skills/setup-matt-pocock-skills/issue-tracker-github.md",
+        ".agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+        ".agents/skills/setup-matt-pocock-skills/issue-tracker-local.md",
+        ".agents/skills/setup-matt-pocock-skills/triage-labels.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "GLOSSARY.md",
+        "docs/agents/domain.md",
+        "docs/agents/issue-tracker.md",
+        "docs/agents/triage-labels.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/setup-matt-pocock-skills/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/setup-matt-pocock-skills/agents/openai.yaml.md",
+      "sha256": "9527de0110541c45712319025155aeab8dc7d77c6ed6e5e83271bab1851ab939",
+      "bytes": 152,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/setup-matt-pocock-skills/domain.md",
+      "companion": "docs/file-guide/files/.agents/skills/setup-matt-pocock-skills/domain.md.md",
+      "sha256": "593a7042218689f1d24df89df14eaf0a20e19e0d0a7d479a01947ac78f0784b9",
+      "bytes": 2042,
+      "lines": 51,
+      "python": false,
+      "outgoing": [
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/setup-matt-pocock-skills/issue-tracker-github.md",
+      "companion": "docs/file-guide/files/.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md.md",
+      "sha256": "ba87daa828db9353ba130f75a5d116a4cac77cffd0b349bf9ab10db72a9e3eb3",
+      "bytes": 5299,
+      "lines": 50,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+      "companion": "docs/file-guide/files/.agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md.md",
+      "sha256": "d488d0f902b46549c6ac6818f065c6f4de910a80dfa77aaf8a87c5e3ab43cb29",
+      "bytes": 3992,
+      "lines": 46,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/setup-matt-pocock-skills/issue-tracker-local.md",
+      "companion": "docs/file-guide/files/.agents/skills/setup-matt-pocock-skills/issue-tracker-local.md.md",
+      "sha256": "53615e49ad8a9d0bcfc2435274bff8c8e9802b769f2565f729324390b3d67f8d",
+      "bytes": 1817,
+      "lines": 30,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/setup-matt-pocock-skills/triage-labels.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/setup-matt-pocock-skills/triage-labels.md",
+      "companion": "docs/file-guide/files/.agents/skills/setup-matt-pocock-skills/triage-labels.md.md",
+      "sha256": "ae512af838c78b8750471c42cd2b20fa32319553e61d84c9a23d171b40ce14aa",
+      "bytes": 1057,
+      "lines": 15,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/tdd/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/tdd/SKILL.md.md",
+      "sha256": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+      "bytes": 3926,
+      "lines": 39,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/tdd/mocking.md",
+        ".agents/skills/tdd/tests.md",
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/tdd/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/tdd/agents/openai.yaml.md",
+      "sha256": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+      "bytes": 87,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/tdd/mocking.md",
+      "companion": "docs/file-guide/files/.agents/skills/tdd/mocking.md.md",
+      "sha256": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+      "bytes": 1481,
+      "lines": 59,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/tdd/tests.md",
+      "companion": "docs/file-guide/files/.agents/skills/tdd/tests.md.md",
+      "sha256": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
+      "bytes": 2214,
+      "lines": 77,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/teach/LEARNING-RECORD-FORMAT.md",
+      "companion": "docs/file-guide/files/.agents/skills/teach/LEARNING-RECORD-FORMAT.md.md",
+      "sha256": "30873a44cb8cb5475617b166b0c9dbdc0bdb146289c6f273d9b3338ed5bacddf",
+      "bytes": 2653,
+      "lines": 45,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/teach/MISSION-FORMAT.md",
+      "companion": "docs/file-guide/files/.agents/skills/teach/MISSION-FORMAT.md.md",
+      "sha256": "8cacbb3c0644d3ae0ea4965564797099401a6930a23f7cf462918576587f2418",
+      "bytes": 1540,
+      "lines": 31,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/teach/RESOURCES-FORMAT.md",
+      "companion": "docs/file-guide/files/.agents/skills/teach/RESOURCES-FORMAT.md.md",
+      "sha256": "e9cacf34026e11a8d1c8f9de88abe5bcbf654f4ebdb25cae8c0de0d5f48f44ec",
+      "bytes": 1924,
+      "lines": 32,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/teach/SKILL.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/teach/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/teach/SKILL.md.md",
+      "sha256": "daddaa2b6bfad40135e2b422be1b9a6e8b240552d39177264c56ead9b3284add",
+      "bytes": 9779,
+      "lines": 142,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/teach/LEARNING-RECORD-FORMAT.md",
+        ".agents/skills/teach/MISSION-FORMAT.md",
+        ".agents/skills/teach/RESOURCES-FORMAT.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/teach/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/teach/agents/openai.yaml.md",
+      "sha256": "5856f3ae8aec742f1499c640aecdd5f1d6af5fa210a7c6ec794de8263a6f733f",
+      "bytes": 139,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/to-questionnaire/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/to-questionnaire/SKILL.md.md",
+      "sha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b",
+      "bytes": 2904,
+      "lines": 54,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/to-questionnaire/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/to-questionnaire/agents/openai.yaml.md",
+      "sha256": "9e8a06c38c8842eea8d4922cb9d1ead8e3ace647bab259b943c994a1b4742bc2",
+      "bytes": 166,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/to-spec/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/to-spec/SKILL.md.md",
+      "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+      "bytes": 3043,
+      "lines": 75,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/to-spec/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/to-spec/agents/openai.yaml.md",
+      "sha256": "1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb",
+      "bytes": 135,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/to-tickets/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/to-tickets/SKILL.md.md",
+      "sha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
+      "bytes": 5775,
+      "lines": 105,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/to-tickets/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/to-tickets/agents/openai.yaml.md",
+      "sha256": "21bc6215fffcd7614e9f772bb1760e87cc5fc7dcc707e7d282bc9414267a6090",
+      "bytes": 146,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/triage/AGENT-BRIEF.md",
+      "companion": "docs/file-guide/files/.agents/skills/triage/AGENT-BRIEF.md.md",
+      "sha256": "7f5f87fed3033df1b06e083c480f3e847b1fbb0647746b8a4c6a50f9f26ef44f",
+      "bytes": 7942,
+      "lines": 207,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/triage/SKILL.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/triage/OUT-OF-SCOPE.md",
+      "companion": "docs/file-guide/files/.agents/skills/triage/OUT-OF-SCOPE.md.md",
+      "sha256": "1fbf9b432130c6380aa65813b55553cfda150309b27c595e183f8e335b8a190d",
+      "bytes": 4667,
+      "lines": 105,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/triage/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/triage/SKILL.md.md",
+      "sha256": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
+      "bytes": 6558,
+      "lines": 112,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/triage/AGENT-BRIEF.md",
+        ".agents/skills/triage/OUT-OF-SCOPE.md",
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/triage/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/triage/agents/openai.yaml.md",
+      "sha256": "2e683717720cf456d165d0bb1a68bb600d0b6a8ccb61841c172e50d26f95351c",
+      "bytes": 135,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/wait-what/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/wait-what/SKILL.md.md",
+      "sha256": "d961bb37defd975c539427edb8f450cdbccdcdd552e213c1ece46676a7970905",
+      "bytes": 396,
+      "lines": 7,
+      "python": false,
+      "outgoing": [
+        "GLOSSARY.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/wait-what/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/wait-what/agents/openai.yaml.md",
+      "sha256": "b41faadf741d51e4ea184148b2d1854d93f947aaf754c7844f70a00f04194999",
+      "bytes": 158,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/wayfinder/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/wayfinder/SKILL.md.md",
+      "sha256": "b607096a028c2c22e51d332beca34f31ae03c51a52d2e4c6aed3a2e7561ac514",
+      "bytes": 12452,
+      "lines": 128,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/wayfinder/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/wayfinder/agents/openai.yaml.md",
+      "sha256": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073",
+      "bytes": 144,
+      "lines": 5,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/wizard/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/wizard/SKILL.md.md",
+      "sha256": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1",
+      "bytes": 4123,
+      "lines": 44,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/wizard/template.sh"
+      ]
+    },
+    {
+      "source": ".agents/skills/wizard/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/wizard/agents/openai.yaml.md",
+      "sha256": "98f44d682d58e262f160dc59a8befc365e0aa65820dd0261864af26aa8e59d83",
+      "bytes": 96,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/wizard/template.sh",
+      "companion": "docs/file-guide/files/.agents/skills/wizard/template.sh.md",
+      "sha256": "50acbae873cab02ded55e61be817275b83fad4e7f562b2aea49719fe2920dd64",
+      "bytes": 10144,
+      "lines": 235,
+      "python": false,
+      "outgoing": []
+    },
+    {
+      "source": ".agents/skills/writing-for-agents/SKILL-MECHANICS.md",
+      "companion": "docs/file-guide/files/.agents/skills/writing-for-agents/SKILL-MECHANICS.md.md",
+      "sha256": "c768e6307c7c10728c401c213f2c4ba71c542127eeb7ad2956aabd15a0fa0059",
+      "bytes": 2629,
+      "lines": 22,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/writing-for-agents/SKILL.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/writing-for-agents/SKILL.md",
+      "companion": "docs/file-guide/files/.agents/skills/writing-for-agents/SKILL.md.md",
+      "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
+      "bytes": 10886,
+      "lines": 81,
+      "python": false,
+      "outgoing": [
+        ".agents/skills/writing-for-agents/SKILL-MECHANICS.md",
+        "AGENTS.md",
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "source": ".agents/skills/writing-for-agents/agents/openai.yaml",
+      "companion": "docs/file-guide/files/.agents/skills/writing-for-agents/agents/openai.yaml.md",
+      "sha256": "eacb24b2a618cfb81dacb0416f4fdd75ddf3a8060f8ddb99aae1b1e301907e4b",
+      "bytes": 102,
+      "lines": 3,
+      "python": false,
+      "outgoing": []
+    },
+    {
       "source": ".gitattributes",
       "companion": "docs/file-guide/files/.gitattributes.md",
       "sha256": "7c23119022a0f39020216542cbe90c7f89b4d1f178a8acf8d6cdab97dbd78574",
@@ -10,6 +793,19 @@
       "lines": 1,
       "python": false,
       "outgoing": []
+    },
+    {
+      "source": ".github/workflows/ci.yml",
+      "companion": "docs/file-guide/files/.github/workflows/ci.yml.md",
+      "sha256": "32ee8355d58f89111e867ac6c2dd23769a2235cd2c90683098a41ba6d02112db",
+      "bytes": 2306,
+      "lines": 75,
+      "python": false,
+      "outgoing": [
+        "scripts/explain_repository.py",
+        "scripts/run_qt_tests.py",
+        "tests/test_retired_modules.py"
+      ]
     },
     {
       "source": ".gitignore",
@@ -23,31 +819,33 @@
     {
       "source": "AGENTS.md",
       "companion": "docs/file-guide/files/AGENTS.md.md",
-      "sha256": "a85c3aa6e028f6dc5c9a6d5783b9977dfb59a568155b9aa8fa3d139dca6f52c0",
-      "bytes": 729,
-      "lines": 17,
+      "sha256": "7d53741aa65ff13d60166985e7fecacc86e7de45c92224fd59d6edcb494a26a6",
+      "bytes": 1575,
+      "lines": 28,
       "python": false,
       "outgoing": [
         "GLOSSARY.md",
         "docs/QUICK_START.md",
         "docs/agents/domain.md",
         "docs/agents/issue-tracker.md",
-        "docs/agents/triage-labels.md"
+        "docs/agents/triage-labels.md",
+        "scripts/package_workbench.py"
       ]
     },
     {
       "source": "CLAUDE.md",
       "companion": "docs/file-guide/files/CLAUDE.md.md",
-      "sha256": "a85c3aa6e028f6dc5c9a6d5783b9977dfb59a568155b9aa8fa3d139dca6f52c0",
-      "bytes": 729,
-      "lines": 17,
+      "sha256": "7d53741aa65ff13d60166985e7fecacc86e7de45c92224fd59d6edcb494a26a6",
+      "bytes": 1575,
+      "lines": 28,
       "python": false,
       "outgoing": [
         "GLOSSARY.md",
         "docs/QUICK_START.md",
         "docs/agents/domain.md",
         "docs/agents/issue-tracker.md",
-        "docs/agents/triage-labels.md"
+        "docs/agents/triage-labels.md",
+        "scripts/package_workbench.py"
       ]
     },
     {
@@ -1748,8 +2546,8 @@
     {
       "source": "freecad/IntegraCADAlpha/commands.py",
       "companion": "docs/file-guide/files/freecad/IntegraCADAlpha/commands.py.md",
-      "sha256": "0560f3e0dc26e3548dda8eca3075342b1718dfff7554a76e1cd2da83fc5f1858",
-      "bytes": 64624,
+      "sha256": "8e44bff1336352c10c73cdb18401ffaf21448ee973ab8198c71299e8054cd763",
+      "bytes": 64592,
       "lines": 1253,
       "python": true,
       "outgoing": [
@@ -2408,19 +3206,21 @@
     {
       "source": "integracad_server/app.py",
       "companion": "docs/file-guide/files/integracad_server/app.py.md",
-      "sha256": "539be1c38fcb460440a0deccd0b220ba0512f8a4c7482cfe19dd46afb162eb5c",
-      "bytes": 18497,
-      "lines": 306,
+      "sha256": "166e3dae411b6e8b4390b0194f4a64b354d5f9016460b8eb7a2cb114746c1a86",
+      "bytes": 20663,
+      "lines": 356,
       "python": true,
       "outgoing": [
+        "integracad/controlled_loads.py",
+        "integracad/intake.py",
         "integracad_server/index.html"
       ]
     },
     {
       "source": "integracad_server/index.html",
       "companion": "docs/file-guide/files/integracad_server/index.html.md",
-      "sha256": "2641f28f34d89b12d8fa116b471a1ab43fcdb5a39294262e49a76fa00ea36ca9",
-      "bytes": 11418,
+      "sha256": "d12100ac83c8b8afdbf4f93bedb8974c7ef5f5c894ad85d54a98bdaf177f92f1",
+      "bytes": 27041,
       "lines": 26,
       "python": false,
       "outgoing": []
@@ -2451,8 +3251,8 @@
     {
       "source": "pyproject.toml",
       "companion": "docs/file-guide/files/pyproject.toml.md",
-      "sha256": "f64a86af4315dc1a5fd05ce5f0e3dd29315bbc0e49ea919c251b8ff815027ca7",
-      "bytes": 488,
+      "sha256": "3d12cda6af9670442fabdb15e16924f7b684ef3e12fe26bf18ed4d36166d3f07",
+      "bytes": 510,
       "lines": 19,
       "python": false,
       "outgoing": [
@@ -2535,33 +3335,6 @@
       ]
     },
     {
-      "source": "scripts/hooks/post-checkout",
-      "companion": "docs/file-guide/files/scripts/hooks/post-checkout.md",
-      "sha256": "8d606e58cce98604696a4abcf3ae1ebde6f9f31ac72bb0d44e2444cc39f26030",
-      "bytes": 360,
-      "lines": 3,
-      "python": false,
-      "outgoing": []
-    },
-    {
-      "source": "scripts/hooks/post-commit",
-      "companion": "docs/file-guide/files/scripts/hooks/post-commit.md",
-      "sha256": "f3eb4d1f62924c09d481a0563a84b158c66eb2feb3431cfdb3e6760aab4d661d",
-      "bytes": 356,
-      "lines": 3,
-      "python": false,
-      "outgoing": []
-    },
-    {
-      "source": "scripts/hooks/post-merge",
-      "companion": "docs/file-guide/files/scripts/hooks/post-merge.md",
-      "sha256": "cecb594e8fa65831654fc95e96db9f1249e09c52810c6fbb2b428280aac22158",
-      "bytes": 354,
-      "lines": 3,
-      "python": false,
-      "outgoing": []
-    },
-    {
       "source": "scripts/hooks/pre-commit",
       "companion": "docs/file-guide/files/scripts/hooks/pre-commit.md",
       "sha256": "8ff85fdab8452cbb2fbef7f9aa9d610c2e1153b5b01c0d4e3588f6aeb20f1feb",
@@ -2603,13 +3376,15 @@
     {
       "source": "scripts/package_workbench.py",
       "companion": "docs/file-guide/files/scripts/package_workbench.py.md",
-      "sha256": "32efdafc24091bd6c0b9ab113f9234dc0a06c1959b3d707c19eac6d51787136e",
-      "bytes": 2431,
+      "sha256": "4d7a18d4e5ffe80daf0341f4de95aacaacf9bcd0d019d2f12574f09d6e53b49e",
+      "bytes": 2531,
       "lines": 42,
       "python": true,
       "outgoing": [
+        "CLAUDE.md",
         "LICENSE",
         "docs/STATUS.md",
+        "docs/reports/manufacturer-sources.pdf",
         "freecad/IntegraCADAlpha/__init__.py",
         "freecad/IntegraCADAlpha/init_gui.py",
         "integracad/project.py",
@@ -3030,6 +3805,19 @@
       ]
     },
     {
+      "source": "tests/test_ci_workflow.py",
+      "companion": "docs/file-guide/files/tests/test_ci_workflow.py.md",
+      "sha256": "c9df7d7d9ac4ecc75a2f01b4c99251f1673a07a67df4b1d08c8a3f8ff5edcfb4",
+      "bytes": 1910,
+      "lines": 42,
+      "python": true,
+      "outgoing": [
+        "scripts/explain_repository.py",
+        "scripts/run_qt_tests.py",
+        "tests/test_retired_modules.py"
+      ]
+    },
+    {
       "source": "tests/test_configurator.py",
       "companion": "docs/file-guide/files/tests/test_configurator.py.md",
       "sha256": "dd5c187d669620330676cf3df68539d7fd7417a292ac249683e803544db1155b",
@@ -3123,11 +3911,13 @@
     {
       "source": "tests/test_gui_edge_cases.py",
       "companion": "docs/file-guide/files/tests/test_gui_edge_cases.py.md",
-      "sha256": "0e98e66141f4669340718096f96895da4bda0b0ac234a70b87264f2a88919a66",
-      "bytes": 2017,
-      "lines": 37,
+      "sha256": "aa1c511a6a5b7a745560dd8aed20e63d5c0c94824e292cb64ee8547ddccb1e21",
+      "bytes": 2623,
+      "lines": 52,
       "python": true,
       "outgoing": [
+        "freecad/IntegraCADAlpha/__init__.py",
+        "freecad/IntegraCADAlpha/commands.py",
         "freecad/IntegraCADAlpha/hardware_browser.py",
         "freecad/IntegraCADAlpha/terminal_placement.py",
         "integracad/project.py"
@@ -3254,16 +4044,19 @@
     {
       "source": "tests/test_packaging.py",
       "companion": "docs/file-guide/files/tests/test_packaging.py.md",
-      "sha256": "71da2c59e64faea38ebb18e65ed85c55d7f52c582ae445a0b74ee698952ef6b3",
-      "bytes": 3939,
-      "lines": 64,
+      "sha256": "82856d79c26179eaefd59470105e736e8c7616cb2908fc2e68f7b21fd0475fe0",
+      "bytes": 5608,
+      "lines": 91,
       "python": true,
       "outgoing": [
+        ".agents/skills/tdd/SKILL.md",
+        ".github/workflows/ci.yml",
         "LICENSE",
         "freecad/IntegraCADAlpha/__init__.py",
         "freecad/IntegraCADAlpha/init_gui.py",
         "integracad/project.py",
         "package.xml",
+        "pyproject.toml",
         "scripts/package_workbench.py"
       ]
     },
@@ -3372,11 +4165,12 @@
     {
       "source": "tests/test_service.py",
       "companion": "docs/file-guide/files/tests/test_service.py.md",
-      "sha256": "f7824bf10c78dfb07b25a20f89013aa5a1ac0153005424725e943db3880d58fd",
-      "bytes": 11425,
-      "lines": 171,
+      "sha256": "086052a548c2a08bcb42dcf953e4558a2a458a19952546800a3e686ee045cb33",
+      "bytes": 26121,
+      "lines": 490,
       "python": true,
       "outgoing": [
+        "integracad_server/__init__.py",
         "integracad_server/__main__.py",
         "integracad_server/app.py"
       ]

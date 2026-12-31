@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit-and-docs:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit test suite
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 -W error::ResourceWarning -m unittest discover -s tests
+
+      - name: Check repository file guide
+        if: matrix.python-version == '3.12'
+        run: python3 scripts/explain_repository.py --check
+
+      - name: Check retired modules guard
+        run: python3 -m unittest tests.test_retired_modules
+
+  freecad-qt-qc:
+    runs-on: ubuntu-latest
+    env:
+      FREECAD_APPIMAGE_URL: https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/FreeCAD_1.1.4-Linux-x86_64-py311.AppImage
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache FreeCAD 1.1.4 AppImage
+        id: cache-freecad
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/freecad-cache/FreeCAD_1.1.4-Linux-x86_64-py311.AppImage
+          key: freecad-appimage-1.1.4-linux-x86_64-py311
+
+      - name: Download FreeCAD 1.1.4 AppImage
+        if: steps.cache-freecad.outputs.cache-hit != 'true'
+        run: |
+          APPIMAGE="${RUNNER_TEMP}/freecad-cache/FreeCAD_1.1.4-Linux-x86_64-py311.AppImage"
+          mkdir -p "$(dirname "${APPIMAGE}")"
+          curl -fSL --retry 3 -o "${APPIMAGE}" "${FREECAD_APPIMAGE_URL}"
+          chmod +x "${APPIMAGE}"
+
+      - name: Extract FreeCAD AppImage
+        run: |
+          APPIMAGE="${RUNNER_TEMP}/freecad-cache/FreeCAD_1.1.4-Linux-x86_64-py311.AppImage"
+          mkdir -p "${RUNNER_TEMP}/freecad-extract"
+          cd "${RUNNER_TEMP}/freecad-extract"
+          chmod +x "${APPIMAGE}"
+          "${APPIMAGE}" --appimage-extract >/dev/null
+
+      - name: Run Qt/QC tests under headless FreeCAD
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          xvfb-run -a "${RUNNER_TEMP}/freecad-extract/squashfs-root/AppRun" -c scripts/run_qt_tests.py

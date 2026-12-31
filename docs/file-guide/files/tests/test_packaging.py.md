@@ -6,17 +6,20 @@
 
 Automated regression tests for packaging. Source archives must never label uncommitted bytes with a committed SHA.
 
-Source SHA-256: `71da2c59e64faea38ebb18e65ed85c55d7f52c582ae445a0b74ee698952ef6b3`. Size: 3,939 bytes.
+Source SHA-256: `82856d79c26179eaefd59470105e736e8c7616cb2908fc2e68f7b21fd0475fe0`. Size: 5,608 bytes.
 
 ## What it connects to
 
 Outgoing imports and literal file/module references (all branches, including test-only and lazy imports):
 
+- [.agents/skills/tdd/SKILL.md](../.agents/skills/tdd/SKILL.md.md) — literal reference on line 77.
+- [.github/workflows/ci.yml](../.github/workflows/ci.yml.md) — literal reference on line 77.
 - [LICENSE](../LICENSE.md) — literal reference on line 21.
 - [freecad/IntegraCADAlpha/__init__.py](../freecad/IntegraCADAlpha/__init__.py.md) — literal reference on line 21.
 - [freecad/IntegraCADAlpha/init_gui.py](../freecad/IntegraCADAlpha/init_gui.py.md) — literal reference on line 21.
 - [integracad/project.py](../integracad/project.py.md) — literal reference on line 21.
 - [package.xml](../package.xml.md) — literal reference on line 21.
+- [pyproject.toml](../pyproject.toml.md) — literal reference on line 69.
 - [scripts/package_workbench.py](../scripts/package_workbench.py.md) — literal reference on line 11.
 
 Incoming imports and literal references from other scanned files:
@@ -25,7 +28,7 @@ No direct reference found within the scanned source set. This does not prove the
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):
 
-`json`, `pathlib`, `shutil`, `subprocess`, `sys`, `tempfile`, `unittest`, `zipfile`.
+`json`, `pathlib`, `shutil`, `subprocess`, `sys`, `tempfile`, `tomllib`, `unittest`, `zipfile`.
 
 ## Definitions to know
 
@@ -40,6 +43,8 @@ Other imported modules (standard library, optional add-ons, or runtime-provided 
 | <code>SourcePackageTests.test_tracked_build_info_does_not_create_duplicate_zip_entry</code> | [L40](#L40) | Regression scenario: tracked build info does not create duplicate zip entry. Read the assertions for the exact expected result. |
 | <code>SourcePackageTests.test_modified_or_staged_source_refuses_misleading_archive</code> | [L51](#L51) | Regression scenario: modified or staged source refuses misleading archive. Read the assertions for the exact expected result. |
 | <code>SourcePackageTests.test_untracked_source_cannot_be_silently_omitted</code> | [L58](#L58) | Regression scenario: untracked source cannot be silently omitted. Read the assertions for the exact expected result. |
+| <code>SourcePackageTests.test_pyproject_package_discovery_covers_package_data_targets</code> | [L64](#L64) | Regression scenario: pyproject package discovery covers package data targets. Read the assertions for the exact expected result. |
+| <code>SourcePackageTests.test_excludes_agent_and_github_metadata_from_archive</code> | [L76](#L76) | Regression scenario: excludes agent and github metadata from archive. Read the assertions for the exact expected result. |
 
 ## Line-by-line walkthrough
 
@@ -110,4 +115,31 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L61"></a>61 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertNotEqual(result.returncode,0,&#x27;Untracked&#160;source&#160;silently&#160;disappeared&#160;from&#160;delivery&#x27;)</code> | Runs the test check self.assertNotEqual(result.returncode, 0, &#x27;Untracked source silently disappeared from delivery&#x27;); a failed assertion marks the test as failed. |
 | <a id="L62"></a>62 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertFalse(self.archive.exists())</code> | Runs the test check self.assertFalse(self.archive.exists()); a failed assertion marks the test as failed. |
 | <a id="L63"></a>63 | <code></code> | Blank separator; no executable instruction. |
-| <a id="L64"></a>64 | <code>if&#160;__name__==&#x27;__main__&#x27;:unittest.main()</code> | Checks whether __name__ equals &#x27;__main__&#x27;; runs this branch only when true. Runs the test check unittest.main(); a failed assertion marks the test as failed. |
+| <a id="L64"></a>64 | <code>&#160;&#160;&#160;&#160;def&#160;test_pyproject_package_discovery_covers_package_data_targets(self):</code> | Defines test_pyproject_package_discovery_covers_package_data_targets(self); its body runs when called. |
+| <a id="L65"></a>65 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;try:</code> | Starts a protected block; the following except/else/finally clauses control error handling and cleanup. |
+| <a id="L66"></a>66 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;import&#160;tomllib</code> | Imports tomllib so this scope can use those modules. |
+| <a id="L67"></a>67 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;except&#160;ImportError:</code> | Handles ImportError raised by the protected block. |
+| <a id="L68"></a>68 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.skipTest(&#x27;tomllib&#160;requires&#160;Python&#160;3.11+&#x27;)</code> | Calls self.skipTest with &#x27;tomllib requires Python 3.11+&#x27;; its implementation determines the effects. |
+| <a id="L69"></a>69 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;pyproject=Path(__file__).resolve().parents[1]/&#x27;pyproject.toml&#x27;</code> | Assigns Path(__file__).resolve().parents[1] divided by &#x27;pyproject.toml&#x27; to pyproject. |
+| <a id="L70"></a>70 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;config=tomllib.loads(pyproject.read_text(encoding=&#x27;utf-8&#x27;))</code> | Assigns the result of tomllib.loads(the result of pyproject.read_text(encoding=&#x27;utf-8&#x27;)) to config. |
+| <a id="L71"></a>71 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;includes=config[&#x27;tool&#x27;][&#x27;setuptools&#x27;][&#x27;packages&#x27;][&#x27;find&#x27;][&#x27;include&#x27;]</code> | Assigns config[&#x27;tool&#x27;][&#x27;setuptools&#x27;][&#x27;packages&#x27;][&#x27;find&#x27;][&#x27;include&#x27;] to includes. |
+| <a id="L72"></a>72 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;for&#160;package&#160;in&#160;config[&#x27;tool&#x27;][&#x27;setuptools&#x27;][&#x27;package-data&#x27;]:</code> | Loops through config[&#x27;tool&#x27;][&#x27;setuptools&#x27;][&#x27;package-data&#x27;], assigning each item to package. |
+| <a id="L73"></a>73 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertTrue(any(package==pattern.rstrip(&#x27;.*&#x27;)&#160;or&#160;package.startswith(pattern.rstrip(&#x27;.*&#x27;)+&#x27;.&#x27;)&#160;for&#160;pattern&#160;in&#160;includes),</code> | Runs the test check self.assertTrue(any((package == pattern.rstrip(&#x27;.*&#x27;) or package.startswith(pattern.rstrip(&#x27;.*&#x27;) + &#x27;.&#x27;) for pattern in includes)), f&#x27;{package} is listed in package-data but excluded from packages.find.include&#x27;); a failed assertion marks the test as failed. |
+| <a id="L74"></a>74 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;f&#x27;{package}&#160;is&#160;listed&#160;in&#160;package-data&#160;but&#160;excluded&#160;from&#160;packages.find.include&#x27;)</code> | Continues the operation begun on line 73: Runs the test check self.assertTrue(any((package == pattern.rstrip(&#x27;.*&#x27;) or package.startswith(pattern.rstrip(&#x27;.*&#x27;) + &#x27;.&#x27;) for pattern in includes)), f&#x27;{package} is listed in package-data but excluded from packages.find.include&#x27;); a failed assertion marks the test as failed. |
+| <a id="L75"></a>75 | <code></code> | Blank separator; no executable instruction. |
+| <a id="L76"></a>76 | <code>&#160;&#160;&#160;&#160;def&#160;test_excludes_agent_and_github_metadata_from_archive(self):</code> | Defines test_excludes_agent_and_github_metadata_from_archive(self); its body runs when called. |
+| <a id="L77"></a>77 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;for&#160;rel&#160;in&#160;(&#x27;.agents/skills/tdd/SKILL.md&#x27;,&#160;&#x27;.github/workflows/ci.yml&#x27;):</code> | Loops through a tuple containing &#x27;.agents/skills/tdd/SKILL.md&#x27;, &#x27;.github/workflows/ci.yml&#x27;, assigning each item to rel. |
+| <a id="L78"></a>78 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;path&#160;=&#160;self.repo&#160;/&#160;rel</code> | Assigns self.repo divided by rel to path. |
+| <a id="L79"></a>79 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;path.parent.mkdir(parents=True,&#160;exist_ok=True)</code> | Calls path.parent.mkdir with parents=True; exist_ok=True; its implementation determines the effects. |
+| <a id="L80"></a>80 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;path.write_text(&#x27;metadata\n&#x27;,&#160;encoding=&#x27;utf-8&#x27;)</code> | Calls path.write_text with &#x27;metadata&#x27;; encoding=&#x27;utf-8&#x27;; its implementation determines the effects. |
+| <a id="L81"></a>81 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.run_git(&#x27;add&#x27;,&#160;&#x27;.agents&#x27;,&#160;&#x27;.github&#x27;)</code> | Calls self.run_git with &#x27;add&#x27;; &#x27;.agents&#x27;; &#x27;.github&#x27;; its implementation determines the effects. |
+| <a id="L82"></a>82 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.run_git(&#x27;-c&#x27;,&#160;&#x27;user.name=Package&#160;Test&#x27;,&#160;&#x27;-c&#x27;,&#160;&#x27;user.email=package-test@example.invalid&#x27;,&#160;&#x27;commit&#x27;,&#160;&#x27;-qm&#x27;,&#160;&#x27;Add&#160;metadata&#x27;)</code> | Calls self.run_git with &#x27;-c&#x27;; &#x27;user.name=Package Test&#x27;; &#x27;-c&#x27;; &#x27;user.email=package-test@example.invalid&#x27;; &#x27;commit&#x27;; &#x27;-qm&#x27;; &#x27;Add metadata&#x27;; its implementation determines the effects. |
+| <a id="L83"></a>83 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;result&#160;=&#160;self.package()</code> | Assigns the result of self.package() to result. |
+| <a id="L84"></a>84 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertEqual(result.returncode,&#160;0,&#160;result.stderr)</code> | Runs the test check self.assertEqual(result.returncode, 0, result.stderr); a failed assertion marks the test as failed. |
+| <a id="L85"></a>85 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;with&#160;ZipFile(self.archive)&#160;as&#160;archive:</code> | Enters the result of ZipFile(self.archive) as archive; the context manager handles exit, including exceptions. |
+| <a id="L86"></a>86 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;names&#160;=&#160;archive.namelist()</code> | Assigns the result of archive.namelist() to names. |
+| <a id="L87"></a>87 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertFalse(any(name.startswith(&#x27;IntegraCADAlpha/.agents/&#x27;)&#160;for&#160;name&#160;in&#160;names))</code> | Runs the test check self.assertFalse(any((name.startswith(&#x27;IntegraCADAlpha/.agents/&#x27;) for name in names))); a failed assertion marks the test as failed. |
+| <a id="L88"></a>88 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertFalse(any(name.startswith(&#x27;IntegraCADAlpha/.github/&#x27;)&#160;for&#160;name&#160;in&#160;names))</code> | Runs the test check self.assertFalse(any((name.startswith(&#x27;IntegraCADAlpha/.github/&#x27;) for name in names))); a failed assertion marks the test as failed. |
+| <a id="L89"></a>89 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertIn(&#x27;IntegraCADAlpha/integracad/project.py&#x27;,&#160;names)</code> | Runs the test check self.assertIn(&#x27;IntegraCADAlpha/integracad/project.py&#x27;, names); a failed assertion marks the test as failed. |
+| <a id="L90"></a>90 | <code></code> | Blank separator; no executable instruction. |
+| <a id="L91"></a>91 | <code>if&#160;__name__==&#x27;__main__&#x27;:unittest.main()</code> | Checks whether __name__ equals &#x27;__main__&#x27;; runs this branch only when true. Runs the test check unittest.main(); a failed assertion marks the test as failed. |

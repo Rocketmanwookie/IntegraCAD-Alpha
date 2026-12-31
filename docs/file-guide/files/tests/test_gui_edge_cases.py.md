@@ -6,12 +6,14 @@
 
 Automated regression tests for gui edge cases. Pure-Python / isolated PySide regressions for R43/R44 edge cases (#9).
 
-Source SHA-256: `0e98e66141f4669340718096f96895da4bda0b0ac234a70b87264f2a88919a66`. Size: 2,017 bytes.
+Source SHA-256: `aa1c511a6a5b7a745560dd8aed20e63d5c0c94824e292cb64ee8547ddccb1e21`. Size: 2,623 bytes.
 
 ## What it connects to
 
 Outgoing imports and literal file/module references (all branches, including test-only and lazy imports):
 
+- [freecad/IntegraCADAlpha/__init__.py](../freecad/IntegraCADAlpha/__init__.py.md) — import on line 41; literal reference on line 41.
+- [freecad/IntegraCADAlpha/commands.py](../freecad/IntegraCADAlpha/commands.py.md) — import on line 41.
 - [freecad/IntegraCADAlpha/hardware_browser.py](../freecad/IntegraCADAlpha/hardware_browser.py.md) — import on line 8; literal reference on line 8.
 - [freecad/IntegraCADAlpha/terminal_placement.py](../freecad/IntegraCADAlpha/terminal_placement.py.md) — import on line 9; literal reference on line 9.
 - [integracad/project.py](../integracad/project.py.md) — import on line 7; literal reference on line 7.
@@ -22,7 +24,7 @@ No direct reference found within the scanned source set. This does not prove the
 
 Other imported modules (standard library, optional add-ons, or runtime-provided names; not proof they are installed):
 
-`math`, `pathlib`, `tempfile`, `unittest`.
+`math`, `pathlib`, `sys`, `tempfile`, `types`, `unittest`, `unittest.mock`.
 
 ## Definitions to know
 
@@ -31,6 +33,8 @@ Other imported modules (standard library, optional add-ons, or runtime-provided 
 | <code>GuiAndTerminalEdgeCaseTests</code> | [L12](#L12) | Defines the GuiAndTerminalEdgeCaseTests class, based on unittest.TestCase. Its methods and attributes are defined below. |
 | <code>GuiAndTerminalEdgeCaseTests.test_r43_empty_search_and_unsupported_category_return_no_items</code> | [L13](#L13) | Regression scenario: r43 empty search and unsupported category return no items. Read the assertions for the exact expected result. |
 | <code>GuiAndTerminalEdgeCaseTests.test_r44_invalid_owner_and_nonfinite_coordinates_leave_store_clean</code> | [L23](#L23) | Regression scenario: r44 invalid owner and nonfinite coordinates leave store clean. Read the assertions for the exact expected result. |
+| <code>CommandRegistrationTests</code> | [L36](#L36) | Defines the CommandRegistrationTests class, based on unittest.TestCase. Its methods and attributes are defined below. |
+| <code>CommandRegistrationTests.test_register_does_not_register_duplicate_command_ids</code> | [L37](#L37) | Regression scenario: register does not register duplicate command ids. Read the assertions for the exact expected result. |
 
 ## Line-by-line walkthrough
 
@@ -73,5 +77,20 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L33"></a>33 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertEqual(store.list(&#x27;CI_Terminal&#x27;),&#160;[])</code> | Runs the test check self.assertEqual(store.list(&#x27;CI_Terminal&#x27;), []); a failed assertion marks the test as failed. |
 | <a id="L34"></a>34 | <code></code> | Blank separator; no executable instruction. |
 | <a id="L35"></a>35 | <code></code> | Blank separator; no executable instruction. |
-| <a id="L36"></a>36 | <code>if&#160;__name__&#160;==&#160;&#x27;__main__&#x27;:</code> | Checks whether __name__ equals &#x27;__main__&#x27;; runs this branch only when true. |
-| <a id="L37"></a>37 | <code>&#160;&#160;&#160;&#160;unittest.main()</code> | Runs the test check unittest.main(); a failed assertion marks the test as failed. |
+| <a id="L36"></a>36 | <code>class&#160;CommandRegistrationTests(unittest.TestCase):</code> | Defines the CommandRegistrationTests class, based on unittest.TestCase. Its methods and attributes are defined below. |
+| <a id="L37"></a>37 | <code>&#160;&#160;&#160;&#160;def&#160;test_register_does_not_register_duplicate_command_ids(self):</code> | Defines test_register_does_not_register_duplicate_command_ids(self); its body runs when called. |
+| <a id="L38"></a>38 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;import&#160;sys</code> | Imports sys so this scope can use those modules. |
+| <a id="L39"></a>39 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;from&#160;types&#160;import&#160;SimpleNamespace</code> | Imports SimpleNamespace from types. |
+| <a id="L40"></a>40 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;from&#160;unittest.mock&#160;import&#160;patch</code> | Imports patch from unittest.mock. |
+| <a id="L41"></a>41 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;from&#160;freecad.IntegraCADAlpha&#160;import&#160;commands</code> | Imports commands from freecad.IntegraCADAlpha. |
+| <a id="L42"></a>42 | <code></code> | Blank separator; no executable instruction. |
+| <a id="L43"></a>43 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;registered&#160;=&#160;[]</code> | Assigns an empty list to registered. |
+| <a id="L44"></a>44 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;fake_gui&#160;=&#160;SimpleNamespace(addCommand=lambda&#160;name,&#160;cmd:&#160;registered.append(name))</code> | Assigns the result of SimpleNamespace(addCommand=a small function returning the result of registered.append(name)) to fake_gui. |
+| <a id="L45"></a>45 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;with&#160;patch.dict(sys.modules,&#160;{&#x27;FreeCADGui&#x27;:&#160;fake_gui}):</code> | Enters the result of patch.dict(sys.modules, a dictionary with keys &#x27;FreeCADGui&#x27;); the context manager handles exit, including exceptions. |
+| <a id="L46"></a>46 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;commands.register()</code> | Calls commands.register without arguments; its implementation determines the effects. |
+| <a id="L47"></a>47 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertEqual(registered.count(&#x27;IA_BOM&#x27;),&#160;1)</code> | Runs the test check self.assertEqual(registered.count(&#x27;IA_BOM&#x27;), 1); a failed assertion marks the test as failed. |
+| <a id="L48"></a>48 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.assertEqual(len(registered),&#160;len(set(registered)))</code> | Runs the test check self.assertEqual(len(registered), len(set(registered))); a failed assertion marks the test as failed. |
+| <a id="L49"></a>49 | <code></code> | Blank separator; no executable instruction. |
+| <a id="L50"></a>50 | <code></code> | Blank separator; no executable instruction. |
+| <a id="L51"></a>51 | <code>if&#160;__name__&#160;==&#160;&#x27;__main__&#x27;:</code> | Checks whether __name__ equals &#x27;__main__&#x27;; runs this branch only when true. |
+| <a id="L52"></a>52 | <code>&#160;&#160;&#160;&#160;unittest.main()</code> | Runs the test check unittest.main(); a failed assertion marks the test as failed. |

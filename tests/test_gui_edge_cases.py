@@ -33,5 +33,20 @@ class GuiAndTerminalEdgeCaseTests(unittest.TestCase):
                 self.assertEqual(store.list('CI_Terminal'), [])
 
 
+class CommandRegistrationTests(unittest.TestCase):
+    def test_register_does_not_register_duplicate_command_ids(self):
+        import sys
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from freecad.IntegraCADAlpha import commands
+
+        registered = []
+        fake_gui = SimpleNamespace(addCommand=lambda name, cmd: registered.append(name))
+        with patch.dict(sys.modules, {'FreeCADGui': fake_gui}):
+            commands.register()
+        self.assertEqual(registered.count('IA_BOM'), 1)
+        self.assertEqual(len(registered), len(set(registered)))
+
+
 if __name__ == '__main__':
     unittest.main()

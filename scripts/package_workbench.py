@@ -25,7 +25,7 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with ZipFile(args.output,'w',ZIP_DEFLATED) as archive:
         for name in files:
-            if name=='BUILD_INFO.json':continue
+            if name in ('BUILD_INFO.json','CLAUDE.md','docs/reports/manufacturer-sources.pdf') or name.startswith(('.agents/','.github/')):continue
             path=root/name
             if not path.is_file() or path.is_symlink():raise SystemExit('Unexpected tracked entry: '+name)
             if path.suffix.lower() in ('.sqlite','.db','.fcstd','.pdf') or path.name=='.env':

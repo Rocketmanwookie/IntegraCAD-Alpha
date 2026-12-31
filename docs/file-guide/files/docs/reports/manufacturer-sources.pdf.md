@@ -17,6 +17,7 @@ No direct reference found within the scanned source set. This does not prove the
 Incoming imports and literal references from other scanned files:
 
 - [scripts/build_sources_report.py](../../scripts/build_sources_report.py.md) — literal reference on line 1.
+- [scripts/package_workbench.py](../../scripts/package_workbench.py.md) — literal reference on line 28.
 
 ## Binary contents
 

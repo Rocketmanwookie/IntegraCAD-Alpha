@@ -6,7 +6,7 @@
 
 Configures Python packaging, Python-version requirements, package discovery, and included HTML/SVG resources.
 
-Source SHA-256: `f64a86af4315dc1a5fd05ce5f0e3dd29315bbc0e49ea919c251b8ff815027ca7`. Size: 488 bytes.
+Source SHA-256: `3d12cda6af9670442fabdb15e16924f7b684ef3e12fe26bf18ed4d36166d3f07`. Size: 510 bytes.
 
 ## What it connects to
 
@@ -14,12 +14,13 @@ Outgoing imports and literal file/module references (all branches, including tes
 
 - [freecad/IntegraCADAlpha/__init__.py](freecad/IntegraCADAlpha/__init__.py.md) — literal reference on line 13.
 - [integracad/__init__.py](integracad/__init__.py.md) — literal reference on line 13.
-- [integracad_server/__init__.py](integracad_server/__init__.py.md) — literal reference on line 19.
+- [integracad_server/__init__.py](integracad_server/__init__.py.md) — literal reference on line 13.
 
 Incoming imports and literal references from other scanned files:
 
 - [docs/FILE_CLEANUP_AUDIT.md](docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 135.
 - [scripts/explain_repository.py](scripts/explain_repository.py.md) — literal reference on line 37.
+- [tests/test_packaging.py](tests/test_packaging.py.md) — literal reference on line 69.
 - [tests/test_retired_modules.py](tests/test_retired_modules.py.md) — literal reference on line 11.
 
 ## Line-by-line walkthrough
@@ -40,7 +41,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L10"></a>10 | <code>license&#160;=&#160;&quot;MIT&quot;</code> | Sets license in project to &quot;MIT&quot;. This is declarative data; its consumer decides how it is used. |
 | <a id="L11"></a>11 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
 | <a id="L12"></a>12 | <code>[tool.setuptools.packages.find]</code> | Selects the tool.setuptools.packages.find settings table. |
-| <a id="L13"></a>13 | <code>include&#160;=&#160;[&quot;integracad*&quot;,&#160;&quot;freecad.IntegraCADAlpha*&quot;]</code> | Sets include in tool.setuptools.packages.find to [&quot;integracad*&quot;, &quot;freecad.IntegraCADAlpha*&quot;]. This is declarative data; its consumer decides how it is used. |
+| <a id="L13"></a>13 | <code>include&#160;=&#160;[&quot;integracad*&quot;,&#160;&quot;freecad.IntegraCADAlpha*&quot;,&#160;&quot;integracad_server*&quot;]</code> | Sets include in tool.setuptools.packages.find to [&quot;integracad*&quot;, &quot;freecad.IntegraCADAlpha*&quot;, &quot;integracad_server*&quot;]. This is declarative data; its consumer decides how it is used. |
 | <a id="L14"></a>14 | <code>namespaces&#160;=&#160;true</code> | Sets namespaces in tool.setuptools.packages.find to true. This is declarative data; its consumer decides how it is used. |
 | <a id="L15"></a>15 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
 | <a id="L16"></a>16 | <code>[tool.setuptools.package-data]</code> | Selects the tool.setuptools.package-data settings table. |

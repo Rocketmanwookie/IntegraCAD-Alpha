@@ -20,6 +20,7 @@ Incoming imports and literal references from other scanned files:
 - [integracad/configurator.py](configurator.py.md) — import on line 12.
 - [integracad/engineering.py](engineering.py.md) — import on line 38.
 - [integracad/exports.py](exports.py.md) — import on line 95.
+- [integracad_server/app.py](../integracad_server/app.py.md) — import on line 19; literal reference on line 19.
 - [scripts/explain_repository.py](../scripts/explain_repository.py.md) — literal reference on line 43.
 - [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](../tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md) — import on line 38; literal reference on line 38.
 - [tests/test_controlled_loads.py](../tests/test_controlled_loads.py.md) — import on line 7; literal reference on line 7.
