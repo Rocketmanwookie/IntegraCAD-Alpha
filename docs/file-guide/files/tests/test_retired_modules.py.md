@@ -20,7 +20,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 
 Incoming imports and literal references from other scanned files:
 
-- [.github/workflows/ci.yml](../.github/workflows/ci.yml.md) — literal reference on line 33.
+- [.github/workflows/ci.yml](../.github/workflows/ci.yml.md) — literal reference on line 35.
 - [docs/FILE_CLEANUP_AUDIT.md](../docs/FILE_CLEANUP_AUDIT.md.md) — literal reference on line 11.
 - [scripts/hooks/pre-commit](../scripts/hooks/pre-commit.md) — literal reference on line 14.
 - [tests/test_ci_workflow.py](test_ci_workflow.py.md) — literal reference on line 26.

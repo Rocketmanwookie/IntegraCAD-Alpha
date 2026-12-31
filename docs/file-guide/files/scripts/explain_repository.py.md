@@ -67,7 +67,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 
 Incoming imports and literal references from other scanned files:
 
-- [.github/workflows/ci.yml](../.github/workflows/ci.yml.md) — literal reference on line 30.
+- [.github/workflows/ci.yml](../.github/workflows/ci.yml.md) — literal reference on line 32.
 - [docs/QUICK_START.md](../docs/QUICK_START.md.md) — literal reference on line 40.
 - [docs/RESTART_HANDOFF.md](../docs/RESTART_HANDOFF.md.md) — literal reference on line 38.
 - [scripts/hooks/pre-commit](hooks/pre-commit.md) — literal reference on line 8.

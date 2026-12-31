@@ -6,15 +6,15 @@
 
 Repository text/configuration file; its original content and line explanations follow.
 
-Source SHA-256: `086159207047fc6f57bd81eec92cd84664102e0bd426d8f0568ac8a35a89588d`. Size: 2,137 bytes.
+Source SHA-256: `ab8e7d71361c9ee8635cd85ce3395d8c1b45806e7dbae9ca7f7bc1a7ff7186ea`. Size: 2,205 bytes.
 
 ## What it connects to
 
 Outgoing imports and literal file/module references (all branches, including test-only and lazy imports):
 
-- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 30.
-- [scripts/run_qt_tests.py](../../scripts/run_qt_tests.py.md) — literal reference on line 69.
-- [tests/test_retired_modules.py](../../tests/test_retired_modules.py.md) — literal reference on line 33.
+- [scripts/explain_repository.py](../../scripts/explain_repository.py.md) — literal reference on line 32.
+- [scripts/run_qt_tests.py](../../scripts/run_qt_tests.py.md) — literal reference on line 73.
+- [tests/test_retired_modules.py](../../tests/test_retired_modules.py.md) — literal reference on line 35.
 
 Incoming imports and literal references from other scanned files:
 
@@ -43,55 +43,59 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L15"></a>15 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
 | <a id="L16"></a>16 | <code>&#160;&#160;&#160;&#160;steps:</code> | Literal repository text; its content is preserved in the source column. |
 | <a id="L17"></a>17 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;uses:&#160;actions/checkout@v4</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L18"></a>18 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
-| <a id="L19"></a>19 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Set&#160;up&#160;Python&#160;${{&#160;matrix.python-version&#160;}}</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L20"></a>20 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;uses:&#160;actions/setup-python@v5</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L21"></a>21 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;with:</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L22"></a>22 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;python-version:&#160;${{&#160;matrix.python-version&#160;}}</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L23"></a>23 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
-| <a id="L24"></a>24 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Run&#160;unit&#160;test&#160;suite</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L25"></a>25 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;env:</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L26"></a>26 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;PYTHONDONTWRITEBYTECODE:&#160;&quot;1&quot;</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L27"></a>27 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run:&#160;python3&#160;-W&#160;error::ResourceWarning&#160;-m&#160;unittest&#160;discover&#160;-s&#160;tests</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L28"></a>28 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
-| <a id="L29"></a>29 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Check&#160;repository&#160;file&#160;guide</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L30"></a>30 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run:&#160;python3&#160;scripts/explain_repository.py&#160;--check</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L31"></a>31 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
-| <a id="L32"></a>32 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Check&#160;retired&#160;modules&#160;guard</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L33"></a>33 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run:&#160;python3&#160;-m&#160;unittest&#160;tests.test_retired_modules</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L34"></a>34 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
-| <a id="L35"></a>35 | <code>&#160;&#160;freecad-qt-qc:</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L36"></a>36 | <code>&#160;&#160;&#160;&#160;runs-on:&#160;ubuntu-latest</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L37"></a>37 | <code>&#160;&#160;&#160;&#160;env:</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L38"></a>38 | <code>&#160;&#160;&#160;&#160;&#160;&#160;FREECAD_APPIMAGE_URL:&#160;https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/FreeCAD_1.1.4-Linux-x86_64-py311.AppImage</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L39"></a>39 | <code>&#160;&#160;&#160;&#160;&#160;&#160;FREECAD_APPIMAGE_PATH:&#160;${{&#160;runner.temp&#160;}}/freecad-cache/FreeCAD_1.1.4-Linux-x86_64-py311.AppImage</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L40"></a>40 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
-| <a id="L41"></a>41 | <code>&#160;&#160;&#160;&#160;steps:</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L42"></a>42 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;uses:&#160;actions/checkout@v4</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L43"></a>43 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
-| <a id="L44"></a>44 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Cache&#160;FreeCAD&#160;1.1.4&#160;AppImage</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L45"></a>45 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;id:&#160;cache-freecad</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L46"></a>46 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;uses:&#160;actions/cache@v4</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L47"></a>47 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;with:</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L48"></a>48 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;path:&#160;${{&#160;env.FREECAD_APPIMAGE_PATH&#160;}}</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L49"></a>49 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;key:&#160;freecad-appimage-1.1.4-linux-x86_64-py311</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L50"></a>50 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
-| <a id="L51"></a>51 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Download&#160;FreeCAD&#160;1.1.4&#160;AppImage</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L52"></a>52 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if:&#160;steps.cache-freecad.outputs.cache-hit&#160;!=&#160;&#x27;true&#x27;</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L53"></a>53 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run:&#160;&#124;</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L54"></a>54 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;mkdir&#160;-p&#160;&quot;$(dirname&#160;&quot;${FREECAD_APPIMAGE_PATH}&quot;)&quot;</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L55"></a>55 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;curl&#160;-fSL&#160;--retry&#160;3&#160;-o&#160;&quot;${FREECAD_APPIMAGE_PATH}&quot;&#160;&quot;${FREECAD_APPIMAGE_URL}&quot;</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L56"></a>56 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;chmod&#160;+x&#160;&quot;${FREECAD_APPIMAGE_PATH}&quot;</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L57"></a>57 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
-| <a id="L58"></a>58 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Extract&#160;FreeCAD&#160;AppImage</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L59"></a>59 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run:&#160;&#124;</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L60"></a>60 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;mkdir&#160;-p&#160;&quot;${RUNNER_TEMP}/freecad-extract&quot;</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L61"></a>61 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cd&#160;&quot;${RUNNER_TEMP}/freecad-extract&quot;</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L62"></a>62 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;chmod&#160;+x&#160;&quot;${FREECAD_APPIMAGE_PATH}&quot;</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L63"></a>63 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&quot;${FREECAD_APPIMAGE_PATH}&quot;&#160;--appimage-extract&#160;&gt;/dev/null</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L64"></a>64 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
-| <a id="L65"></a>65 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Run&#160;Qt/QC&#160;tests&#160;under&#160;headless&#160;FreeCAD</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L66"></a>66 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;env:</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L67"></a>67 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;QT_QPA_PLATFORM:&#160;offscreen</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L68"></a>68 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run:&#160;&#124;</code> | Literal repository text; its content is preserved in the source column. |
-| <a id="L69"></a>69 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;xvfb-run&#160;-a&#160;&quot;${RUNNER_TEMP}/freecad-extract/squashfs-root/AppRun&quot;&#160;-c&#160;scripts/run_qt_tests.py</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L18"></a>18 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;with:</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L19"></a>19 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;lfs:&#160;true</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L20"></a>20 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
+| <a id="L21"></a>21 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Set&#160;up&#160;Python&#160;${{&#160;matrix.python-version&#160;}}</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L22"></a>22 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;uses:&#160;actions/setup-python@v5</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L23"></a>23 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;with:</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L24"></a>24 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;python-version:&#160;${{&#160;matrix.python-version&#160;}}</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L25"></a>25 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
+| <a id="L26"></a>26 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Run&#160;unit&#160;test&#160;suite</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L27"></a>27 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;env:</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L28"></a>28 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;PYTHONDONTWRITEBYTECODE:&#160;&quot;1&quot;</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L29"></a>29 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run:&#160;python3&#160;-W&#160;error::ResourceWarning&#160;-m&#160;unittest&#160;discover&#160;-s&#160;tests</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L30"></a>30 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
+| <a id="L31"></a>31 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Check&#160;repository&#160;file&#160;guide</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L32"></a>32 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run:&#160;python3&#160;scripts/explain_repository.py&#160;--check</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L33"></a>33 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
+| <a id="L34"></a>34 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Check&#160;retired&#160;modules&#160;guard</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L35"></a>35 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run:&#160;python3&#160;-m&#160;unittest&#160;tests.test_retired_modules</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L36"></a>36 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
+| <a id="L37"></a>37 | <code>&#160;&#160;freecad-qt-qc:</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L38"></a>38 | <code>&#160;&#160;&#160;&#160;runs-on:&#160;ubuntu-latest</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L39"></a>39 | <code>&#160;&#160;&#160;&#160;env:</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L40"></a>40 | <code>&#160;&#160;&#160;&#160;&#160;&#160;FREECAD_APPIMAGE_URL:&#160;https://github.com/FreeCAD/FreeCAD/releases/download/1.1.4/FreeCAD_1.1.4-Linux-x86_64-py311.AppImage</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L41"></a>41 | <code>&#160;&#160;&#160;&#160;&#160;&#160;FREECAD_APPIMAGE_PATH:&#160;${{&#160;runner.temp&#160;}}/freecad-cache/FreeCAD_1.1.4-Linux-x86_64-py311.AppImage</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L42"></a>42 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
+| <a id="L43"></a>43 | <code>&#160;&#160;&#160;&#160;steps:</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L44"></a>44 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;uses:&#160;actions/checkout@v4</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L45"></a>45 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;with:</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L46"></a>46 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;lfs:&#160;true</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L47"></a>47 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
+| <a id="L48"></a>48 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Cache&#160;FreeCAD&#160;1.1.4&#160;AppImage</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L49"></a>49 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;id:&#160;cache-freecad</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L50"></a>50 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;uses:&#160;actions/cache@v4</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L51"></a>51 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;with:</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L52"></a>52 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;path:&#160;${{&#160;env.FREECAD_APPIMAGE_PATH&#160;}}</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L53"></a>53 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;key:&#160;freecad-appimage-1.1.4-linux-x86_64-py311</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L54"></a>54 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
+| <a id="L55"></a>55 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Download&#160;FreeCAD&#160;1.1.4&#160;AppImage</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L56"></a>56 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if:&#160;steps.cache-freecad.outputs.cache-hit&#160;!=&#160;&#x27;true&#x27;</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L57"></a>57 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run:&#160;&#124;</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L58"></a>58 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;mkdir&#160;-p&#160;&quot;$(dirname&#160;&quot;${FREECAD_APPIMAGE_PATH}&quot;)&quot;</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L59"></a>59 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;curl&#160;-fSL&#160;--retry&#160;3&#160;-o&#160;&quot;${FREECAD_APPIMAGE_PATH}&quot;&#160;&quot;${FREECAD_APPIMAGE_URL}&quot;</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L60"></a>60 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;chmod&#160;+x&#160;&quot;${FREECAD_APPIMAGE_PATH}&quot;</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L61"></a>61 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
+| <a id="L62"></a>62 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Extract&#160;FreeCAD&#160;AppImage</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L63"></a>63 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run:&#160;&#124;</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L64"></a>64 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;mkdir&#160;-p&#160;&quot;${RUNNER_TEMP}/freecad-extract&quot;</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L65"></a>65 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;cd&#160;&quot;${RUNNER_TEMP}/freecad-extract&quot;</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L66"></a>66 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;chmod&#160;+x&#160;&quot;${FREECAD_APPIMAGE_PATH}&quot;</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L67"></a>67 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&quot;${FREECAD_APPIMAGE_PATH}&quot;&#160;--appimage-extract&#160;&gt;/dev/null</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L68"></a>68 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
+| <a id="L69"></a>69 | <code>&#160;&#160;&#160;&#160;&#160;&#160;-&#160;name:&#160;Run&#160;Qt/QC&#160;tests&#160;under&#160;headless&#160;FreeCAD</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L70"></a>70 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;env:</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L71"></a>71 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;QT_QPA_PLATFORM:&#160;offscreen</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L72"></a>72 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;run:&#160;&#124;</code> | Literal repository text; its content is preserved in the source column. |
+| <a id="L73"></a>73 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;xvfb-run&#160;-a&#160;&quot;${RUNNER_TEMP}/freecad-extract/squashfs-root/AppRun&quot;&#160;-c&#160;scripts/run_qt_tests.py</code> | Literal repository text; its content is preserved in the source column. |
