@@ -6,7 +6,7 @@
 
 Builds a source add-on ZIP from a clean committed checkout and records its commit; refuses dirty source and runtime/private assets.
 
-Source SHA-256: `d85c6eb56f71e9103cdf7cd86fc54c0e3bd389907105c21b79ea8e414fd91ca0`. Size: 2,491 bytes.
+Source SHA-256: `4d7a18d4e5ffe80daf0341f4de95aacaacf9bcd0d019d2f12574f09d6e53b49e`. Size: 2,531 bytes.
 
 ## What it connects to
 
@@ -15,6 +15,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 - [CLAUDE.md](../CLAUDE.md.md) — literal reference on line 28.
 - [LICENSE](../LICENSE.md) — literal reference on line 20.
 - [docs/STATUS.md](../docs/STATUS.md.md) — literal reference on line 34.
+- [docs/reports/manufacturer-sources.pdf](../docs/reports/manufacturer-sources.pdf.md) — literal reference on line 28.
 - [freecad/IntegraCADAlpha/__init__.py](../freecad/IntegraCADAlpha/__init__.py.md) — literal reference on line 20.
 - [freecad/IntegraCADAlpha/init_gui.py](../freecad/IntegraCADAlpha/init_gui.py.md) — literal reference on line 20.
 - [integracad/project.py](../integracad/project.py.md) — literal reference on line 20.
@@ -71,7 +72,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L25"></a>25 | <code>&#160;&#160;&#160;&#160;args.output.parent.mkdir(parents=True,exist_ok=True)</code> | Calls args.output.parent.mkdir with parents=True; exist_ok=True; its implementation determines the effects. |
 | <a id="L26"></a>26 | <code>&#160;&#160;&#160;&#160;with&#160;ZipFile(args.output,&#x27;w&#x27;,ZIP_DEFLATED)&#160;as&#160;archive:</code> | Enters the result of ZipFile(args.output, &#x27;w&#x27;, ZIP_DEFLATED) as archive; the context manager handles exit, including exceptions. |
 | <a id="L27"></a>27 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;for&#160;name&#160;in&#160;files:</code> | Loops through files, assigning each item to name. |
-| <a id="L28"></a>28 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;name&#160;in&#160;(&#x27;BUILD_INFO.json&#x27;,&#x27;CLAUDE.md&#x27;)&#160;or&#160;name.startswith((&#x27;.agents/&#x27;,&#x27;.github/&#x27;)):continue</code> | Checks whether (name is in a tuple containing &#x27;BUILD_INFO.json&#x27;, &#x27;CLAUDE.md&#x27;) or (the result of name.startswith(a tuple containing &#x27;.agents/&#x27;, &#x27;.github/&#x27;)); runs this branch only when true. Skips the rest of this loop iteration and starts the next one. |
+| <a id="L28"></a>28 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;name&#160;in&#160;(&#x27;BUILD_INFO.json&#x27;,&#x27;CLAUDE.md&#x27;,&#x27;docs/reports/manufacturer-sources.pdf&#x27;)&#160;or&#160;name.startswith((&#x27;.agents/&#x27;,&#x27;.github/&#x27;)):continue</code> | Checks whether (name is in a tuple containing &#x27;BUILD_INFO.json&#x27;, &#x27;CLAUDE.md&#x27;, &#x27;docs/reports/manufacturer-sources.pdf&#x27;) or (the result of name.startswith(a tuple containing &#x27;.agents/&#x27;, &#x27;.github/&#x27;)); runs this branch only when true. Skips the rest of this loop iteration and starts the next one. |
 | <a id="L29"></a>29 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;path=root/name</code> | Assigns root divided by name to path. |
 | <a id="L30"></a>30 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;not&#160;path.is_file()&#160;or&#160;path.is_symlink():raise&#160;SystemExit(&#x27;Unexpected&#160;tracked&#160;entry:&#160;&#x27;+name)</code> | Checks whether (not (the result of path.is_file())) or (the result of path.is_symlink()); runs this branch only when true. Raises the result of SystemExit(&#x27;Unexpected tracked entry:&#x27; plus name); normal execution stops here unless handled. |
 | <a id="L31"></a>31 | <code>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;if&#160;path.suffix.lower()&#160;in&#160;(&#x27;.sqlite&#x27;,&#x27;.db&#x27;,&#x27;.fcstd&#x27;,&#x27;.pdf&#x27;)&#160;or&#160;path.name==&#x27;.env&#x27;:</code> | Checks whether (the result of path.suffix.lower() is in a tuple containing &#x27;.sqlite&#x27;, &#x27;.db&#x27;, &#x27;.fcstd&#x27;, &#x27;.pdf&#x27;) or (path.name equals &#x27;.env&#x27;); runs this branch only when true. |

@@ -2283,7 +2283,7 @@ Repository text/configuration file; its original content and line explanations f
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [scripts/build_sources_report.py](files/scripts/build_sources_report.py.md)
+**Referenced by:** [scripts/build_sources_report.py](files/scripts/build_sources_report.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md)
 
 ### docs/superpowers/plans/2026-11-06-integracad-alpha.md
 
@@ -3090,7 +3090,7 @@ Repository text/configuration file; its original content and line explanations f
 
 Builds a source add-on ZIP from a clean committed checkout and records its commit; refuses dirty source and runtime/private assets.
 
-**Connects to:** [CLAUDE.md](files/CLAUDE.md.md), [LICENSE](files/LICENSE.md), [docs/STATUS.md](files/docs/STATUS.md.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [integracad/project.py](files/integracad/project.py.md), [package.xml](files/package.xml.md)
+**Connects to:** [CLAUDE.md](files/CLAUDE.md.md), [LICENSE](files/LICENSE.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/reports/manufacturer-sources.pdf](files/docs/reports/manufacturer-sources.pdf.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [integracad/project.py](files/integracad/project.py.md), [package.xml](files/package.xml.md)
 
 **Referenced by:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md), [docs/evidence/2026-11-06-source-package-audit.md](files/docs/evidence/2026-11-06-source-package-audit.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md)
 

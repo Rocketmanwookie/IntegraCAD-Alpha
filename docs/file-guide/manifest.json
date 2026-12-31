@@ -3376,14 +3376,15 @@
     {
       "source": "scripts/package_workbench.py",
       "companion": "docs/file-guide/files/scripts/package_workbench.py.md",
-      "sha256": "d85c6eb56f71e9103cdf7cd86fc54c0e3bd389907105c21b79ea8e414fd91ca0",
-      "bytes": 2491,
+      "sha256": "4d7a18d4e5ffe80daf0341f4de95aacaacf9bcd0d019d2f12574f09d6e53b49e",
+      "bytes": 2531,
       "lines": 42,
       "python": true,
       "outgoing": [
         "CLAUDE.md",
         "LICENSE",
         "docs/STATUS.md",
+        "docs/reports/manufacturer-sources.pdf",
         "freecad/IntegraCADAlpha/__init__.py",
         "freecad/IntegraCADAlpha/init_gui.py",
         "integracad/project.py",
