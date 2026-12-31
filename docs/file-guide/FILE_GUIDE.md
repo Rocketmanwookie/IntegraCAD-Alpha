@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **369 project files**, **356 text files**, and **35,833 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **369 project files**, **356 text files**, and **35,837 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -2799,7 +2799,7 @@ Pure Python IntegraCAD domain services; no FreeCAD dependency. This is a package
 
 **Connects to:** [integracad/project.py](files/integracad/project.py.md)
 
-**Referenced by:** [docs/agent_inventory/AGENTS_ON_FILE.schema.json](files/docs/agent_inventory/AGENTS_ON_FILE.schema.json.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/portable.py](files/integracad/portable.py.md), [pyproject.toml](files/pyproject.toml.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+**Referenced by:** [docs/agent_inventory/AGENTS_ON_FILE.schema.json](files/docs/agent_inventory/AGENTS_ON_FILE.schema.json.md), [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [integracad/portable.py](files/integracad/portable.py.md), [pyproject.toml](files/pyproject.toml.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md), [tests/test_service.py](files/tests/test_service.py.md)
 
 ### integracad/bundle.py
 
@@ -3735,7 +3735,7 @@ Automated regression tests for retired modules. Retired modules must not return 
 
 Automated regression tests for service. The test methods below specify the individual success and failure cases.
 
-**Connects to:** [integracad_server/__init__.py](files/integracad_server/__init__.py.md), [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [integracad_server/app.py](files/integracad_server/app.py.md)
+**Connects to:** [integracad/__init__.py](files/integracad/__init__.py.md), [integracad_server/__init__.py](files/integracad_server/__init__.py.md), [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [integracad_server/app.py](files/integracad_server/app.py.md)
 
 **Referenced by:** [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md)
 

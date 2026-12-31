@@ -405,15 +405,16 @@ class ServiceTests(unittest.TestCase):
         import ast
         from pathlib import Path
         forbidden = {'FreeCAD', 'FreeCADGui', 'PySide', 'PySide6', 'PySide2'}
-        server_dir = Path(__file__).resolve().parents[1] / 'integracad_server'
-        for path in sorted(server_dir.glob('*.py')):
-            tree = ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
-            for node in ast.walk(tree):
-                if isinstance(node, ast.Import):
-                    for alias in node.names:
-                        self.assertNotIn(alias.name.split('.')[0], forbidden, path.name)
-                elif isinstance(node, ast.ImportFrom) and node.module:
-                    self.assertNotIn(node.module.split('.')[0], forbidden, path.name)
+        root = Path(__file__).resolve().parents[1]
+        for pkg in ('integracad', 'integracad_server'):
+            for path in sorted((root / pkg).rglob('*.py')):
+                tree = ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Import):
+                        for alias in node.names:
+                            self.assertNotIn(alias.name.split('.')[0], forbidden, f'{pkg}/{path.name}')
+                    elif isinstance(node, ast.ImportFrom) and node.module:
+                        self.assertNotIn(node.module.split('.')[0], forbidden, f'{pkg}/{path.name}')
 
     def test_index_html_exposes_v2_actual_io_and_controlled_load_controls(self):
         status_out = []

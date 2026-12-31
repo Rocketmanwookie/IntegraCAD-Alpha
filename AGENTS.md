@@ -7,7 +7,7 @@ Traceable industrial controls-engineering domain (`integracad/`), FreeCAD 1.1.4 
 - **Test suite**: `PYTHONDONTWRITEBYTECODE=1 python3 -W error::ResourceWarning -m unittest discover -s tests`
 - **Domain purity**: `integracad/` and `integracad_server/` are pure Python stdlib and must never import `FreeCAD`, `FreeCADGui`, or `PySide`.
 - **Source-governed engineering**: never invent standards tables, conductor/protection ratings, vendor terminal coordinates, or compliance claims without explicit sourced evidence.
-- **Addon packaging**: `python3 scripts/package_workbench.py <output.zip>` requires a clean git working tree with no symlinks or runtime `.sqlite`/`.fcstd`/`.pdf`/`.env` files tracked.
+- **Addon packaging**: `python3 scripts/package_workbench.py <output.zip>` requires a clean git working tree (enforces archive exclusions and runtime-asset checks).
 
 ## Agent skills
 

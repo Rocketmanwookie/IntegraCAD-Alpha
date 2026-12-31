@@ -819,8 +819,8 @@
     {
       "source": "AGENTS.md",
       "companion": "docs/file-guide/files/AGENTS.md.md",
-      "sha256": "7d53741aa65ff13d60166985e7fecacc86e7de45c92224fd59d6edcb494a26a6",
-      "bytes": 1575,
+      "sha256": "5178dd1f084afd4966e244085f6b2e1871895f1f671b41e24826f0509ac69098",
+      "bytes": 1555,
       "lines": 28,
       "python": false,
       "outgoing": [
@@ -835,8 +835,8 @@
     {
       "source": "CLAUDE.md",
       "companion": "docs/file-guide/files/CLAUDE.md.md",
-      "sha256": "7d53741aa65ff13d60166985e7fecacc86e7de45c92224fd59d6edcb494a26a6",
-      "bytes": 1575,
+      "sha256": "5178dd1f084afd4966e244085f6b2e1871895f1f671b41e24826f0509ac69098",
+      "bytes": 1555,
       "lines": 28,
       "python": false,
       "outgoing": [
@@ -3887,9 +3887,9 @@
     {
       "source": "tests/test_example_terminal_maps.py",
       "companion": "docs/file-guide/files/tests/test_example_terminal_maps.py.md",
-      "sha256": "dc3c24724e6b35d70a08a4fd0d3cac42ede0519ea3ed4290473a8d3a964713f9",
-      "bytes": 2119,
-      "lines": 54,
+      "sha256": "9cc0bb6d19150176b97bbc458ab6617e0c8fbfe8162101861c4787b56382467a",
+      "bytes": 2341,
+      "lines": 57,
       "python": true,
       "outgoing": []
     },
@@ -4165,11 +4165,12 @@
     {
       "source": "tests/test_service.py",
       "companion": "docs/file-guide/files/tests/test_service.py.md",
-      "sha256": "086052a548c2a08bcb42dcf953e4558a2a458a19952546800a3e686ee045cb33",
-      "bytes": 26121,
-      "lines": 490,
+      "sha256": "c72987720002a8ad2ef4ff3e2d971335eefa98007ca1f98a504033ba6041c13a",
+      "bytes": 26206,
+      "lines": 491,
       "python": true,
       "outgoing": [
+        "integracad/__init__.py",
         "integracad_server/__init__.py",
         "integracad_server/__main__.py",
         "integracad_server/app.py"

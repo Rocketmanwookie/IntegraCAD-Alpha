@@ -6,7 +6,7 @@
 
 Project document: IntegraCAD Alpha. The companion lists its sections and direct file references.
 
-Source SHA-256: `7d53741aa65ff13d60166985e7fecacc86e7de45c92224fd59d6edcb494a26a6`. Size: 1,575 bytes.
+Source SHA-256: `5178dd1f084afd4966e244085f6b2e1871895f1f671b41e24826f0509ac69098`. Size: 1,555 bytes.
 
 ## What it connects to
 
@@ -51,7 +51,7 @@ Each row corresponds to one physical source line. The source column preserves in
 | <a id="L7"></a>7 | <code>-&#160;**Test&#160;suite**:&#160;`PYTHONDONTWRITEBYTECODE=1&#160;python3&#160;-W&#160;error::ResourceWarning&#160;-m&#160;unittest&#160;discover&#160;-s&#160;tests`</code> | Records the listed instruction, fact, or reference; this is documentation rather than executable code. |
 | <a id="L8"></a>8 | <code>-&#160;**Domain&#160;purity**:&#160;`integracad/`&#160;and&#160;`integracad_server/`&#160;are&#160;pure&#160;Python&#160;stdlib&#160;and&#160;must&#160;never&#160;import&#160;`FreeCAD`,&#160;`FreeCADGui`,&#160;or&#160;`PySide`.</code> | Records the listed instruction, fact, or reference; this is documentation rather than executable code. |
 | <a id="L9"></a>9 | <code>-&#160;**Source-governed&#160;engineering**:&#160;never&#160;invent&#160;standards&#160;tables,&#160;conductor/protection&#160;ratings,&#160;vendor&#160;terminal&#160;coordinates,&#160;or&#160;compliance&#160;claims&#160;without&#160;explicit&#160;sourced&#160;evidence.</code> | Records the listed instruction, fact, or reference; this is documentation rather than executable code. |
-| <a id="L10"></a>10 | <code>-&#160;**Addon&#160;packaging**:&#160;`python3&#160;scripts/package_workbench.py&#160;&lt;output.zip&gt;`&#160;requires&#160;a&#160;clean&#160;git&#160;working&#160;tree&#160;with&#160;no&#160;symlinks&#160;or&#160;runtime&#160;`.sqlite`/`.fcstd`/`.pdf`/`.env`&#160;files&#160;tracked.</code> | Records the listed instruction, fact, or reference; this is documentation rather than executable code. |
+| <a id="L10"></a>10 | <code>-&#160;**Addon&#160;packaging**:&#160;`python3&#160;scripts/package_workbench.py&#160;&lt;output.zip&gt;`&#160;requires&#160;a&#160;clean&#160;git&#160;working&#160;tree&#160;(enforces&#160;archive&#160;exclusions&#160;and&#160;runtime-asset&#160;checks).</code> | Records the listed instruction, fact, or reference; this is documentation rather than executable code. |
 | <a id="L11"></a>11 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |
 | <a id="L12"></a>12 | <code>##&#160;Agent&#160;skills</code> | Starts the section “Agent skills”. |
 | <a id="L13"></a>13 | <code></code> | Blank separator; adds visual spacing without supplying a value or instruction. |

@@ -16,7 +16,10 @@ EXPECTED = {
 
 class ExampleTerminalMapTests(unittest.TestCase):
     def load(self, article):
-        return json.loads((MAPS / f'{article}.json').read_text())
+        text = (MAPS / f'{article}.json').read_text(encoding='utf-8')
+        if text.startswith('version https://git-lfs.github.com/spec/v1'):
+            self.fail(f"{article}.json is an unpulled Git LFS pointer; install git-lfs and run 'git lfs pull'")
+        return json.loads(text)
 
     def test_every_example_article_has_a_map_with_the_expected_terminal_count(self):
         for article, count in EXPECTED.items():
