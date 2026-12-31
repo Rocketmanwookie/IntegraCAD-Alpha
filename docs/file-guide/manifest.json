@@ -797,9 +797,9 @@
     {
       "source": ".github/workflows/ci.yml",
       "companion": "docs/file-guide/files/.github/workflows/ci.yml.md",
-      "sha256": "8af3bd17e56a674105974ec8e97ad177de9082839ec62404f1a0f4cd10174545",
-      "bytes": 2262,
-      "lines": 74,
+      "sha256": "32ee8355d58f89111e867ac6c2dd23769a2235cd2c90683098a41ba6d02112db",
+      "bytes": 2306,
+      "lines": 75,
       "python": false,
       "outgoing": [
         "scripts/explain_repository.py",

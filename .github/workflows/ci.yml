@@ -29,6 +29,7 @@ jobs:
         run: python3 -W error::ResourceWarning -m unittest discover -s tests
 
       - name: Check repository file guide
+        if: matrix.python-version == '3.12'
         run: python3 scripts/explain_repository.py --check
 
       - name: Check retired modules guard
