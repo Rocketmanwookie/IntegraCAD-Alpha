@@ -16,8 +16,20 @@ No direct reference found within the scanned source set. This does not prove the
 
 Incoming imports and literal references from other scanned files:
 
-- [AGENTS.md](AGENTS.md.md) — literal reference on line 13.
-- [CLAUDE.md](CLAUDE.md.md) — literal reference on line 13.
+- [.agents/skills/ask-matt/SKILL.md](.agents/skills/ask-matt/SKILL.md.md) — literal reference on line 19.
+- [.agents/skills/codebase-design/DESIGN-IT-TWICE.md](.agents/skills/codebase-design/DESIGN-IT-TWICE.md.md) — literal reference on line 30.
+- [.agents/skills/diagnosing-bugs/SKILL.md](.agents/skills/diagnosing-bugs/SKILL.md.md) — literal reference on line 10.
+- [.agents/skills/domain-modeling/GLOSSARY-FORMAT.md](.agents/skills/domain-modeling/GLOSSARY-FORMAT.md.md) — literal reference on line 1.
+- [.agents/skills/domain-modeling/SKILL.md](.agents/skills/domain-modeling/SKILL.md.md) — literal reference on line 3.
+- [.agents/skills/improve-codebase-architecture/SKILL.md](.agents/skills/improve-codebase-architecture/SKILL.md.md) — literal reference on line 14.
+- [.agents/skills/pr/SKILL.md](.agents/skills/pr/SKILL.md.md) — literal reference on line 33.
+- [.agents/skills/setup-matt-pocock-skills/SKILL.md](.agents/skills/setup-matt-pocock-skills/SKILL.md.md) — literal reference on line 13.
+- [.agents/skills/setup-matt-pocock-skills/domain.md](.agents/skills/setup-matt-pocock-skills/domain.md.md) — literal reference on line 7.
+- [.agents/skills/tdd/SKILL.md](.agents/skills/tdd/SKILL.md.md) — literal reference on line 10.
+- [.agents/skills/triage/SKILL.md](.agents/skills/triage/SKILL.md.md) — literal reference on line 76.
+- [.agents/skills/wait-what/SKILL.md](.agents/skills/wait-what/SKILL.md.md) — literal reference on line 7.
+- [AGENTS.md](AGENTS.md.md) — literal reference on line 24.
+- [CLAUDE.md](CLAUDE.md.md) — literal reference on line 24.
 - [docs/DECISION_HISTORY.md](docs/DECISION_HISTORY.md.md) — literal reference on line 59.
 - [docs/RESTART_HANDOFF.md](docs/RESTART_HANDOFF.md.md) — literal reference on line 128.
 - [docs/STATUS.md](docs/STATUS.md.md) — literal reference on line 13.

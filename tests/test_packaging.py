@@ -61,4 +61,31 @@ class SourcePackageTests(unittest.TestCase):
         self.assertNotEqual(result.returncode,0,'Untracked source silently disappeared from delivery')
         self.assertFalse(self.archive.exists())
 
+    def test_pyproject_package_discovery_covers_package_data_targets(self):
+        try:
+            import tomllib
+        except ImportError:
+            self.skipTest('tomllib requires Python 3.11+')
+        pyproject=Path(__file__).resolve().parents[1]/'pyproject.toml'
+        config=tomllib.loads(pyproject.read_text(encoding='utf-8'))
+        includes=config['tool']['setuptools']['packages']['find']['include']
+        for package in config['tool']['setuptools']['package-data']:
+            self.assertTrue(any(package==pattern.rstrip('.*') or package.startswith(pattern.rstrip('.*')+'.') for pattern in includes),
+                            f'{package} is listed in package-data but excluded from packages.find.include')
+
+    def test_excludes_agent_and_github_metadata_from_archive(self):
+        for rel in ('.agents/skills/tdd/SKILL.md', '.github/workflows/ci.yml'):
+            path = self.repo / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('metadata\n', encoding='utf-8')
+        self.run_git('add', '.agents', '.github')
+        self.run_git('-c', 'user.name=Package Test', '-c', 'user.email=package-test@example.invalid', 'commit', '-qm', 'Add metadata')
+        result = self.package()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with ZipFile(self.archive) as archive:
+            names = archive.namelist()
+            self.assertFalse(any(name.startswith('IntegraCADAlpha/.agents/') for name in names))
+            self.assertFalse(any(name.startswith('IntegraCADAlpha/.github/') for name in names))
+            self.assertIn('IntegraCADAlpha/integracad/project.py', names)
+
 if __name__=='__main__':unittest.main()

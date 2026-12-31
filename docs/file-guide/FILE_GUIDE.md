@@ -1,6 +1,6 @@
 # Every-file guide to IntegraCAD Alpha
 
-This snapshot covers **292 project files**, **279 text files**, and **31,717 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
+This snapshot covers **369 project files**, **356 text files**, and **35,827 physical text lines**. Every listed file has a companion page with its purpose, direct connections, source hash, and line walkthrough (or binary-image details).
 
 [Interactive file mind map](MINDMAP.html) · [How to read and refresh this guide](README.md) · [Unnecessary-file and location audit](../FILE_CLEANUP_AUDIT.md)
 
@@ -35,6 +35,800 @@ flowchart TD
 
 Connections below are statically found Python imports and exact file/module references with source line evidence, plus the inspected toolbar icon-name rule. They include optional and test imports. They are not a runtime call graph. Dynamic command names, shared database record kinds, paths assembled from fragments, FreeCAD callbacks, external callers and external documentation can connect files without an edge here. A file with no incoming edge is a review candidate, never automatic evidence that it can be removed.
 
+## .agents (78 files)
+
+### .agents/skills/ask-matt/PHASE-BOUNDARIES.md
+
+[Source](../../.agents/skills/ask-matt/PHASE-BOUNDARIES.md) · [Explanation and every line](files/.agents/skills/ask-matt/PHASE-BOUNDARIES.md.md)
+
+Project document: Phase boundaries. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/ask-matt/SKILL.md](files/.agents/skills/ask-matt/SKILL.md.md)
+
+### .agents/skills/ask-matt/SKILL.md
+
+[Source](../../.agents/skills/ask-matt/SKILL.md) · [Explanation and every line](files/.agents/skills/ask-matt/SKILL.md.md)
+
+Project document: Ask Matt. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/ask-matt/PHASE-BOUNDARIES.md](files/.agents/skills/ask-matt/PHASE-BOUNDARIES.md.md), [AGENTS.md](files/AGENTS.md.md), [GLOSSARY.md](files/GLOSSARY.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/ask-matt/agents/openai.yaml
+
+[Source](../../.agents/skills/ask-matt/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/ask-matt/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/code-review/SKILL.md
+
+[Source](../../.agents/skills/code-review/SKILL.md) · [Explanation and every line](files/.agents/skills/code-review/SKILL.md.md)
+
+Project document: Process. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/code-review/agents/openai.yaml
+
+[Source](../../.agents/skills/code-review/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/code-review/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/codebase-design/DEEPENING.md
+
+[Source](../../.agents/skills/codebase-design/DEEPENING.md) · [Explanation and every line](files/.agents/skills/codebase-design/DEEPENING.md.md)
+
+Project document: Deepening. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/codebase-design/SKILL.md](files/.agents/skills/codebase-design/SKILL.md.md)
+
+**Referenced by:** [.agents/skills/codebase-design/DESIGN-IT-TWICE.md](files/.agents/skills/codebase-design/DESIGN-IT-TWICE.md.md), [.agents/skills/codebase-design/SKILL.md](files/.agents/skills/codebase-design/SKILL.md.md)
+
+### .agents/skills/codebase-design/DESIGN-IT-TWICE.md
+
+[Source](../../.agents/skills/codebase-design/DESIGN-IT-TWICE.md) · [Explanation and every line](files/.agents/skills/codebase-design/DESIGN-IT-TWICE.md.md)
+
+Project document: Design It Twice. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/codebase-design/DEEPENING.md](files/.agents/skills/codebase-design/DEEPENING.md.md), [.agents/skills/codebase-design/SKILL.md](files/.agents/skills/codebase-design/SKILL.md.md), [GLOSSARY.md](files/GLOSSARY.md.md)
+
+**Referenced by:** [.agents/skills/codebase-design/SKILL.md](files/.agents/skills/codebase-design/SKILL.md.md)
+
+### .agents/skills/codebase-design/SKILL.md
+
+[Source](../../.agents/skills/codebase-design/SKILL.md) · [Explanation and every line](files/.agents/skills/codebase-design/SKILL.md.md)
+
+Project document: Codebase Design. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/codebase-design/DEEPENING.md](files/.agents/skills/codebase-design/DEEPENING.md.md), [.agents/skills/codebase-design/DESIGN-IT-TWICE.md](files/.agents/skills/codebase-design/DESIGN-IT-TWICE.md.md)
+
+**Referenced by:** [.agents/skills/codebase-design/DEEPENING.md](files/.agents/skills/codebase-design/DEEPENING.md.md), [.agents/skills/codebase-design/DESIGN-IT-TWICE.md](files/.agents/skills/codebase-design/DESIGN-IT-TWICE.md.md)
+
+### .agents/skills/codebase-design/agents/openai.yaml
+
+[Source](../../.agents/skills/codebase-design/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/codebase-design/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/diagnosing-bugs/SKILL.md
+
+[Source](../../.agents/skills/diagnosing-bugs/SKILL.md) · [Explanation and every line](files/.agents/skills/diagnosing-bugs/SKILL.md.md)
+
+Project document: Diagnosing Bugs. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh](files/.agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh.md), [GLOSSARY.md](files/GLOSSARY.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/diagnosing-bugs/agents/openai.yaml
+
+[Source](../../.agents/skills/diagnosing-bugs/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/diagnosing-bugs/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh
+
+[Source](../../.agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh) · [Explanation and every line](files/.agents/skills/diagnosing-bugs/scripts/hitl-loop.template.sh.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/diagnosing-bugs/SKILL.md](files/.agents/skills/diagnosing-bugs/SKILL.md.md)
+
+### .agents/skills/domain-modeling/ADR-FORMAT.md
+
+[Source](../../.agents/skills/domain-modeling/ADR-FORMAT.md) · [Explanation and every line](files/.agents/skills/domain-modeling/ADR-FORMAT.md.md)
+
+Project document: ADR Format. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/domain-modeling/SKILL.md](files/.agents/skills/domain-modeling/SKILL.md.md)
+
+### .agents/skills/domain-modeling/GLOSSARY-FORMAT.md
+
+[Source](../../.agents/skills/domain-modeling/GLOSSARY-FORMAT.md) · [Explanation and every line](files/.agents/skills/domain-modeling/GLOSSARY-FORMAT.md.md)
+
+Project document: GLOSSARY.md Format. The companion lists its sections and direct file references.
+
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md)
+
+**Referenced by:** [.agents/skills/domain-modeling/SKILL.md](files/.agents/skills/domain-modeling/SKILL.md.md)
+
+### .agents/skills/domain-modeling/SKILL.md
+
+[Source](../../.agents/skills/domain-modeling/SKILL.md) · [Explanation and every line](files/.agents/skills/domain-modeling/SKILL.md.md)
+
+Project document: Domain Modeling. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/domain-modeling/ADR-FORMAT.md](files/.agents/skills/domain-modeling/ADR-FORMAT.md.md), [.agents/skills/domain-modeling/GLOSSARY-FORMAT.md](files/.agents/skills/domain-modeling/GLOSSARY-FORMAT.md.md), [GLOSSARY.md](files/GLOSSARY.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/domain-modeling/agents/openai.yaml
+
+[Source](../../.agents/skills/domain-modeling/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/domain-modeling/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/grill-me/SKILL.md
+
+[Source](../../.agents/skills/grill-me/SKILL.md) · [Explanation and every line](files/.agents/skills/grill-me/SKILL.md.md)
+
+Project document: SKILL. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/grill-me/agents/openai.yaml
+
+[Source](../../.agents/skills/grill-me/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/grill-me/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/grill-with-docs/SKILL.md
+
+[Source](../../.agents/skills/grill-with-docs/SKILL.md) · [Explanation and every line](files/.agents/skills/grill-with-docs/SKILL.md.md)
+
+Project document: SKILL. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/grill-with-docs/agents/openai.yaml
+
+[Source](../../.agents/skills/grill-with-docs/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/grill-with-docs/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/grilling/SKILL.md
+
+[Source](../../.agents/skills/grilling/SKILL.md) · [Explanation and every line](files/.agents/skills/grilling/SKILL.md.md)
+
+Project document: SKILL. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/grilling/agents/openai.yaml
+
+[Source](../../.agents/skills/grilling/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/grilling/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/handoff/SKILL.md
+
+[Source](../../.agents/skills/handoff/SKILL.md) · [Explanation and every line](files/.agents/skills/handoff/SKILL.md.md)
+
+Project document: SKILL. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/handoff/agents/openai.yaml
+
+[Source](../../.agents/skills/handoff/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/handoff/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/implement/SKILL.md
+
+[Source](../../.agents/skills/implement/SKILL.md) · [Explanation and every line](files/.agents/skills/implement/SKILL.md.md)
+
+Project document: SKILL. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/implement/agents/openai.yaml
+
+[Source](../../.agents/skills/implement/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/implement/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/implement-spec/SKILL.md
+
+[Source](../../.agents/skills/implement-spec/SKILL.md) · [Explanation and every line](files/.agents/skills/implement-spec/SKILL.md.md)
+
+Project document: Steps. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/implement-spec/agents/openai.yaml
+
+[Source](../../.agents/skills/implement-spec/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/implement-spec/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/improve-codebase-architecture/HTML-REPORT.md
+
+[Source](../../.agents/skills/improve-codebase-architecture/HTML-REPORT.md) · [Explanation and every line](files/.agents/skills/improve-codebase-architecture/HTML-REPORT.md.md)
+
+Project document: HTML Report Format. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/improve-codebase-architecture/SKILL.md](files/.agents/skills/improve-codebase-architecture/SKILL.md.md)
+
+### .agents/skills/improve-codebase-architecture/SKILL.md
+
+[Source](../../.agents/skills/improve-codebase-architecture/SKILL.md) · [Explanation and every line](files/.agents/skills/improve-codebase-architecture/SKILL.md.md)
+
+Project document: Improve Codebase Architecture. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/improve-codebase-architecture/HTML-REPORT.md](files/.agents/skills/improve-codebase-architecture/HTML-REPORT.md.md), [GLOSSARY.md](files/GLOSSARY.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/improve-codebase-architecture/agents/openai.yaml
+
+[Source](../../.agents/skills/improve-codebase-architecture/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/improve-codebase-architecture/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/pr/CREDITS.md
+
+[Source](../../.agents/skills/pr/CREDITS.md) · [Explanation and every line](files/.agents/skills/pr/CREDITS.md.md)
+
+Project document: Credits. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/pr/SKILL.md
+
+[Source](../../.agents/skills/pr/SKILL.md) · [Explanation and every line](files/.agents/skills/pr/SKILL.md.md)
+
+Project document: Summary. The companion lists its sections and direct file references.
+
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/pr/agents/openai.yaml
+
+[Source](../../.agents/skills/pr/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/pr/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/prototype/LOGIC.md
+
+[Source](../../.agents/skills/prototype/LOGIC.md) · [Explanation and every line](files/.agents/skills/prototype/LOGIC.md.md)
+
+Project document: Logic Prototype. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/prototype/SKILL.md](files/.agents/skills/prototype/SKILL.md.md), [.agents/skills/prototype/UI.md](files/.agents/skills/prototype/UI.md.md)
+
+**Referenced by:** [.agents/skills/prototype/SKILL.md](files/.agents/skills/prototype/SKILL.md.md), [.agents/skills/prototype/UI.md](files/.agents/skills/prototype/UI.md.md)
+
+### .agents/skills/prototype/SKILL.md
+
+[Source](../../.agents/skills/prototype/SKILL.md) · [Explanation and every line](files/.agents/skills/prototype/SKILL.md.md)
+
+Project document: Prototype. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/prototype/LOGIC.md](files/.agents/skills/prototype/LOGIC.md.md), [.agents/skills/prototype/UI.md](files/.agents/skills/prototype/UI.md.md)
+
+**Referenced by:** [.agents/skills/prototype/LOGIC.md](files/.agents/skills/prototype/LOGIC.md.md), [.agents/skills/prototype/UI.md](files/.agents/skills/prototype/UI.md.md)
+
+### .agents/skills/prototype/UI.md
+
+[Source](../../.agents/skills/prototype/UI.md) · [Explanation and every line](files/.agents/skills/prototype/UI.md.md)
+
+Project document: UI Prototype. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/prototype/LOGIC.md](files/.agents/skills/prototype/LOGIC.md.md), [.agents/skills/prototype/SKILL.md](files/.agents/skills/prototype/SKILL.md.md)
+
+**Referenced by:** [.agents/skills/prototype/LOGIC.md](files/.agents/skills/prototype/LOGIC.md.md), [.agents/skills/prototype/SKILL.md](files/.agents/skills/prototype/SKILL.md.md)
+
+### .agents/skills/prototype/agents/openai.yaml
+
+[Source](../../.agents/skills/prototype/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/prototype/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/research/SKILL.md
+
+[Source](../../.agents/skills/research/SKILL.md) · [Explanation and every line](files/.agents/skills/research/SKILL.md.md)
+
+Project document: SKILL. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/research/agents/openai.yaml
+
+[Source](../../.agents/skills/research/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/research/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/retro/SKILL.md
+
+[Source](../../.agents/skills/retro/SKILL.md) · [Explanation and every line](files/.agents/skills/retro/SKILL.md.md)
+
+Project document: Steps. The companion lists its sections and direct file references.
+
+**Connects to:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/retro/agents/openai.yaml
+
+[Source](../../.agents/skills/retro/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/retro/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/setup-matt-pocock-skills/SKILL.md
+
+[Source](../../.agents/skills/setup-matt-pocock-skills/SKILL.md) · [Explanation and every line](files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md)
+
+Project document: Setup Matt Pocock's Skills. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/setup-matt-pocock-skills/domain.md](files/.agents/skills/setup-matt-pocock-skills/domain.md.md), [.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md](files/.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md.md), [.agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md](files/.agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md.md), [.agents/skills/setup-matt-pocock-skills/issue-tracker-local.md](files/.agents/skills/setup-matt-pocock-skills/issue-tracker-local.md.md), [.agents/skills/setup-matt-pocock-skills/triage-labels.md](files/.agents/skills/setup-matt-pocock-skills/triage-labels.md.md), [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md), [GLOSSARY.md](files/GLOSSARY.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md), [docs/agents/triage-labels.md](files/docs/agents/triage-labels.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/setup-matt-pocock-skills/agents/openai.yaml
+
+[Source](../../.agents/skills/setup-matt-pocock-skills/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/setup-matt-pocock-skills/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/setup-matt-pocock-skills/domain.md
+
+[Source](../../.agents/skills/setup-matt-pocock-skills/domain.md) · [Explanation and every line](files/.agents/skills/setup-matt-pocock-skills/domain.md.md)
+
+Project document: Domain Docs. The companion lists its sections and direct file references.
+
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md)
+
+**Referenced by:** [.agents/skills/setup-matt-pocock-skills/SKILL.md](files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md)
+
+### .agents/skills/setup-matt-pocock-skills/issue-tracker-github.md
+
+[Source](../../.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md) · [Explanation and every line](files/.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md.md)
+
+Project document: Issue tracker: GitHub. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/setup-matt-pocock-skills/SKILL.md](files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md)
+
+### .agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md
+
+[Source](../../.agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md) · [Explanation and every line](files/.agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md.md)
+
+Project document: Issue tracker: GitLab. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/setup-matt-pocock-skills/SKILL.md](files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md)
+
+### .agents/skills/setup-matt-pocock-skills/issue-tracker-local.md
+
+[Source](../../.agents/skills/setup-matt-pocock-skills/issue-tracker-local.md) · [Explanation and every line](files/.agents/skills/setup-matt-pocock-skills/issue-tracker-local.md.md)
+
+Project document: Issue tracker: Local Markdown. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/setup-matt-pocock-skills/triage-labels.md](files/.agents/skills/setup-matt-pocock-skills/triage-labels.md.md)
+
+**Referenced by:** [.agents/skills/setup-matt-pocock-skills/SKILL.md](files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md)
+
+### .agents/skills/setup-matt-pocock-skills/triage-labels.md
+
+[Source](../../.agents/skills/setup-matt-pocock-skills/triage-labels.md) · [Explanation and every line](files/.agents/skills/setup-matt-pocock-skills/triage-labels.md.md)
+
+Project document: Triage Labels. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/setup-matt-pocock-skills/SKILL.md](files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md), [.agents/skills/setup-matt-pocock-skills/issue-tracker-local.md](files/.agents/skills/setup-matt-pocock-skills/issue-tracker-local.md.md)
+
+### .agents/skills/tdd/SKILL.md
+
+[Source](../../.agents/skills/tdd/SKILL.md) · [Explanation and every line](files/.agents/skills/tdd/SKILL.md.md)
+
+Project document: Test-Driven Development. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/tdd/mocking.md](files/.agents/skills/tdd/mocking.md.md), [.agents/skills/tdd/tests.md](files/.agents/skills/tdd/tests.md.md), [GLOSSARY.md](files/GLOSSARY.md.md)
+
+**Referenced by:** [tests/test_packaging.py](files/tests/test_packaging.py.md)
+
+### .agents/skills/tdd/agents/openai.yaml
+
+[Source](../../.agents/skills/tdd/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/tdd/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/tdd/mocking.md
+
+[Source](../../.agents/skills/tdd/mocking.md) · [Explanation and every line](files/.agents/skills/tdd/mocking.md.md)
+
+Project document: When to Mock. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/tdd/SKILL.md](files/.agents/skills/tdd/SKILL.md.md)
+
+### .agents/skills/tdd/tests.md
+
+[Source](../../.agents/skills/tdd/tests.md) · [Explanation and every line](files/.agents/skills/tdd/tests.md.md)
+
+Project document: Good and Bad Tests. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/tdd/SKILL.md](files/.agents/skills/tdd/SKILL.md.md)
+
+### .agents/skills/teach/LEARNING-RECORD-FORMAT.md
+
+[Source](../../.agents/skills/teach/LEARNING-RECORD-FORMAT.md) · [Explanation and every line](files/.agents/skills/teach/LEARNING-RECORD-FORMAT.md.md)
+
+Project document: Learning Record Format. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/teach/SKILL.md](files/.agents/skills/teach/SKILL.md.md)
+
+### .agents/skills/teach/MISSION-FORMAT.md
+
+[Source](../../.agents/skills/teach/MISSION-FORMAT.md) · [Explanation and every line](files/.agents/skills/teach/MISSION-FORMAT.md.md)
+
+Project document: MISSION.md Format. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/teach/SKILL.md](files/.agents/skills/teach/SKILL.md.md)
+
+### .agents/skills/teach/RESOURCES-FORMAT.md
+
+[Source](../../.agents/skills/teach/RESOURCES-FORMAT.md) · [Explanation and every line](files/.agents/skills/teach/RESOURCES-FORMAT.md.md)
+
+Project document: RESOURCES.md Format. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/teach/SKILL.md](files/.agents/skills/teach/SKILL.md.md)
+
+**Referenced by:** [.agents/skills/teach/SKILL.md](files/.agents/skills/teach/SKILL.md.md)
+
+### .agents/skills/teach/SKILL.md
+
+[Source](../../.agents/skills/teach/SKILL.md) · [Explanation and every line](files/.agents/skills/teach/SKILL.md.md)
+
+Project document: Teaching Workspace. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/teach/LEARNING-RECORD-FORMAT.md](files/.agents/skills/teach/LEARNING-RECORD-FORMAT.md.md), [.agents/skills/teach/MISSION-FORMAT.md](files/.agents/skills/teach/MISSION-FORMAT.md.md), [.agents/skills/teach/RESOURCES-FORMAT.md](files/.agents/skills/teach/RESOURCES-FORMAT.md.md)
+
+**Referenced by:** [.agents/skills/teach/RESOURCES-FORMAT.md](files/.agents/skills/teach/RESOURCES-FORMAT.md.md)
+
+### .agents/skills/teach/agents/openai.yaml
+
+[Source](../../.agents/skills/teach/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/teach/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/to-questionnaire/SKILL.md
+
+[Source](../../.agents/skills/to-questionnaire/SKILL.md) · [Explanation and every line](files/.agents/skills/to-questionnaire/SKILL.md.md)
+
+Project document: Document structure. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/to-questionnaire/agents/openai.yaml
+
+[Source](../../.agents/skills/to-questionnaire/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/to-questionnaire/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/to-spec/SKILL.md
+
+[Source](../../.agents/skills/to-spec/SKILL.md) · [Explanation and every line](files/.agents/skills/to-spec/SKILL.md.md)
+
+Project document: Process. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/to-spec/agents/openai.yaml
+
+[Source](../../.agents/skills/to-spec/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/to-spec/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/to-tickets/SKILL.md
+
+[Source](../../.agents/skills/to-tickets/SKILL.md) · [Explanation and every line](files/.agents/skills/to-tickets/SKILL.md.md)
+
+Project document: To Tickets. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/to-tickets/agents/openai.yaml
+
+[Source](../../.agents/skills/to-tickets/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/to-tickets/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/triage/AGENT-BRIEF.md
+
+[Source](../../.agents/skills/triage/AGENT-BRIEF.md) · [Explanation and every line](files/.agents/skills/triage/AGENT-BRIEF.md.md)
+
+Project document: Writing Agent Briefs. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/triage/SKILL.md](files/.agents/skills/triage/SKILL.md.md)
+
+**Referenced by:** [.agents/skills/triage/SKILL.md](files/.agents/skills/triage/SKILL.md.md)
+
+### .agents/skills/triage/OUT-OF-SCOPE.md
+
+[Source](../../.agents/skills/triage/OUT-OF-SCOPE.md) · [Explanation and every line](files/.agents/skills/triage/OUT-OF-SCOPE.md.md)
+
+Project document: Out-of-Scope Knowledge Base. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/triage/SKILL.md](files/.agents/skills/triage/SKILL.md.md)
+
+### .agents/skills/triage/SKILL.md
+
+[Source](../../.agents/skills/triage/SKILL.md) · [Explanation and every line](files/.agents/skills/triage/SKILL.md.md)
+
+Project document: Triage. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/triage/AGENT-BRIEF.md](files/.agents/skills/triage/AGENT-BRIEF.md.md), [.agents/skills/triage/OUT-OF-SCOPE.md](files/.agents/skills/triage/OUT-OF-SCOPE.md.md), [GLOSSARY.md](files/GLOSSARY.md.md)
+
+**Referenced by:** [.agents/skills/triage/AGENT-BRIEF.md](files/.agents/skills/triage/AGENT-BRIEF.md.md)
+
+### .agents/skills/triage/agents/openai.yaml
+
+[Source](../../.agents/skills/triage/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/triage/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/wait-what/SKILL.md
+
+[Source](../../.agents/skills/wait-what/SKILL.md) · [Explanation and every line](files/.agents/skills/wait-what/SKILL.md.md)
+
+Project document: SKILL. The companion lists its sections and direct file references.
+
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/wait-what/agents/openai.yaml
+
+[Source](../../.agents/skills/wait-what/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/wait-what/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/wayfinder/SKILL.md
+
+[Source](../../.agents/skills/wayfinder/SKILL.md) · [Explanation and every line](files/.agents/skills/wayfinder/SKILL.md.md)
+
+Project document: Plan, don't do. The companion lists its sections and direct file references.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/wayfinder/agents/openai.yaml
+
+[Source](../../.agents/skills/wayfinder/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/wayfinder/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/wizard/SKILL.md
+
+[Source](../../.agents/skills/wizard/SKILL.md) · [Explanation and every line](files/.agents/skills/wizard/SKILL.md.md)
+
+Project document: Wizard. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/wizard/template.sh](files/.agents/skills/wizard/template.sh.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/wizard/agents/openai.yaml
+
+[Source](../../.agents/skills/wizard/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/wizard/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+### .agents/skills/wizard/template.sh
+
+[Source](../../.agents/skills/wizard/template.sh) · [Explanation and every line](files/.agents/skills/wizard/template.sh.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** [.agents/skills/wizard/SKILL.md](files/.agents/skills/wizard/SKILL.md.md)
+
+### .agents/skills/writing-for-agents/SKILL-MECHANICS.md
+
+[Source](../../.agents/skills/writing-for-agents/SKILL-MECHANICS.md) · [Explanation and every line](files/.agents/skills/writing-for-agents/SKILL-MECHANICS.md.md)
+
+Project document: Skill mechanics. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/writing-for-agents/SKILL.md](files/.agents/skills/writing-for-agents/SKILL.md.md)
+
+**Referenced by:** [.agents/skills/writing-for-agents/SKILL.md](files/.agents/skills/writing-for-agents/SKILL.md.md)
+
+### .agents/skills/writing-for-agents/SKILL.md
+
+[Source](../../.agents/skills/writing-for-agents/SKILL.md) · [Explanation and every line](files/.agents/skills/writing-for-agents/SKILL.md.md)
+
+Project document: Context pointers. The companion lists its sections and direct file references.
+
+**Connects to:** [.agents/skills/writing-for-agents/SKILL-MECHANICS.md](files/.agents/skills/writing-for-agents/SKILL-MECHANICS.md.md), [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md)
+
+**Referenced by:** [.agents/skills/writing-for-agents/SKILL-MECHANICS.md](files/.agents/skills/writing-for-agents/SKILL-MECHANICS.md.md)
+
+### .agents/skills/writing-for-agents/agents/openai.yaml
+
+[Source](../../.agents/skills/writing-for-agents/agents/openai.yaml) · [Explanation and every line](files/.agents/skills/writing-for-agents/agents/openai.yaml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** No direct scanned reference found.
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
+## .github (1 files)
+
+### .github/workflows/ci.yml
+
+[Source](../../.github/workflows/ci.yml) · [Explanation and every line](files/.github/workflows/ci.yml.md)
+
+Repository text/configuration file; its original content and line explanations follow.
+
+**Connects to:** [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+
+**Referenced by:** [tests/test_packaging.py](files/tests/test_packaging.py.md)
+
 ## Repository root (10 files)
 
 ### .gitattributes
@@ -63,19 +857,19 @@ Tells Git which local caches, databases, CAD documents, credentials, and build o
 
 Routes coding assistants to the project issue-tracker, triage-label, and domain-document rules.
 
-**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md), [docs/agents/triage-labels.md](files/docs/agents/triage-labels.md.md)
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md), [docs/agents/triage-labels.md](files/docs/agents/triage-labels.md.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md)
 
-**Referenced by:** [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [logs/2026-11-23.md](files/logs/2026-11-23.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+**Referenced by:** [.agents/skills/ask-matt/SKILL.md](files/.agents/skills/ask-matt/SKILL.md.md), [.agents/skills/retro/SKILL.md](files/.agents/skills/retro/SKILL.md.md), [.agents/skills/setup-matt-pocock-skills/SKILL.md](files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md), [.agents/skills/writing-for-agents/SKILL.md](files/.agents/skills/writing-for-agents/SKILL.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [logs/2026-11-23.md](files/logs/2026-11-23.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
 ### CLAUDE.md
 
 [Source](../../CLAUDE.md) · [Explanation and every line](files/CLAUDE.md.md)
 
-Project document: Agent skills. The companion lists its sections and direct file references.
+Project document: IntegraCAD Alpha. The companion lists its sections and direct file references.
 
-**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md), [docs/agents/triage-labels.md](files/docs/agents/triage-labels.md.md)
+**Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [docs/agents/issue-tracker.md](files/docs/agents/issue-tracker.md.md), [docs/agents/triage-labels.md](files/docs/agents/triage-labels.md.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md)
 
-**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+**Referenced by:** [.agents/skills/retro/SKILL.md](files/.agents/skills/retro/SKILL.md.md), [.agents/skills/setup-matt-pocock-skills/SKILL.md](files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md), [.agents/skills/writing-for-agents/SKILL.md](files/.agents/skills/writing-for-agents/SKILL.md.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md)
 
 ### GLOSSARY.md
 
@@ -85,7 +879,7 @@ Defines the project vocabulary, including Actual I/O, Physical Channels, Network
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md), [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
+**Referenced by:** [.agents/skills/ask-matt/SKILL.md](files/.agents/skills/ask-matt/SKILL.md.md), [.agents/skills/codebase-design/DESIGN-IT-TWICE.md](files/.agents/skills/codebase-design/DESIGN-IT-TWICE.md.md), [.agents/skills/diagnosing-bugs/SKILL.md](files/.agents/skills/diagnosing-bugs/SKILL.md.md), [.agents/skills/domain-modeling/GLOSSARY-FORMAT.md](files/.agents/skills/domain-modeling/GLOSSARY-FORMAT.md.md), [.agents/skills/domain-modeling/SKILL.md](files/.agents/skills/domain-modeling/SKILL.md.md), [.agents/skills/improve-codebase-architecture/SKILL.md](files/.agents/skills/improve-codebase-architecture/SKILL.md.md), [.agents/skills/pr/SKILL.md](files/.agents/skills/pr/SKILL.md.md), [.agents/skills/setup-matt-pocock-skills/SKILL.md](files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md), [.agents/skills/setup-matt-pocock-skills/domain.md](files/.agents/skills/setup-matt-pocock-skills/domain.md.md), [.agents/skills/tdd/SKILL.md](files/.agents/skills/tdd/SKILL.md.md), [.agents/skills/triage/SKILL.md](files/.agents/skills/triage/SKILL.md.md), [.agents/skills/wait-what/SKILL.md](files/.agents/skills/wait-what/SKILL.md.md), [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md), [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [docs/STATUS.md](files/docs/STATUS.md.md), [docs/agents/domain.md](files/docs/agents/domain.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md)
 
 ### LICENSE
 
@@ -125,7 +919,7 @@ Configures Python packaging, Python-version requirements, package discovery, and
 
 **Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [integracad/__init__.py](files/integracad/__init__.py.md), [integracad_server/__init__.py](files/integracad_server/__init__.py.md)
 
-**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
 
 ### workflow.toml
 
@@ -1089,7 +1883,7 @@ Agent workflow instructions: Domain docs. The companion lists its sections and d
 
 **Connects to:** [GLOSSARY.md](files/GLOSSARY.md.md)
 
-**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md)
+**Referenced by:** [.agents/skills/setup-matt-pocock-skills/SKILL.md](files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md), [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md)
 
 ### docs/agents/issue-tracker.md
 
@@ -1099,7 +1893,7 @@ Agent workflow instructions: Issue tracker: GitHub. The companion lists its sect
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md), [docs/plans/README.md](files/docs/plans/README.md.md)
+**Referenced by:** [.agents/skills/setup-matt-pocock-skills/SKILL.md](files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md), [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md), [docs/plans/README.md](files/docs/plans/README.md.md)
 
 ### docs/agents/triage-labels.md
 
@@ -1109,7 +1903,7 @@ Agent workflow instructions: Triage labels. The companion lists its sections and
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md)
+**Referenced by:** [.agents/skills/setup-matt-pocock-skills/SKILL.md](files/.agents/skills/setup-matt-pocock-skills/SKILL.md.md), [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md)
 
 ### docs/datasheets/README.md
 
@@ -1563,7 +2357,7 @@ IntegraCAD Alpha FreeCAD adapter. This is a package entry point, not a standalon
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py](files/docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [pyproject.toml](files/pyproject.toml.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md), [tests/freecad/integracad_gui_global_library.FCMacro](files/tests/freecad/integracad_gui_global_library.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
+**Referenced by:** [docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py](files/docs/evidence/2026-12-09-actual-io-visible-window/run_in_freecad.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [pyproject.toml](files/pyproject.toml.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md), [tests/freecad/integracad_gui_global_library.FCMacro](files/tests/freecad/integracad_gui_global_library.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md), [tests/test_gui_edge_cases.py](files/tests/test_gui_edge_cases.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
 
 ### freecad/IntegraCADAlpha/actual_io_dialog.py
 
@@ -1593,7 +2387,7 @@ Implements toolbar/menu actions and connects native dialogs, ProjectStore transa
 
 **Connects to:** [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/resources/icons/calculations.svg](files/freecad/IntegraCADAlpha/resources/icons/calculations.svg.md), [freecad/IntegraCADAlpha/resources/icons/circuit.svg](files/freecad/IntegraCADAlpha/resources/icons/circuit.svg.md), [freecad/IntegraCADAlpha/resources/icons/documents.svg](files/freecad/IntegraCADAlpha/resources/icons/documents.svg.md), [freecad/IntegraCADAlpha/resources/icons/edit.svg](files/freecad/IntegraCADAlpha/resources/icons/edit.svg.md), [freecad/IntegraCADAlpha/resources/icons/fasteners.svg](files/freecad/IntegraCADAlpha/resources/icons/fasteners.svg.md), [freecad/IntegraCADAlpha/resources/icons/forms.svg](files/freecad/IntegraCADAlpha/resources/icons/forms.svg.md), [freecad/IntegraCADAlpha/resources/icons/global_library.svg](files/freecad/IntegraCADAlpha/resources/icons/global_library.svg.md), [freecad/IntegraCADAlpha/resources/icons/integracad.svg](files/freecad/IntegraCADAlpha/resources/icons/integracad.svg.md), [freecad/IntegraCADAlpha/resources/icons/ladder.svg](files/freecad/IntegraCADAlpha/resources/icons/ladder.svg.md), [freecad/IntegraCADAlpha/resources/icons/library.svg](files/freecad/IntegraCADAlpha/resources/icons/library.svg.md), [freecad/IntegraCADAlpha/resources/icons/manager.svg](files/freecad/IntegraCADAlpha/resources/icons/manager.svg.md), [freecad/IntegraCADAlpha/resources/icons/open.svg](files/freecad/IntegraCADAlpha/resources/icons/open.svg.md), [freecad/IntegraCADAlpha/resources/icons/panel.svg](files/freecad/IntegraCADAlpha/resources/icons/panel.svg.md), [freecad/IntegraCADAlpha/resources/icons/place_terminal.svg](files/freecad/IntegraCADAlpha/resources/icons/place_terminal.svg.md), [freecad/IntegraCADAlpha/resources/icons/preferences.svg](files/freecad/IntegraCADAlpha/resources/icons/preferences.svg.md), [freecad/IntegraCADAlpha/resources/icons/project.svg](files/freecad/IntegraCADAlpha/resources/icons/project.svg.md), [freecad/IntegraCADAlpha/resources/icons/remount.svg](files/freecad/IntegraCADAlpha/resources/icons/remount.svg.md), [freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg](files/freecad/IntegraCADAlpha/resources/icons/terminal_metadata.svg.md), [freecad/IntegraCADAlpha/resources/icons/trace.svg](files/freecad/IntegraCADAlpha/resources/icons/trace.svg.md), [freecad/IntegraCADAlpha/resources/icons/wiring.svg](files/freecad/IntegraCADAlpha/resources/icons/wiring.svg.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [integracad/__init__.py](files/integracad/__init__.py.md), [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/infeed_proposal.py](files/integracad/infeed_proposal.py.md), [integracad/library.py](files/integracad/library.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/project.py](files/integracad/project.py.md), [integracad/terminals.py](files/integracad/terminals.py.md)
 
-**Referenced by:** [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_global_library.FCMacro](files/tests/freecad/integracad_gui_global_library.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_icons.FCMacro](files/tests/freecad/integracad_icons.FCMacro.md), [tests/freecad/integracad_import_formats.FCMacro](files/tests/freecad/integracad_import_formats.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_cad_contract.py](files/tests/test_cad_contract.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md), [tests/test_hardware_browser.py](files/tests/test_hardware_browser.py.md), [tests/test_intake.py](files/tests/test_intake.py.md), [tests/test_lifecycle_persistence.py](files/tests/test_lifecycle_persistence.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md), [tests/test_signal_intake_gui.py](files/tests/test_signal_intake_gui.py.md)
+**Referenced by:** [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_global_library.FCMacro](files/tests/freecad/integracad_gui_global_library.FCMacro.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/freecad/integracad_hardware_terminal.FCMacro](files/tests/freecad/integracad_hardware_terminal.FCMacro.md), [tests/freecad/integracad_icons.FCMacro](files/tests/freecad/integracad_icons.FCMacro.md), [tests/freecad/integracad_import_formats.FCMacro](files/tests/freecad/integracad_import_formats.FCMacro.md), [tests/freecad/integracad_persistence_e2e.FCMacro](files/tests/freecad/integracad_persistence_e2e.FCMacro.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_cad_contract.py](files/tests/test_cad_contract.py.md), [tests/test_configurator_workflow.py](files/tests/test_configurator_workflow.py.md), [tests/test_gui_edge_cases.py](files/tests/test_gui_edge_cases.py.md), [tests/test_hardware_browser.py](files/tests/test_hardware_browser.py.md), [tests/test_intake.py](files/tests/test_intake.py.md), [tests/test_lifecycle_persistence.py](files/tests/test_lifecycle_persistence.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md), [tests/test_signal_intake_gui.py](files/tests/test_signal_intake_gui.py.md)
 
 ### freecad/IntegraCADAlpha/contract.py
 
@@ -2055,7 +2849,7 @@ Normalizes legacy and canonical Controlled Load records, validates Motor Plate d
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_controlled_loads.py](files/tests/test_controlled_loads.py.md)
+**Referenced by:** [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad_server/app.py](files/integracad_server/app.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/freecad/integracad_gui_intake_edge_cases.FCMacro](files/tests/freecad/integracad_gui_intake_edge_cases.FCMacro.md), [tests/test_controlled_loads.py](files/tests/test_controlled_loads.py.md)
 
 ### integracad/engineering.py
 
@@ -2095,7 +2889,7 @@ Builds and validates I/O intake records and translates declared Physical Channel
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_intake.py](files/tests/test_intake.py.md)
+**Referenced by:** [docs/DECISION_HISTORY.md](files/docs/DECISION_HISTORY.md.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad_server/app.py](files/integracad_server/app.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_intake.py](files/tests/test_intake.py.md)
 
 ### integracad/library.py
 
@@ -2177,7 +2971,7 @@ Hosted authenticated form submission and designer review service. This is a pack
 
 **Connects to:** No direct scanned reference found.
 
-**Referenced by:** [pyproject.toml](files/pyproject.toml.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+**Referenced by:** [pyproject.toml](files/pyproject.toml.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md), [tests/test_service.py](files/tests/test_service.py.md)
 
 ### integracad_server/__main__.py
 
@@ -2195,7 +2989,7 @@ Exposes operator commands for the optional service, including account administra
 
 Implements the optional authenticated WSGI service, SQLite accounts/submissions, organization boundaries, review audit history, and trusted-proxy boundary.
 
-**Connects to:** [integracad_server/index.html](files/integracad_server/index.html.md)
+**Connects to:** [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad_server/index.html](files/integracad_server/index.html.md)
 
 **Referenced by:** [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_service.py](files/tests/test_service.py.md)
 
@@ -2221,7 +3015,7 @@ Historical activity or verification record: Activity log — 2026-11-23. The com
 
 **Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md)
 
-## scripts (14 files)
+## scripts (11 files)
 
 ### scripts/build_sources_report.py
 
@@ -2248,37 +3042,7 @@ Builds this file inventory and per-line companion pages by inspecting syntax, im
 
 **Connects to:** [.gitignore](files/.gitignore.md), [AGENTS.md](files/AGENTS.md.md), [GLOSSARY.md](files/GLOSSARY.md.md), [LICENSE](files/LICENSE.md), [README.md](files/README.md.md), [catalogs/index.json](files/catalogs/index.json.md), [catalogs/s7_1200_g2.json](files/catalogs/s7_1200_g2.json.md), [docs/BACKLOG.md](files/docs/BACKLOG.md.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [examples/siemens-g2-catalog.json](files/examples/siemens-g2-catalog.json.md), [examples/terminal-metadata.json](files/examples/terminal-metadata.json.md), [freecad/IntegraCADAlpha/actual_io_dialog.py](files/freecad/IntegraCADAlpha/actual_io_dialog.py.md), [freecad/IntegraCADAlpha/collaboration.py](files/freecad/IntegraCADAlpha/collaboration.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/contract.py](files/freecad/IntegraCADAlpha/contract.py.md), [freecad/IntegraCADAlpha/drawings.py](files/freecad/IntegraCADAlpha/drawings.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [freecad/IntegraCADAlpha/integrations.py](files/freecad/IntegraCADAlpha/integrations.py.md), [freecad/IntegraCADAlpha/lifecycle.py](files/freecad/IntegraCADAlpha/lifecycle.py.md), [freecad/IntegraCADAlpha/machine_placement_dialog.py](files/freecad/IntegraCADAlpha/machine_placement_dialog.py.md), [freecad/IntegraCADAlpha/managed_load_dialog.py](files/freecad/IntegraCADAlpha/managed_load_dialog.py.md), [freecad/IntegraCADAlpha/objects.py](files/freecad/IntegraCADAlpha/objects.py.md), [freecad/IntegraCADAlpha/preferences.py](files/freecad/IntegraCADAlpha/preferences.py.md), [freecad/IntegraCADAlpha/project_intake_dialog.py](files/freecad/IntegraCADAlpha/project_intake_dialog.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [freecad/IntegraCADAlpha/workbench.py](files/freecad/IntegraCADAlpha/workbench.py.md), [integracad/bundle.py](files/integracad/bundle.py.md), [integracad/calculations.py](files/integracad/calculations.py.md), [integracad/catalog.py](files/integracad/catalog.py.md), [integracad/configurator.py](files/integracad/configurator.py.md), [integracad/controlled_loads.py](files/integracad/controlled_loads.py.md), [integracad/engineering.py](files/integracad/engineering.py.md), [integracad/exports.py](files/integracad/exports.py.md), [integracad/infeed_proposal.py](files/integracad/infeed_proposal.py.md), [integracad/intake.py](files/integracad/intake.py.md), [integracad/library.py](files/integracad/library.py.md), [integracad/panel_configurator.py](files/integracad/panel_configurator.py.md), [integracad/parts.py](files/integracad/parts.py.md), [integracad/portable.py](files/integracad/portable.py.md), [integracad/project.py](files/integracad/project.py.md), [integracad/standards.py](files/integracad/standards.py.md), [integracad/terminals.py](files/integracad/terminals.py.md), [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [integracad_server/app.py](files/integracad_server/app.py.md), [integracad_server/index.html](files/integracad_server/index.html.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [scripts/install_workbench.py](files/scripts/install_workbench.py.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md), [scripts/templates/file_mindmap.html](files/scripts/templates/file_mindmap.html.md), [workflow.toml](files/workflow.toml.md)
 
-**Referenced by:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md)
-
-### scripts/hooks/post-checkout
-
-[Source](../../scripts/hooks/post-checkout) · [Explanation and every line](files/scripts/hooks/post-checkout.md)
-
-Repository text/configuration file; its original content and line explanations follow.
-
-**Connects to:** No direct scanned reference found.
-
-**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
-
-### scripts/hooks/post-commit
-
-[Source](../../scripts/hooks/post-commit) · [Explanation and every line](files/scripts/hooks/post-commit.md)
-
-Repository text/configuration file; its original content and line explanations follow.
-
-**Connects to:** No direct scanned reference found.
-
-**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
-
-### scripts/hooks/post-merge
-
-[Source](../../scripts/hooks/post-merge) · [Explanation and every line](files/scripts/hooks/post-merge.md)
-
-Repository text/configuration file; its original content and line explanations follow.
-
-**Connects to:** No direct scanned reference found.
-
-**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+**Referenced by:** [.github/workflows/ci.yml](files/.github/workflows/ci.yml.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [docs/RESTART_HANDOFF.md](files/docs/RESTART_HANDOFF.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md), [tests/test_ci_workflow.py](files/tests/test_ci_workflow.py.md), [tests/test_repository_guide.py](files/tests/test_repository_guide.py.md)
 
 ### scripts/hooks/pre-commit
 
@@ -2326,9 +3090,9 @@ Repository text/configuration file; its original content and line explanations f
 
 Builds a source add-on ZIP from a clean committed checkout and records its commit; refuses dirty source and runtime/private assets.
 
-**Connects to:** [LICENSE](files/LICENSE.md), [docs/STATUS.md](files/docs/STATUS.md.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [integracad/project.py](files/integracad/project.py.md), [package.xml](files/package.xml.md)
+**Connects to:** [CLAUDE.md](files/CLAUDE.md.md), [LICENSE](files/LICENSE.md), [docs/STATUS.md](files/docs/STATUS.md.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [integracad/project.py](files/integracad/project.py.md), [package.xml](files/package.xml.md)
 
-**Referenced by:** [docs/evidence/2026-11-06-source-package-audit.md](files/docs/evidence/2026-11-06-source-package-audit.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md)
+**Referenced by:** [AGENTS.md](files/AGENTS.md.md), [CLAUDE.md](files/CLAUDE.md.md), [docs/evidence/2026-11-06-source-package-audit.md](files/docs/evidence/2026-11-06-source-package-audit.md.md), [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [tests/test_packaging.py](files/tests/test_packaging.py.md)
 
 ### scripts/pr_sanity.sh
 
@@ -2357,7 +3121,7 @@ visible-window acceptance run.
 
 **Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md)
 
-**Referenced by:** [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
+**Referenced by:** [.github/workflows/ci.yml](files/.github/workflows/ci.yml.md), [docs/QUICK_START.md](files/docs/QUICK_START.md.md), [tests/test_actual_io_workflow.py](files/tests/test_actual_io_workflow.py.md), [tests/test_ci_workflow.py](files/tests/test_ci_workflow.py.md), [tests/test_project_intake.py](files/tests/test_project_intake.py.md)
 
 ### scripts/templates/file_mindmap.html
 
@@ -2383,7 +3147,7 @@ downloaded files into vendor folders; a non-vendor file must classify as [].
 
 **Referenced by:** [tests/test_vendor_classify.py](files/tests/test_vendor_classify.py.md)
 
-## tests (61 files)
+## tests (62 files)
 
 ### tests/freecad/integracad_addons_portable.FCMacro
 
@@ -2672,6 +3436,16 @@ Automated regression tests for catalog siemens local. Vertical-slice tests for T
 
 **Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
+### tests/test_ci_workflow.py
+
+[Source](../../tests/test_ci_workflow.py) · [Explanation and every line](files/tests/test_ci_workflow.py.md)
+
+Automated regression tests for ci workflow. Verify the GitHub Actions CI workflow covers required Python, docs, and FreeCAD Qt/QC gates.
+
+**Connects to:** [scripts/explain_repository.py](files/scripts/explain_repository.py.md), [scripts/run_qt_tests.py](files/scripts/run_qt_tests.py.md), [tests/test_retired_modules.py](files/tests/test_retired_modules.py.md)
+
+**Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
+
 ### tests/test_configurator.py
 
 [Source](../../tests/test_configurator.py) · [Explanation and every line](files/tests/test_configurator.py.md)
@@ -2758,7 +3532,7 @@ Automated regression tests for exports. The test methods below specify the indiv
 
 Automated regression tests for gui edge cases. Pure-Python / isolated PySide regressions for R43/R44 edge cases (#9).
 
-**Connects to:** [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [integracad/project.py](files/integracad/project.py.md)
+**Connects to:** [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/commands.py](files/freecad/IntegraCADAlpha/commands.py.md), [freecad/IntegraCADAlpha/hardware_browser.py](files/freecad/IntegraCADAlpha/hardware_browser.py.md), [freecad/IntegraCADAlpha/terminal_placement.py](files/freecad/IntegraCADAlpha/terminal_placement.py.md), [integracad/project.py](files/integracad/project.py.md)
 
 **Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
@@ -2868,7 +3642,7 @@ Automated regression tests for managed loads. Stage 3 managed-load contract.
 
 Automated regression tests for packaging. Source archives must never label uncommitted bytes with a committed SHA.
 
-**Connects to:** [LICENSE](files/LICENSE.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [integracad/project.py](files/integracad/project.py.md), [package.xml](files/package.xml.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md)
+**Connects to:** [.agents/skills/tdd/SKILL.md](files/.agents/skills/tdd/SKILL.md.md), [.github/workflows/ci.yml](files/.github/workflows/ci.yml.md), [LICENSE](files/LICENSE.md), [freecad/IntegraCADAlpha/__init__.py](files/freecad/IntegraCADAlpha/__init__.py.md), [freecad/IntegraCADAlpha/init_gui.py](files/freecad/IntegraCADAlpha/init_gui.py.md), [integracad/project.py](files/integracad/project.py.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [scripts/package_workbench.py](files/scripts/package_workbench.py.md)
 
 **Referenced by:** No direct scanned reference found; entry points and external consumers may still use it.
 
@@ -2953,7 +3727,7 @@ Automated regression tests for retired modules. Retired modules must not return 
 
 **Connects to:** [integracad/__init__.py](files/integracad/__init__.py.md), [integracad_server/__init__.py](files/integracad_server/__init__.py.md), [package.xml](files/package.xml.md), [pyproject.toml](files/pyproject.toml.md), [workflow.toml](files/workflow.toml.md)
 
-**Referenced by:** [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md)
+**Referenced by:** [.github/workflows/ci.yml](files/.github/workflows/ci.yml.md), [docs/FILE_CLEANUP_AUDIT.md](files/docs/FILE_CLEANUP_AUDIT.md.md), [scripts/hooks/pre-commit](files/scripts/hooks/pre-commit.md), [tests/test_ci_workflow.py](files/tests/test_ci_workflow.py.md)
 
 ### tests/test_service.py
 
@@ -2961,7 +3735,7 @@ Automated regression tests for retired modules. Retired modules must not return 
 
 Automated regression tests for service. The test methods below specify the individual success and failure cases.
 
-**Connects to:** [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [integracad_server/app.py](files/integracad_server/app.py.md)
+**Connects to:** [integracad_server/__init__.py](files/integracad_server/__init__.py.md), [integracad_server/__main__.py](files/integracad_server/__main__.py.md), [integracad_server/app.py](files/integracad_server/app.py.md)
 
 **Referenced by:** [docs/superpowers/plans/2026-11-06-integracad-alpha.md](files/docs/superpowers/plans/2026-11-06-integracad-alpha.md.md)
 

@@ -16,8 +16,9 @@ No direct reference found within the scanned source set. This does not prove the
 
 Incoming imports and literal references from other scanned files:
 
-- [AGENTS.md](../../AGENTS.md.md) — literal reference on line 9.
-- [CLAUDE.md](../../CLAUDE.md.md) — literal reference on line 9.
+- [.agents/skills/setup-matt-pocock-skills/SKILL.md](../../.agents/skills/setup-matt-pocock-skills/SKILL.md.md) — literal reference on line 70.
+- [AGENTS.md](../../AGENTS.md.md) — literal reference on line 20.
+- [CLAUDE.md](../../CLAUDE.md.md) — literal reference on line 20.
 
 ## Document sections
 

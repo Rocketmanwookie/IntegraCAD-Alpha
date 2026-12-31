@@ -16,9 +16,10 @@ No direct reference found within the scanned source set. This does not prove the
 
 Incoming imports and literal references from other scanned files:
 
-- [pyproject.toml](../pyproject.toml.md) — literal reference on line 19.
+- [pyproject.toml](../pyproject.toml.md) — literal reference on line 13.
 - [tests/test_repository_guide.py](../tests/test_repository_guide.py.md) — literal reference on line 67.
 - [tests/test_retired_modules.py](../tests/test_retired_modules.py.md) — literal reference on line 9.
+- [tests/test_service.py](../tests/test_service.py.md) — import on line 179; literal reference on line 179.
 
 ## Line-by-line walkthrough
 

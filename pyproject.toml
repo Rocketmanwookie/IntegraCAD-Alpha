@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 license = "MIT"
 
 [tool.setuptools.packages.find]
-include = ["integracad*", "freecad.IntegraCADAlpha*"]
+include = ["integracad*", "freecad.IntegraCADAlpha*", "integracad_server*"]
 namespaces = true
 
 [tool.setuptools.package-data]
