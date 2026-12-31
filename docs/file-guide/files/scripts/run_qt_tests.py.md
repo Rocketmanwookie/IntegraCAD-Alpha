@@ -25,7 +25,7 @@ Outgoing imports and literal file/module references (all branches, including tes
 
 Incoming imports and literal references from other scanned files:
 
-- [.github/workflows/ci.yml](../.github/workflows/ci.yml.md) — literal reference on line 73.
+- [.github/workflows/ci.yml](../.github/workflows/ci.yml.md) — literal reference on line 74.
 - [docs/QUICK_START.md](../docs/QUICK_START.md.md) — literal reference on line 38.
 - [tests/test_actual_io_workflow.py](../tests/test_actual_io_workflow.py.md) — literal reference on line 21.
 - [tests/test_ci_workflow.py](../tests/test_ci_workflow.py.md) — literal reference on line 37.
